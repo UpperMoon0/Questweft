@@ -31,3 +31,7 @@ The standalone server tests exercise filtered inventory snapshots, pending loot,
 ```
 
 The additional `-PallIntegrations` option requires both flags above and the Create and Mekanism adapter binaries in the same Maven repository. It adds tests for a creative motor at 16 RPM and an empty energy cube. The acceptance profile disables jar creation to keep fixtures out of runtime mods.
+
+## Repeated server tests
+
+Run the same acceptance profile twice to verify persisted FTB team data. The core, storage and complete packs each use a separate test directory under `build/run-gameTestServer-*`. The full profile uses `-Pacceptance -PstoragePack -PallIntegrations runGameTestServer`. It expects seven required tests. With local publications, also pass `-PquestweftMaven="file://$HOME/.m2/repository"`. The full profile needs all four integration artifacts. The second run reads the prior SNBT snapshot before writing a new one.

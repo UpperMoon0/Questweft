@@ -10,6 +10,9 @@ java {
     toolchain.languageVersion = JavaLanguageVersion.of(17)
     withSourcesJar()
 }
+// Forge persists registry identifiers in the world. Never open the pack world without its mods.
+def testProfile = project.hasProperty('allIntegrations') ? 'all' : (project.hasProperty('storagePack') ? 'storage' : 'core')
+def gameTestDir = file("build/run-gameTestServer-${testProfile}")
 minecraft {
     accessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg')
     mappings channel: 'official', version: '1.20.1'
@@ -17,7 +20,7 @@ minecraft {
         configureEach {
             property 'mixin.env.remapRefMap', 'true'
             property 'mixin.env.refMapRemappingFile', project.file('build/createSrgToMcp/output.srg').absolutePath
-            workingDirectory project.file("build/run-${name}")
+            workingDirectory(name == "gameTestServer" ? gameTestDir : project.file("build/run-${name}"))
             mods { questweft { source sourceSets.main } }
         }
         server { arg '--nogui' }
@@ -118,7 +121,7 @@ if (providers.gradleProperty('acceptance').isPresent()) {
     int expected = providers.gradleProperty('allIntegrations').isPresent() ? 7 :
             (providers.gradleProperty('storagePack').isPresent() ? 5 : 3)
     tasks.matching { it.name == 'runGameTestServer' }.configureEach {
-        def log = project.file('build/run-gameTestServer/logs/latest.log')
+        def log = new File(gameTestDir, 'logs/latest.log')
         long started
         doFirst { started = System.currentTimeMillis() }
         doLast {

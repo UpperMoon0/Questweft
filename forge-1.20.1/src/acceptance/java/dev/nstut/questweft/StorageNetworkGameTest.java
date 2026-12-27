@@ -80,7 +80,11 @@ public final class StorageNetworkGameTest {
             test.runAfterDelay(3, () -> {
                 task.measure(team, level.getServer());
                 test.assertTrue(team.getProgress(task) == 0, "Removed drive still earns progress");
+                // A persisted controller can reconnect before the next GameTest creates its drive.
                 bindings.bind(team.getTeamId(), null);
+                test.setBlock(otherPos, Blocks.AIR);
+                test.setBlock(pos.west(), Blocks.AIR);
+                test.setBlock(otherPos.west(), Blocks.AIR);
                 test.succeed();
             });
         });
