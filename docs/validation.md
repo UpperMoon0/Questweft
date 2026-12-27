@@ -4,18 +4,18 @@ The 0.0.1 preview covers NeoForge 1.21.1 only. Tests use JDK 21, Gradle 8.14 and
 
 | Surface | Evidence |
 |---|---|
-| JVM tests | 5 core, 8 Create, 7 Mekanism, 5 AE2 and 6 Refined Storage |
-| Standalone server | Real barrel, bread and stone filtering, repeated sampling, rejected competing binding and empty inventory, sequential processing and duplicate callback rejection |
-| Create | Real motor, 16 RPM millstone, wheat to flour, stress readings and shutdown |
-| Mekanism | Chemical tank replacement, two factory lanes, interrupted power and exact operation callbacks |
-| Coexistence | All five Questweft projects in the same dedicated server, active AE2 and Refined Storage drives, removal and progress clearing |
+| JVM tests | 8 core, 8 Create, 7 Mekanism, 5 AE2 and 6 Refined Storage |
+| Standalone server | Real barrel, bread and stone filtering, repeated sampling, rejected competing binding and empty inventory, sequential processing, duplicate callback rejection, multiple links, area, radius, dimension and aggregation |
+| Create | Real motor, 16 RPM millstone, wheat to flour, stress readings, shared kinetic identity and shutdown |
+| Mekanism | Chemical tank replacement, two factory lanes, interrupted power and exact operation callbacks, QIO ownership, matrix formation and disassembly |
+| Coexistence | All five Questweft projects in the same dedicated server, active AE2 and Refined Storage drives, three anchors across two networks, removal, progress clearing and unlinked barrel discovery in an FTB Chunks claim |
 | Client | Native FTB editor with a transient task on Mesa llvmpipe, verified the title and controls and exited with Cancel |
 
 These are focused checks. Game tests run on the test server with synthetic team data. They do not establish end-to-end multiplayer behavior. The editor fixture opens a temporary task without saving. No player authentication or live account is needed for these fixtures.
 
 ## Release blockers
 
-* Remaining Minecraft ports and complete feature coverage, including compound conditions, contracts, rate objectives and multiple targets per team.
+* Remaining Minecraft ports and complete feature coverage, including compound conditions, contracts, rate objectives and general proxy identity.
 * Automated crafting attribution under partial delivery, cancellation and retries. The current callbacks cover specific machine operations only.
 * Optional extension acceptance, network topology changes, restart and reset persistence, large factories, multiplayer synchronization and editor save/reload.
 * Central publication and promotion, verified downstream CI, live Jenkins reconciliation and a full release review.

@@ -25,3 +25,7 @@ Use separate runs for each fixture. The test source sets are excluded from norma
 * `./gradlew -Pacceptance :neoforge-1.21.1:runGameTestServer` creates a barrel, assigns an FTB team, checks item filtering and rejects a competing team. The fixture removes the stock and verifies that the objective reacts.
 * Add `-PpackDirectory=/absolute/path` to the server command for a coexistence check. Supply the four built integration JARs, their target mods and required runtime libraries in a clean directory. The run already includes the core, FTB dependencies and Architectury. It checks task registration and construction for each integration.
 * `./gradlew -PeditorTest :neoforge-1.21.1:runClient` opens a transient task in FTB's native editor after the title screen appears. Check the resource filter, threshold, comparison, duration and title. Use a normal game to check saving and multiplayer synchronization.
+
+## Shared storage and networks
+
+Use the four-argument overload `Metrics.register(id, icon, probe, identity)` for a network-wide reading. The final argument maps an endpoint to the canonical live grid, frequency or multiblock object. Return null if disconnected. Reference identity is compared across successful readings in the same selection. Local metrics use the three-argument overload. Re-evaluate topology on every lookup. Never return a freshly allocated wrapper or a display name. See [scope semantics](scopes.md).

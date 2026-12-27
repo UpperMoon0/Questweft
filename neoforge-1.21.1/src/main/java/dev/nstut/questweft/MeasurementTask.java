@@ -17,6 +17,7 @@ import net.minecraft.world.item.ItemStack;
 import static dev.nstut.questweft.Condition.Comparison;
 
 public final class MeasurementTask extends Task {
+    final Selection selection = new Selection();
     private final ResourceLocation key;
     private final Metrics.Probe probe;
     private long threshold = 1;
@@ -54,6 +55,7 @@ public final class MeasurementTask extends Task {
 
     @Override public void fillConfigGroup(ConfigGroup group) {
         super.fillConfigGroup(group);
+        selection.edit(group, key.toString().equals("questweft:items"), true);
         group.addString("filter", filter, v -> filter = v, "", null);
         group.addLong("threshold", threshold, v -> threshold = v, 1, 0, Long.MAX_VALUE);
         group.addInt("duration", duration, v -> duration = v, 0, 0, Integer.MAX_VALUE);
@@ -65,6 +67,7 @@ public final class MeasurementTask extends Task {
 
     @Override public void writeData(CompoundTag tag, HolderLookup.Provider provider) {
         super.writeData(tag, provider);
+        selection.write(tag);
         tag.putString("filter", filter);
         tag.putLong("threshold", threshold);
         tag.putInt("duration", duration);
@@ -73,6 +76,7 @@ public final class MeasurementTask extends Task {
 
     @Override public void readData(CompoundTag tag, HolderLookup.Provider provider) {
         super.readData(tag, provider);
+        selection.read(tag);
         filter = tag.getString("filter");
         threshold = tag.contains("threshold") ? Math.max(0, tag.getLong("threshold")) : 1;
         duration = Math.max(0, tag.getInt("duration"));
@@ -81,6 +85,7 @@ public final class MeasurementTask extends Task {
 
     @Override public void writeNetData(RegistryFriendlyByteBuf buf) {
         super.writeNetData(buf);
+        selection.write(buf);
         buf.writeUtf(filter);
         buf.writeLong(threshold);
         buf.writeInt(duration);
@@ -89,6 +94,7 @@ public final class MeasurementTask extends Task {
 
     @Override public void readNetData(RegistryFriendlyByteBuf buf) {
         super.readNetData(buf);
+        selection.read(buf);
         filter = buf.readUtf();
         threshold = Math.max(0, buf.readLong());
         duration = Math.max(0, buf.readInt());

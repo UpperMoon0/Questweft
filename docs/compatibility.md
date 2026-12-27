@@ -4,18 +4,18 @@ The table describes upstream candidates. Only 1.21.1 has an implementation in th
 
 | Minecraft | Loader reference | FTB Quests | FTB Library | FTB Teams |
 |---|---|---|---|---|
-| 1.12.2 | Forge 14.23.5.2864 | 1.12 branch 1202.9.0 | Legacy 5.4.7 branch | Teams live in FTBLib |
+| 1.12.2 | Forge 14.23.5.2864 | 1202.9.0.15 | Legacy 5.4.7.2 | Teams live in FTBLib |
 | 1.16.5 | Forge 36.2.42 | 1605.3.7-build.199 | 1605.3.5-build.724 | 1605.3.0-build.157 |
 | 1.20.1 | Forge 47.4.21 | 2001.4.22 | 2001.2.13 | 2001.3.2 |
 | 1.21.1 | NeoForge 21.1.240 | 2101.1.42 | 2101.1.41 | 2101.1.12 |
 | 26.1.2 | NeoForge 26.1.2.76 | 26.1.2.10 | 26.1.2.13 | 26.1.2.5 |
 | 26.2 | NeoForge | No release found | No release found | No release found |
 
-The 1.21.1 build also pins Architectury 13.0.11. Check the [FTB release index](https://maven.ftb.dev/releases/dev/ftb/mods/) before adding any new target. The 26.2 gap is based on the three NeoForge artifact metadata files. Development branches do not establish stable release availability.
+The 1.21.1 build also pins Architectury 13.0.11. Optional FTB Chunks 2101.1.25 supplies current claim ownership and team claim enumeration. See ClaimedChunkManagerImpl.getChunk and ChunkTeamDataImpl.getClaimedChunks in its source artifact. Check the [FTB release index](https://maven.ftb.dev/releases/dev/ftb/mods/) before adding any new target. The 26.2 gap is based on the three NeoForge artifact metadata files. Development branches do not establish stable release availability.
 
 ## Porting boundaries
 
-* The legacy Quests branch at 85b7652b uses per-task data and a Quest constructor. FTB Library Legacy at 47586e9a supplies Universe and getter-based ConfigGroup fields. Exact binary matching is pending.
+* The legacy Quests branch at 85b7652b uses per-task data and a Quest constructor. FTB Library Legacy at 47586e9a supplies Universe and getter-based ConfigGroup fields. Retrieved Quests file 3156637, FTBLib 2985811 and Item Filters 3003364 (1.0.4.2) from ForgeCDN.
 * Quests 7cff8f4c and Teams 18e16df8 on 1.16/main were used where Maven source classifiers returned 404. TeamManager.getPlayerTeam maps players to their actual teams. Forge capabilities return LazyOptional on 1.16 and 1.20. The 1.12 dispatcher returns a nullable object.
 * Modern FTB source artifacts expose TaskTypes.register, Task, TeamData.setProgress and FTBQuestsEventHandler. Use the team UUID supplied by FTB. Modern TeamManagerImpl resolves the current party. Numeric configuration goes through FTB Library ConfigGroup, with EditableConfigGroup in 26.1.2. Review networking and data serialization separately per port.
 * Vanilla block entity access can request a chunk. Check ServerChunkCache.getChunkNow before querying a NeoForge capability. The loaded entity instance is part of the continuity check. The binding saves identifiers and position only.

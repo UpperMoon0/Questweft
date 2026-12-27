@@ -32,6 +32,7 @@ neoForge {
     }
 }
 dependencies {
+    compileOnly("dev.ftb.mods:ftb-chunks-neoforge:2101.1.25") { transitive = false }
     implementation('dev.architectury:architectury-neoforge:13.0.11') { transitive = false }
     implementation('dev.ftb.mods:ftb-library-neoforge:2101.1.41') { transitive = false }
     implementation('dev.ftb.mods:ftb-teams-neoforge:2101.1.12') { transitive = false }
@@ -40,6 +41,8 @@ dependencies {
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
 }
 
+sourceSets.test.compileClasspath += sourceSets.main.compileClasspath
+sourceSets.test.runtimeClasspath += sourceSets.main.compileClasspath
 test { useJUnitPlatform() }
 publishing {
     publications {
@@ -101,7 +104,7 @@ processResources {
 }
 
 if (providers.gradleProperty('acceptance').isPresent()) {
-    def expected = providers.gradleProperty('packDirectory').isPresent() ? 4 : 2
+    def expected = providers.gradleProperty('packDirectory').isPresent() ? 5 : 3
     def log = file('build/game-test/logs/latest.log')
     tasks.matching { it.name == 'runGameTestServer' }.configureEach {
         long start

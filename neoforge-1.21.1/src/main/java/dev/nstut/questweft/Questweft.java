@@ -23,7 +23,10 @@ import static net.minecraft.commands.Commands.*;
 @Mod("questweft")
 public final class Questweft {
     public Questweft(IEventBus bus) {
+        Linker.register(bus);
         bus.addListener(this::setup);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, Placements::placed);
+        NeoForge.EVENT_BUS.addListener(Placements::loaded);
         NeoForge.EVENT_BUS.addListener(this::commands);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, this::endTick);
     }
@@ -42,7 +45,9 @@ public final class Questweft {
                 }
             });
             Metrics.register("questweft:items", "minecraft:item/iron_ingot", (entity, filter) -> {
-                var inventory = entity.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, entity.getBlockPos(), null);
+                var inventory = entity instanceof net.minecraft.world.level.block.entity.ChestBlockEntity chest
+                        ? new net.neoforged.neoforge.items.wrapper.InvWrapper(chest)
+                        : entity.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, entity.getBlockPos(), null);
                 if (inventory == null) return -1;
                 var id = ResourceLocation.tryParse(filter);
                 if (!filter.isEmpty() && (id == null || !BuiltInRegistries.ITEM.containsKey(id))) return -1;
@@ -81,8 +86,33 @@ public final class Questweft {
     }
 
     private void commands(RegisterCommandsEvent event) {
-        event.getDispatcher().register(literal("questweft").requires(source -> source.hasPermission(2))
-                .then(literal("bind").then(argument("player", EntityArgument.player())
+        event.getDispatcher().register(literal("questweft")
+                .then(literal("links").executes(context -> {
+                    var source = context.getSource();
+                    var team = ServerQuestFile.INSTANCE.getTeamData(source.getPlayerOrException());
+                    if (team.isEmpty()) return 0;
+                    source.sendSuccess(() -> Component.translatable("questweft.links"), false);
+                    Bindings.of(source.getServer()).list(team.get().getTeamId(),
+                            text -> source.sendSuccess(() -> Component.literal(text), false));
+                    return 1;
+                }))
+                .then(literal("add").requires(source -> source.hasPermission(2))
+                        .then(argument("player", EntityArgument.player()).then(argument("pos", BlockPosArgument.blockPos()).executes(context -> {
+                            var source = context.getSource();
+                            var entity = source.getLevel().getBlockEntity(BlockPosArgument.getLoadedBlockPos(context, "pos"));
+                            var team = ServerQuestFile.INSTANCE.getTeamData(EntityArgument.getPlayer(context, "player"));
+                            if (entity == null || team.isEmpty()) {
+                                source.sendFailure(Component.translatable("questweft.invalid"));
+                                return 0;
+                            }
+                            if (!Bindings.of(source.getServer()).add(team.get().getTeamId(), entity)) {
+                                source.sendFailure(Component.translatable("questweft.add_failed"));
+                                return 0;
+                            }
+                            source.sendSuccess(() -> Component.translatable("questweft.linked", entity.getBlockPos().toShortString()), true);
+                            return 1;
+                        }))))
+                .then(literal("bind").requires(source -> source.hasPermission(2)).then(argument("player", EntityArgument.player())
                         .then(argument("pos", BlockPosArgument.blockPos()).executes(context -> {
                             var level = context.getSource().getLevel();
                             var pos = BlockPosArgument.getLoadedBlockPos(context, "pos");
@@ -93,7 +123,7 @@ public final class Questweft {
                             }
                             return bind(context, entity);
                         }))))
-                .then(literal("release").then(argument("pos", BlockPosArgument.blockPos()).executes(context -> {
+                .then(literal("release").requires(source -> source.hasPermission(2)).then(argument("pos", BlockPosArgument.blockPos()).executes(context -> {
                     var source = context.getSource();
                     var pos = BlockPosArgument.getBlockPos(context, "pos");
                     boolean released = Bindings.of(source.getServer()).release(source.getLevel().dimension(), pos);
@@ -101,7 +131,7 @@ public final class Questweft {
                             pos.toShortString()), true);
                     return released ? 1 : 0;
                 })))
-                .then(literal("unbind").then(argument("player", EntityArgument.player())
+                .then(literal("unbind").requires(source -> source.hasPermission(2)).then(argument("player", EntityArgument.player())
                         .executes(context -> bind(context, null)))));
     }
 

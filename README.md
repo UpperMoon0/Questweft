@@ -19,13 +19,13 @@ Install the same versions of NeoForge, Architectury, FTB Library, FTB Teams, FTB
 
 ## Author a stock quest
 
-1. Place a barrel. In its dimension, have an operator run `/questweft bind Alex 120 64 -40` with the name of an online team member and the barrel's coordinates.
+1. Place a barrel. Craft a **Quest Linker** with a compass, copper ingot and redstone dust. Use it on the barrel and check `/questweft links`.
 2. In the FTB Quests editor, add **Items in stock**. Enter `minecraft:bread` as the filter, choose **At least**, set the target to 64 and set consecutive ticks to 1200.
 3. Put a stack of bread in the barrel. At 20 ticks per second, the team needs one minute of uninterrupted stock. Take a loaf out early and the streak resets. See the [task fragment](examples/bread.snbt).
 
 ![The native FTB Quests editor configured for a stack of bread over 1,200 ticks](docs/editor.png)
 
-A binding reserves a dimension and position for one FTB team. Rebinding replaces that team's prior target. Use `/questweft unbind Alex` to release it. Deleting an FTB team releases its binding. Operators can also use `/questweft release 120 64 -40` in the original dimension without an online team member. FTB Quests controls how progress is merged when players change parties. The operator is responsible for checking ownership. Only bind trusted locations. A replacement of the same block type resumes monitoring with a new streak. A different block type is unavailable until rebound. Each team currently has one target across all active tasks.
+See the [player and pack author guide](docs/scopes.md) for multiple links, network measurements, team claims, area and inventory scopes, and administrator commands.
 
 ## Task reference
 

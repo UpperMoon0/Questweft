@@ -17,8 +17,21 @@ public final class Metrics {
     }
 
     public static void register(String id, String icon, Probe probe) {
+        register(id, icon, probe, entity -> entity);
+    }
+
+    private static final java.util.Map<ResourceLocation, java.util.function.Function<BlockEntity,Object>> identities = new java.util.HashMap<>();
+
+    public static Object identity(ResourceLocation key, BlockEntity entity) {
+        var resolver = identities.get(key);
+        return resolver == null ? entity : resolver.apply(entity);
+    }
+
+    /** Supply the same identity for all endpoints sharing a measurement. Null means unavailable. */
+    public static void register(String id, String icon, Probe probe, java.util.function.Function<BlockEntity,Object> identity) {
         ResourceLocation key = ResourceLocation.parse(id);
         if (TaskTypes.TYPES.containsKey(key)) throw new IllegalStateException("Duplicate task " + id);
+        identities.put(key, java.util.Objects.requireNonNull(identity));
         TaskTypes.register(key, (taskId, quest) -> new MeasurementTask(taskId, quest, key, probe),
                 () -> Icon.getIcon(icon));
     }

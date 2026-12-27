@@ -1,6 +1,7 @@
 package dev.nstut.questweft;
 
 import dev.ftb.mods.ftbquests.quest.*;
+import dev.nstut.questweft.api.Metrics;
 import dev.ftb.mods.ftbquests.quest.task.TaskTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -34,8 +35,12 @@ public final class StorageNetworkGameTest {
     private static void checkDrive(GameTestHelper test, String mod, String supply, String drive) {
         var level = test.getLevel();
         var pos = new BlockPos(1, 1, 1);
-        test.setBlock(pos.west(), BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(supply)).orElseThrow());
-        test.setBlock(pos, BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(drive)).orElseThrow());
+        var otherPos = pos.above(2);
+        for (var at : List.of(pos, otherPos)) {
+            test.setBlock(at.west(), BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(supply)).orElseThrow());
+            test.setBlock(at, BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(drive)).orElseThrow());
+        }
+        var separateDrive = level.getBlockEntity(test.absolutePos(otherPos));
         var target = level.getBlockEntity(test.absolutePos(pos));
         test.assertTrue(target != null, "Missing drive for " + mod);
         var file = ServerQuestFile.INSTANCE;
@@ -48,7 +53,26 @@ public final class StorageNetworkGameTest {
         var team = new TeamData(UUID.randomUUID(), file);
         var bindings = Bindings.of(level.getServer());
         test.assertTrue(bindings.bind(team.getTeamId(), target), "Drive binding failed");
+        var online = (MeasurementTask) TaskTypes.TYPES.get(ResourceLocation.parse(mod + ":online"))
+                .createTask(20005, quest);
+        tag.putString("scope", "LINKED");
+        tag.putString("aggregation", "SUM");
+        online.readData(tag, level.registryAccess());
+        var sameNetwork = level.getBlockEntity(test.absolutePos(pos.west()));
+        test.assertTrue(bindings.add(team.getTeamId(), sameNetwork), "Supply binding failed");
+        test.assertTrue(bindings.add(team.getTeamId(), separateDrive), "Additional drive binding failed");
         test.runAfterDelay(100, () -> {
+            for (var metric : List.of("online", "devices", "item_stock", "fluid_stock", "patterns")) {
+                var key = ResourceLocation.parse(mod + ":" + metric);
+                var identity = Metrics.identity(key, target);
+                test.assertTrue(identity != null && identity == Metrics.identity(key, sameNetwork),
+                        "Expected one network identity for " + key);
+                test.assertTrue(identity != Metrics.identity(key, separateDrive), "Conflated networks for " + key);
+            }
+            var local = ResourceLocation.parse(mod + (mod.equals("questweft_ae2") ? ":local_channels" : ":disk_used"));
+            test.assertTrue(Metrics.identity(local, target) == target, "Lost local identity for " + local);
+            online.measure(team, level.getServer());
+            test.assertTrue(team.getProgress(online) == 2, "Three anchors on two networks must count twice for " + mod);
             task.measure(team, level.getServer());
             test.assertTrue(team.getProgress(task) >= 2, "Expected active supply and drive for " + mod
                     + ", got " + team.getProgress(task));

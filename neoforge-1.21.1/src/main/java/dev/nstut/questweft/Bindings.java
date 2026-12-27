@@ -20,14 +20,18 @@ final class Bindings extends SavedData {
     private record Position(ResourceKey<Level> dimension, BlockPos pos) {
         Position(Binding binding) { this(binding.dimension, binding.pos); }
     }
-    private record Streak(WeakReference<BlockEntity> entity, long progress, long published) {}
+    private record Streak(List<WeakReference<Object>> sources, long progress, long published) {}
     private record EventSource(UUID team, ResourceLocation key) {}
     private record Reading(BlockEntity entity, ResourceLocation metric, String filter) {}
-    private record Subscription(UUID team, MeasurementTask task, Condition condition, String filter) {}
+    private record Subscription(UUID team, MeasurementTask task, Condition condition, String filter, Selection.Scope scope, Selection.Aggregate aggregate, int radius, String dimension, String corners) {}
 
+    final Placements placements = new Placements();
+    private static final boolean CHUNKS = net.neoforged.fml.ModList.get().isLoaded("ftbchunks");
     private final MinecraftServer server;
+    private record Search(UUID team, Selection.Region region) {}
+    private final Map<Search, Set<BlockEntity>> searches = new HashMap<>();
     private final Map<ResourceLocation, Integer> lastFailure = new HashMap<>();
-    private final Map<UUID, Binding> bindings = new HashMap<>();
+    private final Map<UUID, LinkedHashMap<Position, Binding>> bindings = new HashMap<>();
     private final Map<Reading, Long> readings = new HashMap<>();
     private Map<Subscription, Streak> previous = Map.of();
     private Map<Subscription, Streak> current = new HashMap<>();
@@ -42,12 +46,13 @@ final class Bindings extends SavedData {
 
     void releaseSamples() {
         readings.clear();
+        searches.clear();
         operations.clear();
     }
 
     UUID owner(BlockEntity entity, ResourceLocation key, Object operation) {
-        UUID id = owners.get(new Position(location(entity)));
-        if (id == null || resolve(id) != entity) return null;
+        UUID id = attributed(entity);
+        if (id == null || resolve(location(entity)) != entity) return null;
         if (operationTick != server.getTickCount()) {
             operationTick = server.getTickCount();
             operations.clear();
@@ -73,7 +78,14 @@ final class Bindings extends SavedData {
 
     boolean release(ResourceKey<Level> dimension, BlockPos pos) {
         UUID owner = owners.get(new Position(dimension, pos));
-        return owner != null && bind(owner, null);
+        if (owner == null) return false;
+        Position p = new Position(dimension, pos);
+        owners.remove(p);
+        var links = bindings.get(owner);
+        links.remove(p);
+        if (links.isEmpty()) bindings.remove(owner);
+        changed(owner);
+        return true;
     }
 
     private static Binding location(BlockEntity entity) {
@@ -87,29 +99,28 @@ final class Bindings extends SavedData {
         return server.overworld().getDataStorage().computeIfAbsent(new Factory<>(
                 () -> new Bindings(server), (tag, registries) -> {
                     Bindings state = new Bindings(server);
-                    if (tag.getInt("schema") != 1) throw new IllegalArgumentException("Unknown Questweft schema");
+                    if (tag.getInt("schema") != 1 && tag.getInt("schema") != 2) throw new IllegalArgumentException("Unknown Questweft schema");
                     for (Tag item : tag.getList("bindings", Tag.TAG_COMPOUND)) {
                         CompoundTag entry = (CompoundTag) item;
-                        state.bindings.put(entry.getUUID("team"), new Binding(
+                        state.insert(entry.getUUID("team"), new Binding(
                                 ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse(entry.getString("dimension"))),
                                 BlockPos.of(entry.getLong("pos")), ResourceLocation.parse(entry.getString("block"))));
                     }
-                    state.bindings.forEach((team, target) -> state.owners.put(new Position(target), team));
                     return state;
                 }, null), "questweft");
     }
 
     @Override public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
-        tag.putInt("schema", 1);
+        tag.putInt("schema", 2);
         ListTag list = new ListTag();
-        bindings.forEach((team, binding) -> {
+        bindings.forEach((team, links) -> links.values().forEach(binding -> {
             CompoundTag entry = new CompoundTag();
             entry.putUUID("team", team);
             entry.putString("dimension", binding.dimension.location().toString());
             entry.putLong("pos", binding.pos.asLong());
             entry.putString("block", binding.block.toString());
             list.add(entry);
-        });
+        }));
         tag.put("bindings", list);
         return tag;
     }
@@ -117,20 +128,96 @@ final class Bindings extends SavedData {
     boolean bind(UUID team, BlockEntity entity) {
         Binding target = entity == null ? null : location(entity);
         if (target != null && !team.equals(owners.getOrDefault(new Position(target), team))) return false;
-        Binding old = bindings.remove(team);
-        if (old != null) owners.remove(new Position(old));
-        if (target != null) {
-            bindings.put(team, target);
-            owners.put(new Position(target), team);
-        }
-        current.keySet().removeIf(s -> s.team.equals(team));
-        if (!previous.isEmpty()) previous.keySet().removeIf(s -> s.team.equals(team));
-        setDirty();
+        var old = bindings.remove(team);
+        if (old != null) old.keySet().forEach(owners::remove);
+        if (target != null) insert(team, target);
+        changed(team);
         return true;
     }
 
-    private BlockEntity resolve(UUID team) {
-        Binding binding = bindings.get(team);
+    private void insert(UUID team, Binding target) {
+        Position pos = new Position(target);
+        bindings.computeIfAbsent(team, ignored -> new LinkedHashMap<>()).put(pos, target);
+        owners.put(pos, team);
+    }
+
+    void placed(UUID team, BlockEntity entity) {
+        var pos = new Position(location(entity));
+        UUID linked = owners.get(pos);
+        if (linked != null && !linked.equals(team)) release(pos.dimension, pos.pos);
+    }
+
+    boolean add(UUID team, BlockEntity entity) {
+        var target = location(entity);
+        if (owners.containsKey(new Position(target)) || bindings.containsKey(team) && bindings.get(team).size() >= 256) return false;
+        insert(team, target);
+        changed(team);
+        return true;
+    }
+
+    String toggle(UUID team, BlockEntity entity) {
+        return toggle(team, entity, null);
+    }
+
+    String toggle(UUID team, BlockEntity entity, UUID player) {
+        var pos = new Position(location(entity));
+        if (team.equals(owners.get(pos))) {
+            release(pos.dimension, pos.pos);
+            return "questweft.unlinked";
+        }
+        UUID claim = CHUNKS ? Claims.owner(entity) : null;
+        boolean personal = claim == null && player != null && player.equals(Placements.placer(entity));
+        if (!personal && !team.equals(claim != null ? claim : Placements.team(entity))) return "questweft.denied";
+        if (bindings.containsKey(team) && bindings.get(team).size() >= 256) return "questweft.limit";
+        if (owners.containsKey(pos)) {
+            if (claim == null && !personal) return "questweft.occupied";
+            release(pos.dimension, pos.pos);
+        }
+        if (personal) placements.transfer(entity, team);
+        return add(team, entity) ? "questweft.linked" : "questweft.limit";
+    }
+
+    void list(UUID team, java.util.function.Consumer<String> output) {
+        var links = bindings.get(team);
+        if (links == null) return;
+        int n = 0;
+        for (var target : links.values()) output.accept(++n + ". " + target.block + " · " + target.dimension.location()
+                + " " + target.pos.toShortString() + (resolve(target) == null ? " ✗" : " ✓"));
+    }
+
+    private void changed(UUID team) {
+        searches.clear();
+        current.keySet().removeIf(s -> s.team.equals(team));
+        if (!previous.isEmpty()) previous.keySet().removeIf(s -> s.team.equals(team));
+        setDirty();
+    }
+
+    private UUID attributed(BlockEntity entity) {
+        UUID claim = CHUNKS ? Claims.owner(entity) : null;
+        var p = new Position(location(entity));
+        UUID linked = owners.get(p);
+        if (linked == null) return claim != null ? claim : Placements.team(entity);
+        if (claim != null && !claim.equals(linked)) return claim;
+        UUID placed = Placements.team(entity);
+        if (claim == null && placed != null && !placed.equals(linked)) return null;
+        return location(entity).equals(bindings.get(linked).get(p)) ? linked : null;
+    }
+
+    boolean accepts(UUID team, BlockEntity entity, Selection selection) {
+        var p = new Position(location(entity));
+        if (!selection.dimensionMatches(p.dimension.location()) || !team.equals(attributed(entity))) return false;
+        var links = bindings.get(team);
+        var first = links == null ? null : links.firstEntry().getKey();
+        return switch (selection.scope) {
+            case SINGLE -> p.equals(first);
+            case LINKED -> links != null && links.containsKey(p);
+            case CLAIMED -> CHUNKS && team.equals(Claims.owner(entity));
+            case RADIUS -> first != null && first.dimension == p.dimension && selection.inside(p.pos, first.pos);
+            default -> selection.inside(p.pos, null);
+        };
+    }
+
+    private BlockEntity resolve(Binding binding) {
         if (binding == null) return null;
         var level = server.getLevel(binding.dimension);
         if (level == null) return null;
@@ -139,6 +226,21 @@ final class Bindings extends SavedData {
         BlockEntity entity = chunk.getBlockEntity(binding.pos);
         if (entity == null || entity.isRemoved()) return null;
         return binding.block.equals(BuiltInRegistries.BLOCK.getKey(entity.getBlockState().getBlock())) ? entity : null;
+    }
+
+    private static Object handler(ResourceLocation key, BlockEntity entity) {
+        if (!key.getNamespace().equals("questweft")) return entity;
+        var level = entity.getLevel();
+        var pos = entity.getBlockPos();
+        return switch (key.getPath()) {
+            case "items" -> entity instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity container
+                    && container.getLootTable() != null ? null :
+                    entity instanceof net.minecraft.world.level.block.entity.ChestBlockEntity ? entity :
+                    level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK, pos, null);
+            case "fluid" -> level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK, pos, null);
+            case "energy" -> level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK, pos, null);
+            default -> entity;
+        };
     }
 
     private long read(Reading reading, Metrics.Probe probe) {
@@ -155,26 +257,102 @@ final class Bindings extends SavedData {
         }
     }
 
+    private Set<BlockEntity> candidates(UUID team, Selection sel) {
+        var candidates = new LinkedHashSet<BlockEntity>();
+        var links = bindings.get(team);
+        if (links != null && sel.scope != Selection.Scope.CLAIMED) {
+            for (Binding link : links.values()) {
+                BlockEntity entity = resolve(link);
+                if (entity != null) candidates.add(entity);
+                if (sel.scope == Selection.Scope.SINGLE) break;
+            }
+        }
+        if (sel.scope == Selection.Scope.AREA || sel.scope == Selection.Scope.RADIUS ||
+                sel.scope == Selection.Scope.DIMENSION || sel.scope == Selection.Scope.CLAIMED) {
+            if (sel.scope != Selection.Scope.CLAIMED) candidates.addAll(placements.forTeam(team));
+            if (CHUNKS) {
+                BlockPos center = links == null ? null : links.firstEntry().getKey().pos;
+                Claims.collect(server, team, sel, center, candidates::add);
+            }
+        }
+        candidates.removeIf(entity -> entity.isRemoved() || !accepts(team, entity, sel) || resolve(location(entity)) != entity);
+        if (sel.scope == Selection.Scope.LINKED && links != null &&
+                candidates.size() != links.values().stream().filter(l -> sel.dimensionMatches(l.dimension.location())).count()) {
+            return Set.of();
+        }
+        return candidates;
+    }
+
     void sample(TeamData data, MeasurementTask task, ResourceLocation key, Metrics.Probe probe,
                 String filter, Condition condition) {
         int now = server.getTickCount();
         if (tick != now) {
             previous = now == tick + 1 ? current : Map.of();
             current = new HashMap<>();
+            searches.clear();
             readings.clear();
             tick = now;
         }
-        Subscription sub = new Subscription(data.getTeamId(), task, condition, filter);
+        Selection sel = task.selection;
+        Subscription sub = new Subscription(data.getTeamId(), task, condition, filter, sel.scope, sel.aggregation, sel.radius, sel.dimension, sel.corners);
         if (current.containsKey(sub)) return;
-        BlockEntity entity = resolve(sub.team);
-        long reading = entity == null ? -1 : readings.computeIfAbsent(
-                new Reading(entity, key, filter), k -> read(k, probe));
+        Set<Object> seen = Collections.newSetFromMap(new IdentityHashMap<>());
+        long reading = -1;
+        if (sel.inventory() && key.toString().equals("questweft:items")) {
+            var item = ResourceLocation.tryParse(filter);
+            if (filter.isEmpty() || (item != null && BuiltInRegistries.ITEM.containsKey(item)
+                    && BuiltInRegistries.ITEM.get(item) != net.minecraft.world.item.Items.AIR)) {
+                var members = new ArrayList<>(data.getOnlineMembers());
+                var prior = previous.get(sub);
+                if (sel.scope == Selection.Scope.PLAYER && prior != null && prior.sources.size() == 1) {
+                    Object incumbent = prior.sources.getFirst().get();
+                    members.sort(Comparator.comparing(member -> member != incumbent));
+                }
+                for (var member : members) {
+                    if (member.isSpectator() || !sel.dimensionMatches(member.level().dimension().location())) continue;
+                    long count = 0;
+                    for (var stack : member.getInventory().items) {
+                        if (!stack.isEmpty() && (filter.isEmpty() || stack.is(BuiltInRegistries.ITEM.get(item)))) count += stack.getCount();
+                    }
+                    seen.add(member);
+                    if (sel.scope == Selection.Scope.PLAYER) {
+                        if (condition.progress(count, 0, false) > 0 && (condition.duration() > 0 ||
+                                condition.progress(count, 0, false) == condition.maximum())) {
+                            reading = count;
+                            seen.clear();
+                            seen.add(member);
+                            break;
+                        }
+                        reading = Math.max(reading, count);
+                    } else reading = sel.combine(reading, count);
+                }
+            }
+        } else if (!sel.inventory()) {
+            var candidates = searches.computeIfAbsent(new Search(sub.team, sel.region()), k -> candidates(sub.team, sel));
+            Set<Object> handlers = Collections.newSetFromMap(new IdentityHashMap<>());
+            for (var entity : candidates) {
+                if (entity.isRemoved()) continue;
+                Object identity;
+                try {
+                    identity = Metrics.identity(key, entity);
+                    if (identity == null || seen.contains(identity)) continue;
+                    Object handler = handler(key, entity);
+                    if (handler == null || !handlers.add(handler)) continue;
+                }
+                catch (RuntimeException failure) { continue; }
+                long value = readings.computeIfAbsent(new Reading(entity, key, filter), k -> read(k, probe));
+                if (value < 0) continue;
+                seen.add(identity);
+                reading = sel.combine(reading, value);
+            }
+        }
+        if (sel.aggregation == Selection.Aggregate.INVALID) reading = -1;
         var before = previous.get(sub);
         long old = data.getProgress(task);
-        boolean consecutive = before != null && before.entity.get() == entity && before.published == old;
+        boolean consecutive = before != null && before.sources.size() == seen.size() && before.sources.stream().allMatch(ref -> seen.contains(ref.get())) && before.published == old;
         long next = condition.progress(reading, consecutive ? before.progress : old, consecutive);
         boolean publish = condition.duration() == 0 || next <= 1 || next % 20 == 0 || next == condition.maximum();
-        current.put(sub, new Streak(new WeakReference<>(entity), next, publish ? next : old));
+        current.put(sub, new Streak(seen.stream().map(WeakReference::new).toList(), next, publish ? next : old));
         if (publish && old != next) data.setProgress(task, next);
     }
 }

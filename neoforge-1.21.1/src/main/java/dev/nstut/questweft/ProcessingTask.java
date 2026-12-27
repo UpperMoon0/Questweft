@@ -14,6 +14,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 public final class ProcessingTask extends Task {
+    final Selection selection = new Selection();
     private static final java.util.concurrent.atomic.AtomicLong GENERATION = new java.util.concurrent.atomic.AtomicLong();
     static long generation() { return GENERATION.get(); }
     final ResourceLocation key;
@@ -53,7 +54,7 @@ public final class ProcessingTask extends Task {
         // Freeze eligibility before any completion can unlock the next task or quest.
         var eligible = new java.util.ArrayList<ProcessingTask>();
         for (var task : state.processingTasks(file, key)) {
-            if (file.getTask(task.id) != task || (!task.recipe.isEmpty() && (recipe == null || !task.recipe.equals(recipe.toString())))
+            if (!state.accepts(team, source, task.selection) || file.getTask(task.id) != task || (!task.recipe.isEmpty() && (recipe == null || !task.recipe.equals(recipe.toString())))
                     || !matches(task.input, input) || !matches(task.output, output)
                     || data.isCompleted(task) || !data.canStartTasks(task.getQuest()) || !task.checkTaskSequence(data)) continue;
             if (data.getProgress(task) < task.count) eligible.add(task);
@@ -66,6 +67,7 @@ public final class ProcessingTask extends Task {
 
     @Override public void fillConfigGroup(ConfigGroup group) {
         super.fillConfigGroup(group);
+        selection.edit(group, false, false);
         group.addString("recipe", recipe, v -> recipe = v, "", null);
         group.addString("input", input, v -> input = v, "", null);
         group.addString("output", output, v -> output = v, "", null);
@@ -74,6 +76,7 @@ public final class ProcessingTask extends Task {
 
     @Override public void writeData(CompoundTag tag, HolderLookup.Provider provider) {
         super.writeData(tag, provider);
+        selection.write(tag);
         tag.putString("recipe", recipe);
         tag.putString("input", input);
         tag.putString("output", output);
@@ -82,6 +85,7 @@ public final class ProcessingTask extends Task {
 
     @Override public void readData(CompoundTag tag, HolderLookup.Provider provider) {
         super.readData(tag, provider);
+        selection.read(tag);
         recipe = tag.getString("recipe");
         input = tag.getString("input");
         output = tag.getString("output");
@@ -90,6 +94,7 @@ public final class ProcessingTask extends Task {
 
     @Override public void writeNetData(RegistryFriendlyByteBuf buf) {
         super.writeNetData(buf);
+        selection.write(buf);
         buf.writeUtf(recipe);
         buf.writeUtf(input);
         buf.writeUtf(output);
@@ -98,6 +103,7 @@ public final class ProcessingTask extends Task {
 
     @Override public void readNetData(RegistryFriendlyByteBuf buf) {
         super.readNetData(buf);
+        selection.read(buf);
         recipe = buf.readUtf();
         input = buf.readUtf();
         output = buf.readUtf();
