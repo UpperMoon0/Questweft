@@ -6,6 +6,8 @@ Questweft connects FTB Quests to the state of a Minecraft world. A quest can ask
 
 **Development preview · 0.0.1** — All five modules have builds for Forge 1.12.2, 1.16.5 and 1.20.1 and NeoForge 1.21.1. The core and Refined Storage also have NeoForge 26.1.2 builds. Release acceptance is pending. See [compatibility and source notes](docs/compatibility.md) and [validation scope](docs/validation.md).
 
+[Core feature matrix](docs/parity.md) · [Pack cookbook, server tuning and migration](docs/pack-guide.md)
+
 See [processing contracts and compound objectives](docs/contracts.md) for rolling rates, batch sizes and combining milestones.
 
 ## Minecraft targets
@@ -50,12 +52,12 @@ See the [player and pack author guide](docs/scopes.md) for multiple links, netwo
 | `questweft:infrastructure` | Block ID | 1 for a matching loaded block entity |
 | `questweft:compound` | Task IDs from other quests | Count of completed milestones toward all, any or a specified threshold |
 
-An empty filter accepts all resources. Item and fluid filters compare registry identity only. The first three tasks read unsided capabilities. They measure stock. Inserting or extracting resources never accrues manufacturing credit.
+An empty filter accepts all resources. Item and fluid filters compare registry identity only. The first three tasks use unsided capabilities by default. Append a face such as `@north` to the filter for sided storage. Each face is a separate view. They measure stock. Inserting or extracting resources never accrues manufacturing credit.
 
-Minimum, maximum and exact comparisons include equality. Zero duration uses a snapshot every 20 ticks. Positive duration samples every server tick while a member is online. Interrupted observation, a restart or a missing reading breaks an unfinished streak. FTB persists completed tasks and cumulative processing progress. An unavailable target cannot satisfy even a zero threshold.
+Minimum, maximum and exact comparisons include equality. Zero duration uses a snapshot every 20 ticks. Positive duration samples every server tick while a member is online. Optional grace pauses a streak on a brief threshold miss for up to the configured number of ticks. The default is zero. Interrupted observation, a restart or a missing reading breaks an unfinished streak. FTB persists completed tasks and cumulative processing progress. An unavailable target cannot satisfy even a zero threshold.
 
 ## Troubleshooting
 
-If progress stalls, check the selected team, block type and dimension. Keep the chunk loaded through normal gameplay. Verify that the target offers the unsided capability and the filter names a registered resource. Compare units carefully. A maximum or exact snapshot shows a pass or fail result. Continuous tasks report ticks and synchronize at the start, once per second, on reset and at completion.
+If progress stalls, check the selected team, block type and dimension. Keep the chunk loaded through normal gameplay. Verify that the target offers the selected capability and the filter names a registered resource. Compare units carefully. A maximum or exact snapshot shows a pass or fail result. Continuous tasks report ticks and synchronize at the start, once per second, on reset and at completion.
 
 [Develop an integration](docs/api.md) · [Report an issue](https://github.com/UpperMoon0/Questweft/issues) · [NsTut Discord](https://discord.gg/4vD9WuT2As) · [MIT license](LICENSE)

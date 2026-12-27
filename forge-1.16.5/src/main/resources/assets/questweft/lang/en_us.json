@@ -1,4 +1,5 @@
 {
+  "questweft.editor.grace": "Grace period (ticks)",
   "questweft.INVALID": "Invalid comparison — choose a mode",
   "questweft.released": "Released team binding at %s.",
   "questweft.free": "No team binding at %s.",

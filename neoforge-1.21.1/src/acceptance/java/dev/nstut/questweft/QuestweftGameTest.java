@@ -38,7 +38,7 @@ public class QuestweftGameTest {
         var task = (MeasurementTask) type.createTask(10004, quest);
         CompoundTag config = new CompoundTag();
         config.putLong("threshold", 64);
-        config.putString("filter", "minecraft:bread");
+        config.putString("filter", "minecraft:bread@north");
         task.readData(config, level.registryAccess());
         var data = new TeamData(UUID.randomUUID(), file);
         var other = new TeamData(UUID.randomUUID(), file);
@@ -119,6 +119,33 @@ public class QuestweftGameTest {
             test.assertTrue(data.isCompleted(compound), "Compound did not complete");
             test.assertTrue(data.getProgress(contract) == 2, "Incorrect rolling event count");
             var restored = new TeamData(data.getTeamId(), file);
+            // Exercise the actual world save separately from the FTB team snapshot.
+            long now = level.getServer().overworld().getGameTime();
+            String order = "questweft/test/rolling";
+            long prior = state.windows.update(order, now, Window.LIMIT, 3, 1, false);
+            var marker = level.getServer().getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT)
+                    .resolve("questweft-rolling-test-v1");
+            long written;
+            try {
+                written = java.nio.file.Files.exists(marker) ? Long.parseLong(java.nio.file.Files.readString(marker)) : -1;
+            } catch (java.io.IOException failure) {
+                throw new java.io.UncheckedIOException(failure);
+            }
+            if (written >= 0 && written <= now && now - written < Window.LIMIT) {
+                test.assertTrue(prior == 1, "Previous world save lost rolling history");
+                test.assertTrue(state.windows.update(order, now, Window.LIMIT, 3, 1, true) == 2,
+                        "Rolling order did not resume");
+                System.out.println("Questweft cross-process rolling history restored");
+            } else {
+                test.assertTrue(prior == 0, "Unexpected rolling credit after expiry or rollback");
+            }
+            test.assertTrue(state.windows.update(order, now, Window.LIMIT, 3, 0, true) == 1,
+                    "Rolling order reset failed");
+            try {
+                java.nio.file.Files.writeString(marker, Long.toString(now));
+            } catch (java.io.IOException failure) {
+                throw new java.io.UncheckedIOException(failure);
+            }
             var path = java.nio.file.Path.of(".", "questweft-team-fixture-v1.snbt");
             if (java.nio.file.Files.exists(path)) {
                 restored.deserializeNBT(dev.ftb.mods.ftblibrary.snbt.SNBT.read(path));

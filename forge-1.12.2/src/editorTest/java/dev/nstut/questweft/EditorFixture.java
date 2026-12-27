@@ -34,6 +34,7 @@ public final class EditorFixture {
             ConfigGroup fields = task.createSubGroup(ConfigGroup.newGroup("ftbquests"));
             task.getConfig(fields);
             if (id.endsWith("items")) {
+                fields.getValue("grace").setValueFromString(null, "40", false);
                 fields.getValue("threshold").setValueFromString(null, "128", false);
                 fields.getValue("filter").setValueFromString(null, "minecraft:bread", false);
             } else {
@@ -42,7 +43,7 @@ public final class EditorFixture {
             }
             NBTTagCompound saved = new NBTTagCompound();
             task.writeData(saved);
-            if (id.endsWith("items") ? saved.getLong("threshold") != 128 : saved.getInteger("required") != 1)
+            if (id.endsWith("items") ? saved.getLong("threshold") != 128 || saved.getInteger("grace") != 40 : saved.getInteger("required") != 1)
                 throw new AssertionError(saved);
             File path = File.createTempFile("questweft-fixture", ".nbt");
             ByteBuf bytes = Unpooled.buffer();

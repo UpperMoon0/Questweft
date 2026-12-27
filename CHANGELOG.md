@@ -2,6 +2,9 @@
 
 ## 0.0.1 · Unreleased
 
+- Added persisted rolling operations, grace periods for observed threshold misses and sided stock filters on all core targets. Upgrade the server and all clients together.
+- Added [migration and operating instructions](docs/pack-guide.md) and a [feature matrix](docs/parity.md).
+
 - Added a Forge 1.12.2 event provider API, rolling operation windows, contract batches and compound objectives across all five core targets.
 
 - Added bound team targets, stock and infrastructure measurements, consecutive tick conditions and a processing event API for NeoForge 1.21.1.

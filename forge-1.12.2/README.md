@@ -40,7 +40,7 @@ Use SUM, LOWEST or HIGHEST to combine selected readings. For SINGLE and LINKED e
 | Stored energy | FE | Leave blank |
 | Loaded infrastructure | 1 for a matching loaded tile entity | Namespaced block ID |
 
-Blank filters select all exposed resources. These readings describe stored quantities or presence. They cannot establish manufacturing, generation or consumption. Item, energy and fluid tasks require a Forge capability accessible without a side. An unavailable reading cannot satisfy even an exact zero target.
+Blank filters select all exposed resources. These readings describe stored quantities or presence. They cannot establish manufacturing, generation or consumption. Item, energy and fluid tasks use unsided Forge capabilities by default. Use a filter like `water@up` for a sided tank. An unavailable reading cannot satisfy even an exact zero target.
 
 Choose `MINIMUM`, `MAXIMUM` or `EXACT`. Duration zero samples once per 20 world ticks during automatic submission. Positive durations sample on each eligible player tick, deduplicated per team task and server tick. Long streaks update the display every 20 ticks and immediately on start, reset and completion. A gap, replacement, new binding, restart or unloaded target breaks continuity. A replacement of the original block type at the linked location can start a new streak. Different block types require rebinding. FTB Quests persists and synchronizes progress. Bindings use schema 2 in overworld saved data and load the original single-link schema. Completed tasks stay complete until reset.
 
@@ -87,3 +87,5 @@ In a ForgeGradle client or server launch the FTBLib access transformer is read f
 ## Operation counters
 
 Processing providers register during the Forge task type registry event. They report committed machine events with the tile, operation token and available filters. Use the [contract guide](../docs/contracts.md) for batch and rolling settings, or combine milestones from other quests with the compound task. On this version use eight-digit hexadecimal task IDs.
+
+See the [pack guide](../docs/pack-guide.md) for sided storage, grace periods and migration. See [contracts](../docs/contracts.md) for processing windows, repeatable orders and compound milestones.

@@ -28,10 +28,13 @@ public final class EditorFixture {
         config.putLong("threshold", 64);
         config.putString("filter", "minecraft:bread");
         config.putInt("duration", 1200);
+        config.putInt("grace", 40);
         task.readData(config);
         var group = new dev.ftb.mods.ftblibrary.config.ConfigGroup("ftbquests");
         var fields = task.createSubGroup(group);
         task.fillConfigGroup(fields);
+        if (fields.getValues().stream().noneMatch(v -> v.getPath().endsWith(".grace")))
+            throw new AssertionError("Missing grace period control");
         var value = fields.getValues().stream().filter(v -> v.getPath().endsWith(".threshold"))
                 .map(dev.ftb.mods.ftblibrary.config.LongConfig.class::cast).findFirst().orElseThrow();
         value.setCurrentValue(96L);
@@ -57,8 +60,9 @@ public final class EditorFixture {
         var after = new CompoundTag();
         restored.writeData(after);
         if (after.getLong("threshold") != 128 || after.getInt("duration") != 1200
+                || after.getInt("grace") != 40
                 || !"minecraft:bread".equals(after.getString("filter"))) throw new AssertionError("Editor reload failed");
-        System.out.println("Questweft editor cancel, save and reload passed");
+        System.out.println("Questweft editor cancel, save and reload passed with 40 ticks of grace");
         restored.onEditButtonClicked(mc::stop);
     }
 }

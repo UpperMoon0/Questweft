@@ -16,11 +16,13 @@ import java.lang.ref.WeakReference;
 import java.util.*;
 
 final class Bindings extends SavedData {
+    final WindowStore windows = new WindowStore(this::setDirty);
+
     private record Binding(ResourceKey<Level> dimension, BlockPos pos, ResourceLocation block) {}
     private record Position(ResourceKey<Level> dimension, BlockPos pos) {
         Position(Binding binding) { this(binding.dimension, binding.pos); }
     }
-    private record Streak(List<WeakReference<Object>> sources, long progress, long published) {}
+    private record Streak(List<WeakReference<Object>> sources, long progress, long published, int misses) {}
     private record EventSource(UUID team, ResourceLocation key) {}
     private record Reading(BlockEntity entity, ResourceLocation metric, String filter) {}
     private record Subscription(UUID team, MeasurementTask task, Condition condition, String filter, Selection.Scope scope, Selection.Aggregate aggregate, int radius, String dimension, String corners) {}
@@ -45,6 +47,7 @@ final class Bindings extends SavedData {
     private int operationTick;
 
     void releaseSamples() {
+        if (server.getTickCount() % 20 == 0) windows.prune(server.overworld().getGameTime());
         readings.clear();
         searches.clear();
         operations.clear();
@@ -99,6 +102,7 @@ final class Bindings extends SavedData {
         return server.overworld().getDataStorage().computeIfAbsent(new Factory<>(
                 () -> new Bindings(server), (tag, registries) -> {
                     Bindings state = new Bindings(server);
+                    state.windows.load(tag.getByteArray("orders"));
                     if (tag.getInt("schema") != 1 && tag.getInt("schema") != 2) throw new IllegalArgumentException("Unknown Questweft schema");
                     for (Tag item : tag.getList("bindings", Tag.TAG_COMPOUND)) {
                         CompoundTag entry = (CompoundTag) item;
@@ -112,6 +116,7 @@ final class Bindings extends SavedData {
 
     @Override public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         tag.putInt("schema", 2);
+        tag.putByteArray("orders", windows.save(server.overworld().getGameTime()));
         ListTag list = new ListTag();
         bindings.forEach((team, links) -> links.values().forEach(binding -> {
             CompoundTag entry = new CompoundTag();
@@ -228,17 +233,18 @@ final class Bindings extends SavedData {
         return binding.block.equals(BuiltInRegistries.BLOCK.getKey(entity.getBlockState().getBlock())) ? entity : null;
     }
 
-    private static Object handler(ResourceLocation key, BlockEntity entity) {
+    private static Object handler(ResourceLocation key, BlockEntity entity, String filter) {
         if (!key.getNamespace().equals("questweft")) return entity;
+        net.minecraft.core.Direction face = Face.of(filter);
         var level = entity.getLevel();
         var pos = entity.getBlockPos();
         return switch (key.getPath()) {
             case "items" -> entity instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity container
                     && container.getLootTable() != null ? null :
                     entity instanceof net.minecraft.world.level.block.entity.ChestBlockEntity ? entity :
-                    level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK, pos, null);
-            case "fluid" -> level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK, pos, null);
-            case "energy" -> level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK, pos, null);
+                    level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK, pos, face);
+            case "fluid" -> level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK, pos, face);
+            case "energy" -> level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK, pos, face);
             default -> entity;
         };
     }
@@ -336,7 +342,7 @@ final class Bindings extends SavedData {
                 try {
                     identity = Metrics.identity(key, entity);
                     if (identity == null || seen.contains(identity)) continue;
-                    Object handler = handler(key, entity);
+                    Object handler = handler(key, entity, filter);
                     if (handler == null || !handlers.add(handler)) continue;
                 }
                 catch (RuntimeException failure) { continue; }
@@ -351,8 +357,11 @@ final class Bindings extends SavedData {
         long old = data.getProgress(task);
         boolean consecutive = before != null && before.sources.size() == seen.size() && before.sources.stream().allMatch(ref -> seen.contains(ref.get())) && before.published == old;
         long next = condition.progress(reading, consecutive ? before.progress : old, consecutive);
+        int misses = Grace.pause(condition.duration(), task.grace, consecutive, reading,
+                consecutive ? before.progress : 0, next, consecutive ? before.misses : 0);
+        if (misses > 0) next = before.progress;
         boolean publish = condition.duration() == 0 || next <= 1 || next % 20 == 0 || next == condition.maximum();
-        current.put(sub, new Streak(seen.stream().map(WeakReference::new).toList(), next, publish ? next : old));
+        current.put(sub, new Streak(seen.stream().map(WeakReference::new).toList(), next, publish ? next : old, misses));
         if (publish && old != next) data.setProgress(task, next);
     }
 }

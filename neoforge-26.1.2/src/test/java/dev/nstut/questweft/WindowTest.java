@@ -49,4 +49,73 @@ public class WindowTest {
         assertEquals(0, new Compound("A B", 3, 16).target);
         assertEquals(1, new Compound("FFFFFFFFFFFFFFFF", 0, 16).progress(id -> id == -1 ? 1 : 0));
     }
+
+    @Test public void restartKeepsBucketAgesAndIsolatesTeams() {
+        int[] dirty = {0};
+        WindowStore store = new WindowStore(() -> dirty[0]++);
+        long now = Integer.MAX_VALUE;
+        assertEquals(1, store.update("a", now, 20, 10, 0, true));
+        assertEquals(2, store.update("a", now + 1, 20, 10, 1, true));
+        assertEquals(1, store.update("b", now + 5, 20, 10, 0, true));
+        assertEquals(3, dirty[0]);
+        WindowStore resumed = new WindowStore(() -> {});
+        resumed.load(store.save(now + 10));
+        assertEquals(2, resumed.update("a", now + 19, 20, 10, 2, false));
+        assertEquals(1, resumed.update("a", now + 20, 20, 10, 2, false));
+        assertEquals(0, resumed.update("a", now + 21, 20, 10, 1, false));
+        assertEquals(2, resumed.update("b", now + 21, 20, 10, 1, true));
+    }
+
+    @Test public void invalidSnapshotsAndProgressResetsFailClosed() {
+        WindowStore store = new WindowStore(() -> {});
+        store.update("a", 100, 20, 2, 0, true);
+        byte[] snapshot = store.save(100);
+        store.load(java.util.Arrays.copyOf(snapshot, snapshot.length - 1));
+        assertEquals(0, store.update("a", 100, 20, 2, 1, false));
+        store.load(snapshot);
+        assertEquals(0, store.update("a", 99, 20, 2, 1, false));
+        store.load(snapshot);
+        assertEquals(1, store.update("a", 101, 20, 2, 0, true));
+        assertEquals(2, store.update("a", 102, 20, 2, 1, true));
+        assertEquals(16, store.save(102).length);
+        store.load(snapshot);
+        assertEquals(0, store.update("a", 100 + (1L << 32), 20, 2, 1, false));
+    }
+
+    @Test public void gracePausesWithoutCreditingFailuresOrUnload() {
+        assertEquals(1, Grace.pause(60, 2, true, 9, 20, 0, 0));
+        assertEquals(2, Grace.pause(60, 2, true, 9, 20, 0, 1));
+        assertEquals(0, Grace.pause(60, 2, true, 9, 20, 0, 2));
+        assertEquals(0, Grace.pause(60, 2, true, -1, 20, 0, 0));
+        assertEquals(0, Grace.pause(60, 2, false, 9, 20, 0, 0));
+        assertEquals(0, Grace.pause(60, 2, true, 10, 20, 21, 1));
+        assertEquals(0, Grace.pause(0, 2, true, 9, 20, 0, 0));
+    }
+
+    @Test public void stockFaceRequiresOneExplicitDirection() {
+        assertNull(Face.name("minecraft:bread"));
+        assertEquals("minecraft:bread", Face.resource("minecraft:bread@down"));
+        assertEquals("DOWN", Face.name("minecraft:bread@down"));
+        assertEquals("", Face.resource("@north"));
+        for (String bad : new String[]{"@", "@inside", "@up@down", "@north "}) {
+            try {
+                Face.name(bad);
+                fail("Accepted " + bad);
+            } catch (IllegalArgumentException expected) { }
+        }
+    }
+
+    @Test public void rollbackAfterSaveAndBoundedOfflineCleanup() {
+        int[] dirty = {0};
+        WindowStore orders = new WindowStore(() -> dirty[0]++);
+        orders.update("test", 100, 20, 5, 0, true);
+        orders.load(orders.save(115));
+        assertEquals(0, orders.update("test", 105, 20, 5, 1, false));
+        for (int i = 0; i < 10; i++) orders.update("team" + i, 200, 20, 5, 0, true);
+        dirty[0] = 0;
+        orders.prune(220);
+        assertEquals(8, dirty[0]);
+        orders.prune(240);
+        assertEquals(10, dirty[0]);
+    }
 }

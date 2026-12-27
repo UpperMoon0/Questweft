@@ -48,9 +48,11 @@ public final class Questweft {
             });
             CompoundTask.register();
             Metrics.register("questweft:items", "minecraft:item/iron_ingot", (entity, filter) -> {
+                net.minecraft.util.Direction face = Face.of(filter);
+                filter = Face.resource(filter);
                 net.minecraftforge.items.IItemHandler inventory = entity instanceof net.minecraft.tileentity.ChestTileEntity
                         ? new net.minecraftforge.items.wrapper.InvWrapper((net.minecraft.tileentity.ChestTileEntity)entity)
-                        : entity.getCapability(net.minecraftforge.items.CapabilityItemHandler.ITEM_HANDLER_CAPABILITY).orElse(null);
+                        : entity.getCapability(net.minecraftforge.items.CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, face).orElse(null);
                 if (inventory == null) return -1;
                 ResourceLocation id = ResourceLocation.tryParse(filter);
                 if (!filter.isEmpty() && (id == null || !Registry.ITEM.containsKey(id))) return -1;
@@ -65,7 +67,9 @@ public final class Questweft {
                 return amount;
             });
             Metrics.register("questweft:fluid", "minecraft:item/water_bucket", (entity, filter) -> {
-                net.minecraftforge.fluids.capability.IFluidHandler tanks = entity.getCapability(net.minecraftforge.fluids.capability.CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY).orElse(null);
+                net.minecraft.util.Direction face = Face.of(filter);
+                filter = Face.resource(filter);
+                net.minecraftforge.fluids.capability.IFluidHandler tanks = entity.getCapability(net.minecraftforge.fluids.capability.CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, face).orElse(null);
                 if (tanks == null) return -1;
                 ResourceLocation id = ResourceLocation.tryParse(filter);
                 if (!filter.isEmpty() && (id == null || !Registry.FLUID.containsKey(id))) return -1;
@@ -80,7 +84,9 @@ public final class Questweft {
                 return amount;
             });
             Metrics.register("questweft:energy", "minecraft:item/redstone", (entity, filter) -> {
-                net.minecraftforge.energy.IEnergyStorage energy = entity.getCapability(net.minecraftforge.energy.CapabilityEnergy.ENERGY).orElse(null);
+                net.minecraft.util.Direction face = Face.of(filter);
+                filter = Face.resource(filter);
+                net.minecraftforge.energy.IEnergyStorage energy = entity.getCapability(net.minecraftforge.energy.CapabilityEnergy.ENERGY, face).orElse(null);
                 return energy == null || !filter.isEmpty() ? -1 : energy.getEnergyStored();
             });
             Metrics.register("questweft:infrastructure", "minecraft:block/furnace_front", (entity, filter) ->

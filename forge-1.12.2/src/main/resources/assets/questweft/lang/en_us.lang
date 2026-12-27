@@ -28,3 +28,4 @@ questweft.output=Output item ID
 questweft.window=Rolling ticks (0 cumulative)
 questweft.count=Operations per batch
 questweft.batches=Contract batches
+questweft.editor.grace=Grace period (ticks)

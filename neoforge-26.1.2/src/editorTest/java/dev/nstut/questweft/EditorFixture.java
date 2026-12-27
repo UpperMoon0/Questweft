@@ -28,6 +28,7 @@ public final class EditorFixture {
         config.addProperty("threshold", 64);
         config.addProperty("filter", "minecraft:bread");
         config.addProperty("duration", 1200);
+        config.addProperty("grace", 40);
         task.readData(config, net.minecraft.core.RegistryAccess.EMPTY);
         var group = new dev.ftb.mods.ftblibrary.client.config.EditableConfigGroup("ftbquests");
         var fields = task.createSubGroup(group);
@@ -35,6 +36,8 @@ public final class EditorFixture {
         // FTB 26 posts the unchanged translation to the server when the title setter runs.
         // This title-screen fixture has no network connection. Keep the task controls only.
         fields.getValues().removeIf(v -> v.getPath().endsWith(".title"));
+        if (fields.getValues().stream().noneMatch(v -> v.getPath().endsWith(".grace")))
+            throw new AssertionError("Missing grace period control");
         var value = fields.getValues().stream().filter(v -> v.getPath().endsWith(".threshold"))
                 .map(dev.ftb.mods.ftblibrary.client.config.editable.EditableLong.class::cast).findFirst().orElseThrow();
         value.updateValue(96L);
@@ -61,8 +64,9 @@ public final class EditorFixture {
         var after = new Json5Object();
         restored.writeData(after, net.minecraft.core.RegistryAccess.EMPTY);
         if (Json5Util.getLong(after, "threshold").orElseThrow() != 128 || Json5Util.getInt(after, "duration").orElseThrow() != 1200
+                || Json5Util.getInt(after, "grace").orElseThrow() != 40
                 || !"minecraft:bread".equals(Json5Util.getString(after, "filter").orElseThrow())) throw new AssertionError("Editor reload failed");
-        System.out.println("Questweft editor cancel, save and reload passed");
+        System.out.println("Questweft editor cancel, save and reload passed with 40 ticks of grace");
         restored.onEditButtonClicked(mc::stop, restored.getAltTitle());
     }
 }

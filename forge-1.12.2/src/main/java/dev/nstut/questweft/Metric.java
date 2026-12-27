@@ -23,12 +23,15 @@ enum Metric {
 
     Metric(String key, String icon) { this.key = key; this.icon = icon; }
 
-    Object identity(TileEntity tile) {
+    Object identity(TileEntity tile) { return identity(tile, ""); }
+
+    Object identity(TileEntity tile, String filter) {
+        net.minecraft.util.EnumFacing face = Face.of(filter);
         switch (this) {
             case ITEMS: return tile instanceof net.minecraft.tileentity.TileEntityChest
-                    ? tile : tile.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null);
-            case FLUID: return tile.getCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, null);
-            case ENERGY: return tile.getCapability(CapabilityEnergy.ENERGY, null);
+                    ? tile : tile.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, face);
+            case FLUID: return tile.getCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, face);
+            case ENERGY: return tile.getCapability(CapabilityEnergy.ENERGY, face);
             default: return tile;
         }
     }
@@ -49,6 +52,8 @@ enum Metric {
     }
 
     long read(TileEntity tile, String filter) {
+        net.minecraft.util.EnumFacing face = Face.of(filter);
+        if (this != INFRASTRUCTURE) filter = Face.resource(filter);
         long total = 0;
         switch (this) {
             case ITEMS:
@@ -63,7 +68,7 @@ enum Metric {
                 }
                 IItemHandler items = tile instanceof net.minecraft.tileentity.TileEntityChest
                         ? ((net.minecraft.tileentity.TileEntityChest) tile).getSingleChestHandler()
-                        : tile.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null);
+                        : tile.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, face);
                 if (items == null) return -1;
                 for (int i = 0; i < items.getSlots(); i++) {
                     ItemStack stack = items.getStackInSlot(i);
@@ -73,7 +78,7 @@ enum Metric {
                 }
                 return total;
             case FLUID:
-                IFluidHandler fluids = tile.getCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, null);
+                IFluidHandler fluids = tile.getCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, face);
                 if (fluids == null || (!filter.isEmpty() && !FluidRegistry.isFluidRegistered(filter))) return -1;
                 for (IFluidTankProperties prop : fluids.getTankProperties()) {
                     FluidStack fluid = prop.getContents();
@@ -81,7 +86,7 @@ enum Metric {
                 }
                 return total;
             case ENERGY:
-                IEnergyStorage energy = tile.getCapability(CapabilityEnergy.ENERGY, null);
+                IEnergyStorage energy = tile.getCapability(CapabilityEnergy.ENERGY, face);
                 return energy == null || !filter.isEmpty() ? -1 : energy.getEnergyStored();
             default:
                 return filter.isEmpty() || filter.equals(String.valueOf(tile.getBlockType().getRegistryName())) ? 1 : -1;

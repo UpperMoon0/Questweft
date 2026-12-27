@@ -12,6 +12,8 @@ import net.minecraft.world.storage.WorldSavedData;
 import net.minecraftforge.common.DimensionManager;
 
 public final class Bindings extends WorldSavedData {
+    final WindowStore windows = new WindowStore(this::markDirty);
+
     private static final String KEY = "questweft";
     private final Map<Short, List<Target>> links = new HashMap<>();
     private final Map<Integer, Map<BlockPos, Short>> owners = new HashMap<>();
@@ -52,6 +54,7 @@ public final class Bindings extends WorldSavedData {
         return online.getOrDefault(team, Collections.emptyList());
     }
 
+    private MinecraftServer server;
     public Bindings(String name) { super(name); }
 
     static Bindings of(MinecraftServer server) {
@@ -61,6 +64,7 @@ public final class Bindings extends WorldSavedData {
             state = new Bindings(KEY);
             storage.setData(KEY, state);
         }
+        state.server = server;
         return state;
     }
 
@@ -139,6 +143,7 @@ public final class Bindings extends WorldSavedData {
 
     @Override public void readFromNBT(NBTTagCompound tag) {
         if (tag.getInteger("schema") != 1 && tag.getInteger("schema") != 2) throw new IllegalArgumentException("Unknown Questweft schema");
+        windows.load(tag.getByteArray("orders"));
         links.clear();
         owners.clear();
         NBTTagList list = tag.getTagList("links", 10);
@@ -160,6 +165,7 @@ public final class Bindings extends WorldSavedData {
             list.appendTag(item);
         }));
         tag.setInteger("schema", 2);
+        tag.setByteArray("orders", windows.save(server == null ? -1 : server.getWorld(0).getTotalWorldTime()));
         tag.setTag("links", list);
         return tag;
     }

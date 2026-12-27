@@ -16,6 +16,8 @@ import java.lang.ref.WeakReference;
 import java.util.*;
 
 final class Bindings extends WorldSavedData {
+    final WindowStore windows = new WindowStore(this::setDirty);
+
     private static final class Binding {
         final RegistryKey<World> dimension;
         final BlockPos pos;
@@ -57,19 +59,21 @@ final class Bindings extends WorldSavedData {
         final List<WeakReference<Object>> sources;
         final long progress;
         final long published;
-        Streak(List<WeakReference<Object>> sources, long progress, long published) {
+        final int misses;
+        Streak(List<WeakReference<Object>> sources, long progress, long published, int misses) {
             this.sources = sources;
             this.progress = progress;
             this.published = published;
+            this.misses = misses;
         }
         List<WeakReference<Object>> sources() { return sources; }
         long progress() { return progress; }
         long published() { return published; }
-        @Override public int hashCode() { return java.util.Objects.hash(sources, progress, published); }
+        @Override public int hashCode() { return java.util.Objects.hash(sources, progress, published, misses); }
         @Override public boolean equals(Object other) {
             if (!(other instanceof Streak)) return false;
             Streak o = (Streak)other;
-            return java.util.Objects.equals(sources, o.sources) && java.util.Objects.equals(progress, o.progress) && java.util.Objects.equals(published, o.published);
+            return java.util.Objects.equals(sources, o.sources) && java.util.Objects.equals(progress, o.progress) && java.util.Objects.equals(published, o.published) && misses == o.misses;
         }
 }
     private static final class EventSource {
@@ -180,6 +184,7 @@ final class Bindings extends WorldSavedData {
     private int operationTick;
 
     void releaseSamples() {
+        if (server.getTickCount() % 20 == 0) windows.prune(server.overworld().getGameTime());
         readings.clear();
         searches.clear();
         operations.clear();
@@ -235,6 +240,7 @@ final class Bindings extends WorldSavedData {
     }
 
     @Override public void load(CompoundNBT tag) {
+        windows.load(tag.getByteArray("orders"));
                     if (tag.getInt("schema") != 1 && tag.getInt("schema") != 2) throw new IllegalArgumentException("Unknown Questweft schema");
                     for (INBT item : tag.getList("bindings", 10)) {
                         CompoundNBT entry = (CompoundNBT) item;
@@ -245,6 +251,7 @@ final class Bindings extends WorldSavedData {
     }
 
     @Override public CompoundNBT save(CompoundNBT tag) {
+        tag.putByteArray("orders", windows.save(server.overworld().getGameTime()));
         tag.putInt("schema", 2);
         ListNBT list = new ListNBT();
         bindings.forEach((team, links) -> links.values().forEach(binding -> {
@@ -362,15 +369,16 @@ final class Bindings extends WorldSavedData {
         return binding.block.equals(Registry.BLOCK.getKey(entity.getBlockState().getBlock())) ? entity : null;
     }
 
-    private static Object handler(ResourceLocation key, TileEntity entity) {
+    private static Object handler(ResourceLocation key, TileEntity entity, String filter) {
         if (!key.getNamespace().equals("questweft")) return entity;
+        net.minecraft.util.Direction face = Face.of(filter);
         switch (key.getPath()) {
             case "items": return entity instanceof net.minecraft.tileentity.LockableLootTileEntity
                     && entity.save(new CompoundNBT()).contains("LootTable") ? null :
                     entity instanceof net.minecraft.tileentity.ChestTileEntity ? entity :
-                    entity.getCapability(net.minecraftforge.items.CapabilityItemHandler.ITEM_HANDLER_CAPABILITY).orElse(null);
-            case "fluid": return entity.getCapability(net.minecraftforge.fluids.capability.CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY).orElse(null);
-            case "energy": return entity.getCapability(net.minecraftforge.energy.CapabilityEnergy.ENERGY).orElse(null);
+                    entity.getCapability(net.minecraftforge.items.CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, face).orElse(null);
+            case "fluid": return entity.getCapability(net.minecraftforge.fluids.capability.CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, face).orElse(null);
+            case "energy": return entity.getCapability(net.minecraftforge.energy.CapabilityEnergy.ENERGY, face).orElse(null);
             default: return entity;
         }
     }
@@ -468,7 +476,7 @@ final class Bindings extends WorldSavedData {
                 try {
                     identity = Metrics.identity(key, entity);
                     if (identity == null || seen.contains(identity)) continue;
-                    Object handler = handler(key, entity);
+                    Object handler = handler(key, entity, filter);
                     if (handler == null || !handlers.add(handler)) continue;
                 }
                 catch (RuntimeException failure) { continue; }
@@ -483,8 +491,11 @@ final class Bindings extends WorldSavedData {
         long old = data.getProgress(task);
         boolean consecutive = before != null && before.sources.size() == seen.size() && before.sources.stream().allMatch(ref -> seen.contains(ref.get())) && before.published == old;
         long next = condition.progress(reading, consecutive ? before.progress : old, consecutive);
+        int misses = Grace.pause(condition.duration(), task.grace, consecutive, reading,
+                consecutive ? before.progress : 0, next, consecutive ? before.misses : 0);
+        if (misses > 0) next = before.progress;
         boolean publish = condition.duration() == 0 || next <= 1 || next % 20 == 0 || next == condition.maximum();
-        current.put(sub, new Streak(seen.stream().map(WeakReference::new).collect(java.util.stream.Collectors.toList()), next, publish ? next : old));
+        current.put(sub, new Streak(seen.stream().map(WeakReference::new).collect(java.util.stream.Collectors.toList()), next, publish ? next : old, misses));
         if (publish && old != next) data.setProgress(task, next);
     }
 }

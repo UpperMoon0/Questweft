@@ -15,4 +15,6 @@ Install the mod on clients and the server. Use these versions to reproduce the d
 
 See the [core documentation](../README.md) for objectives and the linking tool. In this version FTB Quests saves task fields using JSON5. Use the editor to author new quests. Java providers use `net.minecraft.resources.Identifier` for recipe IDs. Recompile providers against `dev.nstut.questweft:questweft-neoforge-26.1.2:0.0.1` with Java 25 before using them on this target.
 
-The item, fluid and energy tasks read current quantities through the unsided NeoForge transfer handlers. A block exposing only sided handlers is unavailable. No transfer handler can establish that an item was manufactured. The processing API accepts completion events from separate provider mods.
+The item, fluid and energy tasks read current quantities through NeoForge transfer handlers. Append a face to the filter for sided handlers, for example `minecraft:water@up`. No transfer handler can establish that an item was manufactured. The processing API accepts completion events from separate provider mods.
+
+See the [pack guide](../docs/pack-guide.md) for sided storage, grace periods and migration. See [contracts](../docs/contracts.md) for processing windows, repeatable orders and compound milestones.

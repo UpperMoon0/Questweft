@@ -23,6 +23,7 @@ public final class MeasurementTask extends Task {
     private final Metrics.Probe probe;
     private long threshold = 1;
     private int duration;
+    int grace;
     private Comparison comparison = Comparison.MINIMUM;
     private String filter = "";
 
@@ -60,6 +61,7 @@ public final class MeasurementTask extends Task {
         group.addString("filter", filter, v -> filter = v, "", null);
         group.addLong("threshold", threshold, v -> threshold = v, 1, 0, Long.MAX_VALUE);
         group.addInt("duration", duration, v -> duration = v, 0, 0, Integer.MAX_VALUE);
+        group.addInt("grace", grace, v -> grace = v, 0, 0, Window.LIMIT).setNameKey("questweft.editor.grace");
         group.addEnum("comparison", comparison, v -> comparison = v,
                 NameMap.of(Comparison.MINIMUM, comparison == Comparison.INVALID ? Comparison.values()
                                 : new Comparison[]{Comparison.MINIMUM, Comparison.MAXIMUM, Comparison.EXACT})
@@ -72,6 +74,7 @@ public final class MeasurementTask extends Task {
         tag.addProperty("filter", filter);
         tag.addProperty("threshold", threshold);
         tag.addProperty("duration", duration);
+        tag.addProperty("grace", grace);
         tag.addProperty("comparison", comparison.name());
     }
 
@@ -81,6 +84,7 @@ public final class MeasurementTask extends Task {
         filter = Json5Util.getString(tag, "filter").orElse("");
         threshold = tag.has("threshold") ? Math.max(0, Json5Util.getLong(tag, "threshold").orElse(0L)) : 1;
         duration = Math.max(0, Json5Util.getInt(tag, "duration").orElse(0));
+        grace = Math.max(0, Json5Util.getInt(tag, "grace").orElse(0));
         comparison = tag.has("comparison") ? Comparison.parse(Json5Util.getString(tag, "comparison").orElse("")) : Comparison.MINIMUM;
     }
 
@@ -90,6 +94,7 @@ public final class MeasurementTask extends Task {
         buf.writeUtf(filter);
         buf.writeLong(threshold);
         buf.writeInt(duration);
+        buf.writeInt(grace);
         buf.writeEnum(comparison);
     }
 
@@ -99,6 +104,7 @@ public final class MeasurementTask extends Task {
         filter = buf.readUtf();
         threshold = Math.max(0, buf.readLong());
         duration = Math.max(0, buf.readInt());
+        grace = Math.max(0, buf.readInt());
         comparison = buf.readEnum(Comparison.class);
     }
 }

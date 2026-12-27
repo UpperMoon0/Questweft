@@ -39,4 +39,44 @@ final class Window {
         }
         return total;
     }
+
+    long changedAt;
+
+    boolean obsolete(long now) {
+        return now < changedAt || now - changedAt >= previousWidth;
+    }
+
+    void write(java.io.DataOutput out) throws java.io.IOException {
+        out.writeLong(changedAt);
+        out.writeInt(previousWidth);
+        out.writeLong(previousTarget);
+        out.writeInt(events.size());
+        for (Bucket event : events) {
+            out.writeInt((int) changedAt - event.tick);
+            out.writeLong(event.count);
+        }
+    }
+
+    static Window read(java.io.DataInput in) throws java.io.IOException {
+        Window result = new Window();
+        result.changedAt = in.readLong();
+        int width = result.previousWidth = in.readInt();
+        long target = result.previousTarget = in.readLong();
+        int size = in.readInt();
+        if (result.changedAt < 0 || width < 1 || width > LIMIT || target <= 1 || size < 1 || size > width)
+            throw new java.io.IOException("Invalid rolling order");
+        int lastAge = width;
+        for (int i = 0; i < size; i++) {
+            int age = in.readInt();
+            long count = in.readLong();
+            if (age < 0 || age >= lastAge || count < 1 || count >= target - result.total)
+                throw new java.io.IOException("Invalid rolling bucket");
+            Bucket event = new Bucket((int) result.changedAt - age);
+            event.count = count;
+            result.events.addLast(event);
+            result.total += count;
+            lastAge = age;
+        }
+        return result;
+    }
 }

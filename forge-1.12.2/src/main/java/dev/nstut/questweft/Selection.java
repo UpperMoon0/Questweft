@@ -13,8 +13,8 @@ final class Selection {
     enum Aggregate { SUM, LOWEST, HIGHEST, INVALID }
     Scope scope = Scope.SINGLE;
     Aggregate aggregation = Aggregate.SUM;
-    private String dimension = "", corners = "";
-    private int radius = 16;
+    String dimension = "", corners = "";
+    int radius = 16;
     private int[] bounds;
 
     private void setCorners(String value) {

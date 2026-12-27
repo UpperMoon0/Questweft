@@ -18,7 +18,7 @@ The normal build runs JUnit and reobfuscates the main artifact. The acceptance r
 | FTB Teams | 2001.3.2 |
 | FTB Chunks, optional | 2001.3.9 |
 
-The Forge adapter reads unsided block entity capabilities and monitors stock, fluids, stored energy and infrastructure. Forge 1.20.1 uses FriendlyByteBuf, the single-tag SavedData format, Forge events and the legacy crafting recipe path. Party lookups use FTB Quests 2001's nullable getOrCreateTeamData. Keep the registry names, schema and task fields synchronized with the NeoForge target. The adapters use separate loader binaries.
+The Forge adapter reads block entity capabilities (unsided by default) and monitors stock, fluids, stored energy and infrastructure. Forge 1.20.1 uses FriendlyByteBuf, the single-tag SavedData format, Forge events and the legacy crafting recipe path. Party lookups use FTB Quests 2001's nullable getOrCreateTeamData. Keep the registry names, schema and task fields synchronized with the NeoForge target. The adapters use separate loader binaries.
 
 The single Forge access transformer exposes the nullable pending loot table for read-only checks because this version lacks the newer getter. Inventory probes skip unopened loot containers without generating their contents.
 
@@ -35,3 +35,5 @@ The additional `-PallIntegrations` option requires both flags above and the Crea
 ## Repeated server tests
 
 Run the same acceptance profile twice to verify persisted FTB team data. The core, storage and complete packs each use a separate test directory under `build/run-gameTestServer-*`. The full profile uses `-Pacceptance -PstoragePack -PallIntegrations runGameTestServer`. It expects seven required tests. With local publications, also pass `-PquestweftMaven="file://$HOME/.m2/repository"`. The full profile needs all four integration artifacts. The second run reads the prior SNBT snapshot before writing a new one.
+
+See the [pack guide](../docs/pack-guide.md) for sided storage, grace periods and migration. See [contracts](../docs/contracts.md) for processing windows, repeatable orders and compound milestones.

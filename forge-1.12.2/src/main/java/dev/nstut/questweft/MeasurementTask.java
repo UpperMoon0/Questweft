@@ -29,6 +29,7 @@ public final class MeasurementTask extends Task {
     private String filter = "";
     private long threshold = 1;
     private int duration;
+    int grace;
     private Condition comparison = Condition.MINIMUM;
 
     public MeasurementTask(Quest quest, TaskType type, Metrics.Probe probe,
@@ -55,6 +56,7 @@ public final class MeasurementTask extends Task {
         tag.setString("comparison", comparison.name());
         tag.setLong("threshold", threshold);
         tag.setInteger("duration", duration);
+        tag.setInteger("grace", grace);
     }
 
     @Override public void readData(NBTTagCompound tag) {
@@ -64,6 +66,7 @@ public final class MeasurementTask extends Task {
         comparison = tag.hasKey("comparison") ? Condition.parse(tag.getString("comparison")) : Condition.MINIMUM;
         threshold = tag.hasKey("threshold") ? Math.max(0, tag.getLong("threshold")) : 1;
         duration = Math.max(0, tag.getInteger("duration"));
+        grace = Math.max(0, tag.getInteger("grace"));
     }
 
     @Override public void writeNetData(DataOut data) {
@@ -73,6 +76,7 @@ public final class MeasurementTask extends Task {
         data.writeString(comparison.name());
         data.writeVarLong(threshold);
         data.writeVarInt(duration);
+        data.writeVarInt(grace);
     }
 
     @Override public void readNetData(DataIn data) {
@@ -82,6 +86,7 @@ public final class MeasurementTask extends Task {
         comparison = Condition.parse(data.readString());
         threshold = Math.max(0, data.readVarLong());
         duration = Math.max(0, data.readVarInt());
+        grace = Math.max(0, data.readVarInt());
     }
 
     @Override @SideOnly(Side.CLIENT)
@@ -97,6 +102,8 @@ public final class MeasurementTask extends Task {
                 .setDisplayName(new TextComponentTranslation("questweft.threshold"));
         config.addInt("duration", () -> duration, v -> duration = v, 0, 0, Integer.MAX_VALUE)
                 .setDisplayName(new TextComponentTranslation("questweft.duration"));
+        config.addInt("grace", () -> grace, v -> grace = v, 0, 0, Window.LIMIT)
+                .setDisplayName(new TextComponentTranslation("questweft.editor.grace"));
     }
 
     @Override @SideOnly(Side.CLIENT)
@@ -108,15 +115,20 @@ public final class MeasurementTask extends Task {
     private static final class Data extends TaskData<MeasurementTask> {
         private int lastTick;
         private long streak;
+        private int misses;
         private final List<Bindings.Target> bindings = new ArrayList<>();
         private final List<WeakReference<Object>> previous = new ArrayList<>();
         private boolean sampled;
         private UUID qualifyingPlayer;
+        private Set<UUID> teammates = Collections.emptySet();
 
         private void samplePlayers(MinecraftServer server, boolean consecutive) {
             long value = -1;
             UUID winner = null;
+            UUID soleMember = null;
+            int eligible = 0;
             boolean individual = task.selection.scope == Selection.Scope.PLAYER;
+            Set<UUID> members = individual ? Collections.emptySet() : new HashSet<>();
             if (task.isItemStock()) {
                 for (UUID id : Bindings.of(server).online(server, data.getTeamUID())) {
                     EntityPlayerMP member = server.getPlayerList().getPlayerByUUID(id);
@@ -124,18 +136,26 @@ public final class MeasurementTask extends Task {
                     if (member.isSpectator() || !task.selection.matchesDimension(member.dimension)) continue;
                     long amount = Metric.inventory(member.inventory.mainInventory, task.filter);
                     if (amount < 0) continue;
+                    eligible++;
+                    soleMember = id;
                     if (!individual) {
+                        members.add(id);
                         value = task.selection.combine(value, amount);
                     } else if (task.comparison.progress(amount, task.threshold, 1, 0, false) == 1) {
                         winner = member.getUniqueID();
                         value = amount;
                         if (winner.equals(qualifyingPlayer)) break;
-                    } else if (winner == null && task.comparison == Condition.MINIMUM) {
+                    } else if (winner == null) {
                         value = Math.max(value, amount);
                     }
                 }
             }
-            publish(value, consecutive && (!individual || (winner != null && winner.equals(qualifyingPlayer))));
+            // Keep the same sole observer during grace, including maximum and exact comparisons.
+            if (individual && eligible == 1 && winner == null && soleMember.equals(qualifyingPlayer))
+                winner = soleMember;
+            publish(value, consecutive && (individual ? winner != null && winner.equals(qualifyingPlayer)
+                    : members.equals(teammates)));
+            teammates = members;
             qualifyingPlayer = winner;
         }
 
@@ -177,7 +197,13 @@ public final class MeasurementTask extends Task {
                 try {
                     reading = task.probe.read(tile, task.filter);
                     if (reading < 0) continue;
-                    source = task.identity.apply(tile);
+                    if (task.filter.indexOf('@') < 0) source = task.identity.apply(tile);
+                    else switch (String.valueOf(task.type.getRegistryName())) {
+                        case "questweft:items": source = Metric.ITEMS.identity(tile, task.filter); break;
+                        case "questweft:fluid": source = Metric.FLUID.identity(tile, task.filter); break;
+                        case "questweft:energy": source = Metric.ENERGY.identity(tile, task.filter); break;
+                        default: source = task.identity.apply(tile);
+                    }
                 } catch (RuntimeException unavailable) {
                     // Partial totals could incorrectly satisfy an upper bound.
                     value = -1;
@@ -209,7 +235,9 @@ public final class MeasurementTask extends Task {
         private void publish(long value, boolean consecutive) {
             // Legacy FTB broadcasts each setProgress to every player. Sample every tick
             // for correctness, but publish long streaks at one-second intervals.
-            streak = task.comparison.progress(value, task.threshold, task.duration, streak, consecutive && progress > 0);
+            long next = task.comparison.progress(value, task.threshold, task.duration, streak, consecutive && progress > 0);
+            misses = Grace.pause(task.duration, task.grace, consecutive && progress > 0, value, streak, next, misses);
+            if (misses == 0) streak = next;
             if (task.duration == 0 || streak <= 1 || streak % 20 == 0 || streak == task.duration) {
                 setProgress(streak);
             }

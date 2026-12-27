@@ -24,7 +24,6 @@ public final class ProcessingTask extends Task {
     private String recipe = "", input = "", output = "";
     private long count = 1;
     private int window, batches = 1;
-    private final java.util.Map<TeamData, Window> histories = new java.util.WeakHashMap<>();
 
     public ProcessingTask(long id, Quest quest, Identifier key) {
         super(id, quest);
@@ -49,10 +48,10 @@ public final class ProcessingTask extends Task {
     public void submitTask(TeamData data, ServerPlayer player, ItemStack stack) {
         if (data.isLocked() || data.isCompleted(this) || !data.canStartTasks(getQuest())
                 || !checkTaskSequence(data)) return;
-        update(data, player.level().getServer().getTickCount(), false);
+        update(data, player.level().getServer(), false);
     }
 
-    private void update(TeamData data, int tick, boolean add) {
+    private void update(TeamData data, net.minecraft.server.MinecraftServer server, boolean add) {
         long target = Window.target(count, batches);
         long progress = data.getProgress(this);
         if (target == 0 || progress >= target || window < 0 || window > Window.LIMIT) return;
@@ -60,15 +59,20 @@ public final class ProcessingTask extends Task {
         if (window == 0) {
             next = add ? progress + 1 : progress;
         } else {
-            if (!add && progress == 0) {
-                histories.remove(data);
-                return;
-            }
-            Window history = histories.computeIfAbsent(data, ignored -> new Window());
-            next = history.update(tick, window, target, progress, add);
-            if (next == 0 || next == target) histories.remove(data);
+            next = Bindings.of(server).windows.update(orderKey(data.getTeamId()), server.overworld().getGameTime(),
+                    window, target, progress, add);
         }
         if (next != progress) data.setProgress(this, next);
+    }
+
+    private String orderKey(Object team) {
+        return team + "/" + id + "/" + key + "/" + count + "/" + batches + "/" + window + "/"
+                + selection.scope + "/" + selection.radius + "/" + field(selection.dimension) + field(selection.corners)
+                + field(recipe) + field(input) + field(output);
+    }
+
+    private static String field(String value) {
+        return value.length() + ":" + value;
     }
 
     private static boolean matches(String filter, ItemStack item) {
@@ -94,7 +98,7 @@ public final class ProcessingTask extends Task {
             if (data.getProgress(task) < task.getMaxProgress()) eligible.add(task);
         }
         for (var task : eligible) {
-            task.update(data, source.getLevel().getServer().getTickCount(), true);
+            task.update(data, source.getLevel().getServer(), true);
         }
     }
 

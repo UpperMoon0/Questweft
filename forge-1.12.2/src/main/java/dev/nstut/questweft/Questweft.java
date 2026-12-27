@@ -35,6 +35,14 @@ public final class Questweft {
         if (server != null) Bindings.of(server).unbind(event.getTeam().getUID());
     }
 
+    @SubscribeEvent
+    public static void cleanOrders(net.minecraftforge.fml.common.gameevent.TickEvent.ServerTickEvent event) {
+        if (event.phase != net.minecraftforge.fml.common.gameevent.TickEvent.Phase.END) return;
+        MinecraftServer server = FMLCommonHandler.instance().getMinecraftServerInstance();
+        if (server != null && server.getTickCounter() % 20 == 0 && server.getWorld(0) != null)
+            Bindings.of(server).windows.prune(server.getWorld(0).getTotalWorldTime());
+    }
+
     @Mod.EventHandler
     public void starting(FMLServerStartingEvent event) {
         event.registerServerCommand(new CommandBase() {

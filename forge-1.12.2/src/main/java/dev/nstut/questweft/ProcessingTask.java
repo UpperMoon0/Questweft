@@ -64,16 +64,29 @@ public final class ProcessingTask extends Task {
     @Override public TaskData createData(QuestData data) { return new Data(this, data); }
 
     private static final class Data extends TaskData<ProcessingTask> {
-        private final Window history = new Window();
         Data(ProcessingTask task, QuestData data) { super(task, data); }
-        void update(int now, boolean add) {
+        void update(MinecraftServer server, boolean add) {
             if (isComplete() || !task.quest.canStartTasks(data)) return;
-            long next = history.update(now, task.window, Window.target(task.count, task.batches), progress, add);
+            long target = Window.target(task.count, task.batches);
+            if (target == 0 || progress >= target) return;
+            long next = task.window == 0 ? (add ? progress + 1 : progress)
+                    : Bindings.of(server).windows.update(task.orderKey(data.getTeamUID() + "/" + data.getTeamID()),
+                            server.getWorld(0).getTotalWorldTime(), task.window, target, progress, add);
             if (progress != next) setProgress(next);
         }
         @Override public void submitTask(EntityPlayerMP player, ItemStack stack) {
-            if (task.window > 0 && player.getServer() != null) update(player.getServer().getTickCounter(), false);
+            if (task.window > 0 && player.getServer() != null) update(player.getServer(), false);
         }
+    }
+
+    private String orderKey(Object team) {
+        return team + "/" + id + "/" + type.getRegistryName() + "/" + count + "/" + batches + "/" + window + "/"
+                + selection.scope + "/" + selection.radius + "/" + field(selection.dimension) + field(selection.corners)
+                + field(recipe) + field(input) + field(output);
+    }
+
+    private static String field(String value) {
+        return value.length() + ":" + value;
     }
 
     private static boolean matches(String id, ItemStack stack) {
@@ -124,7 +137,7 @@ public final class ProcessingTask extends Task {
                     || (scope == Selection.Scope.RADIUS && primary == null)) continue;
             if (task.selection.includes(primary, target)) eligible.add(data);
         }
-        for (Data data : eligible) data.update(server.getTickCounter(), true);
+        for (Data data : eligible) data.update(server, true);
     }
 
     @Override public void writeData(NBTTagCompound tag) {

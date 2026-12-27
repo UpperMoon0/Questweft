@@ -36,6 +36,7 @@ public final class EditorFixture {
                 switch(field.id) {
                     case "filter": field.value = "minecraft:bread"; break;
                     case "threshold": field.value = 64L; break;
+                    case "grace": field.value = 40; break;
                     case "duration": field.value = 1200; break;
                     case "members": field.value = "2345 6789"; break;
                     case "required": field.value = 1; break;
@@ -51,7 +52,7 @@ public final class EditorFixture {
             target.writeData(data);
             boolean valid;
             if (id.endsWith("items")) {
-                valid = data.getLong("threshold") == 64 && data.getInt("duration") == 1200
+                valid = data.getLong("threshold") == 64 && data.getInt("duration") == 1200 && data.getInt("grace") == 40
                         && "minecraft:bread".equals(data.getString("filter"));
             } else if (id.endsWith("compound")) {
                 valid = data.getInt("required") == 1 && "2345 6789".equals(data.getString("members"));
