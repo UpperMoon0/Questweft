@@ -68,3 +68,8 @@ publishing {
         }
     }
 }
+
+if (project.hasProperty('editorTest')) {
+    sourceSets.main.java.srcDir 'src/editorTest/java'
+    tasks.withType(Jar).configureEach { enabled = false }
+}

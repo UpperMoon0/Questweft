@@ -80,6 +80,26 @@ public class QuestweftGameTest {
         var second = TaskTypes.TYPES.get(key).createTask(31005, quest);
         first.onCreated();
         second.onCreated();
+        var contractQuest = new Quest(31006, quest.getChapter());
+        contractQuest.onCreated();
+        var contract = TaskTypes.TYPES.get(key).createTask(31007, contractQuest);
+        CompoundTag settings = new CompoundTag();
+        settings.putLong("count", 2);
+        settings.putInt("batches", 2);
+        settings.putInt("window", 20);
+        settings.putString("output", "minecraft:bread");
+        contract.readData(settings, level.registryAccess());
+        CompoundTag saved = new CompoundTag();
+        contract.writeData(saved, level.registryAccess());
+        contract.readData(saved, level.registryAccess());
+        test.assertTrue(contract.getMaxProgress() == 4 && saved.getInt("window") == 20, "Contract settings lost");
+        contract.onCreated();
+        var compound = (CompoundTask) TaskTypes.TYPES.get(ResourceLocation.parse("questweft:compound"))
+                .createTask(31008, contractQuest);
+        CompoundTag members = new CompoundTag();
+        members.putString("members", "791c 791d");
+        compound.readData(members, level.registryAccess());
+        compound.onCreated();
         var data = file.getOrCreateTeamData(UUID.randomUUID());
         var state = Bindings.of(level.getServer());
         test.assertTrue(state.bind(data.getTeamId(), machine), "Binding failed");
@@ -91,10 +111,50 @@ public class QuestweftGameTest {
             test.assertTrue(data.isCompleted(first) && !data.isCompleted(second), "One event advanced both tasks");
             ProcessingTask.record(machine, key, operation, null, input, output);
             test.assertTrue(data.getProgress(second) == 0, "Duplicate credit");
+            compound.evaluate(data);
+            test.assertTrue(data.getProgress(compound) == 1, "Incorrect AND partial progress");
             ProcessingTask.record(machine, key, new Object(), null, input, output);
             test.assertTrue(data.isCompleted(second), "Independent second completion ignored");
+            compound.evaluate(data);
+            test.assertTrue(data.isCompleted(compound), "Compound did not complete");
+            test.assertTrue(data.getProgress(contract) == 2, "Incorrect rolling event count");
+            var restored = new TeamData(data.getTeamId(), file);
+            var path = java.nio.file.Path.of(".", "questweft-team-fixture-v1.snbt");
+            if (java.nio.file.Files.exists(path)) {
+                restored.deserializeNBT(dev.ftb.mods.ftblibrary.snbt.SNBT.read(path));
+                test.assertTrue(restored.getProgress(contract) == 2 && restored.isCompleted(compound),
+                        "Previous process snapshot lost progress");
+                System.out.println("Questweft cross-process team snapshot restored");
+            }
+            test.assertTrue(dev.ftb.mods.ftblibrary.snbt.SNBT.write(path, data.serializeNBT()), "Team snapshot write failed");
+            restored.deserializeNBT(dev.ftb.mods.ftblibrary.snbt.SNBT.read(path));
+            var packet = new net.minecraft.network.RegistryFriendlyByteBuf(io.netty.buffer.Unpooled.buffer(), level.registryAccess());
+            try {
+                contract.writeNetData(packet);
+                var copy = TaskTypes.TYPES.get(key).createTask(31009, contractQuest);
+                copy.readNetData(packet);
+                var copied = new CompoundTag();
+                copy.writeData(copied, level.registryAccess());
+                test.assertTrue(copy.getMaxProgress() == 4 && copied.getInt("window") == 20
+                        && "minecraft:bread".equals(copied.getString("output")) && !packet.isReadable(),
+                        "Network task settings did not round trip");
+            } finally {
+                packet.release();
+            }
+            test.assertTrue(restored.getProgress(contract) == 2 && restored.isCompleted(compound), "Team save lost progress");
+            data.setProgress(contract, 0);
+            ProcessingTask.record(machine, key, new Object(), null, input, output);
+            test.assertTrue(data.getProgress(contract) == 1, "Old events survived reset");
+            ProcessingTask.record(machine, key, new Object(), null, input, new ItemStack(Items.STONE));
+            test.assertTrue(data.getProgress(contract) == 1, "Wrong output credited");
+            for (int i = 0; i < 3; i++) ProcessingTask.record(machine, key, new Object(), null, input, output);
+            test.assertTrue(data.isCompleted(contract), "Contract did not complete");
+            test.assertTrue(restored.getProgress(contract) == 2, "Snapshot mutated with live team");
         } finally {
             state.bind(data.getTeamId(), null);
+            compound.deleteSelf();
+            contract.deleteSelf();
+            contractQuest.deleteSelf();
             second.deleteSelf();
             first.deleteSelf();
         }

@@ -83,3 +83,7 @@ Run `./gradlew runClient` here with JDK 8. The pinned MergeTool includes a third
 FTB Utilities 5.4.1.131 is a compile-only dependency. The adapter uses ClaimedChunks.isActive, getAllChunks and getChunkTeam from the [5.4.1 source](https://github.com/FTBTeam/FTB-Utilities/tree/1e1f208fd8cd7136a0e9005eaa77c806e84643d9). Each active claim selection indexes team claims once per server tick, reads only loaded chunks, and checks ownership again before credit.
 
 In a ForgeGradle client or server launch the FTBLib access transformer is read from the pinned upstream artifact. This lets FTBLib parse formatted text in the development environment. Use the normal upstream mods on both sides of an installed pack.
+
+## Operation counters
+
+Processing providers register during the Forge task type registry event. They report committed machine events with the tile, operation token and available filters. Use the [contract guide](../docs/contracts.md) for batch and rolling settings, or combine milestones from other quests with the compound task. On this version use eight-digit hexadecimal task IDs.

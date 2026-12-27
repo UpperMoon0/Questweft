@@ -61,5 +61,16 @@
   "questweft.editor.dimension": "Dimension ID",
   "questweft.editor.dimension.tooltip": "Required for fixed area and whole dimension. Example: minecraft:overworld",
   "questweft.editor.corners": "Area corners",
-  "questweft.editor.corners.tooltip": "Fixed area only. Enter x1 y1 z1 x2 y2 z2. Both corners are included."
+  "questweft.editor.corners.tooltip": "Fixed area only. Enter x1 y1 z1 x2 y2 z2. Both corners are included.",
+  "ftbquests.task.questweft.compound": "Compound objective",
+  "ftbquests.task.questweft.compound.members": "Task IDs from other quests (hex, space separated)",
+  "ftbquests.task.questweft.compound.required": "Required completions (0 all, 1 any, 2–64 threshold)",
+  "questweft.editor.recipe": "Recipe ID (optional)",
+  "questweft.editor.input": "Input item ID (optional)",
+  "questweft.editor.output": "Output item ID (optional)",
+  "questweft.editor.window": "Rolling window in ticks (0 cumulative)",
+  "questweft.editor.count": "Operations per batch",
+  "questweft.editor.batches": "Contract batches",
+  "questweft.editor.window.tooltip": "Count completed operations over the last N server ticks. 1,200 ticks is one minute at 20 TPS. Partial windows clear on restart.",
+  "questweft.editor.batches.tooltip": "The target equals operations per batch × batches. Use a repeatable quest for recurring payouts where available."
 }

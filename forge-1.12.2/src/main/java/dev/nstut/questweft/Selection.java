@@ -80,14 +80,14 @@ final class Selection {
     }
 
     @SideOnly(Side.CLIENT)
-    void edit(ConfigGroup config, boolean items) {
+    void edit(ConfigGroup config, boolean items, boolean measurement) {
         config.addEnum("scope", () -> scope, v -> scope = v, items
                 ? NameMap.create(Scope.SINGLE, Scope.SINGLE, Scope.LINKED, Scope.RADIUS, Scope.AREA,
                         Scope.DIMENSION, Scope.CLAIMED, Scope.PLAYER, Scope.TEAM)
                 : NameMap.create(Scope.SINGLE,
                 Scope.SINGLE, Scope.LINKED, Scope.RADIUS, Scope.AREA, Scope.DIMENSION, Scope.CLAIMED))
                 .setDisplayName(new TextComponentTranslation("questweft.scope"));
-        config.addEnum("aggregation", () -> aggregation, v -> aggregation = v, NameMap.create(Aggregate.SUM,
+        if (measurement) config.addEnum("aggregation", () -> aggregation, v -> aggregation = v, NameMap.create(Aggregate.SUM,
                 Aggregate.SUM, Aggregate.LOWEST, Aggregate.HIGHEST))
                 .setDisplayName(new TextComponentTranslation("questweft.aggregation"));
         config.addString("dimension", () -> dimension, v -> dimension = v.trim(), "")

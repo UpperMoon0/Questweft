@@ -28,6 +28,37 @@ public final class EditorFixture {
         config.putString("filter", "minecraft:bread");
         config.putInt("duration", 1200);
         task.readData(config, net.minecraft.core.RegistryAccess.EMPTY);
-        task.onEditButtonClicked(mc::stop, task.getAltTitle());
+        var group = new dev.ftb.mods.ftblibrary.config.ConfigGroup("ftbquests");
+        var fields = task.createSubGroup(group);
+        task.fillConfigGroup(fields);
+        var value = fields.getValues().stream().filter(v -> v.getPath().endsWith(".threshold"))
+                .map(dev.ftb.mods.ftblibrary.config.LongConfig.class::cast).findFirst().orElseThrow();
+        value.setCurrentValue(96L);
+        group.save(false);
+        var check = new CompoundTag();
+        task.writeData(check, net.minecraft.core.RegistryAccess.EMPTY);
+        if (check.getLong("threshold") != 64) throw new AssertionError("Cancel committed changes");
+        value.setCurrentValue(128L);
+        group.save(true);
+        task.writeData(check, net.minecraft.core.RegistryAccess.EMPTY);
+        var restored = type.createTask(10005, quest);
+        try {
+            var path = java.nio.file.Files.createTempFile("questweft-editor-", ".nbt");
+            try {
+                net.minecraft.nbt.NbtIo.write(check, path);
+                restored.readData(java.util.Objects.requireNonNull(net.minecraft.nbt.NbtIo.read(path)),
+                        net.minecraft.core.RegistryAccess.EMPTY);
+            } finally {
+                java.nio.file.Files.deleteIfExists(path);
+            }
+        } catch (java.io.IOException ex) {
+            throw new java.io.UncheckedIOException(ex);
+        }
+        var after = new CompoundTag();
+        restored.writeData(after, net.minecraft.core.RegistryAccess.EMPTY);
+        if (after.getLong("threshold") != 128 || after.getInt("duration") != 1200
+                || !"minecraft:bread".equals(after.getString("filter"))) throw new AssertionError("Editor reload failed");
+        System.out.println("Questweft editor cancel, save and reload passed");
+        restored.onEditButtonClicked(mc::stop, restored.getAltTitle());
     }
 }

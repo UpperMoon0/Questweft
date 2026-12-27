@@ -1,0 +1,182 @@
+package dev.nstut.questweft;
+
+import com.feed_the_beast.ftblib.lib.config.ConfigGroup;
+import com.feed_the_beast.ftblib.lib.io.DataIn;
+import com.feed_the_beast.ftblib.lib.io.DataOut;
+import com.feed_the_beast.ftbquests.quest.Quest;
+import com.feed_the_beast.ftbquests.quest.QuestData;
+import com.feed_the_beast.ftbquests.quest.task.Task;
+import com.feed_the_beast.ftbquests.quest.task.TaskData;
+import com.feed_the_beast.ftbquests.quest.task.TaskType;
+import java.util.*;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.text.TextComponentTranslation;
+import net.minecraftforge.fml.relauncher.Side;
+import net.minecraftforge.fml.relauncher.SideOnly;
+
+import net.minecraft.util.ResourceLocation;
+import com.feed_the_beast.ftbquests.quest.ServerQuestFile;
+
+public final class ProcessingTask extends Task {
+    private static final java.util.concurrent.atomic.AtomicLong REVISION = new java.util.concurrent.atomic.AtomicLong();
+
+    static final class Index {
+        private ServerQuestFile indexed;
+        private long revision;
+        private int size;
+        private final Map<ResourceLocation, List<ProcessingTask>> tasks = new HashMap<>();
+
+        List<ProcessingTask> forKey(ServerQuestFile file, ResourceLocation key) {
+            if (file != indexed || revision != REVISION.get() || size != file.getAllObjects().size()) {
+                tasks.clear();
+                for (Object object : file.getAllObjects()) {
+                    if (object instanceof ProcessingTask) {
+                        ProcessingTask task = (ProcessingTask) object;
+                        tasks.computeIfAbsent(task.type.getRegistryName(), ignored -> new ArrayList<>()).add(task);
+                    }
+                }
+                revision = REVISION.get();
+                size = file.getAllObjects().size();
+                indexed = file;
+            }
+            return tasks.getOrDefault(key, Collections.emptyList());
+        }
+    }
+
+    private final TaskType type;
+    private final Selection selection = new Selection();
+    private String recipe = "", input = "", output = "";
+    private long count = 1;
+    private int window, batches = 1;
+
+    public ProcessingTask(Quest quest, TaskType type) {
+        super(quest);
+        this.type = type;
+        REVISION.incrementAndGet();
+    }
+    @Override public TaskType getType() { return type; }
+    @Override public long getMaxProgress() { return Math.max(1, Window.target(count, batches)); }
+    @Override public int autoSubmitOnPlayerTick() { return window > 0 ? 1 : 0; }
+    @Override public TaskData createData(QuestData data) { return new Data(this, data); }
+
+    private static final class Data extends TaskData<ProcessingTask> {
+        private final Window history = new Window();
+        Data(ProcessingTask task, QuestData data) { super(task, data); }
+        void update(int now, boolean add) {
+            if (isComplete() || !task.quest.canStartTasks(data)) return;
+            long next = history.update(now, task.window, Window.target(task.count, task.batches), progress, add);
+            if (progress != next) setProgress(next);
+        }
+        @Override public void submitTask(EntityPlayerMP player, ItemStack stack) {
+            if (task.window > 0 && player.getServer() != null) update(player.getServer().getTickCounter(), false);
+        }
+    }
+
+    private static boolean matches(String id, ItemStack stack) {
+        return id.isEmpty() || (!stack.isEmpty() && id.equals(String.valueOf(stack.getItem().getRegistryName())));
+    }
+
+    public static void record(TileEntity tile, ResourceLocation key, Object operation, ResourceLocation recipe,
+                              ItemStack input, ItemStack output) {
+        if (!(tile.getWorld() instanceof net.minecraft.world.WorldServer) || tile.isInvalid() || operation == null) return;
+        MinecraftServer server = tile.getWorld().getMinecraftServer();
+        ServerQuestFile file = ServerQuestFile.INSTANCE;
+        if (server == null || !server.isCallingFromMinecraftThread() || file == null) return;
+        Bindings state = Bindings.of(server);
+        Bindings.Target target = Bindings.Target.of(tile);
+        if (target.resolve() != tile) return;
+        Short claim = Claims.owner(target);
+        Short linked = Bindings.validLink(claim, state.owner(target));
+        Short owner = claim != null ? claim : linked;
+        NBTTagCompound placement = tile.getTileData();
+        if (owner == null && placement.hasKey("questweft_uid")) owner = placement.getShort("questweft_uid");
+        if (owner == null) return;
+        if (linked != null) {
+            boolean valid = false;
+            for (Bindings.Target link : state.all(linked)) {
+                if (link.dimension == target.dimension && link.pos.equals(target.pos)) {
+                    valid = link.block.equals(target.block);
+                    break;
+                }
+            }
+            if (!valid) return;
+        }
+        QuestData team = file.getData(owner.shortValue());
+        if (team == null || !state.first(server.getTickCounter(), key, operation)) return;
+        if (linked == null && claim == null && !team.getTeamID().equals(placement.getString("questweft_team"))) return;
+        Bindings.Target primary = state.get(owner);
+        if (primary != null && primary.dimension == target.dimension && primary.pos.equals(target.pos)) target = primary;
+        List<Data> eligible = new ArrayList<>();
+        for (ProcessingTask task : state.processing.forKey(file, key)) {
+            TaskData entry = team.taskData.get(task.id);
+            if (!(entry instanceof Data) || entry.task != task) continue;
+            Data data = (Data) entry;
+            if (file.getTask(task.id) != task || data.isComplete()
+                    || !task.quest.canStartTasks(team) || !matches(task.input, input) || !matches(task.output, output)
+                    || (!task.recipe.isEmpty() && (recipe == null || !task.recipe.equals(recipe.toString())))) continue;
+            Selection.Scope scope = task.selection.scope;
+            if ((scope == Selection.Scope.CLAIMED && claim == null)
+                    || ((scope == Selection.Scope.LINKED || scope == Selection.Scope.SINGLE) && linked == null)
+                    || (scope == Selection.Scope.RADIUS && primary == null)) continue;
+            if (task.selection.includes(primary, target)) eligible.add(data);
+        }
+        for (Data data : eligible) data.update(server.getTickCounter(), true);
+    }
+
+    @Override public void writeData(NBTTagCompound tag) {
+        super.writeData(tag);
+        selection.write(tag);
+        tag.setString("recipe", recipe);
+        tag.setString("input", input);
+        tag.setString("output", output);
+        tag.setLong("count", count);
+        tag.setInteger("window", window);
+        tag.setInteger("batches", batches);
+    }
+    @Override public void readData(NBTTagCompound tag) {
+        super.readData(tag);
+        selection.read(tag);
+        recipe = tag.getString("recipe");
+        input = tag.getString("input");
+        output = tag.getString("output");
+        count = Math.max(1, tag.getLong("count"));
+        window = tag.getInteger("window");
+        batches = tag.hasKey("batches") ? tag.getInteger("batches") : 1;
+    }
+    @Override public void writeNetData(DataOut out) {
+        super.writeNetData(out);
+        NBTTagCompound tag = new NBTTagCompound();
+        writeData(tag);
+        out.writeNBT(tag);
+    }
+    @Override public void readNetData(DataIn in) {
+        super.readNetData(in);
+        readData(in.readNBT());
+    }
+    @Override @SideOnly(Side.CLIENT)
+    public void getConfig(ConfigGroup config) {
+        super.getConfig(config);
+        selection.edit(config, false, false);
+        config.addString("recipe", () -> recipe, v -> recipe = v, "")
+                .setDisplayName(new TextComponentTranslation("questweft.recipe"));
+        config.addString("input", () -> input, v -> input = v, "")
+                .setDisplayName(new TextComponentTranslation("questweft.input"));
+        config.addString("output", () -> output, v -> output = v, "")
+                .setDisplayName(new TextComponentTranslation("questweft.output"));
+        config.addLong("count", () -> count, v -> count = v, 1L, 1L, Long.MAX_VALUE)
+                .setDisplayName(new TextComponentTranslation("questweft.count"));
+        config.addInt("window", () -> window, v -> window = v, 0, 0, Window.LIMIT)
+                .setDisplayName(new TextComponentTranslation("questweft.window"));
+        config.addInt("batches", () -> batches, v -> batches = v, 1, 1, Integer.MAX_VALUE)
+                .setDisplayName(new TextComponentTranslation("questweft.batches"));
+    }
+    @Override @SideOnly(Side.CLIENT)
+    public String getAltTitle() {
+        return getType().getDisplayName() + " " + recipe + " " + input + " → " + output
+                + " × " + getMaxProgress() + (window > 0 ? " / " + window + "t" : "");
+    }
+}

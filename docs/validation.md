@@ -1,37 +1,35 @@
 # Validation scope
 
-## NeoForge 1.21.1 preview
+## Automated checks
 
-This section covers the five-mod 0.0.1 preview. Tests use JDK 21, Gradle 8.14 and NeoForge 21.1.240. Integration builds consume the Maven Local publication of the core. The [fixture instructions](api.md) explain how to run the checks.
+These checks cover the 0.0.1 development preview. Build each target independently and install the core into Maven Local before running the matching adapter builds. The [fixture instructions](api.md) describe the test profiles.
 
-| Surface | Evidence |
-|---|---|
-| JVM tests | 8 core, 8 Create, 7 Mekanism, 6 AE2 and 7 Refined Storage |
-| Standalone server | Real barrel, bread and stone filtering, repeated sampling, rejected competing binding and empty inventory, sequential processing, duplicate callback rejection, multiple links, area, radius, dimension and aggregation |
-| Create | Real motor, 16 RPM millstone, wheat to flour, stress readings, shared kinetic identity and shutdown |
-| Mekanism | Chemical tank replacement, two factory lanes, interrupted power and exact operation callbacks, QIO ownership, matrix formation and disassembly |
-| Coexistence | All five Questweft projects in the same dedicated server, active AE2 and Refined Storage drives, three anchors across two networks, removal, progress clearing and unlinked barrel discovery in an FTB Chunks claim |
-| Client | Native FTB editor with a transient task on Mesa llvmpipe, verified the title and controls and exited with Cancel |
+| Target | Core | Create | Mekanism | AE2 | Refined Storage | Total |
+|---|---:|---:|---:|---:|---:|---:|
+| Forge 1.12.2 | 17 | 4 | 5 | 8 | 8 | 42 |
+| Forge 1.16.5 | 15 | 8 | 8 | 7 | 6 | 44 |
+| Forge 1.20.1 | 13 | 11 | 9 | 11 | 4 | 48 |
+| NeoForge 1.21.1 | 13 | 11 | 9 | 11 | 7 | 51 |
+| NeoForge 26.1.2 | 14 | — | — | — | 7 | 21 |
 
-These are focused checks. Game tests run on the test server with synthetic team data. They do not establish end-to-end multiplayer behavior. The editor fixture opens a temporary task without saving. No player authentication or live account is needed for these fixtures.
+The JVM checks include upstream binary contracts, identity and resource accounting, condition boundaries, malformed compound expressions and one million operation updates per core version. The separate [load harness](../tools/FactoryLoad.java) compares 6,368,372 operations against a reference counter over 3,600 ticks. It covers 10,000 simulated machines and 100 teams. It measures event accounting in isolation. Server TPS, packet volume and loaded-world traversal require separate measurements.
 
-## Additional development builds
+## Game checks
 
-| Target | Local JVM tests | Game evidence |
-|---|---:|---|
-| Forge 1.12.2 | 19 | Core and the five-module development pack reached the title screen with FTB Utilities. Legacy Create reported a missing vertical framed glass texture. The Gradle daemon exited during client shutdown, so clean shutdown remains unverified. Runtime ownership and machine behavior remain unverified. |
-| Forge 1.16.5 | 17 | Core client and five-module development pack reached title screen using software rendering. |
-| Forge 1.20.1 | 33 | Seven server tests passed with all five modules, including transfer, unopened loot, sequential processing, drive removal, a 16 RPM motor and an empty Mekanism energy cube. |
-| NeoForge 26.1.2 | 16 | Core barrel and Refined Storage controller lifecycle passed on separate GameTest servers. |
-| NeoForge 26.2 | — | No stable FTB Quests, Library or Teams artifacts in the reviewed Maven indices. |
+Tests run with dedicated game processes and synthetic team data. Fresh NeoForge 1.21.1 and 26.1.2 processes restored earlier fixture snapshots. The combined 1.21.1 run preceded the subsequent shared-frequency fix, which passed separate Mekanism server tests. It does not test real accounts disconnecting, rejoining or changing teams in a persistent world.
 
-The 1.12.2 and 1.16.5 builds provide narrower integration task lists. Check each loader guide before importing a quest. Refined Storage is the only adapter with a verified stable upstream target on 26.1.2. Create and Mekanism lack qualifying releases and AE2 has prereleases only. Each runtime jar has a separately built Maven Local counterpart. CI configuration is proposed in [NsTut-CICD #1608](https://github.com/UpperMoon0/NsTut-CICD/pull/1608).
+* **Forge 1.12.2** — The five-module development pack uses FTB Utilities, the unofficial Create backport and mapped mods. The native editor saved stock and compound settings and reloaded them through NBT and packet buffers. Format 3 metadata restored the English labels. Legacy Create reported a missing vertical framed glass texture. Both Gradle client runs lost the daemon on shutdown. The isolated direct editor run exited normally. The direct editor run was separate from the 20-mod startup. The large pack startup preceded the final shared-buffer and storage changes. Machine callbacks on this version have binary checks and still need live-world acceptance.
+* **Forge 1.16.5** — The mapped development pack reached the native editor. Four task types passed FTB field save, compressed NBT disk reload and packet round trips. The fixtures cover stock, compound milestones, an internal Refined Storage craft and AE2 assembly. Both processing tasks preserved renewal, three batches of 32, a stick output filter and a 1,200 tick window.
+* **Forge 1.20.1** — Core GameTests cover a barrel, unopened loot, multiple scopes, team isolation, sequential operations, duplicate rejection, a compound milestone and batch order reset. The editor preserved the bread filter and duration through cancel, save and reload. The separate combined fixture also exercises storage networks, a 16 RPM Create motor and an empty Mekanism cube.
+* **NeoForge 1.21.1** — Core server tests cover the same contract cases. A native editor fixture verified that cancel preserved a 64-item target and saving and reloading changed it to 128 with the bread filter and 1,200-tick duration intact. Machine fixtures cover a running and stopped millstone, wheat to flour, belt pressing, package acceptance, interrupted factory power, two lanes, standalone smelting, QIO ownership, chemical replacement and matrix formation and disassembly, and two Quantum Entangloporters reading one shared buffer. The combined test exercises active AE2 and Refined Storage drives, three anchors across two networks, removal, progress clearing and unlinked barrel discovery inside an FTB Chunks claim.
+* **NeoForge 26.1.2** — The core barrel test verifies two distinct teams through the FTB stream codec, objective file reload and cross-process JSON5 progress recovery. Refined Storage has a separate controller fixture. Create and Mekanism lack qualifying stable releases in the reviewed sources. AE2 has prereleases only.
+* **NeoForge 26.2** — The reviewed indices had no stable FTB Quests, Library or Teams artifacts.
 
-## Release blockers
+## Remaining acceptance
 
-* Remaining Minecraft ports and complete feature coverage, including compound conditions, contracts, rate objectives and general proxy identity.
-* Automated crafting attribution under partial delivery, cancellation and retries. The current callbacks cover specific machine operations only.
-* Optional extension acceptance, network topology changes, restart and reset persistence, large factories, multiplayer synchronization and editor save/reload.
-* Central publication and promotion, verified downstream CI, live Jenkins reconciliation and a full release review.
+* Full legacy gameplay parity, additional recipe paths, route verification, net deliveries, partial crafting retries and shared storage exposed through arbitrary proxies.
+* A rolling count can be met by a burst. An unfinished rolling history clears after restart. A completed milestone can outlive the state it measured.
+* Multi-client editor saves against a real server, live reward cycles, offline players, reconnections and loaded-world performance. Editor fixtures use temporary tasks and local configuration callbacks.
+* Live Jenkins reconciliation, verified downstream CI and central publication and promotion. See [NsTut-CICD #1608](https://github.com/UpperMoon0/NsTut-CICD/pull/1608).
 
-Do not deploy to production worlds or publish as a stable release.
+Use a disposable world. This preview has no stable release approval.

@@ -29,3 +29,15 @@ Use separate runs for each fixture. The test source sets are excluded from norma
 ## Shared storage and networks
 
 Use the four-argument overload `Metrics.register(id, icon, probe, identity)` for a network-wide reading. The final argument maps an endpoint to the canonical live grid, frequency or multiblock object. Return null if disconnected. Reference identity is compared across successful readings in the same selection. Local metrics use the three-argument overload. Re-evaluate topology on every lookup. Never return a freshly allocated wrapper or a display name. See [scope semantics](scopes.md).
+
+## Legacy processing providers
+
+On Forge 1.12.2 register with `Processing.register(event, id, icon)` from the Forge task type registry event. Report a real server-side completion with `Processing.record(tile, id, token, recipe, input, output)`. Pass a unique token per operation. Reuse the same token for duplicate notifications within a server tick. Every version counts operations, so stack sizes never multiply credit. See the [contract guide](contracts.md) for the supported filters, rate units and reset behavior.
+
+## Regression checks
+
+Use the version's development toolchain and its own project directory. Keep test profiles separate from publication. Run a normal build after a fixture run.
+
+* Run `tools/factory-load.sh` from the repository root with a JDK on PATH. The script checks that all five ports have the same window algorithm. It exercises 10,000 simulated machines across 100 team counters for 3,600 ticks on a 64 MiB heap. The oracle independently sums a circular array at checkpoints, then checks every team after an idle period. Timings include the event generator and oracle writes. This does not simulate Minecraft chunk traversal, packet broadcasts or a whole server.
+* On Forge 1.20.1 and NeoForge 1.21.1 run the acceptance server twice in the same build directory. The processing fixture writes a team snapshot beside the GameTest world. The next launch must print `Questweft cross-process team snapshot restored`. NeoForge 26.1.2 uses JSON5 and a barrel objective. Its second launch prints `Questweft cross-process JSON5 team snapshot restored`. These files contain synthetic test data. To start from scratch remove only the generated `questweft-team-fixture-v1.*` files in the test directory.
+* Use `-PeditorTest runClient` in a separate test environment. The Forge 1.16.5 fixture additionally requires the mapped AE2 and Refined Storage adapters and dependencies in the test client's mods directory. On a first launch dismiss the vanilla accessibility prompt. Modern fixtures call the actual FTB configuration callbacks to exercise Cancel and Save, serialize the edited task to a temporary file, load a fresh task and display it. The 1.12.2 and 1.16.5 fixtures use the legacy editor API and also round-trip task packets. Close the screen without sending it to a game server.

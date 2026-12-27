@@ -59,6 +59,37 @@ public class QuestweftGameTest {
         task.measure(other, level.getServer());
         test.assertTrue(data.getProgress(task) == 32, "Incorrect filtered inventory or repeated credit");
         test.assertTrue(other.getProgress(task) == 0, "Progress escaped team");
+        var packet = new net.minecraft.network.FriendlyByteBuf(io.netty.buffer.Unpooled.buffer());
+        try {
+            TeamData.STREAM_CODEC.encode(packet, data);
+            TeamData.STREAM_CODEC.encode(packet, other);
+            var first = TeamData.STREAM_CODEC.decode(packet);
+            var second = TeamData.STREAM_CODEC.decode(packet);
+            test.assertTrue(first.getTeamId().equals(data.getTeamId()) && second.getTeamId().equals(other.getTeamId())
+                    && first.getProgress(task) == 32 && second.getProgress(task) == 0 && !packet.isReadable(),
+                    "Team sync mixed progress");
+        } finally {
+            packet.release();
+        }
+        var target = java.nio.file.Path.of(".", "questweft-team-fixture-v1.json5");
+        try {
+            if (java.nio.file.Files.exists(target)) {
+                var restored = new TeamData(data.getTeamId(), true);
+                restored.deserializeJson(dev.ftb.mods.ftblibrary.json5.Json5Util.load(target));
+                test.assertTrue(restored.getProgress(task) == 32, "Lost team progress across runs");
+                System.out.println("Questweft cross-process JSON5 team snapshot restored");
+            }
+            dev.ftb.mods.ftblibrary.json5.Json5Util.save(target, data.toJson());
+            var fields = new Json5Object();
+            task.writeData(fields, level.registryAccess());
+            var configPath = java.nio.file.Path.of(".", "questweft-editor-fixture.json5");
+            dev.ftb.mods.ftblibrary.json5.Json5Util.save(configPath, fields);
+            var reloaded = type.create(10005, quest);
+            reloaded.readData(dev.ftb.mods.ftblibrary.json5.Json5Util.load(configPath), level.registryAccess());
+            test.assertTrue(reloaded.getMaxProgress() == 64, "JSON5 objective threshold lost");
+        } catch (java.io.IOException failure) {
+            throw new java.io.UncheckedIOException(failure);
+        }
         test.runAfterDelay(2, () -> {
             barrel.clearContent();
             task.measure(data, level.getServer());

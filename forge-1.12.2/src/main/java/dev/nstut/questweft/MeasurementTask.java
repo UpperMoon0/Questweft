@@ -87,7 +87,7 @@ public final class MeasurementTask extends Task {
     @Override @SideOnly(Side.CLIENT)
     public void getConfig(ConfigGroup config) {
         super.getConfig(config);
-        selection.edit(config, isItemStock());
+        selection.edit(config, isItemStock(), true);
         config.addString("filter", () -> filter, v -> filter = v.trim(), "")
                 .setDisplayName(new TextComponentTranslation("questweft.filter"));
         config.addEnum("comparison", () -> comparison, v -> comparison = v,

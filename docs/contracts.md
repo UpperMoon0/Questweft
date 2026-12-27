@@ -1,0 +1,35 @@
+# Processing contracts and compound objectives
+
+## Count operations in a rolling window
+
+Select an integration's processing task. Link the machines or select an eligible area. Use the recipe, input and output IDs to narrow the events. Check the adapter guide for which fields the machine actually exposes. If an event lacks a required field, it contributes zero.
+
+| Editor control | Meaning |
+|---|---|
+| Operations per batch | Number of committed operations in a batch, starting at one |
+| Contract batches | Number of batches due before completion, starting at one |
+| Rolling window in ticks | Zero keeps cumulative progress. Values from 1 to 72,000 count only operations within the last N server ticks. |
+
+For example, 25 operations per batch, 4 batches and 1,200 ticks requires 100 completions within a trailing minute at 20 TPS. All four batches share the same window. A slow server takes longer in wall-clock time. If an operation produces three items it contributes one completion. Transferring those items has no effect. The objective completes the first time the count reaches its target. A burst can qualify. This does not require holding a rate for an additional duration.
+
+An event at tick 10 in a 20-tick window counts through tick 29. Old events expire on the next operation or online task update. Disconnected teams may see an old reading until the next update. Cumulative progress uses FTB team saves. Partial rolling history clears on server restart so stale progress cannot finish a new window. Reset progress after changing task settings. Update both client and server together because the processing task packet includes two new fields.
+
+## Set up recurring payouts
+
+Where FTB Quests exposes repeatable quests, place the processing task in a repeatable quest with a claimable reward. Configure the native repeat cooldown if your FTB release offers it. Claim the reward to start the next cycle. Questweft leaves reward attribution, resets and cooldowns to FTB Quests. Use separate quests for separate payouts. The batch setting produces one completion for the combined order. Forge 1.16.5 lacks the native repeat control in the pinned FTB release. Enable **Renew after team payout** on a single processing task in its own quest. Assign at least one reward and mark every reward as a team reward. Once all payouts are claimed, the next matching operation resets the paid order via FTB and becomes the first operation of the next cycle. Personal rewards, unpaid rewards and multi-task orders prevent renewal. Avoid using a renewing quest as a permanent dependency.
+
+## Combine milestones
+
+Add **Compound objective** to a separate, non-repeatable quest. Enter up to 64 distinct hexadecimal task IDs from other quests, separated by spaces or commas. On Forge 1.12.2 use up to eight hex digits per ID. Other versions accept up to sixteen. Copy the task IDs, not chapter or quest IDs.
+
+| Required completions | Result |
+|---:|---|
+| 0 | Complete every listed task |
+| 1 | Complete any one |
+| 2 or more | Complete at least that many distinct tasks |
+
+For example, list three task IDs for running a mill, storing flour and building a bakery. Choose 2 to accept any two of those milestones. Each team uses its own FTB completion records. The check runs every 20 ticks while a team member is online. The conditions are completed milestones and can occur at different times.
+
+Missing IDs, duplicate IDs, nested compounds, references to the same quest and impossible thresholds block progress. Avoid indirect cycles through quest dependencies. Place the compound outside repeatable quests so a payout cannot be farmed from unchanged milestones. Supply player-facing quest text identifying the alternatives.
+
+Use the [Create example](../examples/contracts.snbt) as a NeoForge 1.21.1 quest fragment. Give the task a fresh ID when reusing it. It requires the Create integration and linked millstones. It counts milling operations on wheat, regardless of flour yield.

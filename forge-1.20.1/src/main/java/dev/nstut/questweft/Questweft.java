@@ -47,6 +47,7 @@ public final class Questweft {
                     if (server.isSameThread()) Bindings.of(server).bind(deletion.getTeam().getId(), null);
                 }
             });
+            CompoundTask.register();
             Metrics.register("questweft:items", "minecraft:item/iron_ingot", (entity, filter) -> {
                 var inventory = entity instanceof net.minecraft.world.level.block.entity.ChestBlockEntity chest
                         ? new net.minecraftforge.items.wrapper.InvWrapper(chest)

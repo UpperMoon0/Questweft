@@ -13,3 +13,9 @@ Run the parent Gradle 8.14 wrapper from this directory with a current Gradle JVM
 This target is experimental. Validate the editor, claim handling, linker, server restart and integration compatibility on a disposable world before deployment.
 
 The development client reached the title screen under Mesa llvmpipe with Questweft alone and again with all four adapters, all four upstream mods, Flywheel and FTB Chunks. The test used mapped development classes. FTB Library mixins require the SRG-to-MCP remapping file configured in each build. Title screen startup does not exercise machine behavior.
+
+## Recurring orders
+
+The pinned FTB version has no standard repeat flag. To renew a paid order, put one processing task in its own quest and enable **Renew after team payout**. Give it one or more team rewards. Each reward must have been claimed before the next matching operation starts a fresh order. See the [contract guide](../docs/contracts.md) for thresholds, rolling windows and limitations.
+
+![A reloaded order with three batches of 32 operations in a 1200-tick window and team payout renewal enabled](../docs/order-1.16.5.png)

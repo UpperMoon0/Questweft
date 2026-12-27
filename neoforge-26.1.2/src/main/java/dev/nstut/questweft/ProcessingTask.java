@@ -2,6 +2,8 @@ package dev.nstut.questweft;
 
 import dev.ftb.mods.ftblibrary.client.config.EditableConfigGroup;
 import dev.ftb.mods.ftbquests.quest.Quest;
+import dev.ftb.mods.ftbquests.quest.TeamData;
+import net.minecraft.server.level.ServerPlayer;
 import dev.ftb.mods.ftbquests.quest.ServerQuestFile;
 import dev.ftb.mods.ftbquests.quest.task.*;
 import net.minecraft.core.HolderLookup;
@@ -21,6 +23,8 @@ public final class ProcessingTask extends Task {
     final Identifier key;
     private String recipe = "", input = "", output = "";
     private long count = 1;
+    private int window, batches = 1;
+    private final java.util.Map<TeamData, Window> histories = new java.util.WeakHashMap<>();
 
     public ProcessingTask(long id, Quest quest, Identifier key) {
         super(id, quest);
@@ -32,11 +36,40 @@ public final class ProcessingTask extends Task {
         var title = getType().getDisplayName().copy();
         if (!recipe.isBlank()) title.append(" [" + recipe + "]");
         if (!input.isBlank() || !output.isBlank()) title.append(" " + input + " → " + output);
+        if (batches > 1) title.append(" " + batches + " × " + count);
+        if (window > 0) title.append(" / " + window + "t");
         return title;
     }
 
     @Override public TaskType getType() { return TaskTypes.TYPES.get(key); }
-    @Override public long getMaxProgress() { return count; }
+    @Override public long getMaxProgress() { return Math.max(1, Window.target(count, batches)); }
+    @Override public int autoSubmitOnPlayerTick() { return window > 0 ? 1 : 0; }
+
+    @Override
+    public void submitTask(TeamData data, ServerPlayer player, ItemStack stack) {
+        if (data.isLocked() || data.isCompleted(this) || !data.canStartTasks(getQuest())
+                || !checkTaskSequence(data)) return;
+        update(data, player.level().getServer().getTickCount(), false);
+    }
+
+    private void update(TeamData data, int tick, boolean add) {
+        long target = Window.target(count, batches);
+        long progress = data.getProgress(this);
+        if (target == 0 || progress >= target || window < 0 || window > Window.LIMIT) return;
+        long next;
+        if (window == 0) {
+            next = add ? progress + 1 : progress;
+        } else {
+            if (!add && progress == 0) {
+                histories.remove(data);
+                return;
+            }
+            Window history = histories.computeIfAbsent(data, ignored -> new Window());
+            next = history.update(tick, window, target, progress, add);
+            if (next == 0 || next == target) histories.remove(data);
+        }
+        if (next != progress) data.setProgress(this, next);
+    }
 
     private static boolean matches(String filter, ItemStack item) {
         return filter.isEmpty() || (!item.isEmpty() && filter.equals(BuiltInRegistries.ITEM.getKey(item.getItem()).toString()));
@@ -58,26 +91,29 @@ public final class ProcessingTask extends Task {
             if (!state.accepts(team, source, task.selection) || file.getTask(task.id) != task || (!task.recipe.isEmpty() && (recipe == null || !task.recipe.equals(recipe.toString())))
                     || !matches(task.input, input) || !matches(task.output, output)
                     || data.isCompleted(task) || !data.canStartTasks(task.getQuest()) || !task.checkTaskSequence(data)) continue;
-            if (data.getProgress(task) < task.count) eligible.add(task);
+            if (data.getProgress(task) < task.getMaxProgress()) eligible.add(task);
         }
         for (var task : eligible) {
-            long previous = data.getProgress(task);
-            if (previous < task.count) data.setProgress(task, previous + 1);
+            task.update(data, source.getLevel().getServer().getTickCount(), true);
         }
     }
 
     @Override public void fillConfigGroup(EditableConfigGroup group) {
         super.fillConfigGroup(group);
         selection.edit(group, false, false);
-        group.addString("recipe", recipe, v -> recipe = v, "", null);
-        group.addString("input", input, v -> input = v, "", null);
-        group.addString("output", output, v -> output = v, "", null);
-        group.addLong("count", count, v -> count = v, 1, 1, Long.MAX_VALUE);
+        group.addString("recipe", recipe, v -> recipe = v, "", null).setNameKey("questweft.editor.recipe");
+        group.addString("input", input, v -> input = v, "", null).setNameKey("questweft.editor.input");
+        group.addString("output", output, v -> output = v, "", null).setNameKey("questweft.editor.output");
+        group.addInt("window", window, v -> window = v, 0, 0, Window.LIMIT).setNameKey("questweft.editor.window");
+        group.addInt("batches", batches, v -> batches = v, 1, 1, Integer.MAX_VALUE).setNameKey("questweft.editor.batches");
+        group.addLong("count", count, v -> count = v, 1, 1, Long.MAX_VALUE).setNameKey("questweft.editor.count");
     }
 
     @Override public void writeData(Json5Object tag, HolderLookup.Provider provider) {
         super.writeData(tag, provider);
         selection.write(tag);
+        tag.addProperty("window", window);
+        tag.addProperty("batches", batches);
         tag.addProperty("recipe", recipe);
         tag.addProperty("input", input);
         tag.addProperty("output", output);
@@ -87,6 +123,8 @@ public final class ProcessingTask extends Task {
     @Override public void readData(Json5Object tag, HolderLookup.Provider provider) {
         super.readData(tag, provider);
         selection.read(tag);
+        window = Json5Util.getInt(tag, "window").orElse(0);
+        batches = Json5Util.getInt(tag, "batches").orElse(1);
         recipe = Json5Util.getString(tag, "recipe").orElse("");
         input = Json5Util.getString(tag, "input").orElse("");
         output = Json5Util.getString(tag, "output").orElse("");
@@ -100,6 +138,8 @@ public final class ProcessingTask extends Task {
         buf.writeUtf(input);
         buf.writeUtf(output);
         buf.writeLong(count);
+        buf.writeInt(window);
+        buf.writeInt(batches);
     }
 
     @Override public void readNetData(RegistryFriendlyByteBuf buf) {
@@ -109,5 +149,7 @@ public final class ProcessingTask extends Task {
         input = buf.readUtf();
         output = buf.readUtf();
         count = Math.max(1, buf.readLong());
+        window = buf.readInt();
+        batches = buf.readInt();
     }
 }

@@ -7,6 +7,20 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 public class BindingsTest {
+    @Test public void transferInvalidatesStaleLinkAndDuplicateTokensExpire() {
+        Short old = 3, current = 4;
+        assertNull(Bindings.validLink(current, old));
+        assertEquals(current, Bindings.validLink(current, current));
+        assertEquals(old, Bindings.validLink(null, old));
+        Bindings state = new Bindings("questweft");
+        net.minecraft.util.ResourceLocation id = new net.minecraft.util.ResourceLocation("questweft:test");
+        Object operation = new Object();
+        assertTrue(state.first(5, id, operation));
+        assertFalse(state.first(5, id, operation));
+        assertTrue(state.first(5, id, new Object()));
+        assertTrue(state.first(6, id, operation));
+    }
+
     @Test public void claimsOverridePlacementAndPlacerCanTransferAnUnclaimedMachine() {
         short a = 2, b = 3;
         assertFalse(Bindings.authorized(a, b, a, true, true));

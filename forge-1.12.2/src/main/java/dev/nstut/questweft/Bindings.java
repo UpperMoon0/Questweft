@@ -17,6 +17,21 @@ public final class Bindings extends WorldSavedData {
     private final Map<Integer, Map<BlockPos, Short>> owners = new HashMap<>();
 
     private final Map<Short, List<UUID>> online = new HashMap<>();
+    private int operationTick;
+    final ProcessingTask.Index processing = new ProcessingTask.Index();
+
+    static Short validLink(Short claim, Short linked) {
+        return claim == null || claim.equals(linked) ? linked : null;
+    }
+
+    private final Map<net.minecraft.util.ResourceLocation, Set<Object>> seen = new HashMap<>();
+    boolean first(int tick, net.minecraft.util.ResourceLocation id, Object token) {
+        if (operationTick != tick) {
+            operationTick = tick;
+            seen.clear();
+        }
+        return seen.computeIfAbsent(id, key -> Collections.newSetFromMap(new IdentityHashMap<>())).add(token);
+    }
     final Claims claims = new Claims();
     private int onlineTick = -1;
 

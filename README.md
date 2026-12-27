@@ -6,6 +6,8 @@ Questweft connects FTB Quests to the state of a Minecraft world. A quest can ask
 
 **Development preview · 0.0.1** — All five modules have builds for Forge 1.12.2, 1.16.5 and 1.20.1 and NeoForge 1.21.1. The core and Refined Storage also have NeoForge 26.1.2 builds. Release acceptance is pending. See [compatibility and source notes](docs/compatibility.md) and [validation scope](docs/validation.md).
 
+See [processing contracts and compound objectives](docs/contracts.md) for rolling rates, batch sizes and combining milestones.
+
 ## Minecraft targets
 
 The main guide describes NeoForge 1.21.1. Use the matching loader build on both sides. These experimental ports have separate dependency pins and task lists. Test on a copy of your world.
@@ -46,6 +48,7 @@ See the [player and pack author guide](docs/scopes.md) for multiple links, netwo
 | `questweft:fluid` | Fluid ID | Matching stored millibuckets |
 | `questweft:energy` | Leave empty | Stored FE |
 | `questweft:infrastructure` | Block ID | 1 for a matching loaded block entity |
+| `questweft:compound` | Task IDs from other quests | Count of completed milestones toward all, any or a specified threshold |
 
 An empty filter accepts all resources. Item and fluid filters compare registry identity only. The first three tasks read unsided capabilities. They measure stock. Inserting or extracting resources never accrues manufacturing credit.
 

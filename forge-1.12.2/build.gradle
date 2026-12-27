@@ -87,3 +87,8 @@ if (gradle.startParameter.taskNames.any { it.endsWith('runClient') || it.endsWit
     }
     minecraft.accessTransformer = rules
 }
+
+if (project.hasProperty('editorTest')) {
+    sourceSets.main.java.srcDir 'src/editorTest/java'
+    tasks.withType(Jar).configureEach { enabled = false }
+}

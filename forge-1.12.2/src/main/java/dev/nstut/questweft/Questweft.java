@@ -23,6 +23,7 @@ import net.minecraftforge.fml.common.FMLCommonHandler;
 public final class Questweft {
     @SubscribeEvent
     public static void register(RegistryEvent.Register<TaskType> event) {
+        CompoundTask.register(event);
         for (Metric metric : Metric.values()) {
             Metrics.register(event, "questweft:" + metric.key, "minecraft:" + metric.icon, metric::read, metric::identity);
         }
