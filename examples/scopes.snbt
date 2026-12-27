@@ -1,0 +1,47 @@
+{
+  tasks: [
+    {
+      id: "180A010000000101"
+      type: "questweft:items"
+      scope: "LINKED"
+      aggregation: "SUM"
+      filter: "minecraft:bread"
+      comparison: "MINIMUM"
+      threshold: 64L
+      duration: 1200
+    }
+    {
+      id: "180A010000000102"
+      type: "questweft:items"
+      scope: "RADIUS"
+      radius: 16
+      aggregation: "HIGHEST"
+      filter: "minecraft:wheat"
+      comparison: "MINIMUM"
+      threshold: 128L
+      duration: 0
+    }
+    {
+      id: "180A010000000103"
+      type: "questweft:items"
+      scope: "TEAM"
+      aggregation: "SUM"
+      filter: "minecraft:apple"
+      comparison: "MINIMUM"
+      threshold: 12L
+      duration: 0
+    }
+    {
+      id: "180A010000000104"
+      type: "questweft:items"
+      scope: "AREA"
+      dimension: "minecraft:overworld"
+      corners: "-10 60 -10 10 72 10"
+      aggregation: "SUM"
+      filter: "minecraft:carrot"
+      comparison: "MINIMUM"
+      threshold: 32L
+      duration: 600
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+package dev.nstut.questweft;
+
+import java.util.*;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTTagList;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.WorldServer;
+import net.minecraft.world.storage.MapStorage;
+import net.minecraft.world.storage.WorldSavedData;
+import net.minecraftforge.common.DimensionManager;
+
+public final class Bindings extends WorldSavedData {
+    private static final String KEY = "questweft";
+    private final Map<Short, List<Target>> links = new HashMap<>();
+    private final Map<Integer, Map<BlockPos, Short>> owners = new HashMap<>();
+
+    private final Map<Short, List<UUID>> online = new HashMap<>();
+    final Claims claims = new Claims();
+    private int onlineTick = -1;
+
+    List<UUID> online(MinecraftServer server, short team) {
+        if (onlineTick != server.getTickCounter()) {
+            onlineTick = server.getTickCounter();
+            online.clear();
+            com.feed_the_beast.ftbquests.quest.ServerQuestFile file =
+                    com.feed_the_beast.ftbquests.quest.ServerQuestFile.INSTANCE;
+            if (file != null) {
+                for (net.minecraft.entity.player.EntityPlayerMP player : server.getPlayerList().getPlayers()) {
+                    if (player.isSpectator() || player instanceof net.minecraftforge.common.util.FakePlayer) continue;
+                    com.feed_the_beast.ftbquests.quest.QuestData data = file.getData(player);
+                    if (data != null) online.computeIfAbsent(data.getTeamUID(), id -> new ArrayList<>()).add(player.getUniqueID());
+                }
+            }
+        }
+        return online.getOrDefault(team, Collections.emptyList());
+    }
+
+    public Bindings(String name) { super(name); }
+
+    static Bindings of(MinecraftServer server) {
+        MapStorage storage = server.getWorld(0).getPerWorldStorage();
+        Bindings state = (Bindings) storage.getOrLoadData(Bindings.class, KEY);
+        if (state == null) {
+            state = new Bindings(KEY);
+            storage.setData(KEY, state);
+        }
+        return state;
+    }
+
+    void unbind(short team) {
+        List<Target> old = links.remove(team);
+        if (old != null) {
+            for (Target target : old) owners.get(target.dimension).remove(target.pos);
+            markDirty();
+        }
+    }
+
+    void release(int dimension, BlockPos pos) {
+        Map<BlockPos, Short> index = owners.get(dimension);
+        Short team = index == null ? null : index.remove(pos);
+        if (team == null) return;
+        List<Target> list = links.get(team);
+        list.removeIf(t -> t.dimension == dimension && pos.equals(t.pos));
+        if (list.isEmpty()) links.remove(team);
+        markDirty();
+    }
+
+    boolean bind(short team, TileEntity entity, boolean replace) {
+        Target target = Target.of(entity);
+        Short owner = owner(target);
+        Short claim = Claims.owner(target);
+        if (claim != null && claim != team) return false;
+        if (owner != null && owner != team) return false;
+        if (replace) unbind(team);
+        else if (owner != null) return false;
+        return add(team, target);
+    }
+
+    static boolean authorized(short team, Short claim, Short owner, boolean placer, boolean teamPlacement) {
+        if (claim != null) return claim == team;
+        return placer || (owner == null && teamPlacement);
+    }
+
+    String toggle(com.feed_the_beast.ftbquests.quest.QuestData data, TileEntity entity, UUID player) {
+        short team = data.getTeamUID();
+        Target target = Target.of(entity);
+        Short owner = owner(target);
+        if (owner != null && owner == team) {
+            release(target.dimension, target.pos);
+            return "questweft.unlinked";
+        }
+        Short claim = Claims.owner(target);
+        NBTTagCompound tag = entity.getTileData();
+        boolean personal = player.equals(tag.getUniqueId("questweft_placer"));
+        boolean placedByTeam = tag.hasKey("questweft_uid") && tag.getShort("questweft_uid") == team
+                && data.getTeamID().equals(tag.getString("questweft_team"));
+        if (!authorized(team, claim, owner, personal, placedByTeam)) return "questweft.denied";
+        if (all(team).size() >= 256) return "questweft.limit";
+        if (owner != null) release(target.dimension, target.pos);
+        if (personal && claim == null) {
+            Placements.record(entity, data);
+            entity.markDirty();
+        }
+        return add(team, target) ? "questweft.linked" : "questweft.limit";
+    }
+
+    Short owner(Target target) {
+        return owners.getOrDefault(target.dimension, Collections.emptyMap()).get(target.pos);
+    }
+
+    boolean add(short team, Target target) {
+        if (owner(target) != null || all(team).size() >= 256) return false;
+        owners.computeIfAbsent(target.dimension, ignored -> new HashMap<>()).put(target.pos, team);
+        links.computeIfAbsent(team, ignored -> new ArrayList<>()).add(target);
+        markDirty();
+        return true;
+    }
+
+    List<Target> all(short team) { return links.getOrDefault(team, Collections.emptyList()); }
+
+    Target get(short team) { return all(team).isEmpty() ? null : all(team).get(0); }
+
+    @Override public void readFromNBT(NBTTagCompound tag) {
+        if (tag.getInteger("schema") != 1 && tag.getInteger("schema") != 2) throw new IllegalArgumentException("Unknown Questweft schema");
+        links.clear();
+        owners.clear();
+        NBTTagList list = tag.getTagList("links", 10);
+        for (int i = 0; i < list.tagCount(); i++) {
+            NBTTagCompound item = list.getCompoundTagAt(i);
+            add(item.getShort("team"), new Target(item.getInteger("dim"),
+                    BlockPos.fromLong(item.getLong("pos")), item.getString("block")));
+        }
+    }
+
+    @Override public NBTTagCompound writeToNBT(NBTTagCompound tag) {
+        NBTTagList list = new NBTTagList();
+        links.forEach((team, targets) -> targets.forEach(target -> {
+            NBTTagCompound item = new NBTTagCompound();
+            item.setShort("team", team);
+            item.setInteger("dim", target.dimension);
+            item.setLong("pos", target.pos.toLong());
+            item.setString("block", target.block);
+            list.appendTag(item);
+        }));
+        tag.setInteger("schema", 2);
+        tag.setTag("links", list);
+        return tag;
+    }
+
+    static final class Target {
+        final int dimension;
+        final BlockPos pos;
+        final String block;
+
+        Target(int dimension, BlockPos pos, String block) {
+            this.dimension = dimension;
+            this.pos = pos;
+            this.block = block;
+        }
+
+        static Target of(TileEntity tile) {
+            return new Target(tile.getWorld().provider.getDimension(), tile.getPos().toImmutable(),
+                    String.valueOf(tile.getBlockType().getRegistryName()));
+        }
+
+        TileEntity resolve() {
+            WorldServer world = DimensionManager.getWorld(dimension);
+            if (world == null || !world.isBlockLoaded(pos, false)) return null;
+            TileEntity tile = world.getTileEntity(pos);
+            return tile != null && !tile.isInvalid() && block.equals(String.valueOf(tile.getBlockType().getRegistryName())) ? tile : null;
+        }
+    }
+}

@@ -1,0 +1,89 @@
+package dev.nstut.questweft;
+
+import com.feed_the_beast.ftblib.events.team.ForgeTeamDeletedEvent;
+import dev.nstut.questweft.api.Metrics;
+import com.feed_the_beast.ftbquests.quest.QuestData;
+import com.feed_the_beast.ftbquests.quest.ServerQuestFile;
+import com.feed_the_beast.ftbquests.quest.task.TaskType;
+import net.minecraft.command.*;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.text.TextComponentString;
+import net.minecraft.world.World;
+import net.minecraftforge.event.RegistryEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.common.event.FMLServerStartingEvent;
+import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.common.FMLCommonHandler;
+
+@Mod(modid = "questweft", name = "Questweft", useMetadata = true, acceptedMinecraftVersions = "[1.12.2]",
+        dependencies = "required-after:ftblib@[5.4.7.2,);required-after:ftbquests@[1202.9.0.15,)")
+@Mod.EventBusSubscriber(modid = "questweft")
+public final class Questweft {
+    @SubscribeEvent
+    public static void register(RegistryEvent.Register<TaskType> event) {
+        for (Metric metric : Metric.values()) {
+            Metrics.register(event, "questweft:" + metric.key, "minecraft:" + metric.icon, metric::read, metric::identity);
+        }
+    }
+
+    @SubscribeEvent
+    public static void deleted(ForgeTeamDeletedEvent event) {
+        MinecraftServer server = FMLCommonHandler.instance().getMinecraftServerInstance();
+        if (server != null) Bindings.of(server).unbind(event.getTeam().getUID());
+    }
+
+    @Mod.EventHandler
+    public void starting(FMLServerStartingEvent event) {
+        event.registerServerCommand(new CommandBase() {
+            @Override public String getName() { return "questweft"; }
+            @Override public int getRequiredPermissionLevel() { return 0; }
+            @Override public String getUsage(ICommandSender sender) {
+                return "/questweft links [page] | /questweft release <x> <y> <z> | /questweft <bind|add> <player> <x> <y> <z> | /questweft unbind <player>";
+            }
+
+            @Override public void execute(MinecraftServer server, ICommandSender sender, String[] args)
+                    throws CommandException {
+                if (args.length >= 1 && args.length <= 2 && args[0].equals("links")) {
+                    QuestData own = ServerQuestFile.INSTANCE.getData(getCommandSenderAsPlayer(sender));
+                    if (own == null) throw new CommandException("Player has no FTB team");
+                    java.util.List<Bindings.Target> links = Bindings.of(server).all(own.getTeamUID());
+                    int pages = Math.max(1, (links.size() + 7) / 8);
+                    int page = args.length == 2 ? parseInt(args[1], 1, pages) : 1;
+                    sender.sendMessage(new net.minecraft.util.text.TextComponentTranslation("questweft.links", links.size(), page, pages));
+                    for (int i = (page - 1) * 8; i < Math.min(links.size(), page * 8); i++) {
+                        Bindings.Target target = links.get(i);
+                        Short owner = Claims.owner(target);
+                        String status = owner != null && owner != own.getTeamUID() ? "!" : target.resolve() == null ? "?" : "+";
+                        sender.sendMessage(new TextComponentString(status + " " + (i + 1) + ". " + target.block + " ["
+                                + target.dimension + "] " + target.pos.getX() + " " + target.pos.getY() + " " + target.pos.getZ()));
+                    }
+                    return;
+                }
+                if (!sender.canUseCommand(2, getName())) throw new CommandException("commands.generic.permission");
+                if (args.length == 4 && args[0].equals("release")) {
+                    BlockPos pos = parseBlockPos(sender, args, 1, false);
+                    Bindings.of(server).release(sender.getEntityWorld().provider.getDimension(), pos);
+                    sender.sendMessage(new net.minecraft.util.text.TextComponentTranslation("questweft.released"));
+                    return;
+                }
+                boolean bind = args.length == 5 && (args[0].equals("bind") || args[0].equals("add"));
+                if (!bind && !(args.length == 2 && args[0].equals("unbind"))) throw new WrongUsageException(getUsage(sender));
+                QuestData data = ServerQuestFile.INSTANCE.getData(getPlayer(server, sender, args[1]));
+                if (data == null) throw new CommandException("Player has no FTB team");
+                Bindings bindings = Bindings.of(server);
+                if (bind) {
+                    World world = sender.getEntityWorld();
+                    BlockPos pos = parseBlockPos(sender, args, 2, false);
+                    TileEntity target = world.isBlockLoaded(pos, false) ? world.getTileEntity(pos) : null;
+                    if (target == null || target.isInvalid()) throw new CommandException("Choose a loaded block entity");
+                    if (!bindings.bind(data.getTeamUID(), target, args[0].equals("bind"))) throw new CommandException("Position already linked or team has 256 targets");
+                } else {
+                    bindings.unbind(data.getTeamUID());
+                }
+                sender.sendMessage(new TextComponentString((bind ? "Bound " : "Unbound ") + data.getTeamID()));
+            }
+        });
+    }
+}

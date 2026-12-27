@@ -1,5 +1,7 @@
 # Choose what a task watches
 
+The instructions below use NeoForge 1.21.1. On Forge 1.12.2 use the [legacy guide](../forge-1.12.2/README.md) for numeric dimension IDs, legacy commands and placement attribution. On Forge 1.16.5 use iron in the linker recipe. Inventory scopes apply only to **Item stock**.
+
 ## Players
 
 Craft a **Quest Linker** with a compass, copper ingot and redstone dust in any arrangement. Hold it in your main hand and use it on a machine or container. The action bar confirms the change. Use it again to remove the link. Run `/questweft links` to see your team's ordered list. A check mark means a matching block is loaded there. The first link is primary. Removing the first promotes the next one.
@@ -47,3 +49,16 @@ Use this task fragment to require a stack of bread across multiple barrels for o
 ## Administration
 
 `/questweft bind Alex 120 64 -40` **replaces all** team links. Use `add` to preserve existing links, `release 120 64 -40` to free an individual position in the current dimension and `unbind Alex` to clear all. Verify authorization before granting links. Link and placement ownership use FTB team IDs. After joining a different party, the original placer can use the linker on their unclaimed block to move it to the new party. The current claim owner can reclaim a stale link. Recheck assignments with `/questweft links`. Saved data schema 2 reads legacy single bindings. Back up the world before upgrading. Install matching builds on client and server because task synchronization includes the new fields.
+
+## Example chapter for a farming pack
+
+The [scope examples](../examples/scopes.snbt) give four task fragments for the modern editor. Choose one task at a time or assign fresh task IDs when reusing them. Match the fields in the editor. The file is a list of tasks and does not include a complete chapter.
+
+| Player objective | Author setup | Why progress might pause |
+|---|---|---|
+| Keep a stack of bread in the bakery for a minute | Link the bakery containers and sum their contents | A missing or unloaded link pauses measurement and interrupts a streak |
+| Fill a single granary with 128 wheat | Use Highest within 16 blocks of the primary link | Spreading the wheat across several barrels cannot meet this condition |
+| Gather 12 apples together | Use online team inventory and Total | Apples in offhands, chests and offline inventories do not count |
+| Keep 32 carrots in the farm for 30 seconds | Enter the farm's inclusive corners and dimension | A qualifying container must be loaded and attributable to the team |
+
+For a quest to feed villagers, avoid using stock alone as proof of delivery. The bread example only verifies a reserve. Likewise, placing items into a storage network never establishes that a recipe ran.

@@ -1,6 +1,6 @@
 # Compatibility and source notes
 
-The table describes upstream candidates. Only 1.21.1 has an implementation in this branch. A listed upstream release does not imply a tested pack.
+The table describes upstream candidates. Each loader directory is a separate build. See the [1.12.2](../forge-1.12.2/README.md), [1.16.5](../forge-1.16.5/README.md), [1.20.1](../forge-1.20.1/README.md) and [26.1.2](../neoforge-26.1.2/README.md) target guides. A listed upstream release does not imply a tested pack.
 
 | Minecraft | Loader reference | FTB Quests | FTB Library | FTB Teams |
 |---|---|---|---|---|

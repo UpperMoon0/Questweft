@@ -1,0 +1,131 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+    id 'net.minecraftforge.gradle' version '6.0.54'
+}
+
+group = 'dev.nstut.questweft'
+version = '0.0.1'
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(17)
+    withSourcesJar()
+}
+minecraft {
+    accessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg')
+    mappings channel: 'official', version: '1.20.1'
+    runs {
+        configureEach {
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', project.file('build/createSrgToMcp/output.srg').absolutePath
+            workingDirectory project.file("build/run-${name}")
+            mods { questweft { source sourceSets.main } }
+        }
+        server { arg '--nogui' }
+        client {}
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.ftb.dev/releases' }
+    maven { url = 'https://maven.architectury.dev' }
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.21'
+    implementation fg.deobf('dev.architectury:architectury-forge:9.2.14') { transitive = false }
+    implementation fg.deobf('dev.ftb.mods:ftb-library-forge:2001.2.13') { transitive = false }
+    implementation fg.deobf('dev.ftb.mods:ftb-teams-forge:2001.3.2') { transitive = false }
+    implementation fg.deobf('dev.ftb.mods:ftb-quests-forge:2001.4.22') { transitive = false }
+    compileOnly fg.deobf('dev.ftb.mods:ftb-chunks-forge:2001.3.9') { transitive = false }
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
+}
+
+test { useJUnitPlatform() }
+jar {
+    manifest.attributes('Implementation-Version': project.version)
+    finalizedBy 'reobfJar'
+}
+// Gradle module metadata would reintroduce development-only artifact coordinates.
+tasks.withType(GenerateModuleMetadata).configureEach { enabled = false }
+publishing {
+    publications {
+        mod(MavenPublication) {
+            from components.java
+            // ForgeGradle's transformed coordinates exist only in its private development cache.
+            pom.withXml {
+                def dependencies = asNode().dependencies
+                dependencies.dependency.toList().each { dep ->
+                    if (dep.groupId.text() == 'net.minecraftforge' && dep.artifactId.text() == 'forge') {
+                        dep.parent().remove(dep)
+                    } else {
+                        dep.version[0].value = dep.version.text().replaceFirst(/_mapped_official_.+$/, '')
+                    }
+                }
+            }
+        }
+    }
+}
+
+if (providers.gradleProperty('acceptance').isPresent()) {
+    tasks.matching { it.name == 'downloadAssets' }.configureEach { enabled = false }
+    sourceSets.main.java.srcDir 'src/acceptance/java'
+    sourceSets.main.resources.srcDir 'src/acceptance/resources'
+    minecraft.runs.create('gameTestServer') {
+        property 'forge.enabledGameTestNamespaces', 'questweft'
+    }
+    tasks.withType(Jar).configureEach { enabled = false }
+}
+
+if (providers.gradleProperty('storagePack').isPresent()) {
+    if (!providers.gradleProperty('acceptance').isPresent()) throw new GradleException('Use -Pacceptance with -PstoragePack')
+    repositories {
+        maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
+        maven { url = providers.gradleProperty('questweftMaven').orElse('https://nstut.cloud/maven').get(); content { includeGroup 'dev.nstut.questweft' } }
+    }
+    dependencies {
+        runtimeOnly fg.deobf('maven.modrinth:ae2:QRpVsqDI') { transitive = false }
+        runtimeOnly fg.deobf('maven.modrinth:guideme:UD2nQxJx') { transitive = false }
+        runtimeOnly fg.deobf('maven.modrinth:refined-storage:ZITLFjjf') { transitive = false }
+        runtimeOnly fg.deobf('dev.nstut.questweft:questweft-ae2-forge-1.20.1:0.0.1') { transitive = false }
+        runtimeOnly fg.deobf('dev.nstut.questweft:questweft-refined-storage-forge-1.20.1:0.0.1') { transitive = false }
+    }
+    minecraft.runs.gameTestServer.property 'questweft.packTest', 'true'
+}
+
+if (providers.gradleProperty('allIntegrations').isPresent()) {
+    if (!providers.gradleProperty('storagePack').isPresent()) throw new GradleException('Use -PstoragePack with -PallIntegrations')
+    repositories {
+        maven { url = 'https://modmaven.dev' }
+        maven { url = 'https://maven.createmod.net' }
+        maven { url = 'https://maven.tterrag.com/' }
+    }
+    dependencies {
+        runtimeOnly fg.deobf('com.simibubi.create:create-1.20.1:6.0.8-289:slim') { transitive = false }
+        runtimeOnly fg.deobf('net.createmod.ponder:Ponder-Forge-1.20.1:1.0.91') { transitive = false }
+        runtimeOnly fg.deobf('dev.engine-room.flywheel:flywheel-forge-1.20.1:1.0.5') { transitive = false }
+        runtimeOnly fg.deobf('com.tterrag.registrate:Registrate:MC1.20-1.3.3') { transitive = false }
+        runtimeOnly fg.deobf('mekanism:Mekanism:1.20.1-10.4.16.80') { transitive = false }
+        runtimeOnly fg.deobf('io.github.llamalad7:mixinextras-forge:0.4.1') { transitive = false }
+        runtimeOnly fg.deobf('dev.nstut.questweft:questweft-create-forge-1.20.1:0.0.1') { transitive = false }
+        runtimeOnly fg.deobf('dev.nstut.questweft:questweft-mekanism-forge-1.20.1:0.0.1') { transitive = false }
+    }
+    minecraft.runs.gameTestServer.property 'questweft.allIntegrations', 'true'
+}
+
+if (providers.gradleProperty('acceptance').isPresent()) {
+    int expected = providers.gradleProperty('allIntegrations').isPresent() ? 7 :
+            (providers.gradleProperty('storagePack').isPresent() ? 5 : 3)
+    tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+        def log = project.file('build/run-gameTestServer/logs/latest.log')
+        long started
+        doFirst { started = System.currentTimeMillis() }
+        doLast {
+            if (!log.isFile() || log.lastModified() < started ||
+                    !log.getText('UTF-8').contains("All ${expected} required tests passed")) {
+                throw new GradleException("Missing successful GameTest result for ${expected} tests in ${log}")
+            }
+        }
+    }
+}

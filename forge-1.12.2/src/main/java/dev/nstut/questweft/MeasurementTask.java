@@ -1,0 +1,218 @@
+package dev.nstut.questweft;
+
+import com.feed_the_beast.ftblib.lib.config.ConfigGroup;
+import com.feed_the_beast.ftblib.lib.io.DataIn;
+import com.feed_the_beast.ftblib.lib.io.DataOut;
+import com.feed_the_beast.ftbquests.quest.Quest;
+import com.feed_the_beast.ftbquests.quest.QuestData;
+import com.feed_the_beast.ftbquests.quest.task.Task;
+import com.feed_the_beast.ftbquests.quest.task.TaskData;
+import com.feed_the_beast.ftbquests.quest.task.TaskType;
+import dev.nstut.questweft.api.Metrics;
+import java.lang.ref.WeakReference;
+import java.util.*;
+import com.feed_the_beast.ftblib.lib.util.misc.NameMap;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.text.TextComponentTranslation;
+import net.minecraftforge.fml.relauncher.Side;
+import net.minecraftforge.fml.relauncher.SideOnly;
+
+public final class MeasurementTask extends Task {
+    private final TaskType type;
+    private final Metrics.Probe probe;
+    private final java.util.function.Function<TileEntity, Object> identity;
+    private final Selection selection = new Selection();
+    private String filter = "";
+    private long threshold = 1;
+    private int duration;
+    private Condition comparison = Condition.MINIMUM;
+
+    public MeasurementTask(Quest quest, TaskType type, Metrics.Probe probe,
+                           java.util.function.Function<TileEntity, Object> identity) {
+        super(quest);
+        this.type = type;
+        this.probe = probe;
+        this.identity = identity;
+    }
+
+    private boolean isItemStock() {
+        return "questweft:items".equals(String.valueOf(type.getRegistryName()));
+    }
+
+    @Override public TaskType getType() { return type; }
+    @Override public long getMaxProgress() { return comparison.maximum(threshold, duration); }
+    @Override public int autoSubmitOnPlayerTick() { return duration > 0 ? 1 : 20; }
+    @Override public TaskData createData(QuestData data) { return new Data(this, data); }
+
+    @Override public void writeData(NBTTagCompound tag) {
+        super.writeData(tag);
+        selection.write(tag);
+        tag.setString("filter", filter);
+        tag.setString("comparison", comparison.name());
+        tag.setLong("threshold", threshold);
+        tag.setInteger("duration", duration);
+    }
+
+    @Override public void readData(NBTTagCompound tag) {
+        super.readData(tag);
+        selection.read(tag);
+        filter = tag.getString("filter");
+        comparison = tag.hasKey("comparison") ? Condition.parse(tag.getString("comparison")) : Condition.MINIMUM;
+        threshold = tag.hasKey("threshold") ? Math.max(0, tag.getLong("threshold")) : 1;
+        duration = Math.max(0, tag.getInteger("duration"));
+    }
+
+    @Override public void writeNetData(DataOut data) {
+        super.writeNetData(data);
+        data.writeNBT(selection.write(new NBTTagCompound()));
+        data.writeString(filter);
+        data.writeString(comparison.name());
+        data.writeVarLong(threshold);
+        data.writeVarInt(duration);
+    }
+
+    @Override public void readNetData(DataIn data) {
+        super.readNetData(data);
+        selection.read(data.readNBT());
+        filter = data.readString();
+        comparison = Condition.parse(data.readString());
+        threshold = Math.max(0, data.readVarLong());
+        duration = Math.max(0, data.readVarInt());
+    }
+
+    @Override @SideOnly(Side.CLIENT)
+    public void getConfig(ConfigGroup config) {
+        super.getConfig(config);
+        selection.edit(config, isItemStock());
+        config.addString("filter", () -> filter, v -> filter = v.trim(), "")
+                .setDisplayName(new TextComponentTranslation("questweft.filter"));
+        config.addEnum("comparison", () -> comparison, v -> comparison = v,
+                NameMap.create(Condition.MINIMUM, Condition.MINIMUM, Condition.MAXIMUM, Condition.EXACT))
+                .setDisplayName(new TextComponentTranslation("questweft.comparison"));
+        config.addLong("threshold", () -> threshold, v -> threshold = v, 1L, 0L, Long.MAX_VALUE)
+                .setDisplayName(new TextComponentTranslation("questweft.threshold"));
+        config.addInt("duration", () -> duration, v -> duration = v, 0, 0, Integer.MAX_VALUE)
+                .setDisplayName(new TextComponentTranslation("questweft.duration"));
+    }
+
+    @Override @SideOnly(Side.CLIENT)
+    public String getAltTitle() {
+        return getType().getDisplayName() + (filter.isEmpty() ? "" : " " + filter) + " " + comparison.name()
+                + " " + threshold + (duration == 0 ? "" : " (" + duration + "t)");
+    }
+
+    private static final class Data extends TaskData<MeasurementTask> {
+        private int lastTick;
+        private long streak;
+        private final List<Bindings.Target> bindings = new ArrayList<>();
+        private final List<WeakReference<Object>> previous = new ArrayList<>();
+        private boolean sampled;
+        private UUID qualifyingPlayer;
+
+        private void samplePlayers(MinecraftServer server, boolean consecutive) {
+            long value = -1;
+            UUID winner = null;
+            boolean individual = task.selection.scope == Selection.Scope.PLAYER;
+            if (task.isItemStock()) {
+                for (UUID id : Bindings.of(server).online(server, data.getTeamUID())) {
+                    EntityPlayerMP member = server.getPlayerList().getPlayerByUUID(id);
+                    if (member == null) continue;
+                    if (member.isSpectator() || !task.selection.matchesDimension(member.dimension)) continue;
+                    long amount = Metric.inventory(member.inventory.mainInventory, task.filter);
+                    if (amount < 0) continue;
+                    if (!individual) {
+                        value = task.selection.combine(value, amount);
+                    } else if (task.comparison.progress(amount, task.threshold, 1, 0, false) == 1) {
+                        winner = member.getUniqueID();
+                        value = amount;
+                        if (winner.equals(qualifyingPlayer)) break;
+                    } else if (winner == null && task.comparison == Condition.MINIMUM) {
+                        value = Math.max(value, amount);
+                    }
+                }
+            }
+            publish(value, consecutive && (!individual || (winner != null && winner.equals(qualifyingPlayer))));
+            qualifyingPlayer = winner;
+        }
+
+
+        Data(MeasurementTask task, QuestData data) { super(task, data); }
+
+        @Override public void submitTask(EntityPlayerMP player, ItemStack stack) {
+            MinecraftServer server = player.getServer();
+            if (server == null || player.isSpectator() || isComplete() || !task.quest.canStartTasks(data)) return;
+            int tick = server.getTickCounter();
+            if (sampled && tick == lastTick) return;
+            boolean consecutive = sampled && tick == lastTick + 1;
+            lastTick = tick;
+            sampled = true;
+            if (task.selection.scope == Selection.Scope.PLAYER || task.selection.scope == Selection.Scope.TEAM) {
+                samplePlayers(server, consecutive);
+                return;
+            }
+            Bindings state = Bindings.of(server);
+            Bindings.Target primary = state.get(data.getTeamUID());
+            List<Bindings.Target> targets = Placements.select(state, data, task.selection, tick);
+            int count = 0;
+            long value = -1;
+            Set<Object> seen = targets.size() > 1 ? Collections.newSetFromMap(new IdentityHashMap<>()) : null;
+            for (Bindings.Target target : targets) {
+                if (!task.selection.includes(primary, target)) continue;
+                Short claim = Claims.owner(target);
+                if (claim != null && claim != data.getTeamUID()) {
+                    value = -1;
+                    break;
+                }
+                TileEntity tile = target.resolve();
+                if (tile == null) {
+                    value = -1;
+                    break;
+                }
+                long reading;
+                Object source;
+                try {
+                    reading = task.probe.read(tile, task.filter);
+                    if (reading < 0) continue;
+                    source = task.identity.apply(tile);
+                } catch (RuntimeException unavailable) {
+                    // Partial totals could incorrectly satisfy an upper bound.
+                    value = -1;
+                    break;
+                }
+                if (source == null || (seen != null && !seen.add(source))) continue;
+                if (count == previous.size()) {
+                    previous.add(new WeakReference<>(source));
+                    bindings.add(target);
+                    consecutive = false;
+                } else if (previous.get(count).get() != source || bindings.get(count).dimension != target.dimension
+                        || !bindings.get(count).pos.equals(target.pos)) {
+                    previous.set(count, new WeakReference<>(source));
+                    bindings.set(count, target);
+                    consecutive = false;
+                }
+                count++;
+                value = task.selection.combine(value, reading);
+                if (task.selection.scope == Selection.Scope.SINGLE) break;
+            }
+            if (previous.size() != count) {
+                previous.subList(count, previous.size()).clear();
+                bindings.subList(count, bindings.size()).clear();
+                consecutive = false;
+            }
+            publish(value, consecutive);
+        }
+
+        private void publish(long value, boolean consecutive) {
+            // Legacy FTB broadcasts each setProgress to every player. Sample every tick
+            // for correctness, but publish long streaks at one-second intervals.
+            streak = task.comparison.progress(value, task.threshold, task.duration, streak, consecutive && progress > 0);
+            if (task.duration == 0 || streak <= 1 || streak % 20 == 0 || streak == task.duration) {
+                setProgress(streak);
+            }
+        }
+    }
+}
