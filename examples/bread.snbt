@@ -1,0 +1,8 @@
+{
+  id: "180A010000000001"
+  type: "questweft:items"
+  filter: "minecraft:bread"
+  threshold: 64L
+  comparison: "MINIMUM"
+  duration: 1200
+}

@@ -1,0 +1,104 @@
+package dev.nstut.questweft;
+
+import com.mojang.brigadier.context.CommandContext;
+import dev.ftb.mods.ftbquests.quest.ServerQuestFile;
+import dev.nstut.questweft.api.Metrics;
+import net.minecraft.commands.*;
+import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+
+import static net.minecraft.commands.Commands.*;
+
+@Mod("questweft")
+public final class Questweft {
+    public Questweft(IEventBus bus) {
+        bus.addListener(this::setup);
+        NeoForge.EVENT_BUS.addListener(this::commands);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, this::endTick);
+    }
+
+    private void endTick(ServerTickEvent.Post event) {
+        Bindings.of(event.getServer()).releaseSamples();
+    }
+
+    private void setup(FMLCommonSetupEvent event) {
+        event.enqueueWork(() -> {
+            Metrics.register("questweft:items", "minecraft:item/iron_ingot", (entity, filter) -> {
+                var inventory = entity.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, entity.getBlockPos(), null);
+                if (inventory == null) return -1;
+                var id = ResourceLocation.tryParse(filter);
+                if (!filter.isEmpty() && (id == null || !BuiltInRegistries.ITEM.containsKey(id))) return -1;
+                var wanted = filter.isEmpty() ? null : BuiltInRegistries.ITEM.get(id);
+                long amount = 0;
+                for (int i = 0; i < inventory.getSlots(); i++) {
+                    var stack = inventory.getStackInSlot(i);
+                    if (!stack.isEmpty() && (wanted == null || stack.getItem() == wanted))
+                        amount += stack.getCount();
+                }
+                return amount;
+            });
+            Metrics.register("questweft:fluid", "minecraft:item/water_bucket", (entity, filter) -> {
+                var tanks = entity.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, entity.getBlockPos(), null);
+                if (tanks == null) return -1;
+                var id = ResourceLocation.tryParse(filter);
+                if (!filter.isEmpty() && (id == null || !BuiltInRegistries.FLUID.containsKey(id))) return -1;
+                var wanted = filter.isEmpty() ? null : BuiltInRegistries.FLUID.get(id);
+                long amount = 0;
+                for (int i = 0; i < tanks.getTanks(); i++) {
+                    var stack = tanks.getFluidInTank(i);
+                    if (!stack.isEmpty() && (wanted == null || stack.getFluid() == wanted))
+                        amount += stack.getAmount();
+                }
+                return amount;
+            });
+            Metrics.register("questweft:energy", "minecraft:item/redstone", (entity, filter) -> {
+                var energy = entity.getLevel().getCapability(Capabilities.EnergyStorage.BLOCK, entity.getBlockPos(), null);
+                return energy == null || !filter.isEmpty() ? -1 : energy.getEnergyStored();
+            });
+            Metrics.register("questweft:infrastructure", "minecraft:block/furnace_front", (entity, filter) ->
+                    filter.isEmpty() || BuiltInRegistries.BLOCK.getKey(entity.getBlockState().getBlock()).toString().equals(filter) ? 1 : -1);
+        });
+    }
+
+    private void commands(RegisterCommandsEvent event) {
+        event.getDispatcher().register(literal("questweft").requires(source -> source.hasPermission(2))
+                .then(literal("bind").then(argument("player", EntityArgument.player())
+                        .then(argument("pos", BlockPosArgument.blockPos()).executes(context -> {
+                            var level = context.getSource().getLevel();
+                            var pos = BlockPosArgument.getLoadedBlockPos(context, "pos");
+                            BlockEntity entity = level.getBlockEntity(pos);
+                            if (entity == null) {
+                                context.getSource().sendFailure(Component.translatable("questweft.invalid"));
+                                return 0;
+                            }
+                            return bind(context, entity);
+                        }))))
+                .then(literal("unbind").then(argument("player", EntityArgument.player())
+                        .executes(context -> bind(context, null)))));
+    }
+
+    private int bind(CommandContext<CommandSourceStack> context, BlockEntity target)
+            throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        var player = EntityArgument.getPlayer(context, "player");
+        var team = ServerQuestFile.INSTANCE.getTeamData(player);
+        if (team.isEmpty()) return 0;
+        if (!Bindings.of(context.getSource().getServer()).bind(team.get().getTeamId(), target)) {
+            context.getSource().sendFailure(Component.translatable("questweft.occupied"));
+            return 0;
+        }
+        context.getSource().sendSuccess(() -> Component.translatable(
+                target == null ? "questweft.unbound" : "questweft.bound", player.getDisplayName()), true);
+        return 1;
+    }
+}

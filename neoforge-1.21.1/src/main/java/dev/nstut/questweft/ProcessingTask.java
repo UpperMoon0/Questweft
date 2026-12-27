@@ -1,0 +1,98 @@
+package dev.nstut.questweft;
+
+import dev.ftb.mods.ftblibrary.config.ConfigGroup;
+import dev.ftb.mods.ftbquests.quest.Quest;
+import dev.ftb.mods.ftbquests.quest.ServerQuestFile;
+import dev.ftb.mods.ftbquests.quest.task.*;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntity;
+
+public final class ProcessingTask extends Task {
+    private final ResourceLocation key;
+    private String recipe = "", input = "", output = "";
+    private long count = 1;
+
+    public ProcessingTask(long id, Quest quest, ResourceLocation key) {
+        super(id, quest);
+        this.key = key;
+    }
+
+    @Override public net.minecraft.network.chat.Component getAltTitle() {
+        var title = getType().getDisplayName().copy();
+        if (!recipe.isBlank()) title.append(" [" + recipe + "]");
+        if (!input.isBlank() || !output.isBlank()) title.append(" " + input + " → " + output);
+        return title;
+    }
+
+    @Override public TaskType getType() { return TaskTypes.TYPES.get(key); }
+    @Override public long getMaxProgress() { return count; }
+
+    private static boolean matches(String filter, ItemStack item) {
+        return filter.isEmpty() || (!item.isEmpty() && filter.equals(BuiltInRegistries.ITEM.getKey(item.getItem()).toString()));
+    }
+
+    public static void record(BlockEntity source, ResourceLocation key, Object operation, @org.jetbrains.annotations.Nullable ResourceLocation recipe,
+                              ItemStack input, ItemStack output) {
+        if (!(source.getLevel() instanceof ServerLevel level) || !level.getServer().isSameThread()
+                || source.isRemoved() || operation == null) return;
+        Bindings state = Bindings.of(level.getServer());
+        var team = state.owner(source, key, operation);
+        var file = ServerQuestFile.INSTANCE;
+        if (team == null || file == null) return;
+        var data = file.getNullableTeamData(team);
+        if (data == null || data.isLocked()) return;
+        for (var task : state.processingTasks(file)) {
+            if (!task.key.equals(key) || (!task.recipe.isEmpty() && (recipe == null || !task.recipe.equals(recipe.toString())))
+                    || !matches(task.input, input) || !matches(task.output, output)
+                    || data.isCompleted(task) || !data.canStartTasks(task.getQuest()) || !task.checkTaskSequence(data)) continue;
+            long previous = data.getProgress(task);
+            if (previous < task.count) data.setProgress(task, previous + 1);
+        }
+    }
+
+    @Override public void fillConfigGroup(ConfigGroup group) {
+        super.fillConfigGroup(group);
+        group.addString("recipe", recipe, v -> recipe = v, "", null);
+        group.addString("input", input, v -> input = v, "", null);
+        group.addString("output", output, v -> output = v, "", null);
+        group.addLong("count", count, v -> count = v, 1, 1, Long.MAX_VALUE);
+    }
+
+    @Override public void writeData(CompoundTag tag, HolderLookup.Provider provider) {
+        super.writeData(tag, provider);
+        tag.putString("recipe", recipe);
+        tag.putString("input", input);
+        tag.putString("output", output);
+        tag.putLong("count", count);
+    }
+
+    @Override public void readData(CompoundTag tag, HolderLookup.Provider provider) {
+        super.readData(tag, provider);
+        recipe = tag.getString("recipe");
+        input = tag.getString("input");
+        output = tag.getString("output");
+        count = Math.max(1, tag.getLong("count"));
+    }
+
+    @Override public void writeNetData(RegistryFriendlyByteBuf buf) {
+        super.writeNetData(buf);
+        buf.writeUtf(recipe);
+        buf.writeUtf(input);
+        buf.writeUtf(output);
+        buf.writeLong(count);
+    }
+
+    @Override public void readNetData(RegistryFriendlyByteBuf buf) {
+        super.readNetData(buf);
+        recipe = buf.readUtf();
+        input = buf.readUtf();
+        output = buf.readUtf();
+        count = Math.max(1, buf.readLong());
+    }
+}
