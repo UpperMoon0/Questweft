@@ -1,4 +1,7 @@
 {
+  "questweft.INVALID": "Invalid comparison — choose a mode",
+  "questweft.released": "Released team binding at %s.",
+  "questweft.free": "No team binding at %s.",
   "questweft.occupied": "Another team already has a binding here.",
   "questweft.goal": "%1$s %2$s %3$s %4$s%5$s",
   "questweft.duration": " for %s ticks",

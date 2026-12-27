@@ -5,8 +5,13 @@ import static org.junit.jupiter.api.Assertions.*;
 import static dev.nstut.questweft.Condition.Comparison.*;
 
 class ConditionTest {
+    @Test void unknownModeFailsClosed() {
+        assertEquals(MAXIMUM, Condition.Comparison.parse("maximum"));
+        assertEquals(0, new Condition(0, Condition.Comparison.parse("bogus"), 0).progress(0, 0, false));
+    }
+
     @Test void absenceCannotSatisfyEvenZero() {
-        for (var mode : Condition.Comparison.values()) {
+        for (var mode : new Condition.Comparison[]{MINIMUM, MAXIMUM, EXACT}) {
             var condition = new Condition(0, mode, 0);
             assertEquals(0, condition.progress(-1, 1, true));
             assertEquals(1, condition.progress(0, 0, false));

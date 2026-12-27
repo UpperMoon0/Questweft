@@ -34,12 +34,20 @@ public final class Questweft {
 
     private void setup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
+            dev.ftb.mods.ftbteams.api.event.TeamEvent.DELETED.register(deletion -> {
+                var teams = dev.ftb.mods.ftbteams.api.FTBTeamsAPI.api();
+                if (teams.isManagerLoaded()) {
+                    var server = teams.getManager().getServer();
+                    if (server.isSameThread()) Bindings.of(server).bind(deletion.getTeam().getId(), null);
+                }
+            });
             Metrics.register("questweft:items", "minecraft:item/iron_ingot", (entity, filter) -> {
                 var inventory = entity.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, entity.getBlockPos(), null);
                 if (inventory == null) return -1;
                 var id = ResourceLocation.tryParse(filter);
                 if (!filter.isEmpty() && (id == null || !BuiltInRegistries.ITEM.containsKey(id))) return -1;
                 var wanted = filter.isEmpty() ? null : BuiltInRegistries.ITEM.get(id);
+                if (wanted == net.minecraft.world.item.Items.AIR) return -1;
                 long amount = 0;
                 for (int i = 0; i < inventory.getSlots(); i++) {
                     var stack = inventory.getStackInSlot(i);
@@ -54,6 +62,7 @@ public final class Questweft {
                 var id = ResourceLocation.tryParse(filter);
                 if (!filter.isEmpty() && (id == null || !BuiltInRegistries.FLUID.containsKey(id))) return -1;
                 var wanted = filter.isEmpty() ? null : BuiltInRegistries.FLUID.get(id);
+                if (wanted == net.minecraft.world.level.material.Fluids.EMPTY) return -1;
                 long amount = 0;
                 for (int i = 0; i < tanks.getTanks(); i++) {
                     var stack = tanks.getFluidInTank(i);
@@ -84,6 +93,14 @@ public final class Questweft {
                             }
                             return bind(context, entity);
                         }))))
+                .then(literal("release").then(argument("pos", BlockPosArgument.blockPos()).executes(context -> {
+                    var source = context.getSource();
+                    var pos = BlockPosArgument.getBlockPos(context, "pos");
+                    boolean released = Bindings.of(source.getServer()).release(source.getLevel().dimension(), pos);
+                    source.sendSuccess(() -> Component.translatable(released ? "questweft.released" : "questweft.free",
+                            pos.toShortString()), true);
+                    return released ? 1 : 0;
+                })))
                 .then(literal("unbind").then(argument("player", EntityArgument.player())
                         .executes(context -> bind(context, null)))));
     }

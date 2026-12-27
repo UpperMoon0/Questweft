@@ -1,7 +1,16 @@
 package dev.nstut.questweft;
 
 record Condition(long threshold, Comparison comparison, int duration) {
-    enum Comparison { MINIMUM, MAXIMUM, EXACT }
+    enum Comparison {
+        MINIMUM, MAXIMUM, EXACT, INVALID;
+
+        static Comparison parse(String name) {
+            for (Comparison mode : values()) {
+                if (mode.name().equalsIgnoreCase(name)) return mode;
+            }
+            return INVALID;
+        }
+    }
 
     long maximum() {
         if (duration > 0) return duration;
@@ -14,6 +23,7 @@ record Condition(long threshold, Comparison comparison, int duration) {
             case MINIMUM -> reading >= threshold;
             case MAXIMUM -> reading <= threshold;
             case EXACT -> reading == threshold;
+            case INVALID -> false;
         };
         if (duration == 0) {
             if (matches) return maximum();

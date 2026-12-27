@@ -48,8 +48,8 @@ public final class MeasurementTask extends Task {
 
     @Override public Component getAltTitle() {
         return Component.translatable("questweft.goal", getType().getDisplayName(),
-                switch (comparison) { case MINIMUM -> "≥"; case MAXIMUM -> "≤"; case EXACT -> "="; },
-                threshold, filter, duration == 0 ? "" : Component.translatable("questweft.duration", duration));
+                switch (comparison) { case MINIMUM -> "≥"; case MAXIMUM -> "≤"; case EXACT -> "="; case INVALID -> "⚠"; },
+                threshold, filter.startsWith("minecraft:") ? filter.substring(10) : filter, duration == 0 ? "" : Component.translatable("questweft.duration", duration));
     }
 
     @Override public void fillConfigGroup(ConfigGroup group) {
@@ -58,7 +58,8 @@ public final class MeasurementTask extends Task {
         group.addLong("threshold", threshold, v -> threshold = v, 1, 0, Long.MAX_VALUE);
         group.addInt("duration", duration, v -> duration = v, 0, 0, Integer.MAX_VALUE);
         group.addEnum("comparison", comparison, v -> comparison = v,
-                NameMap.of(Comparison.MINIMUM, Comparison.values())
+                NameMap.of(Comparison.MINIMUM, comparison == Comparison.INVALID ? Comparison.values()
+                                : new Comparison[]{Comparison.MINIMUM, Comparison.MAXIMUM, Comparison.EXACT})
                         .name(v -> Component.translatable("questweft." + v.name())).create());
     }
 
@@ -75,7 +76,7 @@ public final class MeasurementTask extends Task {
         filter = tag.getString("filter");
         threshold = tag.contains("threshold") ? Math.max(0, tag.getLong("threshold")) : 1;
         duration = Math.max(0, tag.getInt("duration"));
-        comparison = tag.contains("comparison") ? Comparison.valueOf(tag.getString("comparison")) : Comparison.MINIMUM;
+        comparison = tag.contains("comparison") ? Comparison.parse(tag.getString("comparison")) : Comparison.MINIMUM;
     }
 
     @Override public void writeNetData(RegistryFriendlyByteBuf buf) {

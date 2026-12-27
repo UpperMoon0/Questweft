@@ -14,13 +14,16 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 public final class ProcessingTask extends Task {
-    private final ResourceLocation key;
+    private static final java.util.concurrent.atomic.AtomicLong GENERATION = new java.util.concurrent.atomic.AtomicLong();
+    static long generation() { return GENERATION.get(); }
+    final ResourceLocation key;
     private String recipe = "", input = "", output = "";
     private long count = 1;
 
     public ProcessingTask(long id, Quest quest, ResourceLocation key) {
         super(id, quest);
         this.key = key;
+        GENERATION.incrementAndGet();
     }
 
     @Override public net.minecraft.network.chat.Component getAltTitle() {
@@ -47,10 +50,15 @@ public final class ProcessingTask extends Task {
         if (team == null || file == null) return;
         var data = file.getNullableTeamData(team);
         if (data == null || data.isLocked()) return;
-        for (var task : state.processingTasks(file)) {
-            if (!task.key.equals(key) || (!task.recipe.isEmpty() && (recipe == null || !task.recipe.equals(recipe.toString())))
+        // Freeze eligibility before any completion can unlock the next task or quest.
+        var eligible = new java.util.ArrayList<ProcessingTask>();
+        for (var task : state.processingTasks(file, key)) {
+            if (file.getTask(task.id) != task || (!task.recipe.isEmpty() && (recipe == null || !task.recipe.equals(recipe.toString())))
                     || !matches(task.input, input) || !matches(task.output, output)
                     || data.isCompleted(task) || !data.canStartTasks(task.getQuest()) || !task.checkTaskSequence(data)) continue;
+            if (data.getProgress(task) < task.count) eligible.add(task);
+        }
+        for (var task : eligible) {
             long previous = data.getProgress(task);
             if (previous < task.count) data.setProgress(task, previous + 1);
         }

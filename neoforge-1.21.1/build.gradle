@@ -72,3 +72,30 @@ if (providers.gradleProperty('acceptance').isPresent()) {
     }
     tasks.withType(Jar).configureEach { enabled = false }
 }
+
+if (providers.gradleProperty('editorTest').isPresent()) {
+    sourceSets.main.java.srcDir 'src/editorTest/java'
+    neoForge.runs.client {
+        gameDirectory = project.file('build/editor-test')
+        programArguments.addAll('--width', '1280', '--height', '800')
+    }
+    tasks.withType(Jar).configureEach { enabled = false }
+}
+
+// Point at a curated set of release JARs, excluding Questweft core and its base dependencies.
+if (providers.gradleProperty('packDirectory').isPresent()) {
+    if (!providers.gradleProperty('acceptance').isPresent()) {
+        throw new GradleException('packDirectory requires -Pacceptance')
+    }
+    dependencies {
+        runtimeOnly fileTree(providers.gradleProperty('packDirectory').get()) { include '*.jar' }
+    }
+    neoForge.runs.gameTestServer.systemProperty 'questweft.packTest', 'true'
+}
+
+processResources {
+    inputs.property('mod_version', project.version)
+    filesMatching('META-INF/neoforge.mods.toml') {
+        filter { line -> line.replace('${file.jarVersion}', project.version.toString()) }
+    }
+}

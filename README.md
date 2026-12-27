@@ -1,5 +1,6 @@
 # Questweft
-\n![Project mark](mark.svg)
+
+![Project mark](mark.svg)
 
 Questweft connects FTB Quests to the state of a Minecraft world. A quest can ask players to keep a barrel stocked through the night, maintain a reserve of water or keep a particular structure available. Add integrations to measure more systems.
 
@@ -22,7 +23,7 @@ Install the same versions of NeoForge, Architectury, FTB Library, FTB Teams, FTB
 2. In the FTB Quests editor, add **Items in stock**. Enter `minecraft:bread` as the filter, choose **At least**, set the target to 64 and set consecutive ticks to 1200.
 3. Put a stack of bread in the barrel. At 20 ticks per second, the team needs one minute of uninterrupted stock. Take a loaf out early and the streak resets. See the [task fragment](examples/bread.snbt).
 
-A binding reserves a dimension and position for one FTB team. Rebinding replaces that team's prior target. Use `/questweft unbind Alex` to release it. The operator is responsible for checking ownership. Only bind trusted locations. A replacement of the same block type resumes monitoring with a new streak. A different block type is unavailable until rebound. Each team currently has one target across all active tasks.
+A binding reserves a dimension and position for one FTB team. Rebinding replaces that team's prior target. Use `/questweft unbind Alex` to release it. Deleting an FTB team releases its binding. Operators can also use `/questweft release 120 64 -40` in the original dimension without an online team member. FTB Quests controls how progress is merged when players change parties. The operator is responsible for checking ownership. Only bind trusted locations. A replacement of the same block type resumes monitoring with a new streak. A different block type is unavailable until rebound. Each team currently has one target across all active tasks.
 
 ## Task reference
 

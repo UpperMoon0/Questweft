@@ -26,6 +26,7 @@ final class Bindings extends SavedData {
     private record Subscription(UUID team, MeasurementTask task, Condition condition, String filter) {}
 
     private final MinecraftServer server;
+    private final Map<ResourceLocation, Integer> lastFailure = new HashMap<>();
     private final Map<UUID, Binding> bindings = new HashMap<>();
     private final Map<Reading, Long> readings = new HashMap<>();
     private Map<Subscription, Streak> previous = Map.of();
@@ -33,13 +34,15 @@ final class Bindings extends SavedData {
     private int tick;
     private final Map<Position, UUID> owners = new HashMap<>();
     private final Map<EventSource, Set<Object>> operations = new HashMap<>();
-    private List<ProcessingTask> tasks;
+    private final Map<ResourceLocation, List<ProcessingTask>> byType = new HashMap<>();
+    private ServerQuestFile indexedFile;
+    private long generation;
+    private int indexedSize;
     private int operationTick;
 
     void releaseSamples() {
         readings.clear();
         operations.clear();
-        tasks = null;
     }
 
     UUID owner(BlockEntity entity, ResourceLocation key, Object operation) {
@@ -47,16 +50,30 @@ final class Bindings extends SavedData {
         if (id == null || resolve(id) != entity) return null;
         if (operationTick != server.getTickCount()) {
             operationTick = server.getTickCount();
-            tasks = null;
             operations.clear();
         }
         return operations.computeIfAbsent(new EventSource(id, key),
                 ignored -> Collections.newSetFromMap(new IdentityHashMap<>())).add(operation) ? id : null;
     }
 
-    List<ProcessingTask> processingTasks(ServerQuestFile file) {
-        if (tasks == null) tasks = file.collect(ProcessingTask.class);
-        return tasks;
+    List<ProcessingTask> processingTasks(ServerQuestFile file, ResourceLocation key) {
+        long revision = ProcessingTask.generation();
+        int size = file.getAllObjects().size();
+        if (file != indexedFile || generation != revision || indexedSize != size) {
+            byType.clear();
+            for (var task : file.collect(ProcessingTask.class)) {
+                byType.computeIfAbsent(task.key, ignored -> new ArrayList<>()).add(task);
+            }
+            indexedFile = file;
+            generation = revision;
+            indexedSize = size;
+        }
+        return byType.getOrDefault(key, List.of());
+    }
+
+    boolean release(ResourceKey<Level> dimension, BlockPos pos) {
+        UUID owner = owners.get(new Position(dimension, pos));
+        return owner != null && bind(owner, null);
     }
 
     private static Binding location(BlockEntity entity) {
@@ -124,6 +141,20 @@ final class Bindings extends SavedData {
         return binding.block.equals(BuiltInRegistries.BLOCK.getKey(entity.getBlockState().getBlock())) ? entity : null;
     }
 
+    private long read(Reading reading, Metrics.Probe probe) {
+        try {
+            return probe.read(reading.entity, reading.filter);
+        } catch (RuntimeException failure) {
+            Integer last = lastFailure.get(reading.metric);
+            if (last == null || tick - last >= 1200) {
+                lastFailure.put(reading.metric, tick);
+                com.mojang.logging.LogUtils.getLogger().warn("Questweft measurement {} unavailable at {}",
+                        reading.metric, reading.entity.getBlockPos(), failure);
+            }
+            return -1;
+        }
+    }
+
     void sample(TeamData data, MeasurementTask task, ResourceLocation key, Metrics.Probe probe,
                 String filter, Condition condition) {
         int now = server.getTickCount();
@@ -137,7 +168,7 @@ final class Bindings extends SavedData {
         if (current.containsKey(sub)) return;
         BlockEntity entity = resolve(sub.team);
         long reading = entity == null ? -1 : readings.computeIfAbsent(
-                new Reading(entity, key, filter), k -> probe.read(entity, filter));
+                new Reading(entity, key, filter), k -> read(k, probe));
         var before = previous.get(sub);
         long old = data.getProgress(task);
         boolean consecutive = before != null && before.entity.get() == entity && before.published == old;
