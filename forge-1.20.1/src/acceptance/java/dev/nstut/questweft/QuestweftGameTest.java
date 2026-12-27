@@ -1,6 +1,7 @@
 package dev.nstut.questweft;
 
 import dev.ftb.mods.ftbquests.quest.*;
+import dev.nstut.questweft.api.ResourceEvents;
 import dev.ftb.mods.ftbquests.quest.task.TaskTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.*;
@@ -197,13 +198,17 @@ public class QuestweftGameTest {
             restored.deserializeNBT(dev.ftb.mods.ftblibrary.snbt.SNBT.read(path));
             var packet = new net.minecraft.network.FriendlyByteBuf(io.netty.buffer.Unpooled.buffer());
             try {
+                saved.putBoolean("consecutive", true);
+                contract.readData(saved);
                 contract.writeNetData(packet);
                 var copy = TaskTypes.TYPES.get(key).createTask(31009, contractQuest);
                 copy.readNetData(packet);
+                saved.putBoolean("consecutive", false);
+                contract.readData(saved);
                 var copied = new CompoundTag();
                 copy.writeData(copied);
                 test.assertTrue(copy.getMaxProgress() == 4 && copied.getInt("window") == 20
-                        && "minecraft:bread".equals(copied.getString("output")) && !packet.isReadable(),
+                        && copied.getBoolean("consecutive") && "minecraft:bread".equals(copied.getString("output")) && !packet.isReadable(),
                         "Network task settings did not round trip");
             } finally {
                 packet.release();
@@ -229,5 +234,73 @@ public class QuestweftGameTest {
             file.refreshIDMap();
         }
         test.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 320)
+    public static void furnaceProduction(GameTestHelper test) {
+        var level = test.getLevel();
+        var pos = new BlockPos(1, 1, 1);
+        test.setBlock(pos, Blocks.FURNACE);
+        var furnace = (net.minecraft.world.level.block.entity.FurnaceBlockEntity)
+                level.getBlockEntity(test.absolutePos(pos));
+        var file = ServerQuestFile.INSTANCE;
+        var chapter = new Chapter(51002, file, file.getDefaultChapterGroup());
+        chapter.onCreated();
+        var quest = new Quest(51001, chapter);
+        quest.onCreated();
+        var data = file.getOrCreateTeamData(UUID.randomUUID());
+        var state = Bindings.of(level.getServer());
+        // A prior failed assertion can leave the test anchor owned in the saved fixture world.
+        state.release(level.dimension(), furnace.getBlockPos());
+        test.assertTrue(state.bind(data.getTeamId(), furnace), "Furnace binding failed");
+        var tasks = new java.util.ArrayList<ProcessingTask>();
+        for (String kind : java.util.List.of("item_production", "energy_generation", "energy_consumption",
+                "item_throughput", "item_delivery", "fluid_production", "efficiency")) {
+            var key = ResourceLocation.parse("questweft:" + kind);
+            var task = (ProcessingTask) TaskTypes.TYPES.get(key).createTask(51004 + tasks.size(), quest);
+            CompoundTag config = new CompoundTag();
+            config.putLong("count", 9000);
+            if (kind.equals("item_production")) {
+                config.putString("input", "minecraft:raw_iron");
+                config.putString("output", "minecraft:iron_ingot");
+            }
+            if (kind.equals("fluid_production")) config.putString("output", "minecraft:water");
+            task.readData(config);
+            task.onCreated();
+            tasks.add(task);
+        }
+        file.refreshIDMap();
+        for (var indexed : tasks) test.assertTrue(file.getTask(indexed.id) == indexed, "Resource task missing from FTB index");
+        Object token = new Object();
+        ResourceEvents.generated(furnace, token, 123);
+        ResourceEvents.generated(furnace, token, 123);
+        ResourceEvents.consumed(furnace, new Object(), 50);
+        ResourceEvents.transferred(furnace, new Object(), new ItemStack(Items.IRON_INGOT, 7));
+        ResourceEvents.delivered(furnace, new Object(), new ItemStack(Items.IRON_INGOT, 3));
+        ResourceEvents.fluidProduced(furnace, new Object(), null, "minecraft:lava", 1000);
+        ResourceEvents.fluidProduced(furnace, new Object(), null, "minecraft:water", 500);
+        ResourceEvents.converted(furnace, new Object(), 4, 5);
+        ResourceEvents.converted(furnace, new Object(), 1, 2);
+        furnace.setItem(2, new ItemStack(Items.IRON_INGOT, 7));
+        furnace.setItem(0, new ItemStack(Items.RAW_IRON));
+        furnace.setItem(1, new ItemStack(Items.COAL));
+        long[] expected = {0, 123, 50, 7, 3, 500, 8000};
+        for (int i = 0; i < expected.length; i++) {
+            test.assertTrue(data.getProgress(tasks.get(i)) == expected[i],
+                    "Incorrect evidence for " + tasks.get(i).key + " got " + data.getProgress(tasks.get(i)));
+        }
+        test.runAfterDelay(220, () -> {
+            try {
+                test.assertTrue(furnace.getItem(2).getCount() == 8, "Furnace did not smelt");
+                test.assertTrue(data.getProgress(tasks.get(0)) == 1, "Expected only the smelted ingot");
+            } finally {
+                state.bind(data.getTeamId(), null);
+                for (var task : tasks) task.deleteSelf();
+                quest.deleteSelf();
+                chapter.deleteSelf();
+                file.refreshIDMap();
+            }
+            test.succeed();
+        });
     }
 }

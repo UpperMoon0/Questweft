@@ -8,6 +8,8 @@ Questweft connects FTB Quests to the state of a Minecraft world. A quest can ask
 
 [Core feature matrix](docs/parity.md) · [Pack cookbook, server tuning and migration](docs/pack-guide.md)
 
+See [production and resource contracts](docs/resources.md) for furnace objectives, energy units, throughput, delivery and provider requirements.
+
 See [processing contracts and compound objectives](docs/contracts.md) for rolling rates, batch sizes and combining milestones.
 
 ## Minecraft targets

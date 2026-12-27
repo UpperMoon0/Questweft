@@ -20,3 +20,6 @@ modId="ftbquests"
 type="required"
 versionRange="[2101.1.42,)"
 ordering="AFTER"
+
+[[mixins]]
+config="questweft.mixins.json"

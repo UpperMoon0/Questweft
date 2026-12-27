@@ -118,4 +118,57 @@ public class WindowTest {
         orders.prune(240);
         assertEquals(10, dirty[0]);
     }
+
+    @Test public void committedQuantitiesNeverWrapOrOverpay() {
+        assertEquals(100, Quantity.add(55, Long.MAX_VALUE, 100));
+        assertEquals(Long.MAX_VALUE, Quantity.add(Long.MAX_VALUE - 2, 100, Long.MAX_VALUE));
+        assertEquals(7, Quantity.add(7, -2, 100));
+        assertEquals(7, Quantity.add(7, 0, 100));
+        assertEquals(8, Quantity.credit(3, 5, 20, false));
+    }
+
+    @Test public void peakEfficiencyNeverAccumulatesFractions() {
+        assertEquals(3333, Quantity.efficiency(1, 3));
+        assertEquals(10000, Quantity.efficiency(Long.MAX_VALUE, Long.MAX_VALUE));
+        assertEquals(9999, Quantity.efficiency(Long.MAX_VALUE - 1, Long.MAX_VALUE));
+        assertEquals(-1, Quantity.efficiency(11, 10));
+        assertEquals(-1, Quantity.efficiency(0, 0));
+        assertEquals(6000, Quantity.credit(6000, 5200, 9000, true));
+        assertEquals(9000, Quantity.credit(6000, 9100, 9000, true));
+    }
+
+    @Test public void quantityWindowPersistsAndExpiresWholeCommits() {
+        WindowStore store = new WindowStore(() -> {});
+        assertEquals(700, store.update("a", 5, 20, 2000, 0, 700L));
+        assertEquals(1000, store.update("a", 5, 20, 2000, 700, 300L));
+        assertEquals(1250, store.update("a", 7, 20, 2000, 1000, 250L));
+        store.load(store.save(19));
+        assertEquals(250, store.update("a", 25, 20, 2000, 1250, 0L));
+        assertEquals(2000, store.update("a", 25, 20, 2000, 250, Long.MAX_VALUE));
+        assertEquals(1, store.update("a", 26, 20, 2000, 0, 1L));
+    }
+    @Test public void consecutivePeriodsRequireFreshProduction() {
+        WindowStore store = new WindowStore(() -> {});
+        assertEquals(10, store.contract("a", 7, 20, 30, 0, Long.MAX_VALUE, 10, true));
+        assertEquals(10, store.contract("a", 26, 20, 30, 10, 30, 10, true));
+        assertEquals(10, store.contract("a", 27, 20, 30, 10, 0, 10, true));
+        assertEquals(13, store.contract("a", 33, 20, 30, 10, 3, 10, true));
+        store.load(store.save(36));
+        assertEquals(20, store.contract("a", 46, 20, 30, 13, 10, 10, true));
+        assertEquals(30, store.contract("a", 47, 20, 30, 20, 11, 10, true));
+        assertEquals(1, store.contract("a", 48, 20, 30, 0, 1, 10, true));
+    }
+
+    @Test public void missedPeriodsRollbackAndResetsDiscardStreak() {
+        WindowStore store = new WindowStore(() -> {});
+        assertEquals(9, store.contract("a", 5, 10, 30, 0, 9, 10, true));
+        assertEquals(1, store.contract("a", 15, 10, 30, 9, 1, 10, true));
+        assertEquals(10, store.contract("a", 16, 10, 30, 1, 10, 10, true));
+        assertEquals(0, store.contract("a", 35, 10, 30, 10, 0, 10, true));
+        assertEquals(10, store.contract("a", 40, 10, 30, 0, 20, 10, true));
+        assertEquals(3, store.contract("a", 50, 10, 30, 0, 3, 10, true));
+        assertEquals(1, store.contract("a", 45, 10, 30, 3, 1, 10, true));
+        assertEquals(0, store.contract("a", 55, 10, 30, 1, 0, 10, true));
+        assertEquals(22, store.contract("b", 60, 10, 30, 0, 22, 10, false));
+    }
 }

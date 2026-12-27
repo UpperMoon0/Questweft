@@ -20,7 +20,11 @@ final class Window {
     }
 
     long update(int now, int width, long target, long published, boolean add) {
-        if (width == 0) return add && published < target ? published + 1 : published;
+        return update(now, width, target, published, add ? 1L : 0L);
+    }
+
+    long update(int now, int width, long target, long published, long amount) {
+        if (width == 0) return Quantity.add(published, amount, target);
         if (width < 1 || width > LIMIT || target <= 0) return 0;
         // FTB owns progress resets. Never reuse a previous contract's events.
         if (published != total || previousWidth != width || previousTarget != target ||
@@ -32,12 +36,17 @@ final class Window {
         previousTarget = target;
         while (!events.isEmpty() && Integer.compareUnsigned(now - events.peekFirst().tick, width) >= 0)
             total -= events.removeFirst().count;
-        if (add && total < target) {
+        if (amount > 0 && total < target) {
             if (events.isEmpty() || events.peekLast().tick != now) events.addLast(new Bucket(now));
-            events.peekLast().count++;
-            total++;
+            long credited = Math.min(amount, target - total);
+            events.peekLast().count += credited;
+            total += credited;
         }
         return total;
+    }
+
+    boolean matches(int width, long target, long progress) {
+        return previousWidth == width && previousTarget == target && total == progress && progress > 0;
     }
 
     long changedAt;

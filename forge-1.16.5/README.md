@@ -21,3 +21,5 @@ The pinned FTB version has no standard repeat flag. To renew a paid order, put o
 ![A reloaded order with three batches of 32 operations in a 1200-tick window and team payout renewal enabled](../docs/order-1.16.5.png)
 
 See the [pack guide](../docs/pack-guide.md) for sided storage, grace periods and migration. See [contracts](../docs/contracts.md) for processing windows, repeatable orders and compound milestones.
+
+See [resource contracts](../docs/resources.md) for furnace credit and provider-dependent tasks.

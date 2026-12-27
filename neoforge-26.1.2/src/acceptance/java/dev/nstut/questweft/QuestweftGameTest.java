@@ -1,6 +1,7 @@
 package dev.nstut.questweft;
 
 import dev.ftb.mods.ftbquests.quest.*;
+import dev.nstut.questweft.api.ResourceEvents;
 import dev.ftb.mods.ftbquests.quest.task.TaskTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.*;
@@ -20,16 +21,20 @@ import java.util.UUID;
 
 @EventBusSubscriber(modid = "questweft")
 public class QuestweftGameTest {
+    private static final Identifier SMELT = Identifier.parse("questweft:furnace_production");
     private static final Identifier NAME = Identifier.parse("questweft:monitor_barrel");
 
     @SubscribeEvent
     public static void functions(RegisterEvent event) {
+        event.register(Registries.TEST_FUNCTION, SMELT, () -> QuestweftGameTest::furnaceProduction);
         event.register(Registries.TEST_FUNCTION, NAME, () -> QuestweftGameTest::monitorBarrel);
     }
 
     @SubscribeEvent
     public static void tests(RegisterGameTestsEvent event) {
         var environment = event.registerEnvironment(NAME);
+        event.registerTest(SMELT, new FunctionGameTestInstance(ResourceKey.create(Registries.TEST_FUNCTION, SMELT),
+                new TestData<>(environment, Identifier.parse("minecraft:empty"), 320, 0, true)));
         event.registerTest(NAME, new FunctionGameTestInstance(ResourceKey.create(Registries.TEST_FUNCTION, NAME),
                 new TestData<>(environment, Identifier.parse("minecraft:empty"), 60, 0, true)));
     }
@@ -100,4 +105,65 @@ public class QuestweftGameTest {
         });
     }
 
+    public static void furnaceProduction(GameTestHelper test) {
+        var level = test.getLevel();
+        var pos = BlockPos.ZERO;
+        test.setBlock(pos, Blocks.FURNACE);
+        var furnace = (net.minecraft.world.level.block.entity.FurnaceBlockEntity)
+                level.getBlockEntity(test.absolutePos(pos));
+        var file = ServerQuestFile.getInstance();
+        var quest = new Quest(51001, new Chapter(51002, file, new ChapterGroup(51003, file)));
+        var data = file.getOrCreateTeamData(UUID.randomUUID());
+        var state = Bindings.of(level.getServer());
+        // A prior failed assertion can leave the test anchor owned in the saved fixture world.
+        state.release(level.dimension(), furnace.getBlockPos());
+        test.assertTrue(state.bind(data.getTeamId(), furnace), "Furnace binding failed");
+        var tasks = new java.util.ArrayList<ProcessingTask>();
+        for (String kind : java.util.List.of("item_production", "energy_generation", "energy_consumption",
+                "item_throughput", "item_delivery", "fluid_production", "efficiency")) {
+            var key = Identifier.parse("questweft:" + kind);
+            var task = (ProcessingTask) TaskTypes.TYPES.get(key).create(51004 + tasks.size(), quest);
+            Json5Object config = new Json5Object();
+            config.addProperty("count", 9000);
+            if (kind.equals("item_production")) {
+                config.addProperty("input", "minecraft:raw_iron");
+                config.addProperty("output", "minecraft:iron_ingot");
+            }
+            if (kind.equals("fluid_production")) config.addProperty("output", "minecraft:water");
+            task.readData(config, level.registryAccess());
+            task.onCreated();
+            tasks.add(task);
+        }
+        for (var indexed : tasks) test.assertTrue(file.getTask(indexed.id) == indexed, "Resource task missing from FTB index");
+        Object token = new Object();
+        ResourceEvents.generated(furnace, token, 123);
+        ResourceEvents.generated(furnace, token, 123);
+        ResourceEvents.consumed(furnace, new Object(), 50);
+        ResourceEvents.transferred(furnace, new Object(), new ItemStack(Items.IRON_INGOT, 7));
+        ResourceEvents.delivered(furnace, new Object(), new ItemStack(Items.IRON_INGOT, 3));
+        ResourceEvents.fluidProduced(furnace, new Object(), null, "minecraft:lava", 1000);
+        ResourceEvents.fluidProduced(furnace, new Object(), null, "minecraft:water", 500);
+        ResourceEvents.converted(furnace, new Object(), 4, 5);
+        ResourceEvents.converted(furnace, new Object(), 1, 2);
+        furnace.setItem(2, new ItemStack(Items.IRON_INGOT, 7));
+        furnace.setItem(0, new ItemStack(Items.RAW_IRON));
+        furnace.setItem(1, new ItemStack(Items.COAL));
+        long[] expected = {0, 123, 50, 7, 3, 500, 8000};
+        for (int i = 0; i < expected.length; i++) {
+            test.assertTrue(data.getProgress(tasks.get(i)) == expected[i],
+                    "Incorrect evidence for " + tasks.get(i).key + " got " + data.getProgress(tasks.get(i)));
+        }
+        test.runAfterDelay(220, () -> {
+            try {
+                test.assertTrue(furnace.getItem(2).getCount() == 8, "Furnace did not smelt");
+                test.assertTrue(data.getProgress(tasks.get(0)) == 1, "Expected only the smelted ingot");
+                com.mojang.logging.LogUtils.getLogger().info("Questweft furnace acceptance passed");
+            } finally {
+                state.bind(data.getTeamId(), null);
+                for (var task : tasks) task.deleteSelf();
+
+            }
+            test.succeed();
+        });
+    }
 }

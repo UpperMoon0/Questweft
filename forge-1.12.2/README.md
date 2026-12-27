@@ -48,7 +48,7 @@ Choose `MINIMUM`, `MAXIMUM` or `EXACT`. Duration zero samples once per 20 world 
 
 Use JDK 8 and run `./gradlew --max-workers=1 build` from this directory. This independent build uses Gradle 5.6.4, ForgeGradle 3.0.197 and MCP stable 39. The main jar under `build/libs` must pass reobfuscation before distribution. Do not use a sources jar at runtime.
 
-The legacy implementation follows the task registry, `TaskData.submitTask`, `FTBQuestsEventHandler.onPlayerTick`, `ConfigGroup` and `ForgeTeamDeletedEvent` in the pinned legacy dependencies. Four separately packaged adapters register measurements using the legacy API. Both player inventory modes and the optional FTB Utilities claim scope are available. The modern processing event API and recipe completion hooks are unavailable. Server and editor acceptance remain pending.
+The legacy implementation follows the task registry, `TaskData.submitTask`, `FTBQuestsEventHandler.onPlayerTick`, `ConfigGroup` and `ForgeTeamDeletedEvent` in the pinned legacy dependencies. Four separately packaged adapters register measurements using the legacy API. Both player inventory modes and the optional FTB Utilities claim scope are available. The legacy Processing and ResourceEvents APIs support committed operations. A Forge core plugin wraps vanilla smelting. Filter by input or output because the legacy furnace supplies no recipe ID. Real furnace server acceptance remains pending.
 
 ## Register a legacy measurement
 
@@ -89,3 +89,5 @@ In a ForgeGradle client or server launch the FTBLib access transformer is read f
 Processing providers register during the Forge task type registry event. They report committed machine events with the tile, operation token and available filters. Use the [contract guide](../docs/contracts.md) for batch and rolling settings, or combine milestones from other quests with the compound task. On this version use eight-digit hexadecimal task IDs.
 
 See the [pack guide](../docs/pack-guide.md) for sided storage, grace periods and migration. See [contracts](../docs/contracts.md) for processing windows, repeatable orders and compound milestones.
+
+See [resource contracts](../docs/resources.md) for furnace credit and provider-dependent tasks.

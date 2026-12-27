@@ -1,0 +1,14 @@
+{
+    tasks: [
+        {
+            id: "6A04000000000002"
+            type: "questweft:item_production"
+            input: "minecraft:raw_iron"
+            output: "minecraft:iron_ingot"
+            scope: "LINKED"
+            count: 12L
+            batches: 1
+            window: 1200
+        }
+    ]
+}

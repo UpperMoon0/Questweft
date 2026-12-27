@@ -60,6 +60,7 @@ task prepareDevMod(type: Sync) {
 tasks.withType(JavaExec).configureEach {
     if (name == 'runClient' || name == 'runServer') {
         dependsOn prepareForgeSide, prepareDevMod
+        systemProperty 'fml.coreMods.load', 'dev.nstut.questweft.coremod.FurnacePlugin'
         doFirst {
             classpath = files(prepareForgeSide.destinationDir, prepareDevMod.destinationDir) +
                     (classpath - sourceSets.main.output)
@@ -92,3 +93,4 @@ if (project.hasProperty('editorTest')) {
     sourceSets.main.java.srcDir 'src/editorTest/java'
     tasks.withType(Jar).configureEach { enabled = false }
 }
+jar.manifest.attributes('FMLCorePlugin': 'dev.nstut.questweft.coremod.FurnacePlugin', 'FMLCorePluginContainsFMLMod': 'true')

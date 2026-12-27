@@ -1,4 +1,6 @@
 {
+  "questweft.editor.invalid_interval": "Invalid batch interval. Set the window to 1–36000 ticks.",
+  "questweft.editor.consecutive": "One batch per interval (1–36000 ticks)",
   "questweft.editor.grace": "Grace period (ticks)",
   "questweft.INVALID": "Invalid comparison — choose a mode",
   "questweft.released": "Released team binding at %s.",
@@ -73,5 +75,15 @@
   "questweft.editor.count": "Operations per batch",
   "questweft.editor.batches": "Contract batches",
   "questweft.editor.window.tooltip": "Count completed operations over the last N server ticks. 1,200 ticks is one minute at 20 TPS. Partial windows clear on restart.",
-  "questweft.editor.batches.tooltip": "The target equals operations per batch × batches. Use a repeatable quest for recurring payouts where available."
+  "questweft.editor.batches.tooltip": "The target equals operations per batch × batches. Use a repeatable quest for recurring payouts where available.",
+  "ftbquests.task.questweft.item_production": "Items manufactured",
+  "ftbquests.task.questweft.fluid_production": "Fluid produced (mB)",
+  "ftbquests.task.questweft.energy_generation": "Energy generated (FE)",
+  "ftbquests.task.questweft.energy_consumption": "Energy consumed (FE)",
+  "ftbquests.task.questweft.item_throughput": "Items transferred (gross)",
+  "ftbquests.task.questweft.item_delivery": "Items surrendered to an order",
+  "ftbquests.task.questweft.efficiency": "Best conversion efficiency (basis points)",
+  "questweft.editor.units": "Units per batch",
+  "questweft.editor.bp": "Minimum efficiency (10000 = 100%)",
+  "questweft.editor.fluid": "Fluid ID (optional)"
 }

@@ -45,6 +45,13 @@ public final class Questweft {
                 }
             });
             CompoundTask.register();
+            dev.nstut.questweft.api.Processing.register("questweft:item_production", "minecraft:item/iron_ingot");
+            dev.nstut.questweft.api.Processing.register("questweft:fluid_production", "minecraft:item/water_bucket");
+            dev.nstut.questweft.api.Processing.register("questweft:energy_generation", "minecraft:item/redstone");
+            dev.nstut.questweft.api.Processing.register("questweft:energy_consumption", "minecraft:item/coal");
+            dev.nstut.questweft.api.Processing.register("questweft:item_throughput", "minecraft:item/hopper");
+            dev.nstut.questweft.api.Processing.register("questweft:item_delivery", "minecraft:item/chest");
+            dev.nstut.questweft.api.Processing.register("questweft:efficiency", "minecraft:item/comparator");
             Metrics.register("questweft:items", "minecraft:item/iron_ingot", (entity, filter) -> {
                 net.minecraft.core.Direction face = Face.of(filter);
                 filter = Face.resource(filter);

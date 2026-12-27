@@ -35,13 +35,18 @@ final class WindowStore {
     }
 
     synchronized long update(String key, long now, int width, long target, long progress, boolean add) {
+        return update(key, now, width, target, progress, add ? 1L : 0L);
+    }
+
+    synchronized long update(String key, long now, int width, long target, long progress, long amount) {
+        boolean add = amount > 0;
         // Modified UTF-8 takes at most three bytes per Java character.
         if (key.length() > 21845) return 0;
         advance(now);
         Window history = orders.get(key);
         if (history == null && !add && progress == 0) return 0;
         if (history == null || history.obsolete(now)) history = new Window();
-        long next = history.update((int) now, width, target, progress, add);
+        long next = history.update((int) now, width, target, progress, amount);
         if (next == 0 || next == target) {
             if (orders.remove(key) != null) dirty.run();
         } else {
@@ -52,6 +57,49 @@ final class WindowStore {
             }
         }
         return next;
+    }
+
+    /** Fixed intervals start on the first qualifying event. Excess never funds a future batch. */
+    synchronized long contract(String key, long now, int width, long target, long progress,
+                               long amount, long quota, boolean consecutive) {
+        if (!consecutive) return update(key, now, width, target, progress, amount);
+        if (width < 1 || width > Window.LIMIT / 2 || target < 1 || quota < 1 || target % quota != 0
+                || now < 0 || key.length() > 21840) return 0;
+        advance(now);
+        String id = "pace/" + key;
+        Window saved = orders.get(id);
+        long start = now;
+        long current = 0;
+        if (saved != null && !saved.obsolete(now) && saved.matches(width * 2, target, progress)) {
+            start = saved.changedAt;
+            current = progress;
+            if (now - start >= width) {
+                if (current % quota != 0) {
+                    start = now;
+                    current = 0;
+                } else if (amount > 0) {
+                    start += width;
+                    current = Quantity.add(current, amount, current + quota);
+                    amount = 0;
+                }
+            }
+        }
+        if (amount > 0 && (current == 0 || current % quota != 0)) {
+            long cap = current - current % quota + quota;
+            current = Quantity.add(current, amount, cap);
+        }
+        if (current == 0 || current == target) {
+            if (orders.remove(id) != null) dirty.run();
+        } else if (saved == null || current != progress || saved.changedAt != start) {
+            // One bucket stores the credited quantity and start of the most recent active period.
+            // It expires after that period and one empty period. Existing saves remain readable.
+            Window snapshot = new Window();
+            snapshot.update((int) start, width * 2, target, 0, current);
+            snapshot.changedAt = start;
+            orders.put(id, snapshot);
+            dirty.run();
+        }
+        return current;
     }
 
     synchronized byte[] save(long now) {

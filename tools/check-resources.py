@@ -1,0 +1,35 @@
+"""Check optional script calls, and the cross-loader resource task catalog."""
+import json
+import re
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[1]
+methods = {
+    "produced": "item_production",
+    "fluidProduced": "fluid_production",
+    "generated": "energy_generation",
+    "consumed": "energy_consumption",
+    "converted": "efficiency",
+    "transferred": "item_throughput",
+    "delivered": "item_delivery",
+}
+guide = (root / "docs/resources.md").read_text(encoding="utf8")
+script = (root / "examples/questweft.js").read_text(encoding="utf8")
+for folder in ["forge-1.12.2", "forge-1.16.5", "forge-1.20.1", "neoforge-1.21.1", "neoforge-26.1.2"]:
+    source = root / folder / "src/main"
+    main = source / "java/dev/nstut/questweft"
+    lang, = source.glob("resources/assets/questweft/lang/en_us.*")
+    raw = lang.read_text(encoding="utf8")
+    labels = json.loads(raw) if lang.suffix == ".json" else dict(
+        line.split("=", 1) for line in raw.splitlines() if "=" in line and not line.startswith("#")
+    )
+    registrar = (main / "Questweft.java").read_text(encoding="utf8")
+    events = (main / "api/ResourceEvents.java").read_text(encoding="utf8")
+    for function, task in methods.items():
+        assert re.search(r'Processing.register\((event, )?"questweft:' + task + '"', registrar), (folder, task)
+        assert labels["ftbquests.task.questweft." + task].strip(), (folder, task)
+        assert "public static void " + function + "(" in events and '"' + task + '"' in events, (folder, task)
+        assert "api." + function + "(" in script and "`" + task + "`" in guide, (folder, task)
+    for key in ["units", "fluid", "bp", "consecutive", "invalid_interval"]:
+        assert labels["questweft.editor." + key].strip(), (folder, key)
+    print(folder, "resource registrations, labels, script calls and guide agree")

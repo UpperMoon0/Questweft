@@ -27,9 +27,17 @@ public final class EditorFixture {
     @SubscribeEvent public static void client(TickEvent.ClientTickEvent event) throws Exception {
         if (event.phase != TickEvent.Phase.END || !(Minecraft.getMinecraft().currentScreen instanceof GuiMainMenu)
                 || ++ticks != 60) return;
+        net.minecraft.tileentity.TileEntityFurnace.class.getDeclaredMethod("questweft$smelt");
+        net.minecraft.tileentity.TileEntityFurnace furnace = new net.minecraft.tileentity.TileEntityFurnace();
+        furnace.setInventorySlotContents(0, new net.minecraft.item.ItemStack(net.minecraft.init.Blocks.IRON_ORE));
+        furnace.smeltItem();
+        furnace.smeltItem();
+        if (furnace.getStackInSlot(2).getItem() != net.minecraft.init.Items.IRON_INGOT
+                || furnace.getStackInSlot(2).getCount() != 1) throw new AssertionError("Legacy smelt");
+        System.out.println("Questweft legacy transformed furnace passed");
         Quest quest = new Quest(new Chapter(new ClientQuestFile()));
         ConfigGroup display = ConfigGroup.newGroup("ftbquests");
-        for (String id : new String[]{"questweft:compound", "questweft:items"}) {
+        for (String id : new String[]{"questweft:item_production", "questweft:efficiency", "questweft:compound", "questweft:items"}) {
             Task task = TaskType.createTask(quest, id);
             ConfigGroup fields = task.createSubGroup(ConfigGroup.newGroup("ftbquests"));
             task.getConfig(fields);
@@ -37,13 +45,19 @@ public final class EditorFixture {
                 fields.getValue("grace").setValueFromString(null, "40", false);
                 fields.getValue("threshold").setValueFromString(null, "128", false);
                 fields.getValue("filter").setValueFromString(null, "minecraft:bread", false);
+            } else if (id.endsWith("production") || id.endsWith("efficiency")) {
+                fields.getValue("count").setValueFromString(null, "7500", false);
+                if (id.endsWith("production")) fields.getValue("window").setValueFromString(null, "1200", false);
+                if (id.endsWith("production")) fields.getValue("consecutive").setValueFromString(null, "true", false);
             } else {
                 fields.getValue("members").setValueFromString(null, "1234 5678", false);
                 fields.getValue("required").setValueFromString(null, "1", false);
             }
             NBTTagCompound saved = new NBTTagCompound();
             task.writeData(saved);
-            if (id.endsWith("items") ? saved.getLong("threshold") != 128 || saved.getInteger("grace") != 40 : saved.getInteger("required") != 1)
+            if (id.endsWith("items") ? saved.getLong("threshold") != 128 || saved.getInteger("grace") != 40 :
+                    id.endsWith("compound") ? saved.getInteger("required") != 1 :
+                    saved.getBoolean("consecutive") != id.endsWith("production") || saved.getLong("count") != 7500 || saved.getInteger("window") != (id.endsWith("production") ? 1200 : 0))
                 throw new AssertionError(saved);
             File path = File.createTempFile("questweft-fixture", ".nbt");
             ByteBuf bytes = Unpooled.buffer();
@@ -57,7 +71,7 @@ public final class EditorFixture {
                 NBTTagCompound result = new NBTTagCompound();
                 copy.writeData(result);
                 if (bytes.isReadable() || !result.equals(saved)) throw new AssertionError(result);
-                if (id.endsWith("items")) copy.getConfig(copy.createSubGroup(display));
+                if (id.endsWith("production")) copy.getConfig(copy.createSubGroup(display));
                 System.out.println("QUESTWEFT_CONFIG_OK " + id);
             } finally {
                 bytes.release();

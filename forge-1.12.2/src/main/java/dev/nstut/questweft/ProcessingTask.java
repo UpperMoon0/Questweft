@@ -52,6 +52,7 @@ public final class ProcessingTask extends Task {
     private String recipe = "", input = "", output = "";
     private long count = 1;
     private int window, batches = 1;
+    private boolean consecutive;
 
     public ProcessingTask(Quest quest, TaskType type) {
         super(quest);
@@ -65,18 +66,40 @@ public final class ProcessingTask extends Task {
 
     private static final class Data extends TaskData<ProcessingTask> {
         Data(ProcessingTask task, QuestData data) { super(task, data); }
-        void update(MinecraftServer server, boolean add) {
+        void update(MinecraftServer server, long amount) {
             if (isComplete() || !task.quest.canStartTasks(data)) return;
             long target = Window.target(task.count, task.batches);
-            if (target == 0 || progress >= target) return;
-            long next = task.window == 0 ? (add ? progress + 1 : progress)
-                    : Bindings.of(server).windows.update(task.orderKey(data.getTeamUID() + "/" + data.getTeamID()),
-                            server.getWorld(0).getTotalWorldTime(), task.window, target, progress, add);
+            if (task.consecutive && (task.window < 1 || task.window > Window.LIMIT / 2)) return;
+            if ((task.peak() && (task.window != 0 || task.batches != 1)) || target == 0 || progress >= target) return;
+            long next = task.window == 0 ? Quantity.credit(progress, amount, target, task.peak())
+                    : Bindings.of(server).windows.contract(task.orderKey(data.getTeamUID() + "/" + data.getTeamID()),
+                            server.getWorld(0).getTotalWorldTime(), task.window, target, progress, amount, task.count, task.consecutive);
             if (progress != next) setProgress(next);
         }
         @Override public void submitTask(EntityPlayerMP player, ItemStack stack) {
-            if (task.window > 0 && player.getServer() != null) update(player.getServer(), false);
+            if (task.window > 0 && player.getServer() != null) update(player.getServer(), 0L);
         }
+    }
+
+    private String kind() { return String.valueOf(type.getRegistryName()); }
+    // Editor changes only. Invalid imported data must never silently grant credit.
+    private void setIntervals(boolean value) {
+        consecutive = value;
+        if (value) setWindow(window);
+    }
+
+    private void setWindow(int ticks) {
+        window = consecutive ? (ticks <= 0 ? 1200 : Math.min(ticks, Window.LIMIT / 2)) : ticks;
+    }
+
+    private boolean peak() { return kind().equals("questweft:efficiency"); }
+    private boolean power() { return peak() || kind().startsWith("questweft:energy_"); }
+    private boolean allowsRecipe() {
+        return !power() && !kind().equals("questweft:item_throughput") && !kind().equals("questweft:item_delivery");
+    }
+    private String countLabel() {
+        if (peak()) return "questweft.editor.bp";
+        return kind().startsWith("questweft:") ? "questweft.editor.units" : "questweft.count";
     }
 
     private String orderKey(Object team) {
@@ -95,6 +118,16 @@ public final class ProcessingTask extends Task {
 
     public static void record(TileEntity tile, ResourceLocation key, Object operation, ResourceLocation recipe,
                               ItemStack input, ItemStack output) {
+        quantity(tile, key, operation, recipe, input, output, null, 1);
+    }
+
+    public static long basisPoints(long useful, long supplied) {
+        return Quantity.efficiency(useful, supplied);
+    }
+
+    public static void quantity(TileEntity tile, ResourceLocation key, Object operation, ResourceLocation recipe,
+                              ItemStack input, ItemStack output, String fluid, long amount) {
+        if (amount <= 0) return;
         if (!(tile.getWorld() instanceof net.minecraft.world.WorldServer) || tile.isInvalid() || operation == null) return;
         MinecraftServer server = tile.getWorld().getMinecraftServer();
         ServerQuestFile file = ServerQuestFile.INSTANCE;
@@ -129,7 +162,7 @@ public final class ProcessingTask extends Task {
             if (!(entry instanceof Data) || entry.task != task) continue;
             Data data = (Data) entry;
             if (file.getTask(task.id) != task || data.isComplete()
-                    || !task.quest.canStartTasks(team) || !matches(task.input, input) || !matches(task.output, output)
+                    || !task.quest.canStartTasks(team) || !matches(task.input, input) || !(fluid == null ? matches(task.output, output) : task.output.isEmpty() || task.output.equals(fluid))
                     || (!task.recipe.isEmpty() && (recipe == null || !task.recipe.equals(recipe.toString())))) continue;
             Selection.Scope scope = task.selection.scope;
             if ((scope == Selection.Scope.CLAIMED && claim == null)
@@ -137,7 +170,7 @@ public final class ProcessingTask extends Task {
                     || (scope == Selection.Scope.RADIUS && primary == null)) continue;
             if (task.selection.includes(primary, target)) eligible.add(data);
         }
-        for (Data data : eligible) data.update(server, true);
+        for (Data data : eligible) data.update(server, amount);
     }
 
     @Override public void writeData(NBTTagCompound tag) {
@@ -149,6 +182,7 @@ public final class ProcessingTask extends Task {
         tag.setLong("count", count);
         tag.setInteger("window", window);
         tag.setInteger("batches", batches);
+        tag.setBoolean("consecutive", consecutive);
     }
     @Override public void readData(NBTTagCompound tag) {
         super.readData(tag);
@@ -158,6 +192,7 @@ public final class ProcessingTask extends Task {
         output = tag.getString("output");
         count = Math.max(1, tag.getLong("count"));
         window = tag.getInteger("window");
+        consecutive = tag.getBoolean("consecutive");
         batches = tag.hasKey("batches") ? tag.getInteger("batches") : 1;
     }
     @Override public void writeNetData(DataOut out) {
@@ -174,22 +209,27 @@ public final class ProcessingTask extends Task {
     public void getConfig(ConfigGroup config) {
         super.getConfig(config);
         selection.edit(config, false, false);
-        config.addString("recipe", () -> recipe, v -> recipe = v, "")
+        if (allowsRecipe()) config.addString("recipe", () -> recipe, v -> recipe = v, "")
                 .setDisplayName(new TextComponentTranslation("questweft.recipe"));
-        config.addString("input", () -> input, v -> input = v, "")
+        if (allowsRecipe() && !kind().equals("questweft:fluid_production")) config.addString("input", () -> input, v -> input = v, "")
                 .setDisplayName(new TextComponentTranslation("questweft.input"));
-        config.addString("output", () -> output, v -> output = v, "")
-                .setDisplayName(new TextComponentTranslation("questweft.output"));
-        config.addLong("count", () -> count, v -> count = v, 1L, 1L, Long.MAX_VALUE)
-                .setDisplayName(new TextComponentTranslation("questweft.count"));
-        config.addInt("window", () -> window, v -> window = v, 0, 0, Window.LIMIT)
+        if (!power()) config.addString("output", () -> output, v -> output = v, "")
+                .setDisplayName(new TextComponentTranslation(kind().equals("questweft:fluid_production") ? "questweft.editor.fluid" : "questweft.output"));
+        config.addLong("count", () -> count, v -> count = v, 1L, 1L, peak() ? 10000L : Long.MAX_VALUE)
+                .setDisplayName(new TextComponentTranslation(countLabel()));
+        if (!peak()) config.addInt("window", () -> window, v -> setWindow(v), 0, 0, consecutive ? Window.LIMIT / 2 : Window.LIMIT)
                 .setDisplayName(new TextComponentTranslation("questweft.window"));
-        config.addInt("batches", () -> batches, v -> batches = v, 1, 1, Integer.MAX_VALUE)
+        if (!peak()) config.addBool("consecutive", () -> consecutive, v -> setIntervals(v), false)
+                .setDisplayName(new TextComponentTranslation("questweft.editor.consecutive"));
+        if (!peak()) config.addInt("batches", () -> batches, v -> batches = v, 1, 1, Integer.MAX_VALUE)
                 .setDisplayName(new TextComponentTranslation("questweft.batches"));
     }
     @Override @SideOnly(Side.CLIENT)
     public String getAltTitle() {
-        return getType().getDisplayName() + " " + recipe + " " + input + " → " + output
-                + " × " + getMaxProgress() + (window > 0 ? " / " + window + "t" : "");
+        if (consecutive && (window < 1 || window > Window.LIMIT / 2))
+            return new TextComponentTranslation("questweft.editor.invalid_interval").getFormattedText();
+        return getType().getDisplayName() + (recipe.isEmpty() ? "" : " [" + recipe + "]")
+                + (input.isEmpty() ? "" : " " + input) + (output.isEmpty() ? "" : " → " + output)
+                + (consecutive ? " " + batches + " × " + count : " × " + getMaxProgress()) + (window > 0 ? " / " + window + "t" : "");
     }
 }

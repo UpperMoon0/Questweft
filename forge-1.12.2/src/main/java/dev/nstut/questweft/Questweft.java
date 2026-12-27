@@ -24,6 +24,13 @@ public final class Questweft {
     @SubscribeEvent
     public static void register(RegistryEvent.Register<TaskType> event) {
         CompoundTask.register(event);
+        dev.nstut.questweft.api.Processing.register(event, "questweft:item_production", "minecraft:items/iron_ingot");
+        dev.nstut.questweft.api.Processing.register(event, "questweft:fluid_production", "minecraft:items/water_bucket");
+        dev.nstut.questweft.api.Processing.register(event, "questweft:energy_generation", "minecraft:items/redstone");
+        dev.nstut.questweft.api.Processing.register(event, "questweft:energy_consumption", "minecraft:items/coal");
+        dev.nstut.questweft.api.Processing.register(event, "questweft:item_throughput", "minecraft:items/hopper");
+        dev.nstut.questweft.api.Processing.register(event, "questweft:item_delivery", "minecraft:items/chest");
+        dev.nstut.questweft.api.Processing.register(event, "questweft:efficiency", "minecraft:items/comparator");
         for (Metric metric : Metric.values()) {
             Metrics.register(event, "questweft:" + metric.key, "minecraft:" + metric.icon, metric::read, metric::identity);
         }

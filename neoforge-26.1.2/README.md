@@ -18,3 +18,5 @@ See the [core documentation](../README.md) for objectives and the linking tool. 
 The item, fluid and energy tasks read current quantities through NeoForge transfer handlers. Append a face to the filter for sided handlers, for example `minecraft:water@up`. No transfer handler can establish that an item was manufactured. The processing API accepts completion events from separate provider mods.
 
 See the [pack guide](../docs/pack-guide.md) for sided storage, grace periods and migration. See [contracts](../docs/contracts.md) for processing windows, repeatable orders and compound milestones.
+
+See [resource contracts](../docs/resources.md) for furnace credit and provider-dependent tasks.

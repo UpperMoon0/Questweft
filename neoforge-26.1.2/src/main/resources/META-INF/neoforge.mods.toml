@@ -35,3 +35,6 @@ modId="ftbchunks"
 type="optional"
 versionRange="[26.1.2.11,)"
 ordering="AFTER"
+
+[[mixins]]
+config="questweft.mixins.json"

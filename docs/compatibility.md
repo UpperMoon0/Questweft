@@ -19,3 +19,17 @@ The 1.21.1 build also pins Architectury 13.0.11. Optional FTB Chunks 2101.1.25 s
 * Quests 7cff8f4c and Teams 18e16df8 on 1.16/main were used where Maven source classifiers returned 404. TeamManager.getPlayerTeam maps players to their actual teams. Forge capabilities return LazyOptional on 1.16 and 1.20. The 1.12 dispatcher returns a nullable object.
 * Modern FTB source artifacts expose TaskTypes.register, Task, TeamData.setProgress and FTBQuestsEventHandler. Use the team UUID supplied by FTB. Modern TeamManagerImpl resolves the current party. Numeric configuration goes through FTB Library ConfigGroup, with EditableConfigGroup in 26.1.2. Review networking and data serialization separately per port.
 * Vanilla block entity access can request a chunk. Check ServerChunkCache.getChunkNow before querying a NeoForge capability. The loaded entity instance is part of the continuity check. The binding saves identifiers and position only.
+
+## Furnace source references
+
+The furnace review used the [Minecraft source archive](https://github.com/UpperMoon0/MC-Modding-Src/tree/01087a3908d6e14c43de4ecc39cf1d4f5025a8bb) and the loader mappings for each build. These are the integration points to recheck before upgrading.
+
+| Version | Completion boundary | Safeguard |
+|---|---|---|
+| 1.12.2 | `TileEntityFurnace.smeltItem` or `func_145949_j` | The class transformer wraps this exact no-argument method. Suppress no-op calls and leave recipe ID empty. |
+| 1.16.5 | `AbstractFurnaceTileEntity.burn` or `func_214007_c` | Compare slots 0 and 2 around the recipe call. |
+| 1.20.1 | `AbstractFurnaceBlockEntity.serverTick` and `setRecipeUsed` | Track the input identity and both counts during this tick. The Forge runtime selectors also include `m_155013_` and `m_6029_`. |
+| 1.21.1 | Same two methods with a recipe holder | Match the holder's ID. |
+| 26.1.2 | Server-level tick and recipe holder | Resolve the recipe resource key to an identifier. |
+
+All paths require one consumed input and a positive increase in output during processing. No handler observes transfers into a furnace as an independent production signal. A changed machine implementation may bypass these paths. Recheck both blocked output and an initially occupied output slot before adding support.

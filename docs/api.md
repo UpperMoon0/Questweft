@@ -1,5 +1,7 @@
 # Integration development
 
+See [ResourceEvents](resources.md) for quantity events, deduplication and filtering.
+
 Use a JDK 21 installation and run `./gradlew build publishToMavenLocal`. Integrations consume `dev.nstut.questweft:questweft-neoforge-1.21.1:0.0.1` as a binary. For local development set `-PquestweftMaven=file://$HOME/.m2/repository` on the downstream build. The default NsTut origin requires a separately admitted publication.
 
 Register the following in common setup using `event.enqueueWork`. Use a unique namespace and supply the translation key `ftbquests.task.example.lit` and corresponding field labels.
@@ -51,3 +53,9 @@ Use the version's development toolchain and its own project directory. Keep test
 - Give a test team a barrel and use the item filter `minecraft:bread@north`. Confirm an invalid face such as `@inside` never passes even at an exact zero threshold. Repeat with a machine exposing only one side. An explicit face chooses one handler. A stale face must never fall back to another side or to a sum of all handlers.
 
 NeoForge 1.21.1 GameTestServer constructs fresh PrimaryLevelData for an existing directory. The acceptance-only WorldClockFixture reads the previous level.dat Time before the server loads the world. It never reads or writes order buckets. The second run must log both the restored clock and restored rolling history. Production uses the normal Minecraft world clock. Rolling history is discarded if the clock moves backwards.
+
+## Resource regression checks
+
+Run `python3 tools/check-resources.py` and `node tools/check-kubejs.cjs` from the repository root. The first checks that task registration, translation keys, method names and documentation cover all five versions. The second checks the optional script against both loader shapes. Neither requires KubeJS to build the mod.
+
+Run the game server with `-Pacceptance` on 1.20.1, 1.21.1 and 26.1.2. A real furnace consumes one raw iron. The fixture checks the resulting inventory and a separate team production counter. A manually populated output slot, duplicate energy event, mismatched fluid ID and second lower conversion efficiency have their own assertions. Legacy Forge 1.12.2 uses a client fixture to exercise the transformed method on a detached furnace.

@@ -6,13 +6,19 @@ import java.util.Random;
 /** Check the packaged counter against an independent queue of absolute event times. */
 public final class ContractReplay {
     private static final class Order {
-        final ArrayDeque<Long> timestamps = new ArrayDeque<>();
+        final ArrayDeque<long[]> amounts = new ArrayDeque<>();
+        long expected;
+        void clear() {
+            amounts.clear();
+            expected = 0;
+        }
         Window window = new Window();
         long published;
         int width = 1200;
     }
 
     public static void main(String[] args) {
+        periods();
         final int[] widths = {1, 2, 20, 1200, 72000};
         final Order[] teams = new Order[100];
         for (int i = 0; i < teams.length; i++) teams[i] = new Order();
@@ -24,28 +30,67 @@ public final class ContractReplay {
             switch (random.nextInt(250)) {
                 case 0: // Server restart with the previously published FTB value.
                     order.window = new Window();
-                    order.timestamps.clear();
+                    order.clear();
                     break;
                 case 1: // Quest reset.
                     order.published = 0;
-                    order.timestamps.clear();
+                    order.clear();
                     break;
                 case 2:
                     int width = widths[random.nextInt(widths.length)];
-                    if (width != order.width) order.timestamps.clear();
+                    if (width != order.width) order.clear();
                     order.width = width;
                     break;
                 default: break;
             }
-            boolean add = random.nextBoolean();
-            while (!order.timestamps.isEmpty() && order.timestamps.peek() <= tick - order.width)
-                order.timestamps.remove();
-            if (add) order.timestamps.add(tick);
-            order.published = order.window.update((int)tick, order.width, 1000001L, order.published, add);
-            if (order.published != order.timestamps.size())
+            long amount = random.nextBoolean() ? random.nextInt(1000000) + 1L : 0L;
+            while (!order.amounts.isEmpty() && order.amounts.peek()[0] <= tick - order.width)
+                order.expected -= order.amounts.remove()[1];
+            if (amount > 0) {
+                order.amounts.add(new long[]{tick, amount});
+                order.expected += amount;
+            }
+            order.published = order.window.update((int) tick, order.width, Long.MAX_VALUE, order.published, amount);
+            if (order.published != order.expected)
                 throw new AssertionError("Event " + i + " tick " + tick + " expected " +
-                        order.timestamps.size() + " got " + order.published);
+                        order.expected + " got " + order.published);
         }
-        System.out.println("Passed 1000000 randomized updates across 100 teams with tick wrap, resets, restarts and window edits");
+        System.out.println("Passed 1000000 randomized updates across 100 teams with variable quantities, tick wrap, resets, restarts and window edits");
+    }
+
+    // Independent fixed-period model. Step through every elapsed tick, including silent ticks.
+    private static void periods() {
+        Random rng = new Random(91823L);
+        WindowStore store = new WindowStore(() -> {});
+        long now = Integer.MAX_VALUE - 5000L, published = 0;
+        int finished = 0, filled = 0, remaining = 0;
+        int width = 31, quota = 80, batches = 5;
+        for (int i = 0; i < 100000; i++) {
+            int delay = rng.nextInt(12);
+            while (delay-- > 0) {
+                now++;
+                if (remaining > 0 && --remaining == 0) {
+                    if (filled == quota) {
+                        finished++;
+                        remaining = width;
+                    } else finished = 0;
+                    filled = 0;
+                }
+            }
+            if (i % 251 == 0) store.load(store.save(now));
+            if (rng.nextInt(71) == 0 || published == quota * batches) {
+                published = remaining = finished = filled = 0;
+            }
+            int amount = rng.nextInt(3) == 0 ? 0 : rng.nextInt(48);
+            if (amount > 0) {
+                if (remaining == 0) remaining = width;
+                filled = Math.min(quota, filled + amount);
+            }
+            published = store.contract("streak", now, width, quota * batches, published, amount, quota, true);
+            if (published != finished * quota + filled)
+                throw new AssertionError("Interval update " + i + " at " + now + " expected " +
+                        (finished * quota + filled) + " got " + published);
+        }
+        System.out.println("Passed 100000 interval updates with silent ticks, restarts and missed quotas");
     }
 }

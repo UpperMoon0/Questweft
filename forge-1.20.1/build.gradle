@@ -18,6 +18,7 @@ minecraft {
     mappings channel: 'official', version: '1.20.1'
     runs {
         configureEach {
+            args '--mixin.config', 'questweft.mixins.json'
             property 'mixin.env.remapRefMap', 'true'
             property 'mixin.env.refMapRemappingFile', project.file('build/createSrgToMcp/output.srg').absolutePath
             workingDirectory(name == "gameTestServer" ? gameTestDir : project.file("build/run-${name}"))
@@ -118,8 +119,8 @@ if (providers.gradleProperty('allIntegrations').isPresent()) {
 }
 
 if (providers.gradleProperty('acceptance').isPresent()) {
-    int expected = providers.gradleProperty('allIntegrations').isPresent() ? 7 :
-            (providers.gradleProperty('storagePack').isPresent() ? 5 : 3)
+    int expected = providers.gradleProperty('allIntegrations').isPresent() ? 8 :
+            (providers.gradleProperty('storagePack').isPresent() ? 6 : 4)
     tasks.matching { it.name == 'runGameTestServer' }.configureEach {
         def log = new File(gameTestDir, 'logs/latest.log')
         long started
@@ -137,3 +138,5 @@ if (project.hasProperty('editorTest')) {
     sourceSets.main.java.srcDir 'src/editorTest/java'
     tasks.withType(Jar).configureEach { enabled = false }
 }
+
+jar.manifest.attributes('MixinConfigs': 'questweft.mixins.json')

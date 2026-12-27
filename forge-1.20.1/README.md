@@ -34,6 +34,8 @@ The additional `-PallIntegrations` option requires both flags above and the Crea
 
 ## Repeated server tests
 
-Run the same acceptance profile twice to verify persisted FTB team data. The core, storage and complete packs each use a separate test directory under `build/run-gameTestServer-*`. The full profile uses `-Pacceptance -PstoragePack -PallIntegrations runGameTestServer`. It expects seven required tests. With local publications, also pass `-PquestweftMaven="file://$HOME/.m2/repository"`. The full profile needs all four integration artifacts. The second run reads the prior SNBT snapshot before writing a new one.
+Run the same acceptance profile twice to verify persisted FTB team data. The core, storage and complete packs each use a separate test directory under `build/run-gameTestServer-*`. The full profile uses `-Pacceptance -PstoragePack -PallIntegrations runGameTestServer`. It expects eight required tests. With local publications, also pass `-PquestweftMaven="file://$HOME/.m2/repository"`. The full profile needs all four integration artifacts. The second run reads the prior SNBT snapshot before writing a new one.
 
 See the [pack guide](../docs/pack-guide.md) for sided storage, grace periods and migration. See [contracts](../docs/contracts.md) for processing windows, repeatable orders and compound milestones.
+
+See [resource contracts](../docs/resources.md) for furnace credit and provider-dependent tasks.

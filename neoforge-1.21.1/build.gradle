@@ -104,7 +104,7 @@ processResources {
 }
 
 if (providers.gradleProperty('acceptance').isPresent()) {
-    def expected = providers.gradleProperty('packDirectory').isPresent() ? 5 : 3
+    def expected = providers.gradleProperty('packDirectory').isPresent() ? 6 : 4
     def log = file('build/game-test/logs/latest.log')
     tasks.matching { it.name == 'runGameTestServer' }.configureEach {
         long start
