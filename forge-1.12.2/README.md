@@ -4,7 +4,7 @@ This experimental core port uses Forge 14.23.5.2864, FTB Quests 1202.9.0.15, FTB
 
 ## Author a stock objective
 
-1. Place a chest, then have an operator run `/questweft bind Alex 10 65 20` using the chest's coordinates in the command sender's dimension. The link belongs to Alex's FTB team. A team can link 256 targets. A second team cannot bind the same position.
+1. Place a chest and right-click it with the linker described below. For an existing chest, an operator can run `/questweft bind Alex 10 65 20` using the chest's coordinates in the command sender's dimension. The link belongs to Alex's FTB team. A team can link 256 targets. A second team cannot bind the same position.
 2. In the FTB Quests editor, add **Item stock**. Set the filter to `minecraft:iron_ingot`, comparison to `MINIMUM`, threshold to `64` and duration to `200`.
 3. Maintain at least 64 iron ingots for 200 consecutive server ticks while an eligible teammate is online. Removing one ingot resets the streak. Use `/questweft unbind Alex` to release the location.
 

@@ -19,7 +19,7 @@ These are focused checks. Game tests run on the test server with synthetic team 
 
 | Target | Local JVM tests | Game evidence |
 |---|---:|---|
-| Forge 1.12.2 | 19 | Core and the five-module development pack reached the title screen with FTB Utilities. Legacy Create reported a missing vertical framed glass texture. Runtime ownership and machine behavior remain unverified. |
+| Forge 1.12.2 | 19 | Core and the five-module development pack reached the title screen with FTB Utilities. Legacy Create reported a missing vertical framed glass texture. The Gradle daemon exited during client shutdown, so clean shutdown remains unverified. Runtime ownership and machine behavior remain unverified. |
 | Forge 1.16.5 | 17 | Core client and five-module development pack reached title screen using software rendering. |
 | Forge 1.20.1 | 33 | Seven server tests passed with all five modules, including transfer, unopened loot, sequential processing, drive removal, a 16 RPM motor and an empty Mekanism energy cube. |
 | NeoForge 26.1.2 | 16 | Core barrel and Refined Storage controller lifecycle passed on separate GameTest servers. |
