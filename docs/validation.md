@@ -4,6 +4,14 @@
 
 The [UUID test](../tools/UuidReplay.java) passed against the Forge 1.12.2, 1.16.5, 1.20.1 and NeoForge 1.21.1, 26.1.2 packaged cores. Each run used 10,000 deterministic player pairs. Recreating an equal UUID did not bypass the duplicate guard. A rival team and a newly assigned party could not reuse the original token. Completed, excess and underfunded personal offers were refused. This is a JVM test of the event ledger and payment rules. Minecraft save and network behavior require the [separate loopback profile](api.md#account-free-multiplayer-checks).
 
+### Two-player save and reconnect
+
+On NeoForge 1.21.1 with FTB Quests 2101.1.42, Library 2101.1.41 and Teams 2101.1.12, two local clients connected to a disposable GameTest server. The server checked the expected offline UUIDs. One player spent one of five bread, edited a stock goal to 96 and disconnected. The other client observed 96. The first player reconnected with four bread, one personal unit and the edited goal.
+
+In one party, payments of one and two units produced a shared bar of two. Each player then finished their own order for seven XP. Leaving and trying to pay again did not repeat the reward. A separate shared contract received four offers and four claims, resulting in one debit and one payout. Both clients observed the same three hopper transfers, and only the remaining party saw two more after the split.
+
+The server reported a passing GameTest and saved all dimensions. A separate check of the compressed player files found the partial receipt in the first player's previous save and three units in each final save. The launcher now checks those fields at disconnect and shutdown. These checks do not simulate a power loss during the filesystem write.
+
 ## Automated checks
 
 JVM counts and artifact replays apply to the packaged candidates. In-game evidence combines runs across development revisions. The modern standalone editor, KubeJS and selected machine fixtures predate the player hand-in and best-window changes. The 1.21.1 connected test covers the newer commands and stock edit synchronization. All profiles use disposable worlds or temporary tasks.
