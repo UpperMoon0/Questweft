@@ -11,20 +11,22 @@ Each row describes implementation availability. [Validation](validation.md) reco
 | Minimum, maximum, exact, duration and grace | Yes | Yes | Yes | Yes | Yes |
 | Compound milestones | 8-digit IDs | 16-digit IDs | 16-digit IDs | 16-digit IDs | 16-digit IDs |
 | Furnace output, quantity windows and batches | Input and output only | Yes | Yes | Yes | Yes |
-| Fluid production, FE generation and use, throughput, delivery, efficiency | Provider | Provider | Provider | Provider | Provider |
+| Vanilla hopper push throughput | Yes | Yes | Yes | Yes | Yes |
+| Fluid production, FE generation and use, delivery, efficiency | Provider | Provider | Provider | Provider | Provider |
 | Consecutive interval quotas | Yes | Yes | Yes | Yes | Yes |
+| [Sustained sliding rates](sustained.md) | Yes | Yes | Yes | Yes | Yes |
 | Persisted rolling buckets | Yes | Yes | Yes | Yes | Yes |
 | Renewable orders | FTB | Team payout option | FTB | FTB | FTB |
 | Claims | FTB Utilities | FTB Chunks | FTB Chunks | FTB Chunks | FTB Chunks |
 | Linker metal | Iron | Iron | Copper | Copper | Copper |
 | Dimension filter | Numeric | Resource ID | Resource ID | Resource ID | Resource ID |
 
-**Provider** requires a registered operation hook from another mod. See [resource contracts](resources.md) for the seven additional task types and their units. A PLAYER check still contributes to the FTB team.
+**Provider** requires a registered operation hook from another mod. See [resource contracts](resources.md) for the seven additional task types and their units. A PLAYER check still contributes to the FTB team. The [task index](task-index.md) compares task labels across all five modules.
 
 ## Remaining boundaries
 
-- The core can read exposed stock, verify furnace production and accept processing callbacks. It cannot infer generation, consumption, net delivery, efficiency or verified manufacturing from inventory deltas.
-- Rolling windows and consecutive interval quotas are separate modes. A continuously sliding minimum sustained over a second duration and historical peak-rate charts are unavailable.
+- The core can read exposed stock, verify furnace production, measure hopper pushes and accept processing callbacks. It cannot infer generation, consumption, net delivery, efficiency or verified manufacturing from inventory deltas.
+- Choose sustained rolling rates for a sliding minimum, or consecutive periods for separate quotas. Historical peak-rate charts are unavailable.
 - Personal reward ledgers, native KubeJS plugin support beyond the optional startup script, universal ownership of arbitrary storage proxies and custom live diagnostic panels are pending.
 - The dependency review found no supported 26.2 FTB stack. The 26.1.2 integrations currently include Refined Storage only. Review new upstream releases before changing support.
 

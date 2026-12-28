@@ -1,5 +1,6 @@
 {
   "questweft.editor.invalid_interval": "Invalid batch interval. Set the window to 1–36000 ticks.",
+  "questweft.editor.sustain": "Maintain rolling rate (ticks, 0 disables)",
   "questweft.editor.consecutive": "One batch per interval (1–36000 ticks)",
   "questweft.editor.grace": "Grace period (ticks)",
   "questweft.INVALID": "Invalid comparison — choose a mode",

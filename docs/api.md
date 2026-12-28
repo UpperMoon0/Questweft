@@ -59,3 +59,22 @@ NeoForge 1.21.1 GameTestServer constructs fresh PrimaryLevelData for an existing
 Run `python3 tools/check-resources.py` and `node tools/check-kubejs.cjs` from the repository root. The first checks that task registration, translation keys, method names and documentation cover all five versions. The second checks the optional script against both loader shapes. Neither requires KubeJS to build the mod.
 
 Run the game server with `-Pacceptance` on 1.20.1, 1.21.1 and 26.1.2. A real furnace consumes one raw iron. The fixture checks the resulting inventory and a separate team production counter. A manually populated output slot, duplicate energy event, mismatched fluid ID and second lower conversion efficiency have their own assertions. Legacy Forge 1.12.2 uses a client fixture to exercise the transformed method on a detached furnace.
+
+## Reporting several events from a single operation
+
+Create one token per committed operation. Pass that same object to each processing and resource event for the operation during the server tick. Keep different operations distinct even if they produce the same result. The core rejects duplicate kinds from one token and remembers which processing tasks were locked immediately before completion. This prevents a later event kind from the same operation advancing a newly unlocked task. Progress and eligibility checks still run on each submission. Tokens have no cross-tick identity.
+
+## Two-client synchronization test
+
+Use JDK 21, Python 3 and a graphical display on a disposable development machine. Run from the repository root. The Gradle profile exports the launch arguments for both processes under the ignored build directory. It disables packaging. Never redistribute the exported commands. They include local paths and launch settings.
+
+```sh
+./gradlew -PmultiplayerTest :neoforge-1.21.1:runClient :neoforge-1.21.1:runGameTestServer
+python3 tools/loopback.py
+```
+
+For software rendering on Linux, run the second command under Xvfb with `LIBGL_ALWAYS_SOFTWARE=1`. Reserve local port 25674. Only the test process listens on 127.0.0.1. It uses two Minecraft development profiles and separate client directories. A test-only mixin increases the GameTest player limit. The first player disconnects after both clients observe their own progress. Reconnecting must restore the same team, preserve production and deliver the new stock values to both clients. The players then join one FTB party and explicitly bind a hopper to the party. Three loaves must move to the barrel, both clients must observe three transfers and neither former team can receive credit. Check the printed run directory for individual logs. Remove disposable worlds when done. Run a normal build without the profile to restore standard outputs.
+
+## Verify preview bundles
+
+Keep the five repositories as sibling checkouts. After building the target jars, run `python3 tools/catalog.py > docs/task-index.md` in the core checkout to regenerate the task table. Run `python3 tools/check-preview.py /path/to/bundles` to check the ZIP manifests, matching local and bundled Maven binaries, task translations, mod metadata and fixture exclusions. This checks packaging integrity. Use the game fixtures separately to validate behavior.

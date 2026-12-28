@@ -37,7 +37,9 @@ public final class EditorFixture {
         System.out.println("Questweft legacy transformed furnace passed");
         Quest quest = new Quest(new Chapter(new ClientQuestFile()));
         ConfigGroup display = ConfigGroup.newGroup("ftbquests");
-        for (String id : new String[]{"questweft:item_production", "questweft:efficiency", "questweft:compound", "questweft:items"}) {
+        for (String id : new String[]{"questweft:item_production", "questweft:fluid_production", "questweft:efficiency", "questweft:compound", "questweft:items"}) {
+            boolean sustained = id.equals("questweft:item_production");
+            boolean intervals = id.equals("questweft:fluid_production");
             Task task = TaskType.createTask(quest, id);
             ConfigGroup fields = task.createSubGroup(ConfigGroup.newGroup("ftbquests"));
             task.getConfig(fields);
@@ -48,7 +50,11 @@ public final class EditorFixture {
             } else if (id.endsWith("production") || id.endsWith("efficiency")) {
                 fields.getValue("count").setValueFromString(null, "7500", false);
                 if (id.endsWith("production")) fields.getValue("window").setValueFromString(null, "1200", false);
-                if (id.endsWith("production")) fields.getValue("consecutive").setValueFromString(null, "true", false);
+                if (sustained || intervals) {
+                    fields.getValue("batches").setValueFromString(null, "3", false);
+                    fields.getValue("consecutive").setValueFromString(null, "true", false);
+                    if (sustained) fields.getValue("sustain").setValueFromString(null, "6000", false);
+                }
             } else {
                 fields.getValue("members").setValueFromString(null, "1234 5678", false);
                 fields.getValue("required").setValueFromString(null, "1", false);
@@ -57,7 +63,10 @@ public final class EditorFixture {
             task.writeData(saved);
             if (id.endsWith("items") ? saved.getLong("threshold") != 128 || saved.getInteger("grace") != 40 :
                     id.endsWith("compound") ? saved.getInteger("required") != 1 :
-                    saved.getBoolean("consecutive") != id.endsWith("production") || saved.getLong("count") != 7500 || saved.getInteger("window") != (id.endsWith("production") ? 1200 : 0))
+                    saved.getBoolean("consecutive") != intervals || saved.getLong("count") != 7500
+                    || saved.getInteger("window") != (sustained || intervals ? 1200 : 0)
+                    || saved.getInteger("batches") != (sustained || intervals ? 3 : 1)
+                    || saved.getInteger("sustain") != (sustained ? 6000 : 0))
                 throw new AssertionError(saved);
             File path = File.createTempFile("questweft-fixture", ".nbt");
             ByteBuf bytes = Unpooled.buffer();
@@ -71,8 +80,11 @@ public final class EditorFixture {
                 NBTTagCompound result = new NBTTagCompound();
                 copy.writeData(result);
                 if (bytes.isReadable() || !result.equals(saved)) throw new AssertionError(result);
-                if (id.endsWith("production")) copy.getConfig(copy.createSubGroup(display));
-                System.out.println("QUESTWEFT_CONFIG_OK " + id);
+                if (sustained) {
+                    if (copy.getMaxProgress() != 6001L) throw new AssertionError(result);
+                    copy.getConfig(copy.createSubGroup(display));
+                }
+                System.out.println("QUESTWEFT_CONFIG_OK " + id + " " + result);
             } finally {
                 bytes.release();
                 java.nio.file.Files.deleteIfExists(path.toPath());

@@ -8,6 +8,16 @@ Link at least three ordinary furnaces to the team, then supply fuel and ore. Eac
 
 The built-in hook requires a consumed input and positive output growth at the furnace's smelting step. On 1.12.2 there is no recipe ID in this path, so leave that filter blank. The newer paths capture the recipe ID at completion. Manually adding ingots, removing them or cycling them between inventories cannot fire this hook. A modified furnace with its own processing loop needs its own adapter.
 
+## Move 64 loaves through a hopper
+
+Add **Items transferred (gross)**, set output to `minecraft:bread`, units per batch to 64, batches to 1 and the window to 0. Bind the **hopper**. Put bread into it and point it into a barrel. When the barrel fills, progress stops. Free a slot and progress resumes. See the [task fragment](../examples/hopper.snbt).
+
+The hook measures a successful push with exactly one matching item leaving a hopper block. Pulls, manual extraction, unsuccessful offers and ambiguous multi-slot changes give no credit. A hopper minecart or modded pipe needs its own provider. Leave recipe and input blank. Do not publish the same push through a script. A loop can move the same loaf multiple times. For an order that must permanently remove goods, use a verified delivery provider or FTB Quests' consumable item task. For baking, use item production.
+
+## Maintain a rate
+
+For 100 ingots per minute over five minutes set count to 100, batches to 1, window to 1200 and sustain to 6000. Leave consecutive intervals off. The [sustained rate guide](sustained.md) explains the one-point activity marker, expiry and persistence.
+
 ## Choose a measurement
 
 | Task ID under `questweft` | Unit | Evidence required |
@@ -20,7 +30,7 @@ The built-in hook requires a consumed input and positive output growth at the fu
 | `item_delivery` | Items | Amount permanently surrendered or consumed by the order |
 | `efficiency` | Basis points | Highest useful-to-supplied FE ratio for one completed conversion |
 
-**Check provider support before shipping a pack.** Only item production has a built-in source. The other six controls need an installed provider that calls the corresponding API. Integration-specific tasks have independent counters. Inventory and power capabilities expose stored amounts and cannot establish what created or spent them.
+**Check provider support before shipping a pack.** Furnaces provide item production and vanilla hopper blocks provide item throughput. The other five controls need an installed provider that calls the corresponding API. Integration-specific tasks have independent counters. Inventory and power capabilities expose stored amounts and cannot establish what created or spent them.
 
 For 85% efficiency enter 8500. A conversion with 17 useful FE from 20 supplied FE qualifies. Two 50% conversions still show 5000. Efficiency has no batch or window controls. Other tasks use the [contract rules](contracts.md) with quantities in place of operations. Throughput rewards can be farmed by circulating resources. Use delivery for a hand-in quest.
 

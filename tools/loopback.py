@@ -1,0 +1,76 @@
+"""Launch disposable 1.21.1 GameTest and two real development clients, on loopback only."""
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+import time
+
+base = Path(__file__).resolve().parents[1] / 'neoforge-1.21.1/build/loopback'
+root = Path(tempfile.mkdtemp(dir=base))
+print(root, flush=True)
+children = {}
+deadline = time.monotonic() + 1200
+
+
+def start(name, client='', rejoin=False):
+    task = 'runClient' if client else 'runGameTestServer'
+    command = json.loads((base / (task + '.json')).read_text())
+    assert command[0] and command[command.index('-cp') + 1]
+    vm = next(arg.replace("RunProgramArgs.txt", "RunVmArgs.txt") for arg in command if "RunProgramArgs.txt" in arg)
+    if vm not in command:
+        command.insert(1, vm)
+    directory = root / name
+    directory.mkdir()
+    command[1:1] = ['-Dquestweft.loopbackDir=' + str(root), '-XX:ActiveProcessorCount=2',
+                    '-XX:TieredStopAtLevel=1', '-Xmx2400m', '-Dquestweft.rejoin=' + str(rejoin).lower()]
+    if client:
+        (directory / 'config').mkdir()
+        (directory / 'config/fml.toml').write_text('earlyWindowControl = false\n')
+        command += ['--username', client, '--width', '640', '--height', '360',
+                    '--quickPlayMultiplayer', '127.0.0.1:25674']
+        (directory / 'options.txt').write_text('renderDistance:3\nsimulationDistance:5\nmaxFps:10\n')
+    with (root / (name + '.log')).open('w') as stream:
+        children[name] = subprocess.Popen(command, cwd=directory, stdout=stream, stderr=subprocess.STDOUT)
+
+
+def wait_for(marker):
+    while time.monotonic() < deadline:
+        for name, process in children.items():
+            if name != 'server' and process.poll() is not None and not (name == 'first' and process.returncode == 0):
+                raise RuntimeError(f'{name} exited before {marker}, check {root}')
+        if marker in (root / 'server.log').read_text(errors='replace'):
+            print(marker, flush=True)
+            return
+        if children['server'].poll() is not None:
+            raise RuntimeError(f'Server exited before {marker}, check {root}')
+        time.sleep(2)
+    raise TimeoutError(marker)
+
+
+try:
+    start('server')
+    wait_for('QUESTWEFT_LOCAL_READY')
+    start('first', 'WeftA')
+    start('second', 'WeftB')
+    wait_for('QUESTWEFT_LOCAL_REJOIN')
+    if children['first'].wait(timeout=90) != 0:
+        raise RuntimeError('First client failed to shut down')
+    start('rejoin', 'WeftA', True)
+    wait_for('QUESTWEFT_PARTY_READY')
+    wait_for('QUESTWEFT_LOCAL_SYNC_OK')
+    if children['server'].wait(timeout=120) != 0:
+        raise RuntimeError('GameTest failed')
+    for name in ['second', 'rejoin']:
+        if children[name].poll() not in (None, 0):
+            raise RuntimeError(f'{name} failed during disconnect')
+    for key in ['WeftA-first', 'WeftB-first', 'WeftA-back', 'WeftB-after', 'WeftA-party', 'WeftB-party']:
+        print((root / key).read_text())
+finally:
+    for process in children.values():
+        if process.poll() is None:
+            process.terminate()
+            try:
+                process.wait(timeout=20)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait()

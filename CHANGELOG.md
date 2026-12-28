@@ -3,7 +3,8 @@
 ## 0.0.1 · Unreleased
 
 - Added consecutive interval quotas for operation and resource contracts, plus an optional KubeJS startup script. Update client and server together.
-- Added furnace production and six provider-driven resource tasks with quantity-aware rolling progress across all five builds.
+- Added sustained rolling quotas to processing orders on all five ports. Back up worlds before downgrading. Update the server and all clients together.
+- Added hopper push throughput, furnace production and five provider-driven resource tasks with quantity-aware rolling progress across all five builds.
 
 - Added persisted rolling operations, grace periods for observed threshold misses and sided stock filters on all core targets. Upgrade the server and all clients together.
 - Added [migration and operating instructions](docs/pack-guide.md) and a [feature matrix](docs/parity.md).

@@ -24,6 +24,17 @@ public final class ProcessingTask extends Task {
     private long count = 1;
     private int window, batches = 1;
     private boolean consecutive;
+    private int sustain;
+
+    private boolean invalidSustain() {
+        return sustain < 0 || sustain > 0 && (window < 1 || window > Window.LIMIT || consecutive || peak());
+    }
+
+    private void applyEditor(WindowEditor edit) {
+        consecutive = edit.fixed();
+        sustain = edit.duration();
+        window = edit.width();
+    }
 
     public ProcessingTask(long id, Quest quest, ResourceLocation key) {
         super(id, quest);
@@ -33,53 +44,48 @@ public final class ProcessingTask extends Task {
 
     @Override public net.minecraft.network.chat.Component getAltTitle() {
         var title = getType().getDisplayName().copy();
-        if (consecutive && (window < 1 || window > Window.LIMIT / 2))
+        if (invalidSustain() || consecutive && (window < 1 || window > Window.LIMIT / 2))
             return net.minecraft.network.chat.Component.translatable("questweft.editor.invalid_interval");
         if (!recipe.isBlank()) title.append(" [" + recipe + "]");
         if (!input.isBlank() || !output.isBlank()) title.append(" " + input + " → " + output);
-        if (batches > 1) title.append(" " + batches + " × " + count);
+        if (sustain > 0) title.append(" " + Window.target(count, batches));
+        else if (batches > 1) title.append(" " + batches + " × " + count);
         if (consecutive) title.append(" ↻");
         if (window > 0) title.append(" / " + window + "t");
+        if (sustain > 0) title.append(" × " + sustain + "t");
         return title;
     }
 
     @Override public TaskType getType() { return TaskTypes.TYPES.get(key); }
-    @Override public long getMaxProgress() { return Math.max(1, Window.target(count, batches)); }
+    @Override public long getMaxProgress() { return sustain > 0 ? sustain + 1L : Math.max(1, Window.target(count, batches)); }
     @Override public int autoSubmitOnPlayerTick() { return window > 0 ? 1 : 0; }
 
     @Override
     public void submitTask(TeamData data, ServerPlayer player, ItemStack stack) {
         if (data.isLocked() || data.isCompleted(this) || !data.canStartTasks(getQuest())
                 || !checkTaskSequence(data)) return;
-        update(data, player.serverLevel().getServer(), 0L);
+        update(data, player.serverLevel().getServer(), 0L, null);
     }
 
-    private void update(TeamData data, net.minecraft.server.MinecraftServer server, long amount) {
+    private void update(TeamData data, net.minecraft.server.MinecraftServer server, long amount, Object operation) {
         long target = Window.target(count, batches);
         long progress = data.getProgress(this);
-        if (consecutive && (window < 1 || window > Window.LIMIT / 2)) return;
-        if ((peak() && (window != 0 || batches != 1)) || target == 0 || progress >= target || window < 0 || window > Window.LIMIT) return;
+        if (invalidSustain() || consecutive && (window < 1 || window > Window.LIMIT / 2)) return;
+        if ((peak() && (window != 0 || batches != 1)) || target == 0 || progress >= getMaxProgress() || window < 0 || window > Window.LIMIT) return;
         long next;
         if (window == 0) {
             next = Quantity.credit(progress, amount, target, peak());
         } else {
             next = Bindings.of(server).windows.contract(orderKey(data.getTeamId()), server.overworld().getGameTime(),
-                    window, target, progress, amount, count, consecutive);
+                    window, target, progress, amount, count, consecutive, sustain);
         }
+        if (operation != null && next == getMaxProgress())
+            Bindings.of(server).beforeCompletion(data.getTeamId(), operation,
+                    candidate -> !data.canStartTasks(candidate.getQuest()) || !candidate.checkTaskSequence(data));
         if (next != progress) data.setProgress(this, next);
     }
 
     private String kind() { return String.valueOf(key); }
-    // Editor changes only. Invalid imported data must never silently grant credit.
-    private void setIntervals(boolean value) {
-        consecutive = value;
-        if (value) setWindow(window);
-    }
-
-    private void setWindow(int ticks) {
-        window = consecutive ? (ticks <= 0 ? 1200 : Math.min(ticks, Window.LIMIT / 2)) : ticks;
-    }
-
     private boolean peak() { return kind().equals("questweft:efficiency"); }
     private boolean power() { return peak() || kind().startsWith("questweft:energy_"); }
     private boolean allowsRecipe() {
@@ -127,13 +133,14 @@ public final class ProcessingTask extends Task {
         // Freeze eligibility before any completion can unlock the next task or quest.
         var eligible = new java.util.ArrayList<ProcessingTask>();
         for (var task : state.processingTasks(file, key)) {
+            if (state.wasLocked(team, operation, task)) continue;
             if (!state.accepts(team, source, task.selection) || file.getTask(task.id) != task || (!task.recipe.isEmpty() && (recipe == null || !task.recipe.equals(recipe.toString())))
                     || !matches(task.input, input) || !(fluid == null ? matches(task.output, output) : task.output.isEmpty() || task.output.equals(fluid))
                     || data.isCompleted(task) || !data.canStartTasks(task.getQuest()) || !task.checkTaskSequence(data)) continue;
             if (data.getProgress(task) < task.getMaxProgress()) eligible.add(task);
         }
         for (var task : eligible) {
-            task.update(data, source.getLevel().getServer(), amount);
+            task.update(data, source.getLevel().getServer(), amount, operation);
         }
     }
 
@@ -143,8 +150,10 @@ public final class ProcessingTask extends Task {
         if (allowsRecipe()) group.addString("recipe", recipe, v -> recipe = v, "", null).setNameKey("questweft.editor.recipe");
         if (allowsRecipe() && !kind().equals("questweft:fluid_production")) group.addString("input", input, v -> input = v, "", null).setNameKey("questweft.editor.input");
         if (!power()) group.addString("output", output, v -> output = v, "", null).setNameKey(kind().equals("questweft:fluid_production") ? "questweft.editor.fluid" : "questweft.editor.output");
-        if (!peak()) group.addInt("window", window, v -> setWindow(v), 0, 0, consecutive ? Window.LIMIT / 2 : Window.LIMIT).setNameKey("questweft.editor.window");
-        if (!peak()) group.addBool("consecutive", consecutive, v -> setIntervals(v), false).setNameKey("questweft.editor.consecutive");
+        WindowEditor edit = new WindowEditor(window, sustain, consecutive);
+        if (!peak()) group.addInt("window", window, v -> { edit.window = v; applyEditor(edit); }, 0, 0, Window.LIMIT).setNameKey("questweft.editor.window");
+        if (!peak()) group.addInt("sustain", sustain, v -> { edit.sustain = v; applyEditor(edit); }, 0, 0, Integer.MAX_VALUE).setNameKey("questweft.editor.sustain");
+        if (!peak()) group.addBool("consecutive", consecutive, v -> { edit.consecutive = v; applyEditor(edit); }, false).setNameKey("questweft.editor.consecutive");
         if (!peak()) group.addInt("batches", batches, v -> batches = v, 1, 1, Integer.MAX_VALUE).setNameKey("questweft.editor.batches");
         group.addLong("count", count, v -> count = v, 1, 1, peak() ? 10000L : Long.MAX_VALUE).setNameKey(countLabel());
     }
@@ -153,6 +162,7 @@ public final class ProcessingTask extends Task {
         super.writeData(tag, provider);
         selection.write(tag);
         tag.putInt("window", window);
+        tag.putInt("sustain", sustain);
         tag.putInt("batches", batches);
         tag.putBoolean("consecutive", consecutive);
         tag.putString("recipe", recipe);
@@ -165,6 +175,7 @@ public final class ProcessingTask extends Task {
         super.readData(tag, provider);
         selection.read(tag);
         window = tag.getInt("window");
+        sustain = tag.getInt("sustain");
         consecutive = tag.getBoolean("consecutive");
         batches = tag.contains("batches") ? tag.getInt("batches") : 1;
         recipe = tag.getString("recipe");
@@ -181,6 +192,7 @@ public final class ProcessingTask extends Task {
         buf.writeUtf(output);
         buf.writeLong(count);
         buf.writeInt(window);
+        buf.writeInt(sustain);
         buf.writeInt(batches);
         buf.writeBoolean(consecutive);
     }
@@ -193,6 +205,7 @@ public final class ProcessingTask extends Task {
         output = buf.readUtf();
         count = Math.max(1, buf.readLong());
         window = buf.readInt();
+        sustain = buf.readInt();
         batches = buf.readInt();
         consecutive = buf.readBoolean();
     }

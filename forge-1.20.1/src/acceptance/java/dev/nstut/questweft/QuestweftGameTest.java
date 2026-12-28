@@ -253,6 +253,15 @@ public class QuestweftGameTest {
         // A prior failed assertion can leave the test anchor owned in the saved fixture world.
         state.release(level.dimension(), furnace.getBlockPos());
         test.assertTrue(state.bind(data.getTeamId(), furnace), "Furnace binding failed");
+        var outlet = pos.east();
+        test.setBlock(outlet.below(), Blocks.BARREL);
+        test.setBlock(outlet, Blocks.HOPPER);
+        var hopper = (net.minecraft.world.level.block.entity.HopperBlockEntity) level.getBlockEntity(test.absolutePos(outlet));
+        var receiver = (net.minecraft.world.level.block.entity.BarrelBlockEntity) level.getBlockEntity(test.absolutePos(outlet.below()));
+        state.release(level.dimension(), hopper.getBlockPos());
+        test.assertTrue(state.add(data.getTeamId(), hopper), "Hopper link failed");
+        for (int i = 0; i < receiver.getContainerSize(); i++) receiver.setItem(i, new ItemStack(Items.COBBLESTONE, 64));
+        hopper.setItem(0, new ItemStack(Items.BREAD, 3));
         var tasks = new java.util.ArrayList<ProcessingTask>();
         for (String kind : java.util.List.of("item_production", "energy_generation", "energy_consumption",
                 "item_throughput", "item_delivery", "fluid_production", "efficiency")) {
@@ -260,6 +269,7 @@ public class QuestweftGameTest {
             var task = (ProcessingTask) TaskTypes.TYPES.get(key).createTask(51004 + tasks.size(), quest);
             CompoundTag config = new CompoundTag();
             config.putLong("count", 9000);
+            if (kind.equals("item_throughput")) config.putString("scope", "LINKED");
             if (kind.equals("item_production")) {
                 config.putString("input", "minecraft:raw_iron");
                 config.putString("output", "minecraft:iron_ingot");
@@ -289,8 +299,16 @@ public class QuestweftGameTest {
             test.assertTrue(data.getProgress(tasks.get(i)) == expected[i],
                     "Incorrect evidence for " + tasks.get(i).key + " got " + data.getProgress(tasks.get(i)));
         }
+        test.runAfterDelay(12, () -> {
+            test.assertTrue(hopper.getItem(0).getCount() == 3 && data.getProgress(tasks.get(3)) == 7, "Blocked push counted");
+            receiver.clearContent();
+        });
         test.runAfterDelay(220, () -> {
             try {
+                test.assertTrue(hopper.isEmpty() && receiver.getItem(0).getCount() == 3, "Hopper did not transfer bread");
+                test.assertTrue(data.getProgress(tasks.get(3)) == 10 && data.getProgress(tasks.get(4)) == 3,
+                        "Expected exactly three transfers and no new delivery");
+                System.out.println("Questweft blocked and successful hopper pushes passed");
                 test.assertTrue(furnace.getItem(2).getCount() == 8, "Furnace did not smelt");
                 test.assertTrue(data.getProgress(tasks.get(0)) == 1, "Expected only the smelted ingot");
             } finally {

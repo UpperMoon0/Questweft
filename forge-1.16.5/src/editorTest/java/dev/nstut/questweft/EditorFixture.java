@@ -27,7 +27,9 @@ public final class EditorFixture {
         ClientQuestFile file = new ClientQuestFile();
         Quest quest = new Quest(new Chapter(file, new ChapterGroup(file)));
         Task shown = null;
-        for (String id : new String[] {"questweft:items","questweft:compound","questweft:efficiency","questweft:item_production","questweft_refined_storage:internal_craft","questweft_ae2:assembly"}) {
+        for (String id : new String[] {"questweft:items","questweft:compound","questweft:efficiency","questweft:item_production","questweft_refined_storage:internal_craft","questweft_ae2:assembly",
+                "questweft_refined_storage:completed_job","questweft_ae2:requested_assembly"}) {
+            boolean sustained = id.equals("questweft:item_production");
             Task target = TaskType.createTask(quest,id);
             ConfigGroup root = new ConfigGroup("ftbquests");
             ConfigGroup fields = target.createSubGroup(root);
@@ -43,7 +45,8 @@ public final class EditorFixture {
                     case "output": field.value = "minecraft:stick"; break;
                     case "count": field.value = 32L; break;
                     case "batches": field.value = 3; break;
-                    case "consecutive": field.value = true; break;
+                    case "sustain": field.value = sustained ? 6000 : 0; break;
+                    case "consecutive": field.value = !sustained; break;
                     case "renew": field.value = true; break;
                     case "window": field.value = 1200; break;
                 }
@@ -59,9 +62,11 @@ public final class EditorFixture {
                 valid = data.getInt("required") == 1 && "2345 6789".equals(data.getString("members"));
             } else if (id.endsWith("efficiency")) {
                 valid = data.getLong("count") == 32 && data.getInt("window") == 0 && data.getInt("batches") == 1
-                        && data.getString("output").isEmpty();
+                        && data.getInt("sustain") == 0 && data.getString("output").isEmpty();
             } else {
-                valid = data.getBoolean("consecutive") && data.getInt("window") == 1200 && data.getInt("batches") == 3
+                valid = data.getBoolean("consecutive") == !sustained
+                        && data.getInt("sustain") == (sustained ? 6000 : 0)
+                        && data.getInt("window") == 1200 && data.getInt("batches") == 3
                         && data.getLong("count") == 32 && data.getBoolean("renew")
                         && "minecraft:stick".equals(data.getString("output"));
             }
@@ -84,7 +89,10 @@ public final class EditorFixture {
             copy.writeData(saved);
             if (!data.equals(saved)) throw new AssertionError(data+" != "+saved);
             System.out.println("QUESTWEFT_CONFIG_OK "+id+" "+saved);
-            if (id.endsWith("production")) shown = copy;
+            if (sustained) {
+                if (copy.getMaxProgress() != 6001L) throw new AssertionError(saved);
+                shown = copy;
+            }
         }
         ConfigGroup root = new ConfigGroup("ftbquests");
         shown.getConfig(shown.createSubGroup(root));

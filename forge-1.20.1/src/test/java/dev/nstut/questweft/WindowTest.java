@@ -4,6 +4,104 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class WindowTest {
+    @Test public void delayedPollRetainsEarnedCompletionButHonorsReset() {
+        for (long delay : new long[]{3, 4, 5000000000L}) {
+            WindowStore store = new WindowStore(() -> {});
+            for (String team : new String[]{"paid", "reset", "short"}) {
+                assertEquals(1, store.contract(team, 0, 3, 2, 0, 1, 2, false, 2));
+            }
+            for (String team : new String[]{"paid", "reset"})
+                assertEquals(1, store.contract(team, 1, 3, 2, 1, 1, 2, false, 2));
+            store.prune(delay);
+            store.load(store.save(delay));
+            assertEquals(3, store.contract("paid", delay, 3, 2, 1, 0, 2, false, 2));
+            assertEquals(0, store.contract("reset", delay, 3, 2, 0, 0, 2, false, 2));
+            assertEquals(0, store.contract("short", delay, 3, 2, 1, 0, 2, false, 2));
+            assertEquals(16, store.save(delay).length);
+        }
+    }
+
+    @Test public void editorReplaysUnchangedModesWithoutOverwritingEdits() {
+        WindowEditor edit = new WindowEditor(1200, 0, true);
+        edit.window = 48000;
+        assertEquals(36000, edit.width());
+        edit.sustain = 6000;
+        edit.consecutive = true;
+        assertFalse(edit.fixed());
+        assertEquals(6000, edit.duration());
+        assertEquals(48000, edit.width());
+
+        edit = new WindowEditor(1200, 6000, false);
+        edit.window = 0;
+        assertEquals(1200, edit.width());
+        edit.sustain = 0;
+        edit.consecutive = false;
+        assertEquals(0, edit.width());
+        assertEquals(0, edit.duration());
+
+        edit = new WindowEditor(48000, 6000, false);
+        edit.consecutive = true;
+        edit.sustain = 6000;
+        assertTrue(edit.fixed());
+        assertEquals(36000, edit.width());
+        assertEquals(0, edit.duration());
+    }
+
+    @Test public void slidingRateCountsCompletedTicksAndReplacesExpiredSurplus() {
+        WindowStore store = new WindowStore(() -> {});
+        long p = store.contract("a", 0, 3, 5, 0, 5, 5, false, 5);
+        assertEquals(1, p);
+        p = store.contract("a", 1, 3, 5, p, 5, 5, false, 5);
+        assertEquals(2, p);
+        p = store.contract("a", 3, 3, 5, p, 0, 5, false, 5);
+        assertEquals(4, p);
+        // Poll before replacement, then multiple commits on the same tick.
+        p = store.contract("a", 4, 3, 5, p, 0, 5, false, 5);
+        assertEquals(5, p);
+        WindowStore resumed = new WindowStore(() -> {});
+        resumed.load(store.save(4));
+        assertEquals(5, resumed.contract("a", 4, 3, 5, p, 2, 5, false, 5));
+        assertEquals(5, resumed.contract("a", 4, 3, 5, p, 3, 5, false, 5));
+        assertEquals(6, resumed.contract("a", 5, 3, 5, p, 0, 5, false, 5));
+        assertEquals(16, resumed.save(5).length);
+    }
+
+    @Test public void sustainedRateResetGapOverflowAndTeamIsolation() {
+        WindowStore store = new WindowStore(() -> {});
+        long now = Integer.MAX_VALUE;
+        long max = Long.MAX_VALUE;
+        assertEquals(1, store.contract("a", now, 2, max, 0, max, max, false, 4));
+        assertEquals(1, store.contract("a", now, 2, max, 1, max, max, false, 4));
+        assertEquals(0, store.contract("b", now, 2, max, 0, 0, max, false, 4));
+        store.load(store.save(now));
+        assertEquals(3, store.contract("a", now + 2, 2, max, 1, 1, max, false, 4));
+        assertEquals(1, store.contract("a", now + 3, 2, max, 3, max, max, false, 4));
+        assertEquals(0, store.contract("a", now + 4, 2, max, 0, 0, max, false, 4));
+        assertEquals(0, store.contract("a", now + 4, 2, 1, 0, 1, 1, true, 4));
+        assertEquals(0, store.contract("a", now + 4, 0, 1, 0, 1, 1, false, 4));
+        assertEquals(1, store.contract("a", now + 4, 2, 1, 0, 1, 1, false, 4));
+        assertEquals(0, store.contract("a", now + 8, 2, 1, 1, 0, 1, false, 4));
+    }
+
+    @Test public void sustainedRateMatchesNaiveSlidingReferenceAcrossRestarts() {
+        java.util.Random random = new java.util.Random(793);
+        for (int width : new int[]{1, 3, 17}) {
+            WindowStore store = new WindowStore(() -> {});
+            int[] amounts = new int[2000];
+            long progress = 0;
+            int elapsed = 0;
+            for (int tick = 0; tick < amounts.length; tick++) {
+                int last = 0;
+                for (int j = Math.max(0, tick - width); j < tick; j++) last += amounts[j];
+                elapsed = last >= width * 2 ? elapsed + 1 : 0;
+                int amount = amounts[tick] = random.nextInt(6);
+                progress = store.contract("a", tick, width, width * 2, progress, amount, width * 2, false, 3000);
+                assertEquals(elapsed, Math.max(0, progress - 1));
+                if (tick % 11 == 0) store.load(store.save(tick));
+            }
+        }
+    }
+
     @Test public void expiresOnBoundaryIncludingIdleTicks() {
         Window w = new Window();
         assertEquals(1, w.update(1, 20, 10, 0, true));

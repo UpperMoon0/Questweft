@@ -1,0 +1,199 @@
+# Questweft task index
+
+This index lists English task labels from the preview source trees. Optional dependencies can change registration. A shared ID can have different units or filters across Minecraft versions. Follow each adapter guide before porting a quest. A dash indicates an absent label. N/A indicates an unavailable build. For acceptance status see the validation report.
+
+## [Questweft](https://github.com/UpperMoon0/Questweft/blob/feat/initial-implementation/docs/parity.md)
+
+| Task ID | Label on latest listed build | 1.12.2 | 1.16.5 | 1.20.1 | 1.21.1 | 26.1.2 |
+|---|---|---|---|---|---|---|
+| `questweft:compound` | Compound objective | Yes | Yes | Yes | Yes | Yes |
+| `questweft:efficiency` | Best conversion efficiency (basis points) | Yes | Yes | Yes | Yes | Yes |
+| `questweft:energy` | Stored energy (FE) | Yes | Yes | Yes | Yes | Yes |
+| `questweft:energy_consumption` | Energy consumed (FE) | Yes | Yes | Yes | Yes | Yes |
+| `questweft:energy_generation` | Energy generated (FE) | Yes | Yes | Yes | Yes | Yes |
+| `questweft:fluid` | Fluid stored (mB) | Yes | Yes | Yes | Yes | Yes |
+| `questweft:fluid_production` | Fluid produced (mB) | Yes | Yes | Yes | Yes | Yes |
+| `questweft:infrastructure` | Loaded infrastructure | Yes | Yes | Yes | Yes | Yes |
+| `questweft:item_delivery` | Items surrendered to an order | Yes | Yes | Yes | Yes | Yes |
+| `questweft:item_production` | Items manufactured | Yes | Yes | Yes | Yes | Yes |
+| `questweft:item_throughput` | Items transferred (gross) | Yes | Yes | Yes | Yes | Yes |
+| `questweft:items` | Items in stock | Yes | Yes | Yes | Yes | Yes |
+
+## [Questweft-Create](https://github.com/UpperMoon0/Questweft-Create/blob/feat/initial-implementation/docs/tasks.md)
+
+| Task ID | Label on latest listed build | 1.12.2 | 1.16.5 | 1.20.1 | 1.21.1 | 26.1.2 |
+|---|---|---|---|---|---|---|
+| `questweft_create:attached_engines` | Create • Attached steam engines | — | — | Yes | Yes | N/A |
+| `questweft_create:bearing` | Turning assembled bearing | Yes | — | — | — | N/A |
+| `questweft_create:belt_pressing` | Create • Belt press operations | — | Yes | Yes | Yes | N/A |
+| `questweft_create:blasting` | Create • Fan blasting | — | Yes | Yes | Yes | N/A |
+| `questweft_create:boiler_level` | Create • Active boiler level | — | — | Yes | Yes | N/A |
+| `questweft_create:burner_ticks` | Blaze burner fuel ticks | Yes | — | — | — | N/A |
+| `questweft_create:capacity` | Create • Network capacity (SU) | — | Yes | Yes | Yes | N/A |
+| `questweft_create:compacting` | Create • Basin compactions | — | Yes | Yes | Yes | N/A |
+| `questweft_create:consumed_su` | Local stress impact (SU) | Yes | — | — | — | N/A |
+| `questweft_create:crank_workers` | Create • Occupied slots on a generating crank | — | — | Yes | Yes | N/A |
+| `questweft_create:crushing` | Create • Crushing batches | — | Yes | Yes | Yes | N/A |
+| `questweft_create:deploying` | Create • Deployer belt operations | — | Yes | Yes | Yes | N/A |
+| `questweft_create:depot_pressing` | Create • Depot press operations | Yes | — | — | — | N/A |
+| `questweft_create:docked_carriages` | Create • Carriages at station | — | — | Yes | Yes | N/A |
+| `questweft_create:draining` | Create • Successful item drain operations | — | Yes | Yes | Yes | N/A |
+| `questweft_create:filling` | Create • Successful spout fills | — | Yes | Yes | Yes | N/A |
+| `questweft_create:flywheel` | Powered furnace flywheel | Yes | — | — | — | N/A |
+| `questweft_create:generated_su` | Generator capacity (SU) | Yes | — | — | — | N/A |
+| `questweft_create:generator_rpm` | Create • Generator speed (RPM) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_create:haunting` | Create • Fan haunting | — | — | Yes | Yes | N/A |
+| `questweft_create:mechanical_crafting` | Create • Mechanical crafter operations | — | Yes | Yes | Yes | N/A |
+| `questweft_create:members` | Create • Network members | — | Yes | Yes | Yes | N/A |
+| `questweft_create:milling` | Create • Millstone operations | Yes | Yes | Yes | Yes | N/A |
+| `questweft_create:mixing` | Create • Mixer operations | — | Yes | Yes | Yes | N/A |
+| `questweft_create:moving_blocks` | Create • Blocks on a turning bearing | — | Yes | Yes | Yes | N/A |
+| `questweft_create:negative_rpm` | Create • Negative rotation (RPM) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_create:overstressed` | Create • Overstressed network | — | Yes | Yes | Yes | N/A |
+| `questweft_create:package_pickup` | Create • Automated package pickups | — | — | Yes | Yes | N/A |
+| `questweft_create:positive_rpm` | Create • Positive rotation (RPM) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_create:press_motion` | Mechanical press stroke | Yes | — | — | — | N/A |
+| `questweft_create:pressurized_faces` | Create • Pressurized fluid connections | — | — | Yes | Yes | N/A |
+| `questweft_create:queued_batches` | Create • Outgoing package batches in queue | — | — | Yes | Yes | N/A |
+| `questweft_create:rail_items` | Create • Rail freight items held at destination | — | — | Yes | Yes | N/A |
+| `questweft_create:rail_packages` | Create • Rail packages held at destination | — | — | Yes | Yes | N/A |
+| `questweft_create:rpm` | Create • Rotation speed (RPM) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_create:satisfied_panels` | Create • Satisfied factory panels | — | — | Yes | Yes | N/A |
+| `questweft_create:sequenced_assembly` | Create • Finished sequenced assemblies | — | Yes | Yes | Yes | N/A |
+| `questweft_create:smoking` | Create • Fan smoking | — | Yes | Yes | Yes | N/A |
+| `questweft_create:spare_capacity` | Create • Spare capacity (SU) | — | Yes | Yes | Yes | N/A |
+| `questweft_create:steam_rpm` | Create • Steam shaft speed (RPM) | — | — | Yes | Yes | N/A |
+| `questweft_create:stock_link` | Create • Enabled stock link with packager | — | — | Yes | Yes | N/A |
+| `questweft_create:stress` | Create • Network load (SU) | — | Yes | Yes | Yes | N/A |
+| `questweft_create:tier_rpm` | Create • Tier-specific rotation speed (RPM) | — | — | Yes | Yes | N/A |
+| `questweft_create:turning` | Create • Meet operating speed | Yes | Yes | Yes | Yes | N/A |
+| `questweft_create:unpacking` | Create • Accepted nonempty unpacking operations | — | — | Yes | Yes | N/A |
+| `questweft_create:utilization` | Create • Network utilization (%) | — | Yes | Yes | Yes | N/A |
+| `questweft_create:washing` | Create • Fan washing | — | Yes | Yes | Yes | N/A |
+| `questweft_create:water_wheel` | Working water wheel | Yes | — | — | — | N/A |
+| `questweft_create:world_pressing` | Create • In-world press operations | Yes | Yes | Yes | Yes | N/A |
+
+## [Questweft-Mekanism](https://github.com/UpperMoon0/Questweft-Mekanism/blob/feat/initial-implementation/docs/COMPATIBILITY.md)
+
+| Task ID | Label on latest listed build | 1.12.2 | 1.16.5 | 1.20.1 | 1.21.1 | 26.1.2 |
+|---|---|---|---|---|---|---|
+| `questweft_mekanism:boiler_rate` | Thermoelectric Boiler boiling (mB/t) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:chemical_consumption` | Crystallizer chemical consumed (mB) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:chemical_production` | Oxidizer chemical produced (mB) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:chemical_stock` | Stored chemical (mB) | — | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:energy_joules` | Stored Mekanism energy (J) | Yes | — | — | — | N/A |
+| `questweft_mekanism:energy_stored` | Stored Mekanism energy (J) | — | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:evaporation_formed` | Thermal Evaporation Plant formed | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:evaporation_height` | Thermal Evaporation Plant height | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:evaporation_output` | Evaporation output stock (mB) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:factory_active_lanes` | Active factory lanes | Yes | — | — | — | N/A |
+| `questweft_mekanism:factory_lanes` | Active factory lanes | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:factory_partial` | Factory lanes with partial work | Yes | — | — | — | N/A |
+| `questweft_mekanism:factory_processing` | Completed smelting, enriching or crushing factory operations | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:factory_usage` | Factory energy consumption (J/t) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:fission_boil` | Fission reactor boiling (mB/t) | — | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:fission_burn_rate` | Fissile fuel burned (µB/t) | — | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:fission_burning` | Fission reactor burning | — | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:fission_damage` | Fission reactor damage (percent) | — | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:fission_fuel` | Fissile fuel stock (mB) | — | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:fission_waste` | Reactor nuclear waste stock (mB) | — | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:fusion_burning` | Fusion reactor burning | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:fusion_case` | Fusion casing temperature (K) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:fusion_fuel` | Fusion D-T fuel stock (mB) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:fusion_plasma` | Fusion plasma temperature (K) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:gas_stored` | Stored gas (mB) | Yes | — | — | — | N/A |
+| `questweft_mekanism:machine_active` | Mekanism machine active | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:machine_processing` | Completed standalone smelting, enriching or crushing operations | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:matrix_capacity` | Induction Matrix capacity (J) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:matrix_capacity_fe` | Induction Matrix capacity (FE) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:matrix_cells` | Induction Matrix cells | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:matrix_energy` | Induction Matrix stored energy (J) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:matrix_formed` | Induction Matrix formed | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:matrix_input` | Induction Matrix charging (J/t) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:matrix_output` | Induction Matrix discharge (J/t) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:matrix_providers` | Induction Matrix providers | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:matrix_storage` | Induction Matrix capacity (J) | Yes | — | — | — | N/A |
+| `questweft_mekanism:matrix_transfer` | Induction Matrix transfer limit (J/t) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:miner_active` | Digital Miner active | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:qio_capacity` | QIO item capacity | — | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:qio_drives` | QIO drives installed | — | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:qio_stock` | QIO items stored | — | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:qio_type_capacity` | QIO item type capacity | — | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:qio_types` | QIO distinct stored item types | — | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:sps_antimatter` | SPS antimatter stored (mB) | — | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:sps_antimatter_produced` | SPS antimatter produced (total mB) | — | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:sps_consumption` | SPS polonium consumed (mB per 20 ticks) | — | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:sps_energy` | SPS energy received (J/t) | — | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:sps_master` | SPS reaction source (bind here) | — | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:sps_polonium_consumed` | SPS polonium consumed (total mB) | — | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:sps_production` | SPS antimatter produced (mB per 20 ticks) | — | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:turbine_flow` | Industrial Turbine steam flow (mB/t) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:upgrades` | Installed Mekanism upgrades | Yes | Yes | Yes | Yes | N/A |
+
+## [Questweft-AE2](https://github.com/UpperMoon0/Questweft-AE2/blob/feat/initial-implementation/docs/tasks.md)
+
+| Task ID | Label on latest listed build | 1.12.2 | 1.16.5 | 1.20.1 | 1.21.1 | 26.1.2 |
+|---|---|---|---|---|---|---|
+| `questweft_ae2:assembly` | AE2 · Molecular assembler crafts | Yes | Yes | Yes | Yes | N/A |
+| `questweft_ae2:cell_capacity` | AE2 · Basic cell capacity (bytes) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_ae2:cell_percent` | AE2 · Basic cell utilization (%) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_ae2:cell_used` | AE2 · Used basic cell bytes | Yes | Yes | Yes | Yes | N/A |
+| `questweft_ae2:cells` | AE2 · Installed ME cells | Yes | Yes | Yes | Yes | N/A |
+| `questweft_ae2:channels` | AE2 · Channels used | Yes | Yes | Yes | Yes | N/A |
+| `questweft_ae2:consumption` | AE2 · Smoothed drain (milli-AE/t) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_ae2:controller` | AE2 · Formed ME controller | Yes | Yes | Yes | Yes | N/A |
+| `questweft_ae2:coprocessors` | AE2 · Total crafting co-processors | Yes | Yes | Yes | Yes | N/A |
+| `questweft_ae2:cpu_bytes` | AE2 · Largest crafting CPU (bytes) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_ae2:cpu_count` | AE2 · Active crafting CPUs | Yes | Yes | Yes | Yes | N/A |
+| `questweft_ae2:devices` | AE2 · Active ME nodes | Yes | Yes | Yes | Yes | N/A |
+| `questweft_ae2:exported_items` | AE2 · Items exported over last 20 ticks | Yes | Yes | Yes | Yes | N/A |
+| `questweft_ae2:exporters` | AE2 · Active export buses | Yes | Yes | Yes | Yes | N/A |
+| `questweft_ae2:fluid_stock` | AE2 · Stored fluid (mB) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_ae2:imported_items` | AE2 · Items imported over last 20 ticks | Yes | Yes | Yes | Yes | N/A |
+| `questweft_ae2:importers` | AE2 · Active import buses | Yes | Yes | Yes | Yes | N/A |
+| `questweft_ae2:item_stock` | AE2 · Stored items | Yes | Yes | Yes | Yes | N/A |
+| `questweft_ae2:jobs` | AE2 · Busy crafting CPUs | Yes | Yes | Yes | Yes | N/A |
+| `questweft_ae2:local_channels` | AE2 · Free channels on bound node | Yes | Yes | Yes | Yes | N/A |
+| `questweft_ae2:online` | AE2 · ME network online | Yes | Yes | Yes | Yes | N/A |
+| `questweft_ae2:p2p` | AE2 · Linked P2P outputs | Yes | Yes | Yes | Yes | N/A |
+| `questweft_ae2:patterns` | AE2 · Patterns for item | Yes | Yes | Yes | Yes | N/A |
+| `questweft_ae2:power` | AE2 · Stored power (AE) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_ae2:power_capacity` | AE2 · Power capacity (AE) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_ae2:requested_assembly` | AE2 · Pushed molecular assembler crafts | Yes | Yes | Yes | Yes | N/A |
+| `questweft_ae2:wireless` | AE2 · Active wireless access points | Yes | Yes | Yes | Yes | N/A |
+
+## [Questweft-Refined-Storage](https://github.com/UpperMoon0/Questweft-Refined-Storage/blob/feat/initial-implementation/docs/tasks.md)
+
+| Task ID | Label on latest listed build | 1.12.2 | 1.16.5 | 1.20.1 | 1.21.1 | 26.1.2 |
+|---|---|---|---|---|---|---|
+| `questweft_refined_storage:completed_job` | Refined Storage · Completed internal orders | Yes | Yes | Yes | Yes | Yes |
+| `questweft_refined_storage:controller` | Refined Storage · Active controllers | Yes | Yes | Yes | Yes | Yes |
+| `questweft_refined_storage:crafters` | Refined Storage · Active pattern providers | Yes | Yes | Yes | Yes | Yes |
+| `questweft_refined_storage:demand` | Refined Storage · Active idle demand (FE/t) | Yes | Yes | Yes | Yes | Yes |
+| `questweft_refined_storage:devices` | Refined Storage · Active network nodes | Yes | Yes | Yes | Yes | Yes |
+| `questweft_refined_storage:disk_capacity` | Refined Storage · Disk capacity by type | Yes | Yes | Yes | Yes | Yes |
+| `questweft_refined_storage:disk_percent` | Refined Storage · Disk utilization by type (%) | Yes | Yes | Yes | Yes | Yes |
+| `questweft_refined_storage:disk_used` | Refined Storage · Used disk space by type | Yes | Yes | Yes | Yes | Yes |
+| `questweft_refined_storage:disks` | Refined Storage · Installed disks by type | Yes | Yes | Yes | Yes | Yes |
+| `questweft_refined_storage:exported_items` | Refined Storage · Items exported (last 20 ticks) | Yes | Yes | Yes | Yes | Yes |
+| `questweft_refined_storage:exporters` | Refined Storage · Active exporters | Yes | Yes | Yes | Yes | Yes |
+| `questweft_refined_storage:external` | Refined Storage · Active external storage nodes | Yes | Yes | Yes | Yes | Yes |
+| `questweft_refined_storage:fluid_stock` | Refined Storage · Stored fluid (mB) | Yes | Yes | Yes | Yes | Yes |
+| `questweft_refined_storage:imported_items` | Refined Storage · Items imported (last 20 ticks) | Yes | Yes | Yes | Yes | Yes |
+| `questweft_refined_storage:importers` | Refined Storage · Active importers | Yes | Yes | Yes | Yes | Yes |
+| `questweft_refined_storage:internal_craft` | Refined Storage · Internal autocrafts | Yes | Yes | Yes | Yes | Yes |
+| `questweft_refined_storage:item_stock` | Refined Storage · Stored items | Yes | Yes | Yes | Yes | Yes |
+| `questweft_refined_storage:jobs` | Refined Storage · Listed crafting tasks | Yes | Yes | Yes | Yes | Yes |
+| `questweft_refined_storage:online` | Refined Storage · Storage network online | Yes | Yes | Yes | Yes | Yes |
+| `questweft_refined_storage:patterns` | Refined Storage · Patterns for item | Yes | Yes | Yes | Yes | Yes |
+| `questweft_refined_storage:power` | Refined Storage · Stored energy (FE) | Yes | Yes | Yes | Yes | Yes |
+| `questweft_refined_storage:power_capacity` | Refined Storage · Energy capacity (FE) | Yes | Yes | Yes | Yes | Yes |
+| `questweft_refined_storage:wireless` | Refined Storage · Active wireless transmitters | Yes | Yes | Yes | Yes | Yes |
+
+## Catalog totals
+
+- forge-1.12.2 — 109 task labels
+- forge-1.16.5 — 135 task labels
+- forge-1.20.1 — 150 task labels
+- neoforge-1.21.1 — 150 task labels
+- neoforge-26.1.2 — 35 task labels

@@ -45,12 +45,33 @@ final class Bindings extends SavedData {
     private long generation;
     private int indexedSize;
     private int operationTick;
+    // One machine operation may report several kinds of evidence. Snapshot only at
+    // completion, before FTB unlocks dependent quests, and discard at the next tick.
+    private final Map<UUID, IdentityHashMap<Object, Set<ProcessingTask>>> lockedAtCommit = new HashMap<>();
+
+    boolean wasLocked(UUID team, Object operation, ProcessingTask task) {
+        IdentityHashMap<Object, Set<ProcessingTask>> history = lockedAtCommit.get(team);
+        return history != null && history.getOrDefault(operation, Collections.emptySet()).contains(task);
+    }
+
+    void beforeCompletion(UUID team, Object operation, java.util.function.Predicate<ProcessingTask> locked) {
+        IdentityHashMap<Object, Set<ProcessingTask>> history =
+                lockedAtCommit.computeIfAbsent(team, ignored -> new IdentityHashMap<>());
+        if (history.containsKey(operation)) return;
+        Set<ProcessingTask> snapshot = Collections.newSetFromMap(new IdentityHashMap<>());
+        for (List<ProcessingTask> group : byType.values()) {
+            for (ProcessingTask candidate : group) if (locked.test(candidate)) snapshot.add(candidate);
+        }
+        history.put(operation, snapshot);
+    }
+
 
     void releaseSamples() {
         if (server.getTickCount() % 20 == 0) windows.prune(server.overworld().getGameTime());
         readings.clear();
         searches.clear();
         operations.clear();
+        lockedAtCommit.clear();
     }
 
     UUID owner(BlockEntity entity, Identifier key, Object operation) {
@@ -59,6 +80,7 @@ final class Bindings extends SavedData {
         if (operationTick != server.getTickCount()) {
             operationTick = server.getTickCount();
             operations.clear();
+            lockedAtCommit.clear();
         }
         return operations.computeIfAbsent(new EventSource(id, key),
                 ignored -> Collections.newSetFromMap(new IdentityHashMap<>())).add(operation) ? id : null;

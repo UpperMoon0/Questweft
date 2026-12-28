@@ -78,7 +78,8 @@ public class QuestweftGameTest {
             dev.nstut.questweft.api.Processing.register(key.toString(), "minecraft:item/bread");
         }
         var first = TaskTypes.TYPES.get(key).createTask(31004, quest);
-        var second = TaskTypes.TYPES.get(key).createTask(31005, quest);
+        var secondKey = ResourceLocation.parse("questweft:item_production");
+        var second = TaskTypes.TYPES.get(secondKey).createTask(31005, quest);
         first.onCreated();
         second.onCreated();
         var contractQuest = new Quest(31006, quest.getChapter());
@@ -111,11 +112,14 @@ public class QuestweftGameTest {
             ProcessingTask.record(machine, key, operation, null, input, output);
             test.assertTrue(data.isCompleted(first) && !data.isCompleted(second), "One event advanced both tasks");
             ProcessingTask.record(machine, key, operation, null, input, output);
-            test.assertTrue(data.getProgress(second) == 0, "Duplicate credit");
+            ProcessingTask.record(machine, secondKey, operation, null, input, output);
+            test.assertTrue(data.getProgress(second) == 0, "Same operation advanced a dependent task under a second event type");
             compound.evaluate(data);
             test.assertTrue(data.getProgress(compound) == 1, "Incorrect AND partial progress");
             ProcessingTask.record(machine, key, new Object(), null, input, output);
+            ProcessingTask.record(machine, secondKey, new Object(), null, input, output);
             test.assertTrue(data.isCompleted(second), "Independent second completion ignored");
+            System.out.println("Questweft cross-type sequence guard passed");
             compound.evaluate(data);
             test.assertTrue(data.isCompleted(compound), "Compound did not complete");
             test.assertTrue(data.getProgress(contract) == 2, "Incorrect rolling event count");
@@ -201,6 +205,15 @@ public class QuestweftGameTest {
         var data = file.getOrCreateTeamData(UUID.randomUUID());
         var state = Bindings.of(level.getServer());
         test.assertTrue(state.bind(data.getTeamId(), furnace), "Furnace binding failed");
+        var outlet = pos.east();
+        test.setBlock(outlet.below(), Blocks.BARREL);
+        test.setBlock(outlet, Blocks.HOPPER);
+        var hopper = (net.minecraft.world.level.block.entity.HopperBlockEntity) level.getBlockEntity(test.absolutePos(outlet));
+        var receiver = (net.minecraft.world.level.block.entity.BarrelBlockEntity) level.getBlockEntity(test.absolutePos(outlet.below()));
+        state.release(level.dimension(), hopper.getBlockPos());
+        test.assertTrue(state.add(data.getTeamId(), hopper), "Hopper link failed");
+        for (int i = 0; i < receiver.getContainerSize(); i++) receiver.setItem(i, new ItemStack(Items.COBBLESTONE, 64));
+        hopper.setItem(0, new ItemStack(Items.BREAD, 3));
         var tasks = new java.util.ArrayList<ProcessingTask>();
         for (String kind : java.util.List.of("item_production", "energy_generation", "energy_consumption",
                 "item_throughput", "item_delivery", "fluid_production", "efficiency")) {
@@ -208,6 +221,7 @@ public class QuestweftGameTest {
             var task = (ProcessingTask) TaskTypes.TYPES.get(key).createTask(51004 + tasks.size(), quest);
             CompoundTag config = new CompoundTag();
             config.putLong("count", 9000);
+            if (kind.equals("item_throughput")) config.putString("scope", "LINKED");
             if (kind.equals("item_production")) {
                 config.putString("input", "minecraft:raw_iron");
                 config.putString("output", "minecraft:iron_ingot");
@@ -236,8 +250,16 @@ public class QuestweftGameTest {
             test.assertTrue(data.getProgress(tasks.get(i)) == expected[i],
                     "Incorrect evidence for " + tasks.get(i).key + " got " + data.getProgress(tasks.get(i)));
         }
+        test.runAfterDelay(12, () -> {
+            test.assertTrue(hopper.getItem(0).getCount() == 3 && data.getProgress(tasks.get(3)) == 7, "Blocked push counted");
+            receiver.clearContent();
+        });
         test.runAfterDelay(220, () -> {
             try {
+                test.assertTrue(hopper.isEmpty() && receiver.getItem(0).getCount() == 3, "Hopper did not transfer bread");
+                test.assertTrue(data.getProgress(tasks.get(3)) == 10 && data.getProgress(tasks.get(4)) == 3,
+                        "Expected exactly three transfers and no new delivery");
+                System.out.println("Questweft blocked and successful hopper pushes passed");
                 test.assertTrue(furnace.getItem(2).getCount() == 8, "Furnace did not smelt");
                 test.assertTrue(data.getProgress(tasks.get(0)) == 1, "Expected only the smelted ingot");
             } finally {
@@ -247,5 +269,54 @@ public class QuestweftGameTest {
             }
             test.succeed();
         });
+    }
+
+    @GameTest(template = "empty")
+    public static void sharedFactory(GameTestHelper test) {
+        var level = test.getLevel();
+        var base = test.absolutePos(BlockPos.ZERO);
+        var file = ServerQuestFile.INSTANCE;
+        var quest = new Quest(53001, new Chapter(53002, file, new ChapterGroup(53003, file)));
+        var data = file.getOrCreateTeamData(UUID.randomUUID());
+        var state = Bindings.of(level.getServer());
+        var placed = new java.util.ArrayList<BlockPos>();
+        var subscribers = new java.util.ArrayList<MeasurementTask>();
+        int[] reads = {0};
+        try {
+            for (int i = 0; i < 256; i++) {
+                var pos = new BlockPos((base.getX() & ~15) + i % 16, 112, (base.getZ() & ~15) + i / 16);
+                test.assertTrue(level.hasChunkAt(pos) && level.isEmptyBlock(pos), "Expected empty loaded factory space");
+                level.setBlockAndUpdate(pos, Blocks.BARREL.defaultBlockState());
+                placed.add(pos);
+                var barrel = (BarrelBlockEntity) level.getBlockEntity(pos);
+                barrel.setItem(0, new ItemStack(Items.BREAD, 2));
+                test.assertTrue(state.add(data.getTeamId(), barrel), "Factory link " + i);
+            }
+            var config = new CompoundTag();
+            config.putString("scope", "LINKED");
+            config.putLong("threshold", 600);
+            for (int i = 0; i < 32; i++) {
+                var task = new MeasurementTask(53004 + i, quest, ResourceLocation.parse("questweft:items"), (be, filter) -> {
+                    reads[0]++;
+                    return ((BarrelBlockEntity) be).getItem(0).getCount();
+                });
+                task.readData(config, level.registryAccess());
+                task.onCreated();
+                subscribers.add(task);
+            }
+            long start = System.nanoTime();
+            for (var task : subscribers) {
+                task.measure(data, level.getServer());
+                task.measure(data, level.getServer());
+                test.assertTrue(data.getProgress(task) == 512, "Incomplete aggregate " + data.getProgress(task));
+            }
+            test.assertTrue(reads[0] == 256, "Duplicate probes " + reads[0]);
+            System.out.println("Questweft factory 256 barrels, 32 tasks twice, 256 reads in ns " + (System.nanoTime() - start));
+        } finally {
+            state.bind(data.getTeamId(), null);
+            for (var task : subscribers) task.deleteSelf();
+            for (var pos : placed) level.removeBlock(pos, false);
+        }
+        test.succeed();
     }
 }

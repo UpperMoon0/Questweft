@@ -14,6 +14,10 @@ For example, 25 operations per batch, 4 batches and 1,200 ticks requires 100 com
 
 An event at tick 10 in a 20-tick window counts through tick 29. Old events expire on the next operation or online task update. Disconnected teams may see an old reading until the next update. Cumulative progress uses FTB team saves. Questweft saves unfinished rolling buckets in the world alongside team bindings. Their clock is Overworld game time. Time spent with the server stopped does not consume the interval. Running the server while the team is offline does consume it. The next observation discards expired entries. A reset, mismatched published count, invalid snapshot or clock rollback discards the affected history. Restore the FTB save and world together. Old builds have no saved buckets to import. A rolling order needs a valid configuration key of at most 21,845 characters. Reset progress after changing task settings. Update both client and server together because the processing task packet includes two new fields.
 
+## Hold a rolling rate
+
+For a threshold that must remain satisfied on every server tick, choose [sustained rolling rates](sustained.md). Leave the interval checkbox clear. Set the quota, trailing window and duration. A rate of 100 items per minute held for five minutes uses 100 units, one batch, a 1200 tick window and a 6000 tick duration. Choose a shorter window if pauses shorter than a minute matter. Setting the duration and window to zero restores cumulative counting.
+
 ## Sustain one batch per interval
 
 Enable **One batch per interval** to require a fresh quota in every consecutive period. Enter 1 to 36,000 ticks in the window field. Enabling this mode in the editor changes zero to 1,200 ticks and caps longer windows at 36,000. Invalid imported intervals block credit and display a warning in the default task title. The first qualifying event starts the clock. That tick belongs to the first interval. An event exactly one interval later belongs to the second. Set at least two batches to test more than one period.

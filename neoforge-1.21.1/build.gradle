@@ -104,7 +104,7 @@ processResources {
 }
 
 if (providers.gradleProperty('acceptance').isPresent()) {
-    def expected = providers.gradleProperty('packDirectory').isPresent() ? 6 : 4
+    def expected = providers.gradleProperty('packDirectory').isPresent() ? 7 : 5
     def log = file('build/game-test/logs/latest.log')
     tasks.matching { it.name == 'runGameTestServer' }.configureEach {
         long start
@@ -113,6 +113,45 @@ if (providers.gradleProperty('acceptance').isPresent()) {
             if (!log.isFile() || log.lastModified() < start ||
                     !log.getText('UTF-8').contains("All ${expected} required tests passed")) {
                 throw new GradleException("No successful GameTest result in ${log}")
+            }
+        }
+    }
+}
+
+// Isolated two-client GameTest. Never package the listener, client driver or test mixin.
+processResources.inputs.property('loopbackTesting', providers.gradleProperty('multiplayerTest').isPresent())
+if (providers.gradleProperty('multiplayerTest').isPresent()) {
+    if (providers.gradleProperty('acceptance').isPresent() || providers.gradleProperty('editorTest').isPresent()) {
+        throw new GradleException('Use the multiplayer profile separately')
+    }
+    sourceSets.main.java.srcDir 'src/multiplayer/java'
+    sourceSets.main.resources.srcDir 'src/multiplayer/resources'
+    processResources {
+        from('src/acceptance/resources') { include 'data/questweft/structure/empty.nbt' }
+        doLast {
+            def metadata = new File(destinationDir, 'META-INF/neoforge.mods.toml')
+            if (!metadata.text.contains('questweft.loopback.json')) metadata << '\n[[mixins]]\nconfig="questweft.loopback.json"\n'
+        }
+        outputs.upToDateWhen { false }
+    }
+    tasks.withType(Jar).configureEach { enabled = false }
+    neoForge.runs {
+        gameTestServer {
+            type = 'gameTestServer'
+            gameDirectory = project.file('build/loopback/server')
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'questweft'
+        }
+        client { gameDirectory = project.file('build/loopback/client') }
+    }
+    tasks.withType(JavaExec).configureEach {
+        if (name in ['runGameTestServer','runClient']) {
+            doFirst {
+                def root = file('build/loopback')
+                root.mkdirs()
+                def command = [javaLauncher.get().executablePath.asFile.absolutePath] + allJvmArgs + ['-cp', classpathProvider.asPath, mainClass.get()] +
+                        args + argumentProviders.collectMany { it.asArguments().toList() }
+                new File(root, name + '.json').text = groovy.json.JsonOutput.toJson(command)
+                throw new org.gradle.api.tasks.StopExecutionException()
             }
         }
     }

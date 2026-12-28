@@ -1,0 +1,48 @@
+package dev.nstut.questweft;
+
+import dev.ftb.mods.ftbquests.client.ClientQuestFile;
+import net.minecraft.client.Minecraft;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import java.nio.file.*;
+
+@EventBusSubscriber(modid = "questweft", value = Dist.CLIENT)
+public final class LoopbackClient {
+    private static long sent = -1;
+    @SubscribeEvent public static void tick(ClientTickEvent.Post event) throws Exception {
+        var mc = Minecraft.getInstance();
+        if (mc.player == null || mc.level == null) return;
+        var file = ClientQuestFile.INSTANCE;
+        if (file == null || file.selfTeamData == null || file.selfTeamData.isLocked()) return;
+        var stock = file.getTask(Loopback.STOCK);
+        var output = file.getTask(Loopback.OUTPUT);
+        if (stock == null || output == null) return;
+        var name = mc.getUser().getName();
+        boolean firstTeam = name.equals("WeftA");
+        boolean rejoin = Boolean.getBoolean("questweft.rejoin");
+        var root = Path.of(System.getProperty("questweft.loopbackDir"));
+        long items = file.selfTeamData.getProgress(stock);
+        long made = file.selfTeamData.getProgress(output);
+        if (Files.exists(root.resolve("joining"))) {
+            if (!Files.exists(root.resolve("party"))) return;
+            if (!file.selfTeamData.getTeamId().toString().equals(Files.readString(root.resolve("party")))) return;
+            long transferred = file.selfTeamData.getProgress(file.getTask(Loopback.MOVED));
+            if (transferred > 3) throw new AssertionError("Duplicate party credit");
+            if (transferred == 3 && !Files.exists(root.resolve(name + "-party"))) {
+                Files.writeString(root.resolve(name + "-party"), name + " shared hopper transfers=" + transferred);
+            }
+            return;
+        }
+        if (!firstTeam && (items > 5 || made != 0)) throw new AssertionError("Other team's progress arrived");
+        if (firstTeam ? items != (rejoin ? 19 : 37) || made != 13 : items != 5 && items != 3) return;
+        if (sent != items) {
+            sent = items;
+            String row = name + " stock=" + items + " output=" + made + " rejoin=" + rejoin;
+            System.out.println("QUESTWEFT_CLIENT " + row);
+            Files.writeString(root.resolve(name + (rejoin ? "-back" : items == 3 ? "-after" : "-first")), row);
+        }
+        if (firstTeam && !rejoin && Files.exists(root.resolve("WeftB-first"))) mc.stop();
+    }
+}

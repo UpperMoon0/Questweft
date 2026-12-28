@@ -11,7 +11,7 @@ The table describes upstream candidates. Each loader directory is a separate bui
 | 26.1.2 | NeoForge 26.1.2.76 | 26.1.2.10 | 26.1.2.13 | 26.1.2.5 |
 | 26.2 | NeoForge | No release found | No release found | No release found |
 
-The 1.21.1 build also pins Architectury 13.0.11. Optional FTB Chunks 2101.1.25 supplies current claim ownership and team claim enumeration. See ClaimedChunkManagerImpl.getChunk and ChunkTeamDataImpl.getClaimedChunks in its source artifact. Check the [FTB release index](https://maven.ftb.dev/releases/dev/ftb/mods/) before adding any new target. The 26.2 gap is based on the three NeoForge artifact metadata files. Development branches do not establish stable release availability.
+The 1.21.1 build also pins Architectury 13.0.11. Optional FTB Chunks 2101.1.25 supplies current claim ownership and team claim enumeration. See ClaimedChunkManagerImpl.getChunk and ChunkTeamDataImpl.getClaimedChunks in its source artifact. Check the [FTB release index](https://maven.ftb.dev/releases/dev/ftb/mods/) before adding any new target. No 26.2 version was listed in the NeoForge release metadata for [FTB Quests](https://maven.ftb.dev/releases/dev/ftb/mods/ftb-quests-neoforge/maven-metadata.xml), [FTB Library](https://maven.ftb.dev/releases/dev/ftb/mods/ftb-library-neoforge/maven-metadata.xml) or [FTB Teams](https://maven.ftb.dev/releases/dev/ftb/mods/ftb-teams-neoforge/maven-metadata.xml). Development branches do not establish stable release availability.
 
 ## Porting boundaries
 
@@ -33,3 +33,16 @@ The furnace review used the [Minecraft source archive](https://github.com/UpperM
 | 26.1.2 | Server-level tick and recipe holder | Resolve the recipe resource key to an identifier. |
 
 All paths require one consumed input and a positive increase in output during processing. No handler observes transfers into a furnace as an independent production signal. A changed machine implementation may bypass these paths. Recheck both blocked output and an initially occupied output slot before adding support.
+
+## Hopper push hooks
+
+These boundaries follow vanilla hopper code and the corresponding Forge or NeoForge patches for the pinned loaders above. The server compares five source slots around a successful push. It accepts one item of one registry type leaving a slot. It rejects a failed offer, no debit, a changed item type in an occupied slot or multiple slot changes. A custom handler can change the meaning of success. Test such handlers in a pack before advertising a route.
+
+| Minecraft | Method | Integration |
+|---|---|---|
+| 1.12.2 | `TileEntityHopper.transferItemsOut` or `func_145883_k` | Class transformer on the boolean method |
+| 1.16.5 | `HopperTileEntity.ejectItems` or `func_145883_k` | Instance method entry and return |
+| 1.20.1 | Forge-patched `HopperBlockEntity.ejectItems` | Static method with level, position, state and hopper |
+| 1.21.1 and 26.1.2 | `HopperBlockEntity.ejectItems` | Static method with level, position and hopper |
+
+The thread-local stack tracks up to 32 nested push attempts by source identity. An interrupted call cannot hold a world open. The next tick drops unmatched frames. At capacity the oldest frame is evicted, so extreme recursion can undercount. The acceptance report distinguishes live push tests from bytecode and accounting checks.

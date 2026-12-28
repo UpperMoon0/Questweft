@@ -28,7 +28,7 @@ public final class ProcessingTask extends Task {
         private ServerQuestFile indexed;
         private long revision;
         private int size;
-        private final Map<ResourceLocation, List<ProcessingTask>> tasks = new HashMap<>();
+        final Map<ResourceLocation, List<ProcessingTask>> tasks = new HashMap<>();
 
         List<ProcessingTask> forKey(ServerQuestFile file, ResourceLocation key) {
             if (file != indexed || revision != REVISION.get() || size != file.getAllObjects().size()) {
@@ -53,6 +53,17 @@ public final class ProcessingTask extends Task {
     private long count = 1;
     private int window, batches = 1;
     private boolean consecutive;
+    private int sustain;
+
+    private boolean invalidSustain() {
+        return sustain < 0 || sustain > 0 && (window < 1 || window > Window.LIMIT || consecutive || peak());
+    }
+
+    private void applyEditor(WindowEditor edit) {
+        consecutive = edit.fixed();
+        sustain = edit.duration();
+        window = edit.width();
+    }
 
     public ProcessingTask(Quest quest, TaskType type) {
         super(quest);
@@ -60,38 +71,30 @@ public final class ProcessingTask extends Task {
         REVISION.incrementAndGet();
     }
     @Override public TaskType getType() { return type; }
-    @Override public long getMaxProgress() { return Math.max(1, Window.target(count, batches)); }
+    @Override public long getMaxProgress() { return sustain > 0 ? sustain + 1L : Math.max(1, Window.target(count, batches)); }
     @Override public int autoSubmitOnPlayerTick() { return window > 0 ? 1 : 0; }
     @Override public TaskData createData(QuestData data) { return new Data(this, data); }
 
     private static final class Data extends TaskData<ProcessingTask> {
         Data(ProcessingTask task, QuestData data) { super(task, data); }
-        void update(MinecraftServer server, long amount) {
+        void update(MinecraftServer server, long amount, Object operation) {
             if (isComplete() || !task.quest.canStartTasks(data)) return;
             long target = Window.target(task.count, task.batches);
-            if (task.consecutive && (task.window < 1 || task.window > Window.LIMIT / 2)) return;
-            if ((task.peak() && (task.window != 0 || task.batches != 1)) || target == 0 || progress >= target) return;
+            if (task.invalidSustain() || task.consecutive && (task.window < 1 || task.window > Window.LIMIT / 2)) return;
+            if ((task.peak() && (task.window != 0 || task.batches != 1)) || target == 0 || progress >= task.getMaxProgress()) return;
             long next = task.window == 0 ? Quantity.credit(progress, amount, target, task.peak())
                     : Bindings.of(server).windows.contract(task.orderKey(data.getTeamUID() + "/" + data.getTeamID()),
-                            server.getWorld(0).getTotalWorldTime(), task.window, target, progress, amount, task.count, task.consecutive);
+                            server.getWorld(0).getTotalWorldTime(), task.window, target, progress, amount, task.count, task.consecutive, task.sustain);
+            if (operation != null && next == task.getMaxProgress())
+                Bindings.of(server).beforeCompletion(data.getTeamUID(), operation, candidate -> !candidate.quest.canStartTasks(data));
             if (progress != next) setProgress(next);
         }
         @Override public void submitTask(EntityPlayerMP player, ItemStack stack) {
-            if (task.window > 0 && player.getServer() != null) update(player.getServer(), 0L);
+            if (task.window > 0 && player.getServer() != null) update(player.getServer(), 0L, null);
         }
     }
 
     private String kind() { return String.valueOf(type.getRegistryName()); }
-    // Editor changes only. Invalid imported data must never silently grant credit.
-    private void setIntervals(boolean value) {
-        consecutive = value;
-        if (value) setWindow(window);
-    }
-
-    private void setWindow(int ticks) {
-        window = consecutive ? (ticks <= 0 ? 1200 : Math.min(ticks, Window.LIMIT / 2)) : ticks;
-    }
-
     private boolean peak() { return kind().equals("questweft:efficiency"); }
     private boolean power() { return peak() || kind().startsWith("questweft:energy_"); }
     private boolean allowsRecipe() {
@@ -158,6 +161,7 @@ public final class ProcessingTask extends Task {
         if (primary != null && primary.dimension == target.dimension && primary.pos.equals(target.pos)) target = primary;
         List<Data> eligible = new ArrayList<>();
         for (ProcessingTask task : state.processing.forKey(file, key)) {
+            if (state.wasLocked(owner, operation, task)) continue;
             TaskData entry = team.taskData.get(task.id);
             if (!(entry instanceof Data) || entry.task != task) continue;
             Data data = (Data) entry;
@@ -170,7 +174,7 @@ public final class ProcessingTask extends Task {
                     || (scope == Selection.Scope.RADIUS && primary == null)) continue;
             if (task.selection.includes(primary, target)) eligible.add(data);
         }
-        for (Data data : eligible) data.update(server, amount);
+        for (Data data : eligible) data.update(server, amount, operation);
     }
 
     @Override public void writeData(NBTTagCompound tag) {
@@ -181,6 +185,7 @@ public final class ProcessingTask extends Task {
         tag.setString("output", output);
         tag.setLong("count", count);
         tag.setInteger("window", window);
+        tag.setInteger("sustain", sustain);
         tag.setInteger("batches", batches);
         tag.setBoolean("consecutive", consecutive);
     }
@@ -192,6 +197,7 @@ public final class ProcessingTask extends Task {
         output = tag.getString("output");
         count = Math.max(1, tag.getLong("count"));
         window = tag.getInteger("window");
+        sustain = tag.getInteger("sustain");
         consecutive = tag.getBoolean("consecutive");
         batches = tag.hasKey("batches") ? tag.getInteger("batches") : 1;
     }
@@ -217,19 +223,22 @@ public final class ProcessingTask extends Task {
                 .setDisplayName(new TextComponentTranslation(kind().equals("questweft:fluid_production") ? "questweft.editor.fluid" : "questweft.output"));
         config.addLong("count", () -> count, v -> count = v, 1L, 1L, peak() ? 10000L : Long.MAX_VALUE)
                 .setDisplayName(new TextComponentTranslation(countLabel()));
-        if (!peak()) config.addInt("window", () -> window, v -> setWindow(v), 0, 0, consecutive ? Window.LIMIT / 2 : Window.LIMIT)
+        WindowEditor edit = new WindowEditor(window, sustain, consecutive);
+        if (!peak()) config.addInt("window", () -> edit.window, v -> { edit.window = v; applyEditor(edit); }, 0, 0, Window.LIMIT)
                 .setDisplayName(new TextComponentTranslation("questweft.window"));
-        if (!peak()) config.addBool("consecutive", () -> consecutive, v -> setIntervals(v), false)
+        if (!peak()) config.addInt("sustain", () -> edit.sustain, v -> { edit.sustain = v; applyEditor(edit); }, 0, 0, Integer.MAX_VALUE)
+                .setDisplayName(new TextComponentTranslation("questweft.editor.sustain"));
+        if (!peak()) config.addBool("consecutive", () -> edit.consecutive, v -> { edit.consecutive = v; applyEditor(edit); }, false)
                 .setDisplayName(new TextComponentTranslation("questweft.editor.consecutive"));
         if (!peak()) config.addInt("batches", () -> batches, v -> batches = v, 1, 1, Integer.MAX_VALUE)
                 .setDisplayName(new TextComponentTranslation("questweft.batches"));
     }
     @Override @SideOnly(Side.CLIENT)
     public String getAltTitle() {
-        if (consecutive && (window < 1 || window > Window.LIMIT / 2))
+        if (invalidSustain() || consecutive && (window < 1 || window > Window.LIMIT / 2))
             return new TextComponentTranslation("questweft.editor.invalid_interval").getFormattedText();
         return getType().getDisplayName() + (recipe.isEmpty() ? "" : " [" + recipe + "]")
                 + (input.isEmpty() ? "" : " " + input) + (output.isEmpty() ? "" : " → " + output)
-                + (consecutive ? " " + batches + " × " + count : " × " + getMaxProgress()) + (window > 0 ? " / " + window + "t" : "");
+                + (sustain > 0 ? " " + Window.target(count, batches) : consecutive ? " " + batches + " × " + count : " × " + getMaxProgress()) + (window > 0 ? " / " + window + "t" : "") + (sustain > 0 ? " × " + sustain + "t" : "");
     }
 }

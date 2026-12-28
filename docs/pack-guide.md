@@ -20,6 +20,8 @@
 | Charge a reserve | Energy stock, minimum 100000, filter `@up` | The upper face must expose stored FE |
 | Maintain an installed machine | Infrastructure, exact block ID, minimum 1 | Presence alone gives no evidence that the machine runs |
 | Mill wheat 100 times in a minute | Create milling, input `minecraft:wheat`, 25 operations, 4 batches, 1200 tick window | A burst can meet a rolling count. Outputs per operation can vary |
+| Keep making 100 ingots per minute for five minutes | Item production, LINKED, output `minecraft:iron_ingot`, 100 units, one batch, 1200 tick window, sustain 6000 | Keep the trailing minute above or at 100 units throughout. The furnaces must actually smelt the ingots |
+| Transfer 64 loaves through a hopper | Items transferred (gross), SINGLE, output `minecraft:bread`, 64 units, one batch | Link the pushing hopper. A full destination pauses transfers. Circulating loaves count each time |
 | Complete two of three milestones | Compound objective, three distinct task IDs, required 2 | Put the milestones in other quests. They can occur at different times |
 
 Use [contracts](contracts.md) for payout and renewal rules. Use the matching integration guide to confirm a callback exists on your version.
@@ -37,7 +39,7 @@ Duration and grace use server ticks. Grace allows up to 72000 consecutive observ
 ## Upgrade or roll back
 
 1. Stop the server and back up the whole world, FTB quest definitions and deployed mod list together. Save both the previous and candidate JARs separately. The preview version number alone does not identify the build. Compare the SHA-256 hashes.
-2. Upgrade server and clients together. The task packet gained a grace field. Older definitions default to zero. Old builds have no recoverable partial rolling history.
+2. Upgrade server and clients together. The task packets gained grace and sustained duration fields. Older definitions default both to zero. Builds predating persistence have no recoverable partial rolling history. Restore the backup if downgrading because older versions cannot decode sustained order history.
 3. Load a copy and inspect links, team membership, filters, rewards, task IDs and quantities. Reset affected objectives after editing requirements. Use the FTB editor to migrate definitions across Minecraft versions. Legacy IDs and newer JSON5 data are different formats.
 4. Restart the server during an unfinished rolling contract. Verify the original buckets expire on time. Check a claimed and an unpaid reward separately and make sure a second team stays isolated.
 5. For rollback restore the matching world backup, quest files and previous binaries together. Avoid downgrading a modified production save.
@@ -56,6 +58,8 @@ Use primary or linked targets for expensive networks. Use bounded areas before c
 | Renewal never starts | Confirm the pinned FTB repeat rules and outstanding claims. Check team reward restrictions on 1.16.5 |
 
 ## Multiplayer acceptance checklist
+
+The [loopback profile](api.md) checks separate teams, a reconnect and a shared party receiving hopper credit on 1.21.1. Repeat this checklist on the intended pack with its actual permissions and claim configuration.
 
 Use a disposable dedicated server with two clients. Record the mod list, task IDs, server and client logs and the expected credit before changing a quest. These are manual acceptance steps.
 

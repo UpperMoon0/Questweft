@@ -10,7 +10,7 @@ final class Window {
         long count;
         Bucket(int tick) { this.tick = tick; }
     }
-    private final ArrayDeque<Bucket> events = new ArrayDeque<>();
+    private ArrayDeque<Bucket> events = new ArrayDeque<>();
     private long total;
     private int previousWidth;
     private long previousTarget;
@@ -45,6 +45,49 @@ final class Window {
         return total;
     }
 
+    // Keep only the newest quota of units. Any older excess would expire before all
+    // of these units and therefore cannot affect whether the threshold is satisfied.
+    private int duration, elapsed;
+
+    long sustain(long now, int width, long quota, int ticks, long progress, long amount) {
+        if (progress != 1L + elapsed || previousWidth != width || previousTarget != quota || duration != ticks) {
+            events.clear();
+            total = elapsed = 0;
+            changedAt = now;
+        }
+        duration = ticks;
+        previousWidth = width;
+        previousTarget = quota;
+        // Finalize [changedAt, now) only. A player poll before a machine event on the
+        // same tick must not break the streak. Across gaps only expirations can occur.
+        long gap = now - changedAt;
+        if (gap > 0) {
+            long covered = total == quota ? width - ((int)changedAt - events.peekFirst().tick) : 0;
+            if (elapsed + Math.min(gap, covered) >= ticks) return ticks + 1L;
+            elapsed = gap <= covered ? elapsed + (int)gap : 0;
+            while (!events.isEmpty() && (int)now - events.peekFirst().tick >= width)
+                total -= events.removeFirst().count;
+        }
+        changedAt = now;
+        if (amount > 0) {
+            long add = Math.min(quota, amount);
+            long excess = add - (quota - total);
+            while (excess > 0) {
+                Bucket first = events.peekFirst();
+                long remove = Math.min(first.count, excess);
+                first.count -= remove;
+                total -= remove;
+                excess -= remove;
+                if (first.count == 0) events.removeFirst();
+            }
+            if (events.isEmpty() || events.peekLast().tick != (int)now) events.addLast(new Bucket((int)now));
+            events.peekLast().count += add;
+            total += add;
+        }
+        // A nonzero marker makes an FTB reset distinguishable from partial accumulation.
+        return total == 0 && elapsed == 0 ? 0 : 1L + elapsed;
+    }
+
     boolean matches(int width, long target, long progress) {
         return previousWidth == width && previousTarget == target && total == progress && progress > 0;
     }
@@ -52,12 +95,33 @@ final class Window {
     long changedAt;
 
     boolean obsolete(long now) {
-        return now < changedAt || now - changedAt >= previousWidth;
+        if (now < changedAt) return true;
+        if (now - changedAt < previousWidth + (duration > 0 ? 1 : 0)) return false;
+        // A team may come back long after its final qualifying tick. Keep one compact
+        // proof until the next eligible evaluation, which still checks for an FTB reset.
+        if (duration > 0 && total == previousTarget) {
+            Bucket oldest = events.peekFirst();
+            int covered = previousWidth - ((int) changedAt - oldest.tick);
+            if (elapsed + (long) covered >= duration) {
+                if (events.size() > 1) {
+                    events = new ArrayDeque<>(1);
+                    oldest.count = total;
+                    events.add(oldest);
+                }
+                return false;
+            }
+        }
+        return true;
     }
 
     void write(java.io.DataOutput out) throws java.io.IOException {
         out.writeLong(changedAt);
-        out.writeInt(previousWidth);
+        // Negative widths were invalid in the original format and identify the extension.
+        out.writeInt(duration > 0 ? -previousWidth : previousWidth);
+        if (duration > 0) {
+            out.writeInt(duration);
+            out.writeInt(elapsed);
+        }
         out.writeLong(previousTarget);
         out.writeInt(events.size());
         for (Bucket event : events) {
@@ -69,16 +133,24 @@ final class Window {
     static Window read(java.io.DataInput in) throws java.io.IOException {
         Window result = new Window();
         result.changedAt = in.readLong();
-        int width = result.previousWidth = in.readInt();
+        int width = in.readInt();
+        if (width < 0) {
+            width = -width;
+            result.duration = in.readInt();
+            result.elapsed = in.readInt();
+            if (result.duration < 1 || result.elapsed < 0 || result.elapsed >= result.duration)
+                throw new java.io.IOException("Invalid sustain duration");
+        }
+        result.previousWidth = width;
         long target = result.previousTarget = in.readLong();
         int size = in.readInt();
-        if (result.changedAt < 0 || width < 1 || width > LIMIT || target <= 1 || size < 1 || size > width)
+        if (result.changedAt < 0 || width < 1 || width > LIMIT || target < (result.duration > 0 ? 1 : 2) || size < (result.elapsed > 0 ? 0 : 1) || size > width)
             throw new java.io.IOException("Invalid rolling order");
         int lastAge = width;
         for (int i = 0; i < size; i++) {
             int age = in.readInt();
             long count = in.readLong();
-            if (age < 0 || age >= lastAge || count < 1 || count >= target - result.total)
+            if (age < 0 || age >= lastAge || count < 1 || count > target - result.total || (result.duration == 0 && count == target - result.total))
                 throw new java.io.IOException("Invalid rolling bucket");
             Bucket event = new Bucket((int) result.changedAt - age);
             event.count = count;

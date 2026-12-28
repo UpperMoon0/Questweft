@@ -39,5 +39,6 @@ ftbquests.task.questweft.efficiency=Best conversion efficiency (basis points)
 questweft.editor.units=Units per batch
 questweft.editor.bp=Minimum efficiency (10000 = 100%)
 questweft.editor.fluid=Fluid ID (optional)
+questweft.editor.sustain=Maintain rolling rate (ticks, 0 disables)
 questweft.editor.consecutive=One batch per interval (1–36000 ticks)
 questweft.editor.invalid_interval=Invalid batch interval. Set the window to 1–36000 ticks.

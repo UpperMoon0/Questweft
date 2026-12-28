@@ -1,0 +1,13 @@
+{
+    tasks: [
+        {
+            id: "6A04000000000003"
+            type: "questweft:item_throughput"
+            output: "minecraft:bread"
+            scope: "SINGLE"
+            count: 64L
+            batches: 1
+            window: 0
+        }
+    ]
+}

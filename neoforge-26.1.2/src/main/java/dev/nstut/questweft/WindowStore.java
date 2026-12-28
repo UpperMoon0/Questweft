@@ -59,6 +59,27 @@ final class WindowStore {
         return next;
     }
 
+    synchronized long contract(String key, long now, int width, long quota, long progress,
+                               long amount, long count, boolean consecutive, int sustain) {
+        if (sustain == 0) return contract(key, now, width, quota, progress, amount, count, consecutive);
+        if (sustain < 0 || consecutive || now < 0 || width < 1 || width > Window.LIMIT
+                || quota < 1 || key.length() > 21840) return 0;
+        advance(now);
+        String id = "hold/" + key;
+        Window history = orders.get(id);
+        if (history == null && amount <= 0 && progress == 0) return 0;
+        if (history == null || history.obsolete(now)) history = new Window();
+        long before = history.changedAt;
+        long next = history.sustain(now, width, quota, sustain, progress, amount);
+        if (next == 0 || next == sustain + 1L) {
+            if (orders.remove(id) != null) dirty.run();
+        } else {
+            orders.put(id, history);
+            if (amount > 0 || next != progress || before != now) dirty.run();
+        }
+        return next;
+    }
+
     /** Fixed intervals start on the first qualifying event. Excess never funds a future batch. */
     synchronized long contract(String key, long now, int width, long target, long progress,
                                long amount, long quota, boolean consecutive) {
