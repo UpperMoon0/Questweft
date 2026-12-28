@@ -62,7 +62,7 @@ Run the game server with `-Pacceptance` on 1.20.1, 1.21.1 and 26.1.2. A real fur
 
 ## Reporting several events from a single operation
 
-Create one token per committed operation. Pass that same object to each processing and resource event for the operation during the server tick. Keep different operations distinct even if they produce the same result. The core rejects duplicate kinds from one token and remembers which processing tasks were locked immediately before completion. This prevents a later event kind from the same operation advancing a newly unlocked task. Progress and eligibility checks still run on each submission. Tokens have no cross-tick identity.
+Create one token per committed operation. Pass that same object to each processing and resource event for the operation during the server tick. Keep different operations distinct even if they produce the same result. The core rejects duplicate kinds from one token and remembers which processing tasks were locked immediately before completion. This prevents a later event kind from the same operation advancing a newly unlocked task. Progress and eligibility checks still run on each submission. The first attributable report reserves the token for that team. Payments reserve the entire token across all event types. Tokens have no cross-tick identity. See [duplicate notifications and recovery](orders.md#duplicate-notifications-and-recovery).
 
 ## Two-client synchronization test
 
@@ -73,7 +73,7 @@ Use JDK 21, Python 3 and a graphical display on a disposable development machine
 python3 tools/loopback.py
 ```
 
-For software rendering on Linux, run the second command under Xvfb with `LIBGL_ALWAYS_SOFTWARE=1`. Reserve local port 25674. Only the test process listens on 127.0.0.1. It uses two Minecraft development profiles and separate client directories. A test-only mixin increases the GameTest player limit. The disposable server grants the first test profile operator level two for a single editor change. The second client must see the new target of 96 before the server revokes permission. The first player disconnects after both clients observe their own progress. Reconnecting must restore the same team, preserve production and deliver the new stock values to both clients. The returning client must also see the edited threshold. The server checks the live and best quantities, rejects excess payment and requires two survival hand-ins and two FTB XP payouts. The players then join one FTB party and explicitly bind a hopper to the party. Three loaves must move to the barrel, both clients must observe three transfers and neither former team can receive credit. The second player then leaves. Only the remaining party may receive two further transfers. The departing player must see the newly bound stock on their personal team. Check the printed run directory for individual logs. Remove disposable worlds when done. Run a normal build without the profile to restore standard outputs.
+For software rendering on Linux, run the second command under Xvfb with `LIBGL_ALWAYS_SOFTWARE=1`. Reserve local port 25674. Only the test process listens on 127.0.0.1. It uses two Minecraft development profiles and separate client directories. A test-only mixin increases the GameTest player limit. The disposable server grants the first test profile operator level two for a single editor change. The second client must see the new target of 96 before the server revokes permission. The first player disconnects after both clients observe their own progress. Reconnecting must restore the same team, preserve production and deliver the new stock values to both clients. The returning client must also see the edited threshold. The server checks the live and best quantities, rejects excess payment and requires two survival hand-ins and two FTB XP payouts. The players then join one FTB party and explicitly bind a hopper to the party. Three loaves must move to the barrel, both clients must observe three transfers and neither former team can receive credit. Each client sends two competing payments for one order and two reward claims. Confirm exactly one debit, one XP payout and one reset. The second player then leaves. A command against the previous terminal must fail, followed by separate payments of two and one on the new teams. Only the remaining party may receive two further transfers. The departing player must see the newly bound stock on their personal team. Check the printed run directory for individual logs. Remove disposable worlds when done. Run a normal build without the profile to restore standard outputs.
 
 ## Verify preview bundles
 
@@ -89,3 +89,23 @@ boolean paid = Processing.surrender(source, "example:order", transaction, offer,
 ```
 
 Here the terminal method belongs to your mod. It must check and remove the entire offer synchronously on the server thread, or leave it intact and return false. Never submit another event, edit quest state or change bindings during the callback. The API refuses an ambiguous order, an excess offer, a duplicate operation and an ineligible source. Do not also report the same payment through a second hook. This API does not provide crash-atomic storage across mods.
+
+## Shared stock endpoints
+
+Register an exact block entity class once during common setup. Use the live object that owns the measured slots, tanks or energy reserve. The callback receives the endpoint and the exposed capability, or the chest itself for a vanilla chest half.
+
+```java
+import dev.nstut.questweft.api.StockIdentity;
+
+// ExampleRelay is a block entity in the integrating mod.
+StockIdentity.register(ExampleRelay.class, (relay, view) -> {
+    if (!relay.forwards(view)) return view;
+    return relay.loadedBacking(view);
+});
+```
+
+Here `forwards` and `loadedBacking` belong to the integrating mod. The latter must never load a chunk. Return null to reject an ambiguous view. Return the same object reference for equivalent views. Keep distinct partitions separate. The registration applies to all three stock metrics, so pass unrelated capabilities through unchanged.
+
+For a remote block entity the sampler requires a loaded instance attributed to the same team. On 1.12.2 explicitly link or claim the backing block. A plain handler identity can deduplicate readings but cannot prove ownership. When storage is shared across teams without an authoritative owner, return null or use a dedicated provider. A resolver must be read-only and must never construct a replacement identity on each call.
+
+The sample uses a single capability lookup for authorization and quantity. The first successful reading of an identity contributes to the aggregate. Inconsistent amounts for the same backing invalidate that aggregate. Goal filters are evaluated independently. Avoid relying on equal contents to identify shared inventories.

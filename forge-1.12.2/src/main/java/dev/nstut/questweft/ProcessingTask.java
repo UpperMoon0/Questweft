@@ -204,7 +204,7 @@ public final class ProcessingTask extends Task {
             if (!valid) return false;
         }
         QuestData team = file.getData(owner.shortValue());
-        if (team == null || !state.first(server.getTickCounter(), key, operation)) return false;
+        if (team == null || !state.first(server.getTickCounter(), key, operation, owner, consume != null)) return false;
         if (linked == null && claim == null && !team.getTeamID().equals(placement.getString("questweft_team"))) return false;
         Bindings.Target primary = state.get(owner);
         if (primary != null && primary.dimension == target.dimension && primary.pos.equals(target.pos)) target = primary;

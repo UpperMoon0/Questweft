@@ -8,11 +8,11 @@ These checks cover the 0.0.1 development preview. Build each target independentl
 
 | Target | Core | Create | Mekanism | AE2 | Refined Storage | Total |
 |---|---:|---:|---:|---:|---:|---:|
-| Forge 1.12.2 | 43 | 11 | 8 | 17 | 13 | 92 |
-| Forge 1.16.5 | 40 | 18 | 17 | 15 | 12 | 102 |
-| Forge 1.20.1 | 38 | 28 | 18 | 15 | 10 | 109 |
-| NeoForge 1.21.1 | 38 | 28 | 18 | 15 | 21 | 120 |
-| NeoForge 26.1.2 | 39 | — | — | — | 21 | 60 |
+| Forge 1.12.2 | 48 | 11 | 8 | 17 | 13 | 97 |
+| Forge 1.16.5 | 45 | 18 | 17 | 15 | 12 | 107 |
+| Forge 1.20.1 | 43 | 28 | 18 | 15 | 10 | 114 |
+| NeoForge 1.21.1 | 43 | 28 | 18 | 15 | 21 | 125 |
+| NeoForge 26.1.2 | 44 | — | — | — | 21 | 65 |
 
 The JVM checks include upstream binary contracts, identity and resource accounting, condition boundaries, malformed compound expressions and one million operation updates per core version. The separate [load harness](../tools/FactoryLoad.java) compares 6,368,372 operations against a reference counter over 3,600 ticks. It covers 10,000 simulated machines and 100 teams. It measures event accounting in isolation. Server TPS, packet volume and loaded-world traversal require separate measurements.
 
@@ -30,7 +30,7 @@ The KubeJS dispatch harness tests both Java loader shapes in Node and rejects un
 
 ## Game checks
 
-Server fixtures use synthetic teams except for the 1.21.1 loopback profile. Fresh Forge 1.20.1, NeoForge 1.21.1 and NeoForge 26.1.2 processes restored earlier fixture snapshots. These fixtures do not test real accounts disconnecting, rejoining or changing teams in a persistent world.
+The GameTest profiles use synthetic teams except for the 1.21.1 loopback profile. Fresh Forge 1.20.1, NeoForge 1.21.1 and NeoForge 26.1.2 processes restored earlier fixture snapshots. These fixtures do not test real accounts disconnecting, rejoining or changing teams in a persistent world.
 
 * **Forge 1.12.2** — The five-module development pack uses FTB Utilities, the unofficial Create backport and mapped mods. The fixture set native stock, compound, item production, fluid production and efficiency fields programmatically, round-tripped them through NBT and packet buffers and opened the editor. It did not click Save. Format 3 metadata restored the English labels. Legacy Create reported a missing vertical framed glass texture. The Gradle client runs lost the daemon on shutdown, including the updated grace editor run. An earlier isolated direct editor run exited normally. The direct editor run was separate from the 20-mod startup. The large pack startup preceded later integration changes. Machine callbacks on this version have binary checks and still need live-world acceptance.
 * **Forge 1.16.5** — The mapped development pack reached the native editor. Eight task types passed FTB field save, compressed NBT disk reload and packet round trips. The fixtures cover stock, compound milestones, furnace production settings, efficiency, internal crafting and completed orders in Refined Storage, plus assembly and requested assembly in AE2. The four storage tasks preserved renewal, three batches of 32, a stick output filter and a 1,200 tick window.
@@ -73,6 +73,14 @@ This checks sharing under a common subscription. It does not establish a product
 * The AE2 1.21.1 assembler test counted one operation for nine nuggets and checked retries and team isolation. The 1.20.1 and 1.21.1 CPU fixtures also exercised a multistage job through completion. Cancellation and an intermediate save must not count as completion.
 * Refined Storage on 26.1.2 exercised upstream transfer strategies on a controller with test-attached storage. It imported 32, exported seven, returned 25 and removed a device. A second test exercised order cancellation and autocrafting completion. A multistage crafting fixture on Forge 1.20.1 and both NeoForge versions distinguished nine intermediate operations from one completed order. The transfer test does not cover actual block faces. The first run exposed an ambiguous method selector. The retry pinned the transfer descriptor on both NeoForge ports.
 * The 1.20.1 furnace fixture initially skipped the FTB object index refresh, then encountered a persisted binding from that failure. It now refreshes the index and clears only the GameTest furnace position before binding a new synthetic team. Production binding rules are unchanged.
+
+## Shared storage and payment regressions
+
+The unit suite on each port checks cross-team reuse of the same operation object, reuse across different evidence types and exclusive payments, late callbacks, tick wrap, equivalent views and conflicting amounts. The comparison uses object identity. Equal quantities alone never merge inventories.
+
+* Forge 1.12.2 ran the opt-in editor fixture in a fresh survival world on an integrated server. A non-operator could pay but could not use administrative unbind. Six loaves became two after four credited units. A failed debit, duplicate callback, excess offer and further payment after completion gave no extra progress. To repeat, use a disposable game directory, the editorTest Gradle profile and the client JVM option `-Dquestweft.paymentTest=true`. Check for `QUESTWEFT_PAYMENT_12_OK`.
+* Forge 1.20.1 and NeoForge 1.21.1 and 26.1.2 use two real barrels with a test resolver declaring one an alias. The two linked views of 32 loaves must show 32. After the alias is rebound to another team, that team must receive zero. The same suites exercise exclusive payment reuse in both directions and nested delivery callbacks. This simulated alias does not validate every external storage mod.
+* Two local NeoForge 1.21.1 clients sent four competing payment offers on a shared order and four reward claims. The server accepted one debit and one XP payout. After leaving, the former party member could not spend against the old terminal. New offers contributed two units to the party and one to the departed member's team. This checks ordinary server ordering within a running world. It does not establish crash atomicity or authenticated multiplayer behavior.
 
 ## Reproduction caveats
 

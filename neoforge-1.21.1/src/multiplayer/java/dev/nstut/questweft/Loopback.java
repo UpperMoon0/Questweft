@@ -17,6 +17,7 @@ import java.util.*;
 @GameTestHolder("questweft")
 @PrefixGameTestTemplate(false)
 public final class Loopback {
+    static final long REWARD = 0x71A016L;
     static final long MOVED = 0x71A012L;
     static final long STOCK = 0x71A010L;
     static final long OUTPUT = 0x71A011L;
@@ -51,7 +52,12 @@ public final class Loopback {
         repeatConfig.putBoolean("can_repeat", true);
         repeat.readData(repeatConfig, level.registryAccess());
         repeat.onCreated();
-        var reward = new dev.ftb.mods.ftbquests.quest.reward.XPReward(0x71A016L, repeat, 3);
+        var reward = new dev.ftb.mods.ftbquests.quest.reward.XPReward(REWARD, repeat, 3);
+        var payout = new CompoundTag();
+        payout.putBoolean("team_reward", true);
+        payout.putInt("xp", 3);
+        reward.readData(payout, level.registryAccess());
+        test.assertTrue(reward.isTeamReward(), "Expected a shared payout");
         reward.onCreated();
         var handIn = (ProcessingTask) TaskTypes.TYPES.get(ResourceLocation.parse("questweft:hand_in")).createTask(0x71A013L, repeat);
         config.putLong("count", 3);
@@ -77,6 +83,16 @@ public final class Loopback {
         players.setViewDistance(3);
         players.setSimulationDistance(3);
         test.assertTrue(players.getMaxPlayers() == 2, "Test world needs two player slots");
+        // Client acknowledgments are ordered after their submissions on each connection.
+        // Keep this barrier inside the disposable loopback profile.
+        Set<UUID> paid = new HashSet<>(), claimed = new HashSet<>();
+        for (String step : List.of("pay", "claim")) {
+            server.getCommands().getDispatcher().register(net.minecraft.commands.Commands.literal("weft_ack_" + step)
+                    .executes(context -> {
+                        (step.equals("pay") ? paid : claimed).add(context.getSource().getPlayerOrException().getUUID());
+                        return 1;
+                    }));
+        }
         server.getConnection().startTcpServerListener(InetAddress.getByName("127.0.0.1"), 25674);
         System.out.println("QUESTWEFT_LOCAL_READY");
         test.onEachTick(new Runnable() {
@@ -85,6 +101,8 @@ public final class Loopback {
             TeamData owner, other, shared, departed;
             dev.ftb.mods.ftbteams.data.PartyTeam party;
             long baseline;
+            boolean competing, claiming;
+            int xpA, xpB, priorCycles;
             final java.nio.file.Path root = java.nio.file.Path.of(System.getProperty("questweft.loopbackDir"));
             boolean seen(String name) { return java.nio.file.Files.exists(root.resolve(name)); }
             @Override public void run() {
@@ -119,12 +137,55 @@ public final class Loopback {
                         test.assertTrue(shared.getProgress(moved) == 3 && hopper.isEmpty()
                                 && otherBarrel.getItem(0).getCount() == 6, "Incorrect party transfer");
                         try {
+                            if (!competing) {
+                                b.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                                for (var member : List.of(a, b)) {
+                                    member.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.BREAD, 6));
+                                }
+                                xpA = a.totalExperience;
+                                xpB = b.totalExperience;
+                                priorCycles = shared.getCompletionCount(repeat);
+                                test.assertTrue(shared.getProgress(handIn) == 0, "Unexpected prior party payment");
+                                competing = true;
+                                java.nio.file.Files.createFile(root.resolve("pay"));
+                                return;
+                            }
+                            if (paid.size() < 2) return;
+                            int leftA = a.getMainHandItem().getCount(), leftB = b.getMainHandItem().getCount();
+                            test.assertTrue((leftA == 3 && leftB == 6) || (leftA == 6 && leftB == 3),
+                                    "Exactly one competing debit expected, left " + leftA + " and " + leftB);
+                            test.assertTrue(owner.getProgress(handIn) == 0 && other.getProgress(handIn) == 0,
+                                    "Party payment leaked to personal teams");
+                            if (!claiming) {
+                                test.assertTrue(shared.isCompleted(repeat) && shared.getProgress(handIn) == 3,
+                                        "Competing order did not complete exactly once");
+                                claiming = true;
+                                java.nio.file.Files.createFile(root.resolve("claim"));
+                                return;
+                            }
+                            if (claimed.size() < 2) return;
+                            int gainA = a.totalExperience - xpA, gainB = b.totalExperience - xpB;
+                            test.assertTrue((gainA == 3 && gainB == 0) || (gainA == 0 && gainB == 3),
+                                    "Duplicate or missing XP payout " + gainA + " and " + gainB);
+                            test.assertTrue(!shared.isCompleted(repeat) && shared.getProgress(handIn) == 0
+                                    && shared.getCompletionCount(repeat) == priorCycles + 1, "Unexpected repeat reset count");
+                            System.out.println("QUESTWEFT_LOCAL_RACE four offers, one debit, four claims, one payout");
                             java.nio.file.Files.createFile(root.resolve("leaving"));
                             party.leave(b.getUUID());
                             departed = file.getTeamData(b).orElseThrow();
                             test.assertTrue(departed != shared && file.getTeamData(a).orElseThrow() == shared, "Party leave");
                             baseline = departed.getProgress(moved);
+                            var sender = b.createCommandSourceStack();
+                            server.getCommands().performPrefixedCommand(sender, "questweft deliver 1");
+                            test.assertTrue(b.getMainHandItem().getCount() == leftB && departed.getProgress(handIn) == 0
+                                    && shared.getProgress(handIn) == 0, "Former party retained terminal access");
                             test.assertTrue(bindings.bind(departed.getTeamId(), barrel), "Former member link");
+                            server.getCommands().performPrefixedCommand(sender, "questweft deliver 1");
+                            server.getCommands().performPrefixedCommand(a.createCommandSourceStack(), "questweft deliver 2");
+                            test.assertTrue(b.getMainHandItem().getCount() == leftB - 1 && departed.getProgress(handIn) == 1
+                                    && a.getMainHandItem().getCount() == leftA - 2 && shared.getProgress(handIn) == 2,
+                                    "Post-split orders crossed team boundaries");
+                            System.out.println("QUESTWEFT_LOCAL_SPLIT refused stale terminal, separate payments 2 and 1");
                             barrel.setItem(0, new ItemStack(Items.BREAD, 11));
                             java.nio.file.Files.writeString(root.resolve("split"), departed.getTeamId() + " " + baseline);
                             hopper.setItem(0, new ItemStack(Items.BREAD, 2));

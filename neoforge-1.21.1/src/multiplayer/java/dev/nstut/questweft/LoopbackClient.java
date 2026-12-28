@@ -10,6 +10,7 @@ import java.nio.file.*;
 
 @EventBusSubscriber(modid = "questweft", value = Dist.CLIENT)
 public final class LoopbackClient {
+    private static boolean paid, claimed;
     private static long sent = -1;
     @SubscribeEvent public static void tick(ClientTickEvent.Post event) throws Exception {
         var mc = Minecraft.getInstance();
@@ -42,6 +43,19 @@ public final class LoopbackClient {
         if (Files.exists(root.resolve("joining"))) {
             if (!Files.exists(root.resolve("party"))) return;
             if (!file.selfTeamData.getTeamId().toString().equals(Files.readString(root.resolve("party")))) return;
+            if (!paid && Files.exists(root.resolve("pay"))) {
+                paid = true;
+                mc.player.connection.sendCommand("questweft deliver 3");
+                mc.player.connection.sendCommand("questweft deliver 3");
+                mc.player.connection.sendCommand("weft_ack_pay");
+            }
+            if (!claimed && Files.exists(root.resolve("claim"))) {
+                claimed = true;
+                for (int i = 0; i < 2; i++)
+                    dev.architectury.networking.NetworkManager.sendToServer(
+                            new dev.ftb.mods.ftbquests.net.ClaimRewardMessage(Loopback.REWARD, false));
+                mc.player.connection.sendCommand("weft_ack_claim");
+            }
             long transferred = file.selfTeamData.getProgress(file.getTask(Loopback.MOVED));
             if (transferred > 3) throw new AssertionError("Duplicate party credit");
             if (transferred == 3 && !Files.exists(root.resolve(name + "-party"))) {

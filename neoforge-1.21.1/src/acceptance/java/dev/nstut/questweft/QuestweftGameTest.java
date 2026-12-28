@@ -18,6 +18,13 @@ import java.util.UUID;
 @GameTestHolder("questweft")
 @PrefixGameTestTemplate(false)
 public class QuestweftGameTest {
+    // Test-only stock adapter. An alias advertises its real barrel as the physical owner.
+    private static final java.util.Map<BarrelBlockEntity, BarrelBlockEntity> ALIASES = new java.util.IdentityHashMap<>();
+    static {
+        dev.nstut.questweft.api.StockIdentity.register(BarrelBlockEntity.class,
+                (endpoint, view) -> ALIASES.getOrDefault(endpoint, endpoint));
+    }
+
     @GameTest(template = "empty")
     public static void monitorBarrel(GameTestHelper test) {
         var level = test.getLevel();
@@ -54,6 +61,28 @@ public class QuestweftGameTest {
         task.measure(other, level.getServer());
         test.assertTrue(data.getProgress(task) == 32, "Incorrect filtered inventory or repeated credit");
         test.assertTrue(other.getProgress(task) == 0, "Progress escaped team");
+        var aliasPos = pos.east();
+        test.setBlock(aliasPos, Blocks.BARREL);
+        var alias = (BarrelBlockEntity) level.getBlockEntity(test.absolutePos(aliasPos));
+        alias.setItem(0, new ItemStack(Items.BREAD, 32));
+        ALIASES.put(alias, barrel);
+        try {
+            var aliases = (MeasurementTask) type.createTask(10008, quest);
+            config.putString("scope", "LINKED");
+            aliases.readData(config, level.registryAccess());
+            test.assertTrue(bindings.add(data.getTeamId(), alias), "Link alias");
+            aliases.measure(data, level.getServer());
+            test.assertTrue(data.getProgress(aliases) == 32, "Alias doubled the same stock");
+            test.assertTrue(bindings.release(level.dimension(), alias.getBlockPos()), "Unlink alias");
+            test.assertTrue(bindings.bind(other.getTeamId(), alias), "Link rival alias");
+            aliases.measure(other, level.getServer());
+            test.assertTrue(other.getProgress(aliases) == 0, "Alias exposed another team's inventory");
+            System.out.println("Questweft alias deduplication and rival ownership passed");
+        } finally {
+            ALIASES.remove(alias);
+            bindings.release(level.dimension(), alias.getBlockPos());
+            level.removeBlock(alias.getBlockPos(), false);
+        }
         test.runAfterDelay(2, () -> {
             barrel.clearContent();
             task.measure(data, level.getServer());
@@ -255,13 +284,21 @@ public class QuestweftGameTest {
         test.assertTrue(!Processing.surrender(furnace, orderId, new Object(), bread, () -> false)
                 && data.getProgress(order) == 0, "Failed debit or ordinary event counted");
         test.assertTrue(!Processing.surrender(hopper, orderId, new Object(), bread, reject), "Non-primary source");
+        var priorDelivery = new Object();
+        ResourceEvents.delivered(furnace, priorDelivery, bread);
+        test.assertTrue(data.getProgress(tasks.get(4)) == 3, "Missing normal delivery");
+        test.assertTrue(!Processing.surrender(furnace, orderId, priorDelivery, bread, reject), "Delivery reused for payment");
         var debit = new Object();
         test.assertTrue(Processing.surrender(furnace, orderId, debit, bread, () -> {
             test.assertTrue(!Processing.surrender(furnace, orderId, new Object(), bread, reject), "Reentrancy");
+            ResourceEvents.delivered(furnace, new Object(), bread);
+            test.assertTrue(data.getProgress(tasks.get(4)) == 3, "Nested callback advanced delivery");
             bread.shrink(3);
             return true;
         }) && bread.isEmpty() && data.getProgress(order) == 3, "Payment was lost");
         var two = new ItemStack(Items.BREAD, 2);
+        ResourceEvents.delivered(furnace, debit, two);
+        test.assertTrue(data.getProgress(tasks.get(4)) == 3, "Payment reused for delivery");
         test.assertTrue(!Processing.surrender(furnace, orderId, debit, two, reject), "Double spend");
         test.assertTrue(!Processing.surrender(furnace, orderId, new Object(), new ItemStack(Items.BREAD, 3), reject), "Excess payment");
         test.assertTrue(Processing.surrender(furnace, orderId, new Object(), two, () -> {
@@ -275,7 +312,6 @@ public class QuestweftGameTest {
         ResourceEvents.generated(furnace, token, 123);
         ResourceEvents.consumed(furnace, new Object(), 50);
         ResourceEvents.transferred(furnace, new Object(), new ItemStack(Items.IRON_INGOT, 7));
-        ResourceEvents.delivered(furnace, new Object(), new ItemStack(Items.IRON_INGOT, 3));
         ResourceEvents.fluidProduced(furnace, new Object(), null, "minecraft:lava", 1000);
         ResourceEvents.fluidProduced(furnace, new Object(), null, "minecraft:water", 500);
         ResourceEvents.converted(furnace, new Object(), 4, 5);

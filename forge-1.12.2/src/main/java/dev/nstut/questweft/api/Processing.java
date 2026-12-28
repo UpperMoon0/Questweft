@@ -30,7 +30,7 @@ public final class Processing {
         event.getRegistry().register(provider.type);
     }
 
-    /** Recheck and debit the entire offered stack, or return false without changing it. */
+    /** Use a dedicated token for this tick. Recheck and debit the entire stack, or return false without mutation. */
     public static boolean surrender(TileEntity source, String id, Object operation, net.minecraft.item.ItemStack offered,
                                     java.util.function.BooleanSupplier consume) {
         return ProcessingTask.surrender(source, new ResourceLocation(id), operation, offered, consume);

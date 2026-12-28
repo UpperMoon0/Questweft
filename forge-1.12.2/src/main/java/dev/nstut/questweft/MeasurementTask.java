@@ -181,7 +181,8 @@ public final class MeasurementTask extends Task {
             List<Bindings.Target> targets = Placements.select(state, data, task.selection, tick);
             int count = 0;
             long value = -1;
-            Set<Object> seen = targets.size() > 1 ? Collections.newSetFromMap(new IdentityHashMap<>()) : null;
+            StockViews views = new StockViews();
+            Metric stock = Metric.stock(String.valueOf(task.type.getRegistryName()));
             for (Bindings.Target target : targets) {
                 if (!task.selection.includes(primary, target)) continue;
                 Short claim = Claims.owner(target);
@@ -197,21 +198,35 @@ public final class MeasurementTask extends Task {
                 long reading;
                 Object source;
                 try {
-                    reading = task.probe.read(tile, task.filter);
-                    if (reading < 0) continue;
-                    if (task.filter.indexOf('@') < 0) source = task.identity.apply(tile);
-                    else switch (String.valueOf(task.type.getRegistryName())) {
-                        case "questweft:items": source = Metric.ITEMS.identity(tile, task.filter); break;
-                        case "questweft:fluid": source = Metric.FLUID.identity(tile, task.filter); break;
-                        case "questweft:energy": source = Metric.ENERGY.identity(tile, task.filter); break;
-                        default: source = task.identity.apply(tile);
+                    if (stock == null) {
+                        reading = task.probe.read(tile, task.filter);
+                        if (reading < 0) continue;
+                        source = task.identity.apply(tile);
+                    } else {
+                        Object view = stock.identity(tile, task.filter);
+                        reading = stock.read(tile, task.filter, view);
+                        if (reading < 0) continue;
+                        source = dev.nstut.questweft.api.StockIdentity.resolve(tile, view);
+                        if (source instanceof TileEntity && source != tile) {
+                            Bindings.Target backing = Bindings.Target.of((TileEntity) source);
+                            Short linked = state.owner(backing);
+                            Short owner = Claims.owner(backing);
+                            if (backing.resolve() != source || (linked == null && owner == null)
+                                    || (linked != null && linked != data.getTeamUID())
+                                    || (owner != null && owner != data.getTeamUID())) {
+                                value = -1;
+                                break;
+                            }
+                        }
                     }
                 } catch (RuntimeException unavailable) {
                     // Partial totals could incorrectly satisfy an upper bound.
                     value = -1;
                     break;
                 }
-                if (source == null || (seen != null && !seen.add(source))) continue;
+                StockViews.Result result = views.observe(source, reading);
+                if (result == StockViews.Result.CONFLICT) { value = -1; break; }
+                if (result == StockViews.Result.DUPLICATE) continue;
                 if (count == previous.size()) {
                     previous.add(new WeakReference<>(source));
                     bindings.add(target);

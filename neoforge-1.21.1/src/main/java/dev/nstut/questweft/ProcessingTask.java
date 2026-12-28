@@ -167,7 +167,7 @@ public final class ProcessingTask extends Task {
         var file = ServerQuestFile.INSTANCE;
         if (file == null) return false;
         Bindings state = Bindings.of(level.getServer());
-        var team = state.owner(source, key, operation);
+        var team = state.owner(source, key, operation, true);
         if (team == null) return false;
         var data = file.getNullableTeamData(team);
         if (data == null || data.isLocked()) return false;
@@ -201,11 +201,11 @@ public final class ProcessingTask extends Task {
 
     public static void quantity(BlockEntity source, ResourceLocation key, Object operation, @org.jetbrains.annotations.Nullable ResourceLocation recipe,
                               ItemStack input, ItemStack output, String fluid, long amount) {
-        if (amount <= 0) return;
+        if (amount <= 0 || IN_PAYMENT.get() != null) return;
         if (!(source.getLevel() instanceof ServerLevel level) || !level.getServer().isSameThread()
                 || source.isRemoved() || operation == null) return;
         Bindings state = Bindings.of(level.getServer());
-        var team = state.owner(source, key, operation);
+        var team = state.owner(source, key, operation, false);
         var file = ServerQuestFile.INSTANCE;
         if (team == null || file == null) return;
         var data = file.getNullableTeamData(team);

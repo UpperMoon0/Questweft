@@ -15,10 +15,10 @@ public class BindingsTest {
         Bindings state = new Bindings("questweft");
         net.minecraft.util.ResourceLocation id = new net.minecraft.util.ResourceLocation("questweft:test");
         Object operation = new Object();
-        assertTrue(state.first(5, id, operation));
-        assertFalse(state.first(5, id, operation));
-        assertTrue(state.first(5, id, new Object()));
-        assertTrue(state.first(6, id, operation));
+        assertTrue(state.first(5, id, operation, (short) 1, false));
+        assertFalse(state.first(5, id, operation, (short) 1, false));
+        assertTrue(state.first(5, id, new Object(), (short) 1, false));
+        assertTrue(state.first(6, id, operation, (short) 1, false));
     }
 
     @Test public void claimsOverridePlacementAndPlacerCanTransferAnUnclaimedMachine() {

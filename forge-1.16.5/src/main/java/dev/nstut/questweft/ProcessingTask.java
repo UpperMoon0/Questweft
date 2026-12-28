@@ -182,7 +182,7 @@ public final class ProcessingTask extends Task {
         if (!(source.getLevel() instanceof ServerWorld) || !source.getLevel().getServer().isSameThread()
                 || source.isRemoved() || operation == null) return false;
         Bindings state = Bindings.of(source.getLevel().getServer());
-        java.util.UUID team = state.owner(source, key, operation);
+        java.util.UUID team = state.owner(source, key, operation, consume != null);
         ServerQuestFile file = ServerQuestFile.INSTANCE;
         if (team == null || file == null) return false;
         dev.ftb.mods.ftbquests.quest.TeamData data = file.getNullableTeamData(team);

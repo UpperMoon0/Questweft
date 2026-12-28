@@ -25,6 +25,7 @@ public final class Processing {
     }
 
     /**
+     * Use a dedicated operation token. Reuse in another provider or team in this tick is rejected.
      * Offer a homogeneous batch from an explicitly linked source to a single exact order.
      * The callback must recheck and remove exactly the offered batch synchronously or return
      * false without mutation. It must never edit quests, change bindings or submit other events.

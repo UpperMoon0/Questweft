@@ -9,10 +9,18 @@ import com.feed_the_beast.ftbquests.quest.Chapter;
 import com.feed_the_beast.ftbquests.quest.Quest;
 import com.feed_the_beast.ftbquests.quest.task.Task;
 import com.feed_the_beast.ftbquests.quest.task.TaskType;
+import com.feed_the_beast.ftbquests.quest.QuestData;
+import com.feed_the_beast.ftbquests.quest.ServerQuestFile;
+import dev.nstut.questweft.api.Processing;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
 import java.io.File;
 import net.minecraft.client.Minecraft;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.init.Items;
+import net.minecraft.item.ItemStack;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.tileentity.TileEntity;
 import net.minecraft.client.gui.GuiMainMenu;
 import net.minecraft.nbt.CompressedStreamTools;
 import net.minecraft.nbt.NBTTagCompound;
@@ -27,12 +35,20 @@ public final class EditorFixture {
     @SubscribeEvent public static void client(TickEvent.ClientTickEvent event) throws Exception {
         if (event.phase != TickEvent.Phase.END || !(Minecraft.getMinecraft().currentScreen instanceof GuiMainMenu)
                 || ++ticks != 60) return;
+        if (Boolean.getBoolean("questweft.paymentTest")) {
+            Minecraft.getMinecraft().gameSettings.pauseOnLostFocus = false;
+            paymentWorld = "questweft-payment-" + java.util.UUID.randomUUID();
+            Minecraft.getMinecraft().launchIntegratedServer(paymentWorld, paymentWorld,
+                    new net.minecraft.world.WorldSettings(42L, net.minecraft.world.GameType.SURVIVAL, false, false,
+                            net.minecraft.world.WorldType.FLAT));
+            return;
+        }
         net.minecraft.tileentity.TileEntityFurnace.class.getDeclaredMethod("questweft$smelt");
         net.minecraft.tileentity.TileEntityFurnace furnace = new net.minecraft.tileentity.TileEntityFurnace();
-        furnace.setInventorySlotContents(0, new net.minecraft.item.ItemStack(net.minecraft.init.Blocks.IRON_ORE));
+        furnace.setInventorySlotContents(0, new ItemStack(net.minecraft.init.Blocks.IRON_ORE));
         furnace.smeltItem();
         furnace.smeltItem();
-        if (furnace.getStackInSlot(2).getItem() != net.minecraft.init.Items.IRON_INGOT
+        if (furnace.getStackInSlot(2).getItem() != Items.IRON_INGOT
                 || furnace.getStackInSlot(2).getCount() != 1) throw new AssertionError("Legacy smelt");
         System.out.println("Questweft legacy transformed furnace passed");
         Quest quest = new Quest(new Chapter(new ClientQuestFile()));
@@ -55,7 +71,7 @@ public final class EditorFixture {
                 fields.getValue("threshold").setValueFromString(null, "128", false);
                 fields.getValue("filter").setValueFromString(null, "minecraft:apple@north", false);
                 ((com.feed_the_beast.ftblib.lib.config.ConfigItemStack) fields.getValue("choose_item"))
-                        .setStack(new net.minecraft.item.ItemStack(net.minecraft.init.Items.BREAD));
+                        .setStack(new ItemStack(Items.BREAD));
             } else if (id.endsWith("production") || id.endsWith("efficiency")) {
                 fields.getValue("count").setValueFromString(null, "7500", false);
                 if (id.endsWith("production")) fields.getValue("window").setValueFromString(null, "1200", false);
@@ -103,5 +119,70 @@ public final class EditorFixture {
             }
         }
         new GuiEditConfig(display, (group, sender) -> {}).openGui();
+    }
+
+    // Opt in only on a disposable development client with an isolated game directory.
+    private static String paymentWorld;
+    private static boolean attempted;
+    private static int serverTicks;
+
+    @SubscribeEvent public static void server(TickEvent.ServerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END || attempted || paymentWorld == null) return;
+        MinecraftServer server =
+                net.minecraftforge.fml.common.FMLCommonHandler.instance().getMinecraftServerInstance();
+        if (server == null || !paymentWorld.equals(server.getFolderName())
+                || server.getPlayerList().getPlayers().isEmpty()) return;
+        if (++serverTicks < 40) return;
+        attempted = true;
+        EntityPlayerMP player = server.getPlayerList().getPlayers().get(0);
+        ServerQuestFile file = ServerQuestFile.INSTANCE;
+        QuestData data = file.getData(player);
+        if (data == null || player.isCreative() || player.isSpectator()) throw new AssertionError("No survival team");
+        Chapter chapter = new Chapter(file);
+        chapter.id = 0x65100001;
+        Quest quest = new Quest(chapter);
+        quest.id = 0x65100002;
+        String id = "questweft:hand_in";
+        Task order = TaskType.createTask(quest, id);
+        order.id = 0x65100003;
+        NBTTagCompound settings = new NBTTagCompound();
+        settings.setString("output", "minecraft:bread");
+        settings.setLong("count", 4L);
+        order.readData(settings);
+        file.chapters.add(chapter);
+        chapter.quests.add(quest);
+        quest.tasks.add(order);
+        file.refreshIDMap();
+        data.createTaskData(order);
+        net.minecraft.util.math.BlockPos pos = player.getPosition().up(3);
+        player.world.setBlockState(pos, net.minecraft.init.Blocks.CHEST.getDefaultState());
+        TileEntity terminal = player.world.getTileEntity(pos);
+        if (terminal == null || !Bindings.of(server).bind(data.getTeamUID(), terminal, true))
+            throw new AssertionError("Missing terminal");
+        ItemStack bread = new ItemStack(Items.BREAD, 6);
+        player.setHeldItem(net.minecraft.util.EnumHand.MAIN_HAND, bread);
+        java.util.function.IntConsumer pay = amount ->
+                server.getCommandManager().executeCommand(player, "questweft deliver " + amount);
+        if (player.canUseCommand(2, "questweft") || server.getCommandManager().executeCommand(player,
+                "questweft unbind " + player.getName()) != 0 || Bindings.of(server).terminal(data.getTeamUID()) != terminal)
+            throw new AssertionError("Non-operator could change admin binding");
+        pay.accept(5);
+        if (bread.getCount() != 6 || data.getTaskData(order).progress != 0) throw new AssertionError("Overpayment");
+        pay.accept(2);
+        if (bread.getCount() != 4 || data.getTaskData(order).progress != 2) throw new AssertionError("Partial payment");
+        Object token = new Object();
+        if (Processing.surrender(terminal, id, new Object(), new ItemStack(Items.BREAD), () -> false)
+                || data.getTaskData(order).progress != 2) throw new AssertionError("Failed debit credited");
+        ItemStack offer = new ItemStack(Items.BREAD);
+        java.util.function.BooleanSupplier debit = () -> { bread.shrink(1); return true; };
+        if (!Processing.surrender(terminal, id, token, offer, debit)
+                || Processing.surrender(terminal, id, token, offer, debit)
+                || bread.getCount() != 3 || data.getTaskData(order).progress != 3)
+            throw new AssertionError("Duplicate transaction");
+        pay.accept(1);
+        pay.accept(1);
+        if (bread.getCount() != 2 || data.getTaskData(order).progress != 4 || !data.getTaskData(order).isComplete())
+            throw new AssertionError("Completed order");
+        System.out.println("QUESTWEFT_PAYMENT_12_OK 6 offered, 4 paid, 2 retained, duplicate and overpayment rejected");
     }
 }

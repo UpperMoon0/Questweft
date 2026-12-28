@@ -19,7 +19,6 @@ public final class Bindings extends WorldSavedData {
     private final Map<Integer, Map<BlockPos, Short>> owners = new HashMap<>();
 
     private final Map<Short, List<UUID>> online = new HashMap<>();
-    private int operationTick;
     // One machine operation may report several kinds of evidence. Snapshot only at
     // completion, before FTB unlocks dependent quests, and discard at the next tick.
     private final Map<Short, IdentityHashMap<Object, Set<ProcessingTask>>> lockedAtCommit = new HashMap<>();
@@ -46,14 +45,15 @@ public final class Bindings extends WorldSavedData {
         return claim == null || claim.equals(linked) ? linked : null;
     }
 
-    private final Map<net.minecraft.util.ResourceLocation, Set<Object>> seen = new HashMap<>();
-    boolean first(int tick, net.minecraft.util.ResourceLocation id, Object token) {
-        if (operationTick != tick) {
-            operationTick = tick;
-            seen.clear();
-            lockedAtCommit.clear();
-        }
-        return seen.computeIfAbsent(id, key -> Collections.newSetFromMap(new IdentityHashMap<>())).add(token);
+    private final OperationLedger<Short, net.minecraft.util.ResourceLocation> operations = new OperationLedger<>();
+
+    void advanceOperations(int tick) {
+        if (operations.advance(tick)) lockedAtCommit.clear();
+    }
+
+    boolean first(int tick, net.minecraft.util.ResourceLocation id, Object token, Short team, boolean exclusive) {
+        advanceOperations(tick);
+        return operations.accept(team, id, token, exclusive);
     }
     final Claims claims = new Claims();
     private int onlineTick = -1;

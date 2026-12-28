@@ -23,7 +23,6 @@ final class Bindings extends SavedData {
         Position(Binding binding) { this(binding.dimension, binding.pos); }
     }
     private record Streak(List<WeakReference<Object>> sources, long progress, long published, int misses) {}
-    private record EventSource(UUID team, ResourceLocation key) {}
     private record Reading(BlockEntity entity, ResourceLocation metric, String filter) {}
     private record Subscription(UUID team, MeasurementTask task, Condition condition, String filter, Selection.Scope scope, Selection.Aggregate aggregate, int radius, String dimension, String corners) {}
 
@@ -36,17 +35,26 @@ final class Bindings extends SavedData {
     private final Map<Search, Set<BlockEntity>> searches = new HashMap<>();
     private final Map<ResourceLocation, Integer> lastFailure = new HashMap<>();
     private final Map<UUID, LinkedHashMap<Position, Binding>> bindings = new HashMap<>();
-    private final Map<Reading, Long> readings = new HashMap<>();
+    private static final class Snapshot {
+        final Object backing;
+        final long amount;
+
+        Snapshot(Object backing, long amount) {
+            this.backing = backing;
+            this.amount = amount;
+        }
+    }
+
+    private final Map<Reading, Snapshot> readings = new HashMap<>();
     private Map<Subscription, Streak> previous = Map.of();
     private Map<Subscription, Streak> current = new HashMap<>();
     private int tick;
     private final Map<Position, UUID> owners = new HashMap<>();
-    private final Map<EventSource, Set<Object>> operations = new HashMap<>();
+    private final OperationLedger<UUID, ResourceLocation> operations = new OperationLedger<>();
     private final Map<ResourceLocation, List<ProcessingTask>> byType = new HashMap<>();
     private ServerQuestFile indexedFile;
     private long generation;
     private int indexedSize;
-    private int operationTick;
     // One machine operation may report several kinds of evidence. Snapshot only at
     // completion, before FTB unlocks dependent quests, and discard at the next tick.
     private final Map<UUID, IdentityHashMap<Object, Set<ProcessingTask>>> lockedAtCommit = new HashMap<>();
@@ -73,20 +81,14 @@ final class Bindings extends SavedData {
         readings.clear();
         searches.clear();
         totals.clear();
-        operations.clear();
-        lockedAtCommit.clear();
+        if (operations.advance(server.getTickCount())) lockedAtCommit.clear();
     }
 
-    UUID owner(BlockEntity entity, ResourceLocation key, Object operation) {
+    UUID owner(BlockEntity entity, ResourceLocation key, Object operation, boolean exclusive) {
         UUID id = attributed(entity);
         if (id == null || resolve(location(entity)) != entity) return null;
-        if (operationTick != server.getTickCount()) {
-            operationTick = server.getTickCount();
-            operations.clear();
-            lockedAtCommit.clear();
-        }
-        return operations.computeIfAbsent(new EventSource(id, key),
-                ignored -> Collections.newSetFromMap(new IdentityHashMap<>())).add(operation) ? id : null;
+        if (operations.advance(server.getTickCount())) lockedAtCommit.clear();
+        return operations.accept(id, key, operation, exclusive) ? id : null;
     }
 
     List<ProcessingTask> processingTasks(ServerQuestFile file, ResourceLocation key) {
@@ -282,9 +284,11 @@ final class Bindings extends SavedData {
         };
     }
 
-    private long read(Reading reading, Metrics.Probe probe) {
+    private long read(Reading reading, Metrics.Probe probe, Object view) {
         try {
-            return probe.read(reading.entity, reading.filter);
+            return probe instanceof StockProbe
+                    ? ((StockProbe) probe).readView(reading.entity, reading.filter, view)
+                    : probe.read(reading.entity, reading.filter);
         } catch (RuntimeException failure) {
             Integer last = lastFailure.get(reading.metric);
             if (last == null || tick - last >= 1200) {
@@ -379,7 +383,8 @@ final class Bindings extends SavedData {
             if (cached != null && candidates.stream().noneMatch(BlockEntity::isRemoved)) {
                 reading = cached;
             } else {
-                Set<Object> handlers = Collections.newSetFromMap(new IdentityHashMap<>());
+                boolean cacheable = true;
+                StockViews views = new StockViews();
                 for (var entity : candidates) {
                     if (entity.isRemoved()) {
                         // A cached search may outlive a link within this tick. Never use a partial linked total.
@@ -390,19 +395,51 @@ final class Bindings extends SavedData {
                         continue;
                     }
                     Object identity;
+                    Snapshot snapshot;
                     try {
                         identity = Metrics.identity(key, entity);
-                        if (identity == null || seen.contains(identity)) continue;
-                        Object handler = handler(key, entity, filter);
-                        if (handler == null || !handlers.add(handler)) continue;
+                        if (identity == null || (!(probe instanceof StockProbe) && seen.contains(identity))) continue;
+                        Reading request = new Reading(entity, key, filter);
+                        snapshot = readings.get(request);
+                        Object backing;
+                        Object view = null;
+                        if (snapshot != null) {
+                            backing = snapshot.backing;
+                        } else {
+                            view = handler(key, entity, filter);
+                            if (view == null) continue;
+                            backing = probe instanceof StockProbe
+                                    ? dev.nstut.questweft.api.StockIdentity.resolve(entity, view) : view;
+                            if (backing == null) { reading = -1; break; }
+                        }
+                        if (backing instanceof BlockEntity && backing != entity) {
+                            cacheable = false; // A remote backing can disappear independently.
+                            BlockEntity target = (BlockEntity) backing;
+                            if (!sub.team.equals(attributed(target)) || resolve(location(target)) != target) {
+                                reading = -1;
+                                break;
+                            }
+                        }
+                        if (snapshot == null) {
+                            snapshot = new Snapshot(backing, read(request, probe, view));
+                            readings.put(request, snapshot);
+                        }
+                        if (probe instanceof StockProbe && dev.nstut.questweft.api.StockIdentity.registered(entity))
+                            identity = snapshot.backing;
+                    } catch (RuntimeException failure) {
+                        reading = -1;
+                        break;
                     }
-                    catch (RuntimeException failure) { continue; }
-                    long value = readings.computeIfAbsent(new Reading(entity, key, filter), k -> read(k, probe));
+                    long value = snapshot.amount;
+                    Object backing = snapshot.backing;
                     if (value < 0) continue;
+                    StockViews.Result result = views.observe(backing, value);
+                    if (result == StockViews.Result.CONFLICT) { reading = -1; break; }
+                    if (result == StockViews.Result.DUPLICATE) continue;
                     seen.add(identity);
                     reading = sel.combine(reading, value);
                 }
-                if (query != null) totals.put(query, reading);
+                if (query != null && cacheable) totals.put(query, reading);
             }
         }
         if (sel.aggregation == Selection.Aggregate.INVALID) reading = -1;

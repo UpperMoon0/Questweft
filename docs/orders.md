@@ -20,3 +20,11 @@ The upward arrow identifies a best-window task. FTB saves the best partial resul
 Use `/questweft status 6A04000000000006` with the processing task's hexadecimal ID. Copy the task ID from the quest editor, or include a command in the quest description. Use the actual ID assigned to the task, not its parent quest ID. The [example fragments](../examples/orders.snbt) use modern IDs. Create legacy tasks in the editor and use their own IDs.
 
 The command reads only the caller's FTB team. It reports cumulative credit, fixed-period credit, current rolling credit, best credit or sustained ticks as applicable. Rolling numbers are credited quantities capped at the objective. An empty window can indicate inactivity or expired events. Check the selected scope and links before changing a filter. The command never polls an unloaded machine, changes progress or claims rewards.
+
+## Duplicate notifications and recovery
+
+A server tick gives each attributable operation token one team. The token is compared by Java object identity. A machine can report several kinds of evidence with that token, each once. A payment reserves the entire token, even on refusal. A normal event and a payment cannot share a token, in either order. Notifications submitted during the debit callback are ignored. Issue a fresh token for a new offer after checking its source again.
+
+This guard lasts one server tick. It cannot recognize an event replayed with a different token or after a restart. Providers must suppress retries and use their own persistent transaction identifiers for asynchronous delivery. Each player command is a new offer, so another valid command can spend more items on an unfinished order.
+
+Inventory saves, quest progress and reward claims are separate writes. A crash between writes can leave a payment or reward out of sync. Stop further payments for that order, back up the affected world, compare the player's inventory with team progress and reward state, and reconcile any discrepancy once. Restore player data, team data and world state together if rolling back. Avoid automatically retrying an uncertain debit.

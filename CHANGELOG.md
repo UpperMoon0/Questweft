@@ -2,6 +2,10 @@
 
 ## 0.0.1 · Unreleased
 
+- Bound each operation token to one team per tick. Exclusive payments now prevent reuse by other event types and reject nested reports during consumption.
+- Added stock identity registration for shared inventory, fluid and energy views. Conflicting quantities and unauthorized remote backing blocks invalidate the aggregate.
+- Fixed non-operator access to personal Questweft commands on Forge 1.12.2. Link administration still requires level two.
+
 - Added exclusive player hand-ins, order status and retained rolling peaks on every build. The legacy ports also support the exclusive provider API. The processing task packet now carries a best-window flag. Update clients and servers together.
 
 - Fixed same-tick removal of a linked target on 1.16.5 and later. Incomplete links make the reading unavailable. NeoForge 1.21.1 also shares identical instantaneous stock totals within a tick.

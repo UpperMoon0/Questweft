@@ -67,8 +67,11 @@ public final class Questweft {
     public static void cleanOrders(net.minecraftforge.fml.common.gameevent.TickEvent.ServerTickEvent event) {
         if (event.phase != net.minecraftforge.fml.common.gameevent.TickEvent.Phase.END) return;
         MinecraftServer server = FMLCommonHandler.instance().getMinecraftServerInstance();
-        if (server != null && server.getTickCounter() % 20 == 0 && server.getWorld(0) != null)
-            Bindings.of(server).windows.prune(server.getWorld(0).getTotalWorldTime());
+        if (server != null && server.getTickCounter() % 20 == 0 && server.getWorld(0) != null) {
+            Bindings state = Bindings.of(server);
+            state.advanceOperations(server.getTickCounter());
+            state.windows.prune(server.getWorld(0).getTotalWorldTime());
+        }
     }
 
     @Mod.EventHandler
@@ -76,6 +79,11 @@ public final class Questweft {
         event.registerServerCommand(new CommandBase() {
             @Override public String getName() { return "questweft"; }
             @Override public int getRequiredPermissionLevel() { return 0; }
+            // In 1.12.2 even level zero is operator-only for custom commands.
+            // execute() still checks level two before any administrative action.
+            @Override public boolean checkPermission(MinecraftServer server, ICommandSender sender) {
+                return sender instanceof net.minecraft.entity.player.EntityPlayerMP || super.checkPermission(server, sender);
+            }
             @Override public String getUsage(ICommandSender sender) {
                 return "/questweft deliver <amount> | /questweft status <task-id> | /questweft links [page] | /questweft release <x> <y> <z> | /questweft <bind|add> <player> <x> <y> <z> | /questweft unbind <player>";
             }
