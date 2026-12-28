@@ -28,6 +28,6 @@ Each row describes implementation availability. [Validation](validation.md) reco
 - The core can read exposed stock, verify furnace production, measure hopper pushes and accept processing callbacks. It cannot infer generation, consumption, net delivery, efficiency or verified manufacturing from inventory deltas.
 - Choose sustained rolling rates for a sliding minimum, or consecutive periods for separate quotas. Historical peak-rate charts are unavailable.
 - Personal reward ledgers, native KubeJS plugin support beyond the optional startup script, universal ownership of arbitrary storage proxies and custom live diagnostic panels are pending.
-- The dependency review found no supported 26.2 FTB stack. The 26.1.2 integrations currently include Refined Storage only. Review new upstream releases before changing support.
+- The 26.1.2 integrations currently include Refined Storage only. Review new upstream releases before changing support.
 
 See the [pack guide](pack-guide.md) for recipes, configuration, server tuning and upgrades.

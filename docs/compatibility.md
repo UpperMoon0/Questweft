@@ -9,9 +9,8 @@ The table describes upstream candidates. Each loader directory is a separate bui
 | 1.20.1 | Forge 47.4.21 | 2001.4.22 | 2001.2.13 | 2001.3.2 |
 | 1.21.1 | NeoForge 21.1.240 | 2101.1.42 | 2101.1.41 | 2101.1.12 |
 | 26.1.2 | NeoForge 26.1.2.76 | 26.1.2.10 | 26.1.2.13 | 26.1.2.5 |
-| 26.2 | NeoForge | No release found | No release found | No release found |
 
-The 1.21.1 build also pins Architectury 13.0.11. Optional FTB Chunks 2101.1.25 supplies current claim ownership and team claim enumeration. See ClaimedChunkManagerImpl.getChunk and ChunkTeamDataImpl.getClaimedChunks in its source artifact. Check the [FTB release index](https://maven.ftb.dev/releases/dev/ftb/mods/) before adding any new target. No 26.2 version was listed in the NeoForge release metadata for [FTB Quests](https://maven.ftb.dev/releases/dev/ftb/mods/ftb-quests-neoforge/maven-metadata.xml), [FTB Library](https://maven.ftb.dev/releases/dev/ftb/mods/ftb-library-neoforge/maven-metadata.xml) or [FTB Teams](https://maven.ftb.dev/releases/dev/ftb/mods/ftb-teams-neoforge/maven-metadata.xml). Development branches do not establish stable release availability.
+The 1.21.1 build also pins Architectury 13.0.11. Optional FTB Chunks 2101.1.25 supplies current claim ownership and team claim enumeration. See ClaimedChunkManagerImpl.getChunk and ChunkTeamDataImpl.getClaimedChunks in its source artifact. Check the [FTB release index](https://maven.ftb.dev/releases/dev/ftb/mods/) before adding any new target. Verify future targets against the NeoForge release metadata for [FTB Quests](https://maven.ftb.dev/releases/dev/ftb/mods/ftb-quests-neoforge/maven-metadata.xml), [FTB Library](https://maven.ftb.dev/releases/dev/ftb/mods/ftb-library-neoforge/maven-metadata.xml) or [FTB Teams](https://maven.ftb.dev/releases/dev/ftb/mods/ftb-teams-neoforge/maven-metadata.xml). Development branches do not establish stable release availability.
 
 ## Porting boundaries
 
