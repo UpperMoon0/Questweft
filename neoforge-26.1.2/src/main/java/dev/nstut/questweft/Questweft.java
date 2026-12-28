@@ -66,6 +66,7 @@ public final class Questweft {
             dev.nstut.questweft.api.Processing.register("questweft:item_throughput", "minecraft:item/hopper");
             dev.nstut.questweft.api.Processing.register("questweft:item_delivery", "minecraft:item/chest");
             dev.nstut.questweft.api.Processing.registerSurrender("questweft:hand_in", "minecraft:item/paper");
+            dev.nstut.questweft.api.Processing.registerSurrender("questweft:personal_hand_in", "minecraft:item/paper");
             dev.nstut.questweft.api.Processing.register("questweft:efficiency", "minecraft:item/comparator");
             Metrics.register("questweft:items", "minecraft:item/iron_ingot", (StockProbe) (entity, filter, view) -> {
                 filter = Face.resource(filter);
@@ -125,6 +126,33 @@ public final class Questweft {
                     else source.sendFailure(Component.translatable("questweft.hand_in.refused"));
                     return paid ? 1 : 0;
                 })))
+                .then(literal("personal").then(argument("task", com.mojang.brigadier.arguments.StringArgumentType.word())
+                        .then(argument("amount", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1)).executes(context -> {
+                    var source = context.getSource();
+                    var team = ServerQuestFile.getInstance().getTeamData(source.getPlayerOrException());
+                    if (team.isEmpty()) return 0;
+                    java.util.function.BiConsumer<String, Object[]> line = (key, values) ->
+                            source.sendSuccess(() -> Component.translatable("questweft.status." + key, values), false);
+                    long id;
+                    try { id = Long.parseUnsignedLong(context.getArgument("task", String.class), 16); }
+                    catch (NumberFormatException ex) {
+                        line.accept("missing", new Object[0]);
+                        return 0;
+                    }
+                    Object task = ServerQuestFile.getInstance().getTask(id);
+                    if (!(task instanceof ProcessingTask)) {
+                        line.accept("missing", new Object[0]);
+                        return 0;
+                    }
+                    ProcessingTask order = (ProcessingTask) task;
+                    if (!order.payPersonal(team.get(), source.getServer(), source.getPlayerOrException(),
+                            com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(context, "amount"))) {
+                        line.accept("refused", new Object[0]);
+                        return 0;
+                    }
+                    order.personalStatus(source.getPlayerOrException(), line);
+                    return 1;
+                }))))
                 .then(literal("status").then(argument("task", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(context -> {
                     var source = context.getSource();
                     var team = ServerQuestFile.getInstance().getTeamData(source.getPlayerOrException());
@@ -141,6 +169,10 @@ public final class Questweft {
                     if (!(task instanceof ProcessingTask)) {
                         line.accept("missing", new Object[0]);
                         return 0;
+                    }
+                    if (((ProcessingTask) task).personal()) {
+                        ((ProcessingTask) task).personalStatus(source.getPlayerOrException(), line);
+                        return 1;
                     }
                     ((ProcessingTask) task).status(team.get(), source.getServer(), line);
                     return 1;

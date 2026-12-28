@@ -63,6 +63,10 @@ public final class Loopback {
         config.putLong("count", 3);
         handIn.readData(config, level.registryAccess());
         handIn.onCreated();
+        var personal = (ProcessingTask) TaskTypes.TYPES.get(ResourceLocation.parse("questweft:personal_hand_in")).createTask(0x71A017L, quest);
+        config.putInt("personal_xp", 7);
+        personal.readData(config, level.registryAccess());
+        personal.onCreated();
         var rate = (ProcessingTask) TaskTypes.TYPES.get(ResourceLocation.parse("questweft:item_production")).createTask(0x71A014L, quest);
         config.putLong("count", 50);
         config.putInt("window", 20);
@@ -96,6 +100,8 @@ public final class Loopback {
         server.getConnection().startTcpServerListener(InetAddress.getByName("127.0.0.1"), 25674);
         System.out.println("QUESTWEFT_LOCAL_READY");
         test.onEachTick(new Runnable() {
+            final UUID firstId = UUID.nameUUIDFromBytes("OfflinePlayer:WeftA".getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            final UUID secondId = UUID.nameUUIDFromBytes("OfflinePlayer:WeftB".getBytes(java.nio.charset.StandardCharsets.UTF_8));
             int phase;
             boolean edited;
             TeamData owner, other, shared, departed;
@@ -116,6 +122,8 @@ public final class Loopback {
                     return;
                 }
                 if (a == null || b == null) return;
+                test.assertTrue(firstId.equals(a.getUUID()) && secondId.equals(b.getUUID())
+                        && !firstId.equals(secondId), "Unexpected test UUIDs " + a.getUUID() + " " + b.getUUID());
                 if (phase == 5) {
                     stock.measure(departed, server);
                     test.assertTrue(departed.getProgress(moved) == baseline, "Former party member received transfer credit");
@@ -139,6 +147,20 @@ public final class Loopback {
                         try {
                             if (!competing) {
                                 b.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                                for (var member : List.of(a, b)) {
+                                    member.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.BREAD, 6));
+                                }
+                                int baseA = a.totalExperience, baseB = b.totalExperience;
+                                server.getCommands().performPrefixedCommand(b.createCommandSourceStack(), "questweft personal 71A017 2");
+                                test.assertTrue(personal.personalProgress(a) == 1 && personal.personalProgress(b) == 2
+                                        && shared.getProgress(personal) == 2 && !shared.isCompleted(personal), "Pooled partial payments");
+                                server.getCommands().performPrefixedCommand(a.createCommandSourceStack(), "questweft personal 71A017 2");
+                                server.getCommands().performPrefixedCommand(a.createCommandSourceStack(), "questweft personal 71A017 1");
+                                test.assertTrue(shared.isCompleted(personal) && a.totalExperience == baseA + 7
+                                        && a.getMainHandItem().getCount() == 4 && b.totalExperience == baseB, "Personal payout crossed players");
+                                server.getCommands().performPrefixedCommand(b.createCommandSourceStack(), "questweft personal 71A017 1");
+                                test.assertTrue(b.getMainHandItem().getCount() == 3 && b.totalExperience == baseB + 7
+                                        && personal.personalProgress(b) == 3, "Party completion blocked second receipt");
                                 for (var member : List.of(a, b)) {
                                     member.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.BREAD, 6));
                                 }
@@ -185,6 +207,11 @@ public final class Loopback {
                             test.assertTrue(b.getMainHandItem().getCount() == leftB - 1 && departed.getProgress(handIn) == 1
                                     && a.getMainHandItem().getCount() == leftA - 2 && shared.getProgress(handIn) == 2,
                                     "Post-split orders crossed team boundaries");
+                            int afterXP = b.totalExperience;
+                            server.getCommands().performPrefixedCommand(sender, "questweft personal 71A017 1");
+                            test.assertTrue(b.totalExperience == afterXP && b.getMainHandItem().getCount() == leftB - 1
+                                    && personal.personalProgress(b) == 3, "Party departure replayed payout");
+                            System.out.println("QUESTWEFT_LOCAL_PERSONAL independent partial progress, seven XP each, no replay after split");
                             System.out.println("QUESTWEFT_LOCAL_SPLIT refused stale terminal, separate payments 2 and 1");
                             barrel.setItem(0, new ItemStack(Items.BREAD, 11));
                             java.nio.file.Files.writeString(root.resolve("split"), departed.getTeamId() + " " + baseline);
@@ -203,6 +230,11 @@ public final class Loopback {
                     test.assertTrue(bindings.bind(owner.getTeamId(), barrel), "First binding");
                     test.assertTrue(!bindings.bind(other.getTeamId(), barrel), "Duplicate binding accepted");
                     test.assertTrue(bindings.bind(other.getTeamId(), otherBarrel), "Second binding");
+                    a.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                    a.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.BREAD, 5));
+                    server.getCommands().performPrefixedCommand(a.createCommandSourceStack(), "questweft personal 71A017 1");
+                    test.assertTrue(personal.personalProgress(a) == 1 && personal.personalProgress(b) == 0
+                            && a.getMainHandItem().getCount() == 4, "Partial personal debit");
                     otherBarrel.setItem(0, new ItemStack(Items.BREAD, 5));
                     barrel.setItem(0, new ItemStack(Items.BREAD, 37));
                     var token = new Object();
@@ -233,6 +265,9 @@ public final class Loopback {
                 test.assertTrue(other.getProgress(stock) == (phase == 3 ? 3 : 5) && other.getProgress(output) == 0, "Team leak");
                 if (phase == 2) {
                     test.assertTrue(file.getTeamData(a).orElseThrow().getTeamId().equals(owner.getTeamId()), "Rejoin changed team");
+                    test.assertTrue(personal.personalProgress(a) == 1 && personal.personalProgress(b) == 0
+                            && a.getMainHandItem().getCount() == 4, "Receipt or inventory lost on reconnect");
+                    System.out.println("QUESTWEFT_LOCAL_UUID distinct synthetic UUIDs and persisted partial payment");
                     test.assertTrue(owner.getProgress(rate) == 13, "Peak lost on expiry");
                     dev.nstut.questweft.api.ResourceEvents.produced(barrel, new Object(), null, ItemStack.EMPTY, new ItemStack(Items.BREAD, 8));
                     test.assertTrue(owner.getProgress(rate) == 13, "Expired event counted twice");

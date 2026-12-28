@@ -34,7 +34,7 @@ Each row describes implementation availability. [Validation](validation.md) reco
 
 - The core can read exposed stock, verify furnace production, measure hopper pushes and accept processing callbacks. It cannot infer generation, consumption, net delivery, efficiency or verified manufacturing from inventory deltas.
 - Choose sustained rolling rates for a sliding minimum, or consecutive periods for separate quotas. Historical peak-rate charts are unavailable.
-- Personal reward ledgers, universal ownership of arbitrary storage proxies and custom live diagnostic panels are pending.
+- Personal hand-ins support independent XP and progress on all five ports. General individual quest rewards, universal ownership of arbitrary storage proxies and custom live diagnostic panels are pending.
 - The 26.1.2 integrations currently include Refined Storage only. Review new upstream releases before changing support.
 
 See the [pack guide](pack-guide.md) for recipes, configuration, server tuning and upgrades.

@@ -51,6 +51,7 @@ public final class Questweft {
         dev.nstut.questweft.api.Processing.register(event, "questweft:item_throughput", "minecraft:items/hopper");
         dev.nstut.questweft.api.Processing.register(event, "questweft:item_delivery", "minecraft:items/chest");
         dev.nstut.questweft.api.Processing.registerSurrender(event, "questweft:hand_in", "minecraft:items/paper");
+        dev.nstut.questweft.api.Processing.registerSurrender(event, "questweft:personal_hand_in", "minecraft:items/paper");
         dev.nstut.questweft.api.Processing.register(event, "questweft:efficiency", "minecraft:items/comparator");
         for (Metric metric : Metric.values()) {
             Metrics.register(event, "questweft:" + metric.key, "minecraft:" + metric.icon, metric::read, metric::identity);
@@ -85,7 +86,7 @@ public final class Questweft {
                 return sender instanceof net.minecraft.entity.player.EntityPlayerMP || super.checkPermission(server, sender);
             }
             @Override public String getUsage(ICommandSender sender) {
-                return "/questweft deliver <amount> | /questweft status <task-id> | /questweft links [page] | /questweft release <x> <y> <z> | /questweft <bind|add> <player> <x> <y> <z> | /questweft unbind <player>";
+                return "/questweft personal <task-id> <amount> | /questweft deliver <amount> | /questweft status <task-id> | /questweft links [page] | /questweft release <x> <y> <z> | /questweft <bind|add> <player> <x> <y> <z> | /questweft unbind <player>";
             }
 
             @Override public void execute(MinecraftServer server, ICommandSender sender, String[] args)
@@ -99,6 +100,20 @@ public final class Questweft {
                     sender.sendMessage(new net.minecraft.util.text.TextComponentTranslation("questweft.hand_in.paid", amount));
                     return;
                 }
+                if (args.length == 3 && args[0].equals("personal")) {
+                    net.minecraft.entity.player.EntityPlayerMP player = getCommandSenderAsPlayer(sender);
+                    QuestData own = ServerQuestFile.INSTANCE.getData(player);
+                    int id;
+                    try { id = Integer.parseUnsignedInt(args[1], 16); }
+                    catch (NumberFormatException ex) { throw new CommandException("questweft.status.missing"); }
+                    Object task = ServerQuestFile.INSTANCE.getTask(id);
+                    if (own == null || !(task instanceof ProcessingTask)
+                            || !((ProcessingTask) task).payPersonal(own, server, player, parseInt(args[2], 1)))
+                        throw new CommandException("questweft.hand_in.refused");
+                    ((ProcessingTask) task).personalStatus(player, (key, values) -> sender.sendMessage(
+                            new net.minecraft.util.text.TextComponentTranslation("questweft.status." + key, values)));
+                    return;
+                }
                 if (args.length == 2 && args[0].equals("status")) {
                     QuestData own = ServerQuestFile.INSTANCE.getData(getCommandSenderAsPlayer(sender));
                     int id;
@@ -106,6 +121,11 @@ public final class Questweft {
                     catch (NumberFormatException ex) { throw new CommandException("questweft.status.missing"); }
                     Object task = ServerQuestFile.INSTANCE.getTask(id);
                     if (own == null || !(task instanceof ProcessingTask)) throw new CommandException("questweft.status.missing");
+                    if (((ProcessingTask) task).personal()) {
+                        ((ProcessingTask) task).personalStatus(getCommandSenderAsPlayer(sender), (key, values) -> sender.sendMessage(
+                                new net.minecraft.util.text.TextComponentTranslation("questweft.status." + key, values)));
+                        return;
+                    }
                     ((ProcessingTask) task).status(own, server, (key, values) -> sender.sendMessage(
                             new net.minecraft.util.text.TextComponentTranslation("questweft.status." + key, values)));
                     return;

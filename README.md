@@ -4,7 +4,7 @@
 
 Questweft connects FTB Quests to the state of a Minecraft world. A quest can ask players to keep a barrel stocked through the night, maintain a reserve of water or keep a particular structure available. Add integrations to measure more systems.
 
-[Hand in items, track your best minute and check order progress](docs/orders.md)
+[Hand in items individually or as a team, track your best minute and check order progress](docs/orders.md)
 
 **Development preview · 0.0.1** — All five modules have builds for Forge 1.12.2, 1.16.5 and 1.20.1 and NeoForge 1.21.1. The core and Refined Storage also have NeoForge 26.1.2 builds. Release acceptance is pending. See [compatibility and source notes](docs/compatibility.md) and [validation scope](docs/validation.md).
 

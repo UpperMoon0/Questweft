@@ -38,9 +38,10 @@ def wait_for(marker):
         for name, process in children.items():
             if name != 'server' and process.poll() is not None and not (name == 'first' and process.returncode == 0):
                 raise RuntimeError(f'{name} exited before {marker}, check {root}')
-        if marker in (root / 'server.log').read_text(errors='replace'):
-            print(marker, flush=True)
-            return
+        for line in (root / 'server.log').read_text(errors='replace').splitlines():
+            if marker in line:
+                print(line[line.index(marker):], flush=True)
+                return
         if children['server'].poll() is not None:
             raise RuntimeError(f'Server exited before {marker}, check {root}')
         time.sleep(2)
@@ -58,6 +59,8 @@ try:
     start('rejoin', 'WeftA', True)
     wait_for('QUESTWEFT_PARTY_READY')
     wait_for('QUESTWEFT_LOCAL_SYNC_OK')
+    for marker in ['UUID', 'RACE', 'HAND_IN', 'REWARD', 'PERSONAL', 'SPLIT']:
+        wait_for('QUESTWEFT_LOCAL_' + marker)
     if children['server'].wait(timeout=120) != 0:
         raise RuntimeError('GameTest failed')
     for name in ['second', 'rejoin']:

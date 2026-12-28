@@ -284,6 +284,23 @@ public class QuestweftGameTest {
         test.assertTrue(!Processing.surrender(furnace, orderId, new Object(), bread, () -> false)
                 && data.getProgress(order) == 0, "Failed debit or ordinary event counted");
         test.assertTrue(!Processing.surrender(hopper, orderId, new Object(), bread, reject), "Non-primary source");
+        // An external provider can fail after taking items. Never retry the same receipt
+        // or issue credit for a callback that failed to confirm the debit.
+        var interrupted = new Object();
+        var escrow = new ItemStack(Items.BREAD, 1);
+        var fault = new IllegalStateException("Injected interruption after removal");
+        try {
+            Processing.surrender(furnace, orderId, interrupted, escrow, () -> {
+                escrow.shrink(1);
+                throw fault;
+            });
+            throw new AssertionError("Expected interrupted debit");
+        } catch (IllegalStateException failure) {
+            if (failure != fault) throw failure;
+        }
+        test.assertTrue(escrow.isEmpty() && data.getProgress(order) == 0, "Unconfirmed payment credited");
+        test.assertTrue(!Processing.surrender(furnace, orderId, interrupted, bread, reject), "Interrupted receipt replayed");
+        System.out.println("Questweft interrupted debit refused credit and replay");
         var priorDelivery = new Object();
         ResourceEvents.delivered(furnace, priorDelivery, bread);
         test.assertTrue(data.getProgress(tasks.get(4)) == 3, "Missing normal delivery");
@@ -328,11 +345,17 @@ public class QuestweftGameTest {
             test.assertTrue(hopper.getItem(0).getCount() == 3 && data.getProgress(tasks.get(3)) == 7, "Blocked push counted");
             receiver.clearContent();
         });
+        test.runAfterDelay(100, () -> {
+            test.assertTrue(hopper.isEmpty() && receiver.getItem(0).getCount() == 3
+                    && data.getProgress(tasks.get(3)) == 10, "First transfer failed");
+            hopper.setItem(0, receiver.removeItem(0, 3));
+        });
         test.runAfterDelay(220, () -> {
             try {
                 test.assertTrue(hopper.isEmpty() && receiver.getItem(0).getCount() == 3, "Hopper did not transfer bread");
-                test.assertTrue(data.getProgress(tasks.get(3)) == 10 && data.getProgress(tasks.get(4)) == 3,
-                        "Expected exactly three transfers and no new delivery");
+                test.assertTrue(data.getProgress(tasks.get(3)) == 13 && data.getProgress(tasks.get(4)) == 3,
+                        "Recirculated bread must count as six transfers with no new delivery");
+                System.out.println("Questweft recirculation passed");
                 System.out.println("Questweft blocked and successful hopper pushes passed");
                 test.assertTrue(furnace.getItem(2).getCount() == 8, "Furnace did not smelt");
                 test.assertTrue(data.getProgress(tasks.get(0)) == 1, "Expected only the smelted ingot");

@@ -2,6 +2,8 @@
 
 ## 0.0.1 · Unreleased
 
+- Added personal hand-ins on all five versions. Players can check their own receipt, contribute after another member finishes and earn a one-time XP payout.
+
 - Bound each operation token to one team per tick. Exclusive payments now prevent reuse by other event types and reject nested reports during consumption.
 - Added stock identity registration for shared inventory, fluid and energy views. Conflicting quantities and unauthorized remote backing blocks invalidate the aggregate.
 - Fixed non-operator access to personal Questweft commands on Forge 1.12.2. Link administration still requires level two.

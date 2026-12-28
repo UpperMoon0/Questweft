@@ -104,6 +104,60 @@ public final class ProcessingTask extends Task {
                 reward -> reward.isTeamReward() && data.isRewardClaimed(new java.util.UUID(0L, 0L), reward));
     }
 
+    private int personalXp;
+
+    boolean personal() { return kind().equals("questweft:personal_hand_in"); }
+
+    // Stored alongside inventory and XP in the player's own save, independent of party changes.
+    private static final String PLAYER_SAVE = "PlayerPersisted";
+    private String receiptKey() { return "questweft:v1:" + Long.toHexString(id); }
+    private String terms() { return output + "/" + count + "/" + batches + "/" + personalXp; }
+
+    long personalProgress(net.minecraft.entity.player.ServerPlayerEntity player) {
+        net.minecraft.nbt.CompoundNBT persisted = player.getPersistentData().getCompound(PLAYER_SAVE);
+        if (!persisted.contains(receiptKey())) return 0;
+        net.minecraft.nbt.CompoundNBT receipt = persisted.getCompound(receiptKey());
+        if (!terms().equals(receipt.getString("terms")) || !receipt.contains("units")) return -1;
+        return receipt.getLong("units");
+    }
+
+    boolean payPersonal(TeamData data, net.minecraft.server.MinecraftServer server,
+            net.minecraft.entity.player.ServerPlayerEntity player, int amount) {
+        if (!personal() || IN_PAYMENT.get() != null || !player.isAlive() || player.isSpectator() || player.isCreative()
+                || window != 0 || sustain != 0 || best || consecutive || output.isEmpty() || !input.isEmpty()
+                || !recipe.isEmpty() || (selection.scope != Selection.Scope.SINGLE && selection.scope != Selection.Scope.LINKED)
+                || data.isLocked() || !data.canStartTasks(quest)) return false;
+        Bindings state = Bindings.of(server);
+        net.minecraft.tileentity.TileEntity terminal = state.terminal(data.uuid);
+        if (terminal == null || !state.accepts(data.uuid, terminal, selection)) return false;
+        ItemStack held = player.getMainHandItem();
+        long target = Window.target(count, batches);
+        long next = PersonalOrder.next(personalProgress(player), target, amount, held.getCount(), personalXp);
+        if (next < 0 || held.isEmpty() || !matches(output, held)) return false;
+        IN_PAYMENT.set(Boolean.TRUE);
+        try {
+            net.minecraft.nbt.CompoundNBT persistent = player.getPersistentData().getCompound(PLAYER_SAVE);
+            net.minecraft.nbt.CompoundNBT receipt = new net.minecraft.nbt.CompoundNBT();
+            receipt.putString("terms", terms());
+            receipt.putLong("units", next);
+            persistent.put(receiptKey(), receipt);
+            player.getPersistentData().put(PLAYER_SAVE, persistent);
+            held.shrink(amount);
+            if (next == target && personalXp > 0) player.giveExperiencePoints(personalXp);
+            // FTB displays one shared milestone. Never sum two partial personal payments.
+            if (data.getProgress(this) < next) data.setProgress(this, next);
+            return true;
+        } finally {
+            IN_PAYMENT.remove();
+        }
+    }
+
+    void personalStatus(net.minecraft.entity.player.ServerPlayerEntity player, java.util.function.BiConsumer<String, Object[]> line) {
+        long units = personalProgress(player);
+        if (units < 0) line.accept("changed", new Object[0]);
+        else line.accept("personal", new Object[]{units, getMaxProgress(), personalXp});
+    }
+
     void status(TeamData data, net.minecraft.server.MinecraftServer server,
                 java.util.function.BiConsumer<String, Object[]> line) {
         long progress = data.getProgress(this);
@@ -191,7 +245,7 @@ public final class ProcessingTask extends Task {
         java.util.List<ProcessingTask> eligible = new java.util.ArrayList<ProcessingTask>();
         java.util.Set<ProcessingTask> renewals = new java.util.HashSet<>();
         for (ProcessingTask task : state.processingTasks(file, key)) {
-            if (task.exclusive != (consume != null)) continue;
+            if (task.personal() || task.exclusive != (consume != null)) continue;
             if (task.exclusive && (task.window != 0 || task.best || task.consecutive || task.sustain != 0
                     || task.output.isEmpty() || !task.input.isEmpty() || !task.recipe.isEmpty()
                     || (task.selection.scope != Selection.Scope.SINGLE && task.selection.scope != Selection.Scope.LINKED))) continue;
@@ -246,7 +300,7 @@ public final class ProcessingTask extends Task {
     @Override public void getConfig(ConfigGroup group) {
         super.getConfig(group);
         selection.edit(group, false, false, exclusive);
-        group.addBool("renew", renew, v -> renew = v, false).setNameKey("questweft.editor.renew");
+        if (!personal()) group.addBool("renew", renew, v -> renew = v, false).setNameKey("questweft.editor.renew");
         if (allowsRecipe()) group.addString("recipe", recipe, v -> recipe = v, "", null).setNameKey("questweft.editor.recipe");
         if (allowsRecipe() && !kind().equals("questweft:fluid_production")) group.addString("input", input, v -> input = v, "", null).setNameKey("questweft.editor.input");
         if (!power()) group.addString("output", output, v -> output = v, "", null).setNameKey(exclusive ? "questweft.editor.payment" : kind().equals("questweft:fluid_production") ? "questweft.editor.fluid" : "questweft.editor.output");
@@ -259,6 +313,7 @@ public final class ProcessingTask extends Task {
         if (!exclusive && !peak()) group.addInt("sustain", sustain, v -> { edit.sustain = v; applyEditor(edit); }, 0, 0, Integer.MAX_VALUE).setNameKey("questweft.editor.sustain");
         if (!exclusive && !peak()) group.addBool("best", best, v -> best = v, false).setNameKey("questweft.editor.best");
         if (!exclusive && !peak()) group.addBool("consecutive", consecutive, v -> { edit.consecutive = v; applyEditor(edit); }, false).setNameKey("questweft.editor.consecutive");
+        if (personal()) group.addInt("personal_xp", personalXp, v -> personalXp = v, 0, 0, 1000000).setNameKey("questweft.editor.personal_xp");
         if (!peak()) group.addInt("batches", batches, v -> batches = v, 1, 1, Integer.MAX_VALUE).setNameKey("questweft.editor.batches");
         group.addLong("count", count, v -> count = v, 1, 1, peak() ? 10000L : Long.MAX_VALUE).setNameKey(countLabel());
     }
@@ -270,6 +325,7 @@ public final class ProcessingTask extends Task {
         tag.putInt("window", window);
         tag.putInt("sustain", sustain);
         tag.putInt("batches", batches);
+        if (personal()) tag.putInt("personal_xp", personalXp);
         tag.putBoolean("consecutive", consecutive);
         tag.putBoolean("best", best);
         tag.putString("recipe", recipe);
@@ -287,6 +343,7 @@ public final class ProcessingTask extends Task {
         consecutive = tag.getBoolean("consecutive");
         best = tag.getBoolean("best");
         batches = tag.contains("batches") ? tag.getInt("batches") : 1;
+        if (personal()) personalXp = tag.getInt("personal_xp");
         recipe = tag.getString("recipe");
         input = tag.getString("input");
         output = tag.getString("output");
@@ -303,6 +360,7 @@ public final class ProcessingTask extends Task {
         buf.writeInt(window);
         buf.writeInt(sustain);
         buf.writeInt(batches);
+        if (personal()) buf.writeInt(personalXp);
         buf.writeBoolean(consecutive);
         buf.writeBoolean(best);
         buf.writeBoolean(renew);
@@ -318,6 +376,7 @@ public final class ProcessingTask extends Task {
         window = buf.readInt();
         sustain = buf.readInt();
         batches = buf.readInt();
+        if (personal()) personalXp = buf.readInt();
         consecutive = buf.readBoolean();
         best = buf.readBoolean();
         renew = buf.readBoolean();

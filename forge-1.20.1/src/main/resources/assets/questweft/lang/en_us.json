@@ -2,7 +2,6 @@
   "ftbquests.task.questweft.hand_in": "Hand in items (/questweft deliver)",
   "questweft.hand_in.paid": "Handed in %s items.",
   "questweft.hand_in.refused": "Nothing consumed. Use survival mode, load your primary link and check the held item, amount and matching orders.",
-
   "questweft.status.missing": "Use a processing task ID from your quest editor.",
   "questweft.status.blocked": "Task locked. Check the quest prerequisites and task sequence.",
   "questweft.status.done": "Order complete.",
@@ -12,7 +11,6 @@
   "questweft.status.units": "Credited: %s / %s.",
   "questweft.status.fixed": "Fixed intervals: %s / %s credited. Check the next interval before its deadline.",
   "questweft.status.hint": "No current credit. Check /questweft links, scope, machine activity and recipe filters.",
-
   "questweft.editor.best": "Keep best rolling quantity",
   "questweft.pick.choose_input": "Pick input item",
   "questweft.pick.choose_output": "Pick output item",
@@ -107,5 +105,10 @@
   "ftbquests.task.questweft.efficiency": "Best conversion efficiency (basis points)",
   "questweft.editor.units": "Units per batch",
   "questweft.editor.bp": "Minimum efficiency (10000 = 100%)",
-  "questweft.editor.fluid": "Fluid ID (optional)"
+  "questweft.editor.fluid": "Fluid ID (optional)",
+  "ftbquests.task.questweft.personal_hand_in": "Personal hand-in (/questweft personal <task-id> <amount>)",
+  "questweft.editor.personal_xp": "XP per player on completion (once)",
+  "questweft.status.personal": "Your hand-in: %s / %s. XP on completion: %s.",
+  "questweft.status.changed": "Order terms changed. Ask the pack author for a new task ID.",
+  "questweft.status.refused": "Nothing consumed. Check the task ID, prerequisites, held item, remaining units and primary link."
 }

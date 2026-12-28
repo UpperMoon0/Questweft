@@ -109,3 +109,15 @@ Here `forwards` and `loadedBacking` belong to the integrating mod. The latter mu
 For a remote block entity the sampler requires a loaded instance attributed to the same team. On 1.12.2 explicitly link or claim the backing block. A plain handler identity can deduplicate readings but cannot prove ownership. When storage is shared across teams without an authoritative owner, return null or use a dedicated provider. A resolver must be read-only and must never construct a replacement identity on each call.
 
 The sample uses a single capability lookup for authorization and quantity. The first successful reading of an identity contributes to the aggregate. Inconsistent amounts for the same backing invalidate that aggregate. Goal filters are evaluated independently. Avoid relying on equal contents to identify shared inventories.
+
+### Account-free multiplayer checks
+
+Run the short check against a normal core JAR with the JDK listed in the [version table](compatibility.md).
+
+```sh
+sh tools/replay-jar.sh path/to/questweft.jar --uuid-only
+```
+
+This exercises the JAR's operation ledger and personal payment rules with deterministic offline UUIDs. It submits the same operation under a rival owner, a party and a recreated UUID. It also checks exclusive payment replay, insufficient stock, overpayment and completed receipts. The two paid totals are inputs to the payment rules. The check does not start a server or serialize Minecraft player data. Omit the flag to include the longer rolling-window replay.
+
+Use the 1.21.1 loopback profile above for actual player saves, client packets and FTB Teams. Its local development clients use the offline UUIDs derived from `OfflinePlayer:WeftA` and `OfflinePlayer:WeftB`. It verifies both UUIDs on the server, including after WeftA reconnects. No external login is required. Keep the test server isolated on loopback.

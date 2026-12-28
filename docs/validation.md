@@ -1,5 +1,9 @@
 # Validation scope
 
+## Account-free replay
+
+The [UUID test](../tools/UuidReplay.java) passed against the Forge 1.12.2, 1.16.5, 1.20.1 and NeoForge 1.21.1, 26.1.2 packaged cores. Each run used 10,000 deterministic player pairs. Recreating an equal UUID did not bypass the duplicate guard. A rival team and a newly assigned party could not reuse the original token. Completed, excess and underfunded personal offers were refused. This is a JVM test of the event ledger and payment rules. Minecraft save and network behavior require the [separate loopback profile](api.md#account-free-multiplayer-checks).
+
 ## Automated checks
 
 JVM counts and artifact replays apply to the packaged candidates. In-game evidence combines runs across development revisions. The modern standalone editor, KubeJS and selected machine fixtures predate the player hand-in and best-window changes. The 1.21.1 connected test covers the newer commands and stock edit synchronization. All profiles use disposable worlds or temporary tasks.
@@ -8,11 +12,11 @@ These checks cover the 0.0.1 development preview. Build each target independentl
 
 | Target | Core | Create | Mekanism | AE2 | Refined Storage | Total |
 |---|---:|---:|---:|---:|---:|---:|
-| Forge 1.12.2 | 48 | 11 | 8 | 17 | 13 | 97 |
-| Forge 1.16.5 | 45 | 18 | 17 | 15 | 12 | 107 |
-| Forge 1.20.1 | 43 | 28 | 18 | 15 | 10 | 114 |
-| NeoForge 1.21.1 | 43 | 28 | 18 | 15 | 21 | 125 |
-| NeoForge 26.1.2 | 44 | — | — | — | 21 | 65 |
+| Forge 1.12.2 | 50 | 11 | 8 | 17 | 13 | 99 |
+| Forge 1.16.5 | 47 | 18 | 17 | 15 | 12 | 109 |
+| Forge 1.20.1 | 45 | 28 | 18 | 15 | 10 | 116 |
+| NeoForge 1.21.1 | 45 | 28 | 18 | 15 | 21 | 127 |
+| NeoForge 26.1.2 | 46 | — | — | — | 21 | 67 |
 
 The JVM checks include upstream binary contracts, identity and resource accounting, condition boundaries, malformed compound expressions and one million operation updates per core version. The separate [load harness](../tools/FactoryLoad.java) compares 6,368,372 operations against a reference counter over 3,600 ticks. It covers 10,000 simulated machines and 100 teams. It measures event accounting in isolation. Server TPS, packet volume and loaded-world traversal require separate measurements.
 

@@ -1,5 +1,17 @@
 # Player hand-ins and rate records
 
+## Pay each player individually
+
+Choose **Personal hand-in** for an order that every member can finish independently. Set an exact output item, quantity, batch count, primary or linked scope and optional XP (0–1,000,000 points). Leave rate, input, recipe and sustained settings off. The team's first link must be loaded and authorized. Use a separate quest without task sequencing if everyone should remain eligible after the first completion.
+
+For example, set three bread and seven XP. In survival or adventure mode, hold two bread and run `/questweft personal 6A04000000000007 2`, then hold one more and run `/questweft personal 6A04000000000007 1`. Replace the example ID with the task ID from your editor. Check `/questweft status 6A04000000000007` for your own count. Overpayments are rejected in full.
+
+FTB Quests displays the highest individual contribution reported to that team. Contributions of one and two show two. A player who reaches three receives seven XP once, and the other player can still finish. Ordinary rewards attached to the quest follow FTB's shared completion rules. Leave them empty for a strictly individual payout.
+
+The server stores the receipt in the player's persisted data under the task ID. It follows the player across team changes. Resetting the shared bar or repeating the quest does not clear receipts. Use a fresh task ID for a new order or a change to the item, quantity, batches or XP. Existing receipts with changed terms block further payment. Use the ordinary hand-in for repeating team contracts.
+
+The inventory, personal receipt and XP share a player save. The FTB milestone is saved separately. After an interruption compare player receipts with team progress before correcting the shared bar. Restoring only one file can undo a debit or leave a stale milestone. Restore a consistent backup of all affected data.
+
 ## Hand in 32 loaves
 
 1. Add **Hand in items** in FTB Quests. Choose bread as the exact item, 32 units, one batch and the primary link. A blank item disables payment. Matching uses the registry ID and ignores custom names and components.
