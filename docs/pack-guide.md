@@ -24,7 +24,7 @@
 | Transfer 64 loaves through a hopper | Items transferred (gross), SINGLE, output `minecraft:bread`, 64 units, one batch | Link the pushing hopper. A full destination pauses transfers. Circulating loaves count each time |
 | Complete two of three milestones | Compound objective, three distinct task IDs, required 2 | Put the milestones in other quests. They can occur at different times |
 
-Use [contracts](contracts.md) for payout and renewal rules. Use the matching integration guide to confirm a callback exists on your version.
+See [hand-ins and rate records](orders.md) for the delivery command, order status and peak measurements. Use [contracts](contracts.md) for payout and renewal rules. Use the matching integration guide to confirm a callback exists on your version.
 
 ## Select one face
 

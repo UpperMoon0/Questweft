@@ -22,6 +22,20 @@ import static net.minecraft.commands.Commands.*;
 
 @Mod("questweft")
 public final class Questweft {
+    static boolean deliver(net.minecraft.server.MinecraftServer server, net.minecraft.server.level.ServerPlayer player, java.util.UUID team, int amount) {
+        if (amount < 1 || !player.isAlive() || player.isSpectator() || player.isCreative()) return false;
+        net.minecraft.world.item.ItemStack held = player.getMainHandItem();
+        if (held.isEmpty() || held.getCount() < amount) return false;
+        net.minecraft.world.level.block.entity.BlockEntity terminal = Bindings.of(server).terminal(team);
+        if (terminal == null) return false;
+        net.minecraft.world.item.ItemStack offer = held.copy();
+        offer.setCount(amount);
+        return dev.nstut.questweft.api.Processing.surrender(terminal, "questweft:hand_in", new Object(), offer, () -> {
+            if (player.getMainHandItem() != held || held.getCount() < amount) return false;
+            held.shrink(amount);
+            return true;
+        });
+    }
     public Questweft(IEventBus bus) {
         Linker.register(bus);
         bus.addListener(this::setup);
@@ -51,6 +65,7 @@ public final class Questweft {
             dev.nstut.questweft.api.Processing.register("questweft:energy_consumption", "minecraft:item/coal");
             dev.nstut.questweft.api.Processing.register("questweft:item_throughput", "minecraft:item/hopper");
             dev.nstut.questweft.api.Processing.register("questweft:item_delivery", "minecraft:item/chest");
+            dev.nstut.questweft.api.Processing.registerSurrender("questweft:hand_in", "minecraft:item/paper");
             dev.nstut.questweft.api.Processing.register("questweft:efficiency", "minecraft:item/comparator");
             Metrics.register("questweft:items", "minecraft:item/iron_ingot", (entity, filter) -> {
                 net.minecraft.core.Direction face = Face.of(filter);
@@ -101,6 +116,36 @@ public final class Questweft {
 
     private void commands(RegisterCommandsEvent event) {
         event.getDispatcher().register(literal("questweft")
+                .then(literal("deliver").then(argument("amount", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1)).executes(context -> {
+                    var source = context.getSource();
+                    var team = ServerQuestFile.INSTANCE.getTeamData(source.getPlayerOrException());
+                    if (team.isEmpty()) return 0;
+                    int amount = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(context, "amount");
+                    boolean paid = deliver(source.getServer(), source.getPlayerOrException(), team.get().getTeamId(), amount);
+                    if (paid) source.sendSuccess(() -> Component.translatable("questweft.hand_in.paid", amount), false);
+                    else source.sendFailure(Component.translatable("questweft.hand_in.refused"));
+                    return paid ? 1 : 0;
+                })))
+                .then(literal("status").then(argument("task", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(context -> {
+                    var source = context.getSource();
+                    var team = ServerQuestFile.INSTANCE.getTeamData(source.getPlayerOrException());
+                    if (team.isEmpty()) return 0;
+                    java.util.function.BiConsumer<String, Object[]> line = (key, values) ->
+                            source.sendSuccess(() -> Component.translatable("questweft.status." + key, values), false);
+                    long id;
+                    try { id = Long.parseUnsignedLong(context.getArgument("task", String.class), 16); }
+                    catch (NumberFormatException ex) {
+                        line.accept("missing", new Object[0]);
+                        return 0;
+                    }
+                    Object task = ServerQuestFile.INSTANCE.getTask(id);
+                    if (!(task instanceof ProcessingTask)) {
+                        line.accept("missing", new Object[0]);
+                        return 0;
+                    }
+                    ((ProcessingTask) task).status(team.get(), source.getServer(), line);
+                    return 1;
+                })))
                 .then(literal("links").executes(context -> {
                     var source = context.getSource();
                     var team = ServerQuestFile.INSTANCE.getTeamData(source.getPlayerOrException());

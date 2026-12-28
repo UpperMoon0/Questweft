@@ -19,6 +19,7 @@ public final class ContractReplay {
 
     public static void main(String[] args) {
         periods();
+        peaks();
         final int[] widths = {1, 2, 20, 1200, 72000};
         final Order[] teams = new Order[100];
         for (int i = 0; i < teams.length; i++) teams[i] = new Order();
@@ -92,5 +93,39 @@ public final class ContractReplay {
                         (finished * quota + filled) + " got " + published);
         }
         System.out.println("Passed 100000 interval updates with silent ticks, restarts and missed quotas");
+    }
+
+    private static void peaks() {
+        Random rng = new Random(32829L);
+        WindowStore store = new WindowStore(() -> {});
+        ArrayDeque<long[]> events = new ArrayDeque<>();
+        long tick = Integer.MAX_VALUE - 500L;
+        long published = 0, expected = 0, live = 0;
+        final int width = 1200;
+        for (int i = 0; i < 100000; i++) {
+            tick += rng.nextInt(10);
+            if (rng.nextInt(300) == 0) {
+                // An externally reset order must never reuse an earlier peak or its active events.
+                published = expected = live = 0;
+                events.clear();
+            }
+            if (rng.nextInt(600) == 0) {
+                byte[] saved = store.save(tick);
+                store = new WindowStore(() -> {});
+                store.load(saved);
+            }
+            while (!events.isEmpty() && events.peek()[0] <= tick - width) live -= events.remove()[1];
+            long amount = rng.nextInt(100);
+            if (amount != 0) {
+                live += amount;
+                events.add(new long[]{tick, amount});
+            }
+            expected = Math.max(expected, live);
+            published = store.measure("order", tick, width, Long.MAX_VALUE, published, amount,
+                    Long.MAX_VALUE, false, 0, true);
+            if (published != expected || store.current("order", tick, width, Long.MAX_VALUE, published, 0, true) != live)
+                throw new AssertionError("Incorrect live or peak quantity at " + tick);
+        }
+        System.out.println("Passed 100000 peak updates including live readings, resets, restarts and tick wrap");
     }
 }

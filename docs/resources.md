@@ -32,7 +32,7 @@ For 100 ingots per minute over five minutes set count to 100, batches to 1, wind
 
 **Check provider support before shipping a pack.** Furnaces provide item production and vanilla hopper blocks provide item throughput. The other five controls need an installed provider that calls the corresponding API. Integration-specific tasks have independent counters. Inventory and power capabilities expose stored amounts and cannot establish what created or spent them.
 
-For 85% efficiency enter 8500. A conversion with 17 useful FE from 20 supplied FE qualifies. Two 50% conversions still show 5000. Efficiency has no batch or window controls. Other tasks use the [contract rules](contracts.md) with quantities in place of operations. Throughput rewards can be farmed by circulating resources. Use delivery for a hand-in quest.
+For 85% efficiency enter 8500. A conversion with 17 useful FE from 20 supplied FE qualifies. Two 50% conversions still show 5000. Efficiency has no batch or window controls. Other tasks use the [contract rules](contracts.md) with quantities in place of operations. Throughput rewards can be farmed by circulating resources. Use [Hand in items](orders.md) for player payments. The `item_delivery` task accepts provider events for deliveries the provider has already verified.
 
 ## Connect a machine
 

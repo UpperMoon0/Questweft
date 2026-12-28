@@ -50,13 +50,32 @@ public final class LoopbackClient {
             return;
         }
         if (!firstTeam && (items > 5 || made != 0)) throw new AssertionError("Other team's progress arrived");
-        if (firstTeam ? items != (rejoin ? 19 : 37) || made != 13 : items != 5 && items != 3) return;
+        if (firstTeam ? items != (rejoin ? 19 : 37) || made != (rejoin ? 21 : 13) : items != 5 && items != 3) return;
         if (sent != items) {
             sent = items;
             String row = name + " stock=" + items + " output=" + made + " rejoin=" + rejoin;
             System.out.println("QUESTWEFT_CLIENT " + row);
             Files.writeString(root.resolve(name + (rejoin ? "-back" : items == 3 ? "-after" : "-first")), row);
         }
-        if (firstTeam && !rejoin && Files.exists(root.resolve("WeftB-first"))) mc.stop();
+        if (firstTeam && !rejoin && Files.exists(root.resolve("WeftB-first"))) {
+            if (!Files.exists(root.resolve("WeftA-edit"))) {
+                if (stock.getMaxProgress() != 64) throw new AssertionError("Invalid initial threshold");
+                var group = new dev.ftb.mods.ftblibrary.config.ConfigGroup("ftbquests");
+                var fields = stock.createSubGroup(group);
+                stock.fillConfigGroup(fields);
+                var value = fields.getValues().stream().filter(v -> v.getPath().endsWith(".threshold"))
+                        .map(dev.ftb.mods.ftblibrary.config.LongConfig.class::cast).findFirst().orElseThrow();
+                value.setCurrentValue(96L);
+                group.save(true);
+                dev.ftb.mods.ftbquests.net.EditObjectMessage.sendToServer(stock);
+                Files.writeString(root.resolve("WeftA-edit"), "QUESTWEFT_EDITOR sent 96");
+            }
+            if (Files.exists(root.resolve("accepted"))) mc.stop();
+        } else if (!firstTeam && stock.getMaxProgress() == 96 && !Files.exists(root.resolve("WeftB-edit"))) {
+            Files.writeString(root.resolve("WeftB-edit"), "QUESTWEFT_EDITOR observer received 96");
+        } else if (rejoin && !Files.exists(root.resolve("WeftA-reload"))) {
+            if (stock.getMaxProgress() != 96) throw new AssertionError("Edit lost on reconnect");
+            Files.writeString(root.resolve("WeftA-reload"), "QUESTWEFT_EDITOR reconnect received 96");
+        }
     }
 }

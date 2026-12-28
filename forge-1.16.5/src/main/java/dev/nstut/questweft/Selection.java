@@ -110,7 +110,11 @@ final class Selection {
     }
 
     void edit(ConfigGroup group, boolean stock, boolean measurement) {
-        Scope[] options = Arrays.stream(Scope.values()).filter(s -> s == scope || (s != Scope.INVALID &&
+        edit(group, stock, measurement, false);
+    }
+
+    void edit(ConfigGroup group, boolean stock, boolean measurement, boolean exclusive) {
+        Scope[] options = exclusive ? new Scope[]{Scope.SINGLE, Scope.LINKED} : Arrays.stream(Scope.values()).filter(s -> s == scope || (s != Scope.INVALID &&
                 (stock || (s != Scope.PLAYER && s != Scope.TEAM)))).toArray(Scope[]::new);
         group.addEnum("scope", scope, v -> scope = v, NameMap.of(Scope.SINGLE, options)
                 .name(v -> new net.minecraft.util.text.TranslationTextComponent("questweft.scope." + v)).create()).setNameKey("questweft.editor.scope");
@@ -119,8 +123,8 @@ final class Selection {
                         new Aggregate[]{Aggregate.SUM, Aggregate.HIGHEST, Aggregate.LOWEST})
                         .name(v -> new net.minecraft.util.text.TranslationTextComponent("questweft.aggregate." + v)).create()).setNameKey("questweft.editor.aggregation");
         group.addString("dimension", dimension, v -> dimension = v, "", null).setNameKey("questweft.editor.dimension");
-        group.addInt("radius", radius, v -> radius = v, 16, 0, 256).setNameKey("questweft.editor.radius");
-        group.addString("corners", corners, v -> corners = v, "", null).setNameKey("questweft.editor.corners");
+        if (!exclusive) group.addInt("radius", radius, v -> radius = v, 16, 0, 256).setNameKey("questweft.editor.radius");
+        if (!exclusive) group.addString("corners", corners, v -> corners = v, "", null).setNameKey("questweft.editor.corners");
     }
 
     void write(CompoundNBT tag) {

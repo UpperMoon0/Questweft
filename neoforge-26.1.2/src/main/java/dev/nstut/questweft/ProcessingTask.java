@@ -25,10 +25,12 @@ public final class ProcessingTask extends Task {
     private long count = 1;
     private int window, batches = 1;
     private boolean consecutive;
+    private boolean best;
     private int sustain;
 
     private boolean invalidSustain() {
-        return sustain < 0 || sustain > 0 && (window < 1 || window > Window.LIMIT || consecutive || peak());
+        return best && (window < 1 || window > Window.LIMIT || sustain != 0 || consecutive || peak() || exclusive)
+                || sustain < 0 || sustain > 0 && (window < 1 || window > Window.LIMIT || consecutive || peak());
     }
 
     private void applyEditor(WindowEditor edit) {
@@ -59,6 +61,7 @@ public final class ProcessingTask extends Task {
         if (!input.isBlank() || !output.isBlank()) title.append(" " + input + " → " + output);
         if (sustain > 0) title.append(" " + Window.target(count, batches));
         else if (batches > 1) title.append(" " + batches + " × " + count);
+        if (best) title.append(" ↑");
         if (consecutive) title.append(" ↻");
         if (window > 0) title.append(" / " + window + "t");
         if (sustain > 0) title.append(" × " + sustain + "t");
@@ -89,13 +92,38 @@ public final class ProcessingTask extends Task {
         if (window == 0) {
             next = Quantity.credit(progress, amount, target, peak());
         } else {
-            next = Bindings.of(server).windows.contract(orderKey(data.getTeamId()), server.overworld().getGameTime(),
-                    window, target, progress, amount, count, consecutive, sustain);
+            next = Bindings.of(server).windows.measure(orderKey(data.getTeamId()), server.overworld().getGameTime(),
+                    window, target, progress, amount, count, consecutive, sustain, best);
         }
         if (operation != null && next == getMaxProgress())
             Bindings.of(server).beforeCompletion(data.getTeamId(), operation,
                     candidate -> !data.canStartTasks(candidate.getQuest()) || !candidate.checkTaskSequence(data));
         if (next != progress) data.setProgress(this, next);
+    }
+
+    void status(TeamData data, net.minecraft.server.MinecraftServer server,
+                java.util.function.BiConsumer<String, Object[]> line) {
+        long progress = data.getProgress(this);
+        if (progress >= getMaxProgress()) {
+            line.accept("done", new Object[0]);
+            return;
+        }
+        if (data.isLocked() || !data.canStartTasks(getQuest()) || !checkTaskSequence(data)) {
+            line.accept("blocked", new Object[0]);
+            return;
+        }
+        long target = Window.target(count, batches);
+        long current = progress;
+        if (window <= 0 || consecutive) {
+            line.accept(consecutive ? "fixed" : "units", new Object[]{progress, target});
+        } else {
+            current = Bindings.of(server).windows.current(orderKey(data.getTeamId()), server.overworld().getGameTime(),
+                    window, target, progress, sustain, best);
+            if (best) line.accept("best", new Object[]{window, current, target, progress});
+            else if (sustain > 0) line.accept("sustain", new Object[]{window, current, target, Math.max(0, progress - 1), sustain});
+            else line.accept("rolling", new Object[]{window, current, target});
+        }
+        if (current == 0) line.accept("hint", new Object[0]);
     }
 
     private String kind() { return String.valueOf(key); }
@@ -148,7 +176,7 @@ public final class ProcessingTask extends Task {
         long remaining = 0;
         int amount = offered.getCount();
         for (var task : state.processingTasks(file, key)) {
-            if (!task.exclusive || task.window != 0 || task.consecutive || task.sustain != 0
+            if (!task.exclusive || task.window != 0 || task.best || task.consecutive || task.sustain != 0
                     || !task.input.isEmpty() || !task.recipe.isEmpty() || task.output.isEmpty()
                     || !matches(task.output, offered) || state.wasLocked(team, operation, task)
                     || (task.selection.scope != Selection.Scope.SINGLE && task.selection.scope != Selection.Scope.LINKED)
@@ -211,6 +239,7 @@ public final class ProcessingTask extends Task {
         WindowEditor edit = new WindowEditor(window, sustain, consecutive);
         if (!peak() && !exclusive) group.addInt("window", window, v -> { edit.window = v; applyEditor(edit); }, 0, 0, Window.LIMIT).setNameKey("questweft.editor.window");
         if (!peak() && !exclusive) group.addInt("sustain", sustain, v -> { edit.sustain = v; applyEditor(edit); }, 0, 0, Integer.MAX_VALUE).setNameKey("questweft.editor.sustain");
+        if (!exclusive && !peak()) group.addBool("best", best, v -> best = v, false).setNameKey("questweft.editor.best");
         if (!peak() && !exclusive) group.addBool("consecutive", consecutive, v -> { edit.consecutive = v; applyEditor(edit); }, false).setNameKey("questweft.editor.consecutive");
         if (!peak()) group.addInt("batches", batches, v -> batches = v, 1, 1, Integer.MAX_VALUE).setNameKey("questweft.editor.batches");
         group.addLong("count", count, v -> count = v, 1, 1, peak() ? 10000L : Long.MAX_VALUE).setNameKey(countLabel());
@@ -223,6 +252,7 @@ public final class ProcessingTask extends Task {
         tag.addProperty("sustain", sustain);
         tag.addProperty("batches", batches);
         tag.addProperty("consecutive", consecutive);
+        tag.addProperty("best", best);
         tag.addProperty("recipe", recipe);
         tag.addProperty("input", input);
         tag.addProperty("output", output);
@@ -235,6 +265,7 @@ public final class ProcessingTask extends Task {
         window = Json5Util.getInt(tag, "window").orElse(0);
         sustain = Json5Util.getInt(tag, "sustain").orElse(0);
         consecutive = Json5Util.getBoolean(tag, "consecutive").orElse(false);
+        best = Json5Util.getBoolean(tag, "best").orElse(false);
         batches = Json5Util.getInt(tag, "batches").orElse(1);
         recipe = Json5Util.getString(tag, "recipe").orElse("");
         input = Json5Util.getString(tag, "input").orElse("");
@@ -253,6 +284,7 @@ public final class ProcessingTask extends Task {
         buf.writeInt(sustain);
         buf.writeInt(batches);
         buf.writeBoolean(consecutive);
+        buf.writeBoolean(best);
     }
 
     @Override public void readNetData(RegistryFriendlyByteBuf buf) {
@@ -266,5 +298,6 @@ public final class ProcessingTask extends Task {
         sustain = buf.readInt();
         batches = buf.readInt();
         consecutive = buf.readBoolean();
+        best = buf.readBoolean();
     }
 }

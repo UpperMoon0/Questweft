@@ -81,7 +81,12 @@ final class Selection {
 
     @SideOnly(Side.CLIENT)
     void edit(ConfigGroup config, boolean items, boolean measurement) {
-        config.addEnum("scope", () -> scope, v -> scope = v, items
+        edit(config, items, measurement, false);
+    }
+
+    void edit(ConfigGroup config, boolean items, boolean measurement, boolean exclusive) {
+        config.addEnum("scope", () -> scope, v -> scope = v, exclusive
+                ? NameMap.create(Scope.SINGLE, Scope.SINGLE, Scope.LINKED) : items
                 ? NameMap.create(Scope.SINGLE, Scope.SINGLE, Scope.LINKED, Scope.RADIUS, Scope.AREA,
                         Scope.DIMENSION, Scope.CLAIMED, Scope.PLAYER, Scope.TEAM)
                 : NameMap.create(Scope.SINGLE,
@@ -92,9 +97,9 @@ final class Selection {
                 .setDisplayName(new TextComponentTranslation("questweft.aggregation"));
         config.addString("dimension", () -> dimension, v -> dimension = v.trim(), "")
                 .setDisplayName(new TextComponentTranslation("questweft.dimension"));
-        config.addString("corners", () -> corners, this::setCorners, "")
+        if (!exclusive) config.addString("corners", () -> corners, this::setCorners, "")
                 .setDisplayName(new TextComponentTranslation("questweft.corners"));
-        config.addInt("radius", () -> radius, v -> radius = v, 16, 0, 256)
+        if (!exclusive) config.addInt("radius", () -> radius, v -> radius = v, 16, 0, 256)
                 .setDisplayName(new TextComponentTranslation("questweft.radius"));
     }
 }

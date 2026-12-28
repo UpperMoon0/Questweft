@@ -94,6 +94,23 @@ final class Window {
 
     long changedAt;
 
+    // Read only on a player's explicit request. Never expire buckets or advance the clock here.
+    long current(long now, int width, long target, long progress, int sustain, boolean best) {
+        if (now < changedAt || now - changedAt >= width || previousWidth != width || previousTarget != target
+                || duration != sustain || progress <= 0 || (!best && progress != (sustain > 0 ? 1L + elapsed : total))) return 0;
+        long result = 0;
+        for (Bucket event : events) {
+            if (Integer.compareUnsigned((int) now - event.tick, width) < 0) result += event.count;
+        }
+        return result;
+    }
+
+    long recordBest(long now, int width, long target, long progress, long amount) {
+        long live = update((int) now, width, target, total, amount);
+        changedAt = now;
+        return Math.max(progress, live);
+    }
+
     boolean obsolete(long now) {
         if (now < changedAt) return true;
         if (now - changedAt < previousWidth + (duration > 0 ? 1 : 0)) return false;

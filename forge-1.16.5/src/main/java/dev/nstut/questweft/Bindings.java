@@ -355,6 +355,13 @@ final class Bindings extends WorldSavedData {
         setDirty();
     }
 
+    TileEntity terminal(UUID team) {
+        LinkedHashMap<Position, Binding> links = bindings.get(team);
+        if (links == null || links.isEmpty()) return null;
+        TileEntity entity = resolve(links.values().iterator().next());
+        return entity != null && team.equals(attributed(entity)) ? entity : null;
+    }
+
     private UUID attributed(TileEntity entity) {
         UUID claim = CHUNKS ? Claims.owner(entity) : null;
         Position p = new Position(location(entity));

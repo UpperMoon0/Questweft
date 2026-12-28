@@ -46,6 +46,23 @@ public final class Loopback {
         var moved = (ProcessingTask) TaskTypes.TYPES.get(ResourceLocation.parse("questweft:item_throughput")).createTask(MOVED, quest);
         moved.readData(config, level.registryAccess());
         moved.onCreated();
+        var repeat = new Quest(0x71A015L, chapter);
+        var repeatConfig = new CompoundTag();
+        repeatConfig.putBoolean("can_repeat", true);
+        repeat.readData(repeatConfig, level.registryAccess());
+        repeat.onCreated();
+        var reward = new dev.ftb.mods.ftbquests.quest.reward.XPReward(0x71A016L, repeat, 3);
+        reward.onCreated();
+        var handIn = (ProcessingTask) TaskTypes.TYPES.get(ResourceLocation.parse("questweft:hand_in")).createTask(0x71A013L, repeat);
+        config.putLong("count", 3);
+        handIn.readData(config, level.registryAccess());
+        handIn.onCreated();
+        var rate = (ProcessingTask) TaskTypes.TYPES.get(ResourceLocation.parse("questweft:item_production")).createTask(0x71A014L, quest);
+        config.putLong("count", 50);
+        config.putInt("window", 20);
+        config.putBoolean("best", true);
+        rate.readData(config, level.registryAccess());
+        rate.onCreated();
         var bindings = Bindings.of(server);
         var pos = new BlockPos(1, 1, 1);
         test.setBlock(pos, Blocks.BARREL);
@@ -64,6 +81,7 @@ public final class Loopback {
         System.out.println("QUESTWEFT_LOCAL_READY");
         test.onEachTick(new Runnable() {
             int phase;
+            boolean edited;
             TeamData owner, other, shared, departed;
             dev.ftb.mods.ftbteams.data.PartyTeam party;
             long baseline;
@@ -73,7 +91,7 @@ public final class Loopback {
                 java.util.concurrent.locks.LockSupport.parkNanos(45000000L); // GameTest normally sprints without tick pacing.
                 var a = players.getPlayerByName("WeftA");
                 var b = players.getPlayerByName("WeftB");
-                if (phase == 1 && a == null && b != null) {
+                if (phase == 1 && edited && a == null && b != null) {
                     test.assertTrue(seen("WeftA-first"), "First client disconnected before synchronization");
                     phase = 2;
                     System.out.println("QUESTWEFT_LOCAL_REJOIN");
@@ -129,15 +147,59 @@ public final class Loopback {
                     var token = new Object();
                     for (int i = 0; i < 2; i++) dev.nstut.questweft.api.ResourceEvents.produced(barrel,
                             token, null, ItemStack.EMPTY, new ItemStack(Items.BREAD, 13));
+                    // Only in the disposable GameTest server listening on loopback.
+                    // GameTestServer defaults to permission level zero, even for operators.
+                    players.getOps().add(new net.minecraft.server.players.ServerOpListEntry(a.getGameProfile(), 2, false));
+                    owner.setPlayerEditMode(a, true);
+                    test.assertTrue(dev.ftb.mods.ftbquests.integration.PermissionsHelper.canPlayerEdit(a), "No editor permission");
                     phase = 1;
+                }
+                if (phase == 1 && !edited && seen("WeftB-edit")) {
+                    test.assertTrue(stock.getMaxProgress() == 96, "Server did not apply the editor packet");
+                    owner.setPlayerEditMode(a, false);
+                    players.deop(a.getGameProfile());
+                    edited = true;
+                    try {
+                        java.nio.file.Files.createFile(root.resolve("accepted"));
+                    } catch (java.io.IOException error) {
+                        throw new IllegalStateException(error);
+                    }
                 }
                 stock.measure(owner, server);
                 stock.measure(other, server);
-                test.assertTrue(owner.getProgress(stock) == (phase == 3 ? 19 : 37) && owner.getProgress(output) == 13,
+                test.assertTrue(owner.getProgress(stock) == (phase == 3 ? 19 : 37) && owner.getProgress(output) == (phase == 3 ? 21 : 13),
                         "Owner lost progress");
                 test.assertTrue(other.getProgress(stock) == (phase == 3 ? 3 : 5) && other.getProgress(output) == 0, "Team leak");
                 if (phase == 2) {
                     test.assertTrue(file.getTeamData(a).orElseThrow().getTeamId().equals(owner.getTeamId()), "Rejoin changed team");
+                    test.assertTrue(owner.getProgress(rate) == 13, "Peak lost on expiry");
+                    dev.nstut.questweft.api.ResourceEvents.produced(barrel, new Object(), null, ItemStack.EMPTY, new ItemStack(Items.BREAD, 8));
+                    test.assertTrue(owner.getProgress(rate) == 13, "Expired event counted twice");
+                    var status = new java.util.ArrayList<Object>();
+                    rate.status(owner, server, (key, values) -> { status.add(key); status.addAll(Arrays.asList(values)); });
+                    test.assertTrue(status.equals(List.of("best", 20, 8L, 50L, 13L)), "Incorrect status " + status);
+                    a.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                    a.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.BREAD, 5));
+                    var sender = a.createCommandSourceStack();
+                    server.getCommands().performPrefixedCommand(sender, "questweft deliver 4");
+                    test.assertTrue(a.getMainHandItem().getCount() == 5 && owner.getProgress(handIn) == 0, "Overpayment consumed");
+                    server.getCommands().performPrefixedCommand(sender, "questweft deliver 3");
+                    server.getCommands().performPrefixedCommand(sender, "questweft deliver 1");
+                    test.assertTrue(a.getMainHandItem().getCount() == 2 && owner.getProgress(handIn) == 3
+                            && other.getProgress(handIn) == 0, "Wrong debit or attribution");
+                    int beforeXP = a.totalExperience;
+                    test.assertTrue(owner.isCompleted(repeat), "Order did not unlock the reward");
+                    owner.claimReward(a, reward, false);
+                    test.assertTrue(owner.getCompletionCount(repeat) == 1 && owner.getProgress(handIn) == 0
+                            && a.totalExperience == beforeXP + 3, "First payout or renewal failed");
+                    a.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.BREAD, 3));
+                    server.getCommands().performPrefixedCommand(sender, "questweft deliver 3");
+                    test.assertTrue(owner.isCompleted(repeat) && a.getMainHandItem().isEmpty(), "Second debit failed");
+                    owner.claimReward(a, reward, false);
+                    test.assertTrue(owner.getCompletionCount(repeat) == 2 && owner.getProgress(handIn) == 0
+                            && a.totalExperience == beforeXP + 6, "Repeat payout failed");
+                    System.out.println("QUESTWEFT_LOCAL_REWARD two debits, two payouts, six XP");
+                    System.out.println("QUESTWEFT_LOCAL_HAND_IN 3 paid, 2 left and 0 rival, rolling 8 best 13");
                     barrel.setItem(0, new ItemStack(Items.BREAD, 19));
                     otherBarrel.setItem(0, new ItemStack(Items.BREAD, 3));
                     phase = 3;

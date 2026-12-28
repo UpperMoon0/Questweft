@@ -11,7 +11,9 @@ Each row describes implementation availability. [Validation](validation.md) reco
 | Fluid stock picker | Text ID | Text ID | Yes | Yes | Yes |
 | Duration display | Legacy ticks | Minutes and seconds | Minutes and seconds | Minutes and seconds | Minutes and seconds |
 | KubeJS binding | Event | Plugin | Plugin | Plugin | Plugin |
-| Exclusive surrender API | No | No | Yes | Yes | Yes |
+| Exclusive surrender API | Yes | Yes | Yes | Yes | Yes |
+| [Player hand-ins and order status](orders.md) | Yes | Yes | Yes | Yes | Yes |
+| Best rolling quantity | Yes | Yes | Yes | Yes | Yes |
 | Explicit stock face | Yes | Yes | Yes | Yes | Yes |
 | Minimum, maximum, exact, duration and grace | Yes | Yes | Yes | Yes | Yes |
 | Compound milestones | 8-digit IDs | 16-digit IDs | 16-digit IDs | 16-digit IDs | 16-digit IDs |

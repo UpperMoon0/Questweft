@@ -13,6 +13,7 @@ This index lists English task labels from the preview source trees. Optional dep
 | `questweft:energy_generation` | Energy generated (FE) | Yes | Yes | Yes | Yes | Yes |
 | `questweft:fluid` | Fluid stored (mB) | Yes | Yes | Yes | Yes | Yes |
 | `questweft:fluid_production` | Fluid produced (mB) | Yes | Yes | Yes | Yes | Yes |
+| `questweft:hand_in` | Hand in items (/questweft deliver) | Yes | Yes | Yes | Yes | Yes |
 | `questweft:infrastructure` | Loaded infrastructure | Yes | Yes | Yes | Yes | Yes |
 | `questweft:item_delivery` | Items surrendered to an order | Yes | Yes | Yes | Yes | Yes |
 | `questweft:item_production` | Items manufactured | Yes | Yes | Yes | Yes | Yes |
@@ -24,24 +25,25 @@ This index lists English task labels from the preview source trees. Optional dep
 | Task ID | Label on latest listed build | 1.12.2 | 1.16.5 | 1.20.1 | 1.21.1 | 26.1.2 |
 |---|---|---|---|---|---|---|
 | `questweft_create:attached_engines` | Create • Attached steam engines | — | — | Yes | Yes | N/A |
-| `questweft_create:bearing` | Turning assembled bearing | Yes | — | — | — | N/A |
+| `questweft_create:bearing` | Create • Turning assembled bearing | Yes | Yes | Yes | Yes | N/A |
 | `questweft_create:belt_pressing` | Create • Belt press operations | — | Yes | Yes | Yes | N/A |
 | `questweft_create:blasting` | Create • Fan blasting | — | Yes | Yes | Yes | N/A |
 | `questweft_create:boiler_level` | Create • Active boiler level | — | — | Yes | Yes | N/A |
 | `questweft_create:burner_ticks` | Blaze burner fuel ticks | Yes | — | — | — | N/A |
 | `questweft_create:capacity` | Create • Network capacity (SU) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_create:compacting` | Create • Basin compactions | — | Yes | Yes | Yes | N/A |
-| `questweft_create:consumed_su` | Local stress impact (SU) | Yes | — | — | — | N/A |
+| `questweft_create:consumed_su` | Create • Local stress impact (SU) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_create:cooking` | Create • Fan cooking on depots | Yes | — | — | — | N/A |
 | `questweft_create:crank_workers` | Create • Occupied slots on a generating crank | — | — | Yes | Yes | N/A |
 | `questweft_create:crushing` | Create • Crushing batches | — | Yes | Yes | Yes | N/A |
+| `questweft_create:cutting` | Create • Mechanical saw batches | Yes | Yes | Yes | Yes | N/A |
 | `questweft_create:deploying` | Create • Deployer belt operations | — | Yes | Yes | Yes | N/A |
 | `questweft_create:depot_pressing` | Create • Depot press operations | Yes | — | — | — | N/A |
 | `questweft_create:docked_carriages` | Create • Carriages at station | — | — | Yes | Yes | N/A |
 | `questweft_create:draining` | Create • Successful item drain operations | — | Yes | Yes | Yes | N/A |
 | `questweft_create:filling` | Create • Successful spout fills | — | Yes | Yes | Yes | N/A |
 | `questweft_create:flywheel` | Powered furnace flywheel | Yes | — | — | — | N/A |
-| `questweft_create:generated_su` | Generator capacity (SU) | Yes | — | — | — | N/A |
+| `questweft_create:generated_su` | Create • Generator capacity (SU) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_create:generator_rpm` | Create • Generator speed (RPM) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_create:haunting` | Create • Fan haunting | — | — | Yes | Yes | N/A |
 | `questweft_create:mechanical_crafting` | Create • Mechanical crafter operations | — | Yes | Yes | Yes | N/A |
@@ -72,7 +74,8 @@ This index lists English task labels from the preview source trees. Optional dep
 | `questweft_create:unpacking` | Create • Accepted nonempty unpacking operations | — | — | Yes | Yes | N/A |
 | `questweft_create:utilization` | Create • Network utilization (%) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_create:washing` | Create • Fan washing | Yes | Yes | Yes | Yes | N/A |
-| `questweft_create:water_wheel` | Working water wheel | Yes | — | — | — | N/A |
+| `questweft_create:water_wheel` | Create • Working water wheel | Yes | Yes | Yes | Yes | N/A |
+| `questweft_create:windmill` | Create • Working windmill | — | Yes | Yes | Yes | N/A |
 | `questweft_create:world_pressing` | Create • In-world press operations | Yes | Yes | Yes | Yes | N/A |
 
 ## [Questweft-Mekanism](https://github.com/UpperMoon0/Questweft-Mekanism/blob/feat/initial-implementation/docs/COMPATIBILITY.md)
@@ -84,11 +87,14 @@ This index lists English task labels from the preview source trees. Optional dep
 | `questweft_mekanism:boiler_rate` | Thermoelectric Boiler boiling (mB/t) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:boiler_steam` | Boiler steam stored (mB) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:boiler_water` | Boiler water stored (mB) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:cable_capacity` | Cable network capacity (J) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:cable_energy` | Cable network buffer (J) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:cable_nodes` | Universal Cable count | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:chemical_consumption` | Crystallizer chemical consumed (mB) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:chemical_production` | Oxidizer chemical produced (mB) | Yes | Yes | Yes | Yes | N/A |
-| `questweft_mekanism:chemical_stock` | Stored chemical (mB) | — | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:chemical_stock` | Stored chemical (mB) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:energy_joules` | Stored Mekanism energy (J) | Yes | — | — | — | N/A |
-| `questweft_mekanism:energy_stored` | Stored Mekanism energy (J) | — | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:energy_stored` | Stored Mekanism energy (J) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:evaporation_formed` | Thermal Evaporation Plant formed | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:evaporation_height` | Thermal Evaporation Plant height | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:evaporation_output` | Evaporation output stock (mB) | Yes | Yes | Yes | Yes | N/A |
@@ -123,6 +129,10 @@ This index lists English task labels from the preview source trees. Optional dep
 | `questweft_mekanism:matrix_storage` | Induction Matrix capacity (J) | Yes | — | — | — | N/A |
 | `questweft_mekanism:matrix_transfer` | Induction Matrix transfer limit (J/t) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:miner_active` | Digital Miner active | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:pipe_capacity` | Pipe network capacity (mB) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:pipe_fluid` | Pipe network buffer (mB) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:pipe_nodes` | Mechanical Pipe count | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:pipe_transfer` | Pipe network output (mB/t) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:qio_capacity` | QIO item capacity | — | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:qio_drives` | QIO drives installed | — | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:qio_stock` | QIO items stored | — | Yes | Yes | Yes | N/A |
@@ -136,6 +146,11 @@ This index lists English task labels from the preview source trees. Optional dep
 | `questweft_mekanism:sps_master` | SPS reaction source (bind here) | — | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:sps_polonium_consumed` | SPS polonium consumed (total mB) | — | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:sps_production` | SPS antimatter produced (mB per 20 ticks) | — | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:transporter_nodes` | Logistical transporter count | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:tube_capacity` | Tube network capacity (mB) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:tube_chemical` | Tube network buffer (mB) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:tube_nodes` | Pressurized Tube count | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:tube_transfer` | Tube network output (mB/t) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:turbine_blades` | Turbine rotor blades | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:turbine_coils` | Turbine electromagnetic coils | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:turbine_condensers` | Turbine saturating condensers | Yes | Yes | Yes | Yes | N/A |
@@ -208,8 +223,8 @@ This index lists English task labels from the preview source trees. Optional dep
 
 ## Catalog totals
 
-- forge-1.12.2 — 129 task labels
-- forge-1.16.5 — 149 task labels
-- forge-1.20.1 — 165 task labels
-- neoforge-1.21.1 — 165 task labels
-- neoforge-26.1.2 — 35 task labels
+- forge-1.12.2 — 145 task labels
+- forge-1.16.5 — 168 task labels
+- forge-1.20.1 — 184 task labels
+- neoforge-1.21.1 — 184 task labels
+- neoforge-26.1.2 — 36 task labels

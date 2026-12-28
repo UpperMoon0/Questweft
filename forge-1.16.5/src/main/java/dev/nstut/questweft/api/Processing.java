@@ -17,6 +17,19 @@ public final class Processing {
         TaskTypes.register(key, quest -> new ProcessingTask(0, quest, key), () -> Icon.getIcon(icon));
     }
 
+    /** Register a cumulative order whose items must be removed by an atomic server callback. */
+    public static void registerSurrender(String id, String icon) {
+        ResourceLocation key = new ResourceLocation(id);
+        if (TaskTypes.TYPES.containsKey(key)) throw new IllegalStateException("Duplicate task " + id);
+        TaskTypes.register(key, quest -> new ProcessingTask(0, quest, key, true), () -> Icon.getIcon(icon));
+    }
+
+    /** Recheck and debit the entire offered stack, or return false without changing it. */
+    public static boolean surrender(TileEntity source, String id, Object operation, net.minecraft.item.ItemStack offered,
+                                    java.util.function.BooleanSupplier consume) {
+        return ProcessingTask.surrender(source, new ResourceLocation(id), operation, offered, consume);
+    }
+
     /** Use the same operation object for all notifications of one completion in this server tick. */
     public static void record(TileEntity source, String id, Object operation, ResourceLocation recipe,
                               ItemStack input, ItemStack output) {

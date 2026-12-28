@@ -160,6 +160,12 @@ public final class Bindings extends WorldSavedData {
 
     List<Target> all(short team) { return links.getOrDefault(team, Collections.emptyList()); }
 
+    TileEntity terminal(short team) {
+        Target target = get(team);
+        if (target == null || !Short.valueOf(team).equals(validLink(Claims.owner(target), owner(target)))) return null;
+        return target.resolve();
+    }
+
     Target get(short team) { return all(team).isEmpty() ? null : all(team).get(0); }
 
     @Override public void readFromNBT(NBTTagCompound tag) {

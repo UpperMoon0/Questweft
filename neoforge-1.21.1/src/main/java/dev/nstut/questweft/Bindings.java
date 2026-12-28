@@ -223,6 +223,13 @@ final class Bindings extends SavedData {
         setDirty();
     }
 
+    BlockEntity terminal(UUID team) {
+        LinkedHashMap<Position, Binding> links = bindings.get(team);
+        if (links == null || links.isEmpty()) return null;
+        BlockEntity entity = resolve(links.values().iterator().next());
+        return entity != null && team.equals(attributed(entity)) ? entity : null;
+    }
+
     private UUID attributed(BlockEntity entity) {
         UUID claim = CHUNKS ? Claims.owner(entity) : null;
         var p = new Position(location(entity));

@@ -37,13 +37,20 @@ public final class EditorFixture {
         System.out.println("Questweft legacy transformed furnace passed");
         Quest quest = new Quest(new Chapter(new ClientQuestFile()));
         ConfigGroup display = ConfigGroup.newGroup("ftbquests");
-        for (String id : new String[]{"questweft:item_production", "questweft:fluid_production", "questweft:efficiency", "questweft:compound", "questweft:items"}) {
+        for (String id : new String[]{"questweft:hand_in", "questweft:item_throughput", "questweft:item_production", "questweft:fluid_production", "questweft:efficiency", "questweft:compound", "questweft:items"}) {
             boolean sustained = id.equals("questweft:item_production");
             boolean intervals = id.equals("questweft:fluid_production");
             Task task = TaskType.createTask(quest, id);
             ConfigGroup fields = task.createSubGroup(ConfigGroup.newGroup("ftbquests"));
             task.getConfig(fields);
-            if (id.endsWith("items")) {
+            if (id.endsWith("hand_in") || id.endsWith("throughput")) {
+                fields.getValue("count").setValueFromString(null, "32", false);
+                fields.getValue("output").setValueFromString(null, "minecraft:bread", false);
+                if (id.endsWith("throughput")) {
+                    fields.getValue("window").setValueFromString(null, "1200", false);
+                    fields.getValue("best").setValueFromString(null, "true", false);
+                }
+            } else if (id.endsWith("items")) {
                 fields.getValue("grace").setValueFromString(null, "40", false);
                 fields.getValue("threshold").setValueFromString(null, "128", false);
                 fields.getValue("filter").setValueFromString(null, "minecraft:apple@north", false);
@@ -63,7 +70,10 @@ public final class EditorFixture {
             }
             NBTTagCompound saved = new NBTTagCompound();
             task.writeData(saved);
-            if (id.endsWith("items") ? !"minecraft:bread@north".equals(saved.getString("filter")) || saved.getLong("threshold") != 128 || saved.getInteger("grace") != 40 :
+            if (id.endsWith("hand_in") || id.endsWith("throughput") ?
+                    saved.getLong("count") != 32 || !saved.getString("output").equals("minecraft:bread")
+                    || saved.getBoolean("best") != id.endsWith("throughput") || saved.getInteger("window") != (id.endsWith("hand_in") ? 0 : 1200) :
+                    id.endsWith("items") ? !"minecraft:bread@north".equals(saved.getString("filter")) || saved.getLong("threshold") != 128 || saved.getInteger("grace") != 40 :
                     id.endsWith("compound") ? saved.getInteger("required") != 1 :
                     saved.getBoolean("consecutive") != intervals || saved.getLong("count") != 7500
                     || saved.getInteger("window") != (sustained || intervals ? 1200 : 0)

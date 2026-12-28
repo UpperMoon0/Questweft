@@ -22,6 +22,20 @@ import static net.minecraft.command.Commands.*;
 
 @Mod("questweft")
 public final class Questweft {
+    static boolean deliver(net.minecraft.server.MinecraftServer server, net.minecraft.entity.player.ServerPlayerEntity player, java.util.UUID team, int amount) {
+        if (amount < 1 || !player.isAlive() || player.isSpectator() || player.isCreative()) return false;
+        net.minecraft.item.ItemStack held = player.getMainHandItem();
+        if (held.isEmpty() || held.getCount() < amount) return false;
+        net.minecraft.tileentity.TileEntity terminal = Bindings.of(server).terminal(team);
+        if (terminal == null) return false;
+        net.minecraft.item.ItemStack offer = held.copy();
+        offer.setCount(amount);
+        return dev.nstut.questweft.api.Processing.surrender(terminal, "questweft:hand_in", new Object(), offer, () -> {
+            if (player.getMainHandItem() != held || held.getCount() < amount) return false;
+            held.shrink(amount);
+            return true;
+        });
+    }
     public Questweft() {
         IEventBus bus = net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus();
         Linker.register(bus);
@@ -53,6 +67,7 @@ public final class Questweft {
             dev.nstut.questweft.api.Processing.register("questweft:energy_consumption", "minecraft:item/coal");
             dev.nstut.questweft.api.Processing.register("questweft:item_throughput", "minecraft:item/hopper");
             dev.nstut.questweft.api.Processing.register("questweft:item_delivery", "minecraft:item/chest");
+            dev.nstut.questweft.api.Processing.registerSurrender("questweft:hand_in", "minecraft:item/paper");
             dev.nstut.questweft.api.Processing.register("questweft:efficiency", "minecraft:item/comparator");
             Metrics.register("questweft:items", "minecraft:item/iron_ingot", (entity, filter) -> {
                 net.minecraft.util.Direction face = Face.of(filter);
@@ -103,6 +118,36 @@ public final class Questweft {
 
     private void commands(RegisterCommandsEvent event) {
         event.getDispatcher().register(literal("questweft")
+                .then(literal("deliver").then(argument("amount", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1)).executes(context -> {
+                    CommandSource source = context.getSource();
+                    java.util.Optional<dev.ftb.mods.ftbquests.quest.TeamData> team = java.util.Optional.ofNullable(ServerQuestFile.INSTANCE.getData(source.getPlayerOrException()));
+                    if (!team.isPresent()) return 0;
+                    int amount = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(context, "amount");
+                    boolean paid = deliver(source.getServer(), source.getPlayerOrException(), team.get().uuid, amount);
+                    if (paid) source.sendSuccess(new net.minecraft.util.text.TranslationTextComponent("questweft.hand_in.paid", amount), false);
+                    else source.sendFailure(new net.minecraft.util.text.TranslationTextComponent("questweft.hand_in.refused"));
+                    return paid ? 1 : 0;
+                })))
+                .then(literal("status").then(argument("task", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(context -> {
+                    CommandSource source = context.getSource();
+                    java.util.Optional<dev.ftb.mods.ftbquests.quest.TeamData> team = java.util.Optional.ofNullable(ServerQuestFile.INSTANCE.getData(source.getPlayerOrException()));
+                    if (!team.isPresent()) return 0;
+                    java.util.function.BiConsumer<String, Object[]> line = (key, values) ->
+                            source.sendSuccess(new net.minecraft.util.text.TranslationTextComponent("questweft.status." + key, values), false);
+                    long id;
+                    try { id = Long.parseUnsignedLong(context.getArgument("task", String.class), 16); }
+                    catch (NumberFormatException ex) {
+                        line.accept("missing", new Object[0]);
+                        return 0;
+                    }
+                    Object task = ServerQuestFile.INSTANCE.getTask(id);
+                    if (!(task instanceof ProcessingTask)) {
+                        line.accept("missing", new Object[0]);
+                        return 0;
+                    }
+                    ((ProcessingTask) task).status(team.get(), source.getServer(), line);
+                    return 1;
+                })))
                 .then(literal("links").executes(context -> {
                     CommandSource source = context.getSource();
                     java.util.Optional<dev.ftb.mods.ftbquests.quest.TeamData> team = java.util.Optional.ofNullable(ServerQuestFile.INSTANCE.getData(source.getPlayerOrException()));

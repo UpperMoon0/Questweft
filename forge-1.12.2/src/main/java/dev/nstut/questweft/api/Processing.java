@@ -16,9 +16,24 @@ public final class Processing {
     public static void register(RegistryEvent.Register<TaskType> event, String id, String icon) {
         ResourceLocation key = new ResourceLocation(id);
         if (event.getRegistry().containsKey(key)) throw new IllegalStateException("Duplicate task " + id);
-        Provider provider = new Provider();
+        Provider provider = new Provider(false);
         provider.type.setRegistryName(key).setIcon(Icon.getIcon(icon));
         event.getRegistry().register(provider.type);
+    }
+
+    /** Register a cumulative order whose items must be removed by an atomic server callback. */
+    public static void registerSurrender(RegistryEvent.Register<TaskType> event, String id, String icon) {
+        ResourceLocation key = new ResourceLocation(id);
+        if (event.getRegistry().containsKey(key)) throw new IllegalStateException("Duplicate task " + id);
+        Provider provider = new Provider(true);
+        provider.type.setRegistryName(key).setIcon(Icon.getIcon(icon));
+        event.getRegistry().register(provider.type);
+    }
+
+    /** Recheck and debit the entire offered stack, or return false without changing it. */
+    public static boolean surrender(TileEntity source, String id, Object operation, net.minecraft.item.ItemStack offered,
+                                    java.util.function.BooleanSupplier consume) {
+        return ProcessingTask.surrender(source, new ResourceLocation(id), operation, offered, consume);
     }
 
     public static void record(TileEntity source, String id, Object operation, ResourceLocation recipe,
@@ -27,7 +42,9 @@ public final class Processing {
     }
 
     private static final class Provider implements TaskType.Provider {
+        final boolean exclusive;
+        Provider(boolean exclusive) { this.exclusive = exclusive; }
         final TaskType type = new TaskType(this);
-        @Override public Task create(Quest quest) { return new ProcessingTask(quest, type); }
+        @Override public Task create(Quest quest) { return new ProcessingTask(quest, type, exclusive); }
     }
 }

@@ -21,6 +21,20 @@ import net.minecraftforge.fml.common.FMLCommonHandler;
         dependencies = "required-after:ftblib@[5.4.7.2,);required-after:ftbquests@[1202.9.0.15,);before:kubejs")
 @Mod.EventBusSubscriber(modid = "questweft")
 public final class Questweft {
+    static boolean deliver(net.minecraft.server.MinecraftServer server, net.minecraft.entity.player.EntityPlayerMP player, short team, int amount) {
+        if (amount < 1 || !player.isEntityAlive() || player.isSpectator() || player.isCreative()) return false;
+        net.minecraft.item.ItemStack held = player.getHeldItemMainhand();
+        if (held.isEmpty() || held.getCount() < amount) return false;
+        net.minecraft.tileentity.TileEntity terminal = Bindings.of(server).terminal(team);
+        if (terminal == null) return false;
+        net.minecraft.item.ItemStack offer = held.copy();
+        offer.setCount(amount);
+        return dev.nstut.questweft.api.Processing.surrender(terminal, "questweft:hand_in", new Object(), offer, () -> {
+            if (player.getHeldItemMainhand() != held || held.getCount() < amount) return false;
+            held.shrink(amount);
+            return true;
+        });
+    }
     @Mod.EventHandler
     public void optionalBindings(net.minecraftforge.fml.common.event.FMLPreInitializationEvent event) {
         if (net.minecraftforge.fml.common.Loader.isModLoaded("kubejs"))
@@ -36,6 +50,7 @@ public final class Questweft {
         dev.nstut.questweft.api.Processing.register(event, "questweft:energy_consumption", "minecraft:items/coal");
         dev.nstut.questweft.api.Processing.register(event, "questweft:item_throughput", "minecraft:items/hopper");
         dev.nstut.questweft.api.Processing.register(event, "questweft:item_delivery", "minecraft:items/chest");
+        dev.nstut.questweft.api.Processing.registerSurrender(event, "questweft:hand_in", "minecraft:items/paper");
         dev.nstut.questweft.api.Processing.register(event, "questweft:efficiency", "minecraft:items/comparator");
         for (Metric metric : Metric.values()) {
             Metrics.register(event, "questweft:" + metric.key, "minecraft:" + metric.icon, metric::read, metric::identity);
@@ -62,11 +77,31 @@ public final class Questweft {
             @Override public String getName() { return "questweft"; }
             @Override public int getRequiredPermissionLevel() { return 0; }
             @Override public String getUsage(ICommandSender sender) {
-                return "/questweft links [page] | /questweft release <x> <y> <z> | /questweft <bind|add> <player> <x> <y> <z> | /questweft unbind <player>";
+                return "/questweft deliver <amount> | /questweft status <task-id> | /questweft links [page] | /questweft release <x> <y> <z> | /questweft <bind|add> <player> <x> <y> <z> | /questweft unbind <player>";
             }
 
             @Override public void execute(MinecraftServer server, ICommandSender sender, String[] args)
                     throws CommandException {
+                if (args.length == 2 && args[0].equals("deliver")) {
+                    net.minecraft.entity.player.EntityPlayerMP player = getCommandSenderAsPlayer(sender);
+                    QuestData own = ServerQuestFile.INSTANCE.getData(player);
+                    int amount = parseInt(args[1], 1);
+                    if (own == null || !deliver(server, player, own.getTeamUID(), amount))
+                        throw new CommandException("questweft.hand_in.refused");
+                    sender.sendMessage(new net.minecraft.util.text.TextComponentTranslation("questweft.hand_in.paid", amount));
+                    return;
+                }
+                if (args.length == 2 && args[0].equals("status")) {
+                    QuestData own = ServerQuestFile.INSTANCE.getData(getCommandSenderAsPlayer(sender));
+                    int id;
+                    try { id = Integer.parseUnsignedInt(args[1], 16); }
+                    catch (NumberFormatException ex) { throw new CommandException("questweft.status.missing"); }
+                    Object task = ServerQuestFile.INSTANCE.getTask(id);
+                    if (own == null || !(task instanceof ProcessingTask)) throw new CommandException("questweft.status.missing");
+                    ((ProcessingTask) task).status(own, server, (key, values) -> sender.sendMessage(
+                            new net.minecraft.util.text.TextComponentTranslation("questweft.status." + key, values)));
+                    return;
+                }
                 if (args.length >= 1 && args.length <= 2 && args[0].equals("links")) {
                     QuestData own = ServerQuestFile.INSTANCE.getData(getCommandSenderAsPlayer(sender));
                     if (own == null) throw new CommandException("Player has no FTB team");

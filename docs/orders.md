@@ -1,0 +1,22 @@
+# Player hand-ins and rate records
+
+## Hand in 32 loaves
+
+1. Add **Hand in items** in FTB Quests. Choose bread as the exact item, 32 units, one batch and the primary link. A blank item disables payment. Matching uses the registry ID and ignores custom names and components.
+2. Tell players to link a block entity with the linker and check the first entry in `/questweft links`. It serves as the team's order terminal. An ordinary linked chest works. It must stay loaded and authorized. No machine integration or script is needed.
+3. In survival or adventure mode, hold the bread in the main hand and enter `/questweft deliver 12`. Exactly 12 items are **permanently consumed**. The remaining 20 may come from another team member. The command is a remote hand-in. It does not move goods into the chest or verify any route.
+4. Enter `/questweft deliver 20` to finish. An offer of 21 at this stage consumes nothing. Creative and spectator players, insufficient stacks, unloaded terminals, locked tasks, missing links and multiple eligible orders for the same item prevent payment. Stagger identical orders using dependencies. The command always targets the first link even if the task permits all links.
+
+For a crafting objective use production. For railroad freight use Create's route-specific task. For a custom terminal use the [exclusive provider API](api.md). The core's item delivery event remains available for providers reporting goods they have already consumed.
+
+## Record the team’s best minute
+
+Choose item production, set output to `minecraft:iron_ingot`, use 100 units, one batch and a 1,200-tick window. Enable **Keep best rolling quantity** and leave sustained time and consecutive periods off. Link the furnaces. Smelt 80 ingots in one minute, wait a minute, then smelt 25. The best stays at 80. A further 75 inside the second window completes the task. No expired items contribute to that window.
+
+The upward arrow identifies a best-window task. FTB saves the best partial result, capped at the goal. Questweft stores the still-active buckets separately. A reset clears the record. Changing targets or filters requires a quest reset. Simultaneous events from different eligible sources contribute to one team record. A rate is measured in game ticks. One minute is 1,200 ticks at 20 TPS.
+
+## Inspect an order
+
+Use `/questweft status 6A04000000000006` with the processing task's hexadecimal ID. Copy the task ID from the quest editor, or include a command in the quest description. Use the actual ID assigned to the task, not its parent quest ID. The [example fragments](../examples/orders.snbt) use modern IDs. Create legacy tasks in the editor and use their own IDs.
+
+The command reads only the caller's FTB team. It reports cumulative credit, fixed-period credit, current rolling credit, best credit or sustained ticks as applicable. Rolling numbers are credited quantities capped at the objective. An empty window can indicate inactivity or expired events. Check the selected scope and links before changing a filter. The command never polls an unloaded machine, changes progress or claims rewards.

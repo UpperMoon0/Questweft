@@ -80,6 +80,34 @@ final class WindowStore {
         return next;
     }
 
+    synchronized long current(String key, long now, int width, long target, long progress, int sustain, boolean best) {
+        if (now < clock) return 0;
+        Window window = orders.get((best ? "best/" : sustain > 0 ? "hold/" : "") + key);
+        return window == null ? 0 : window.current(now, width, target, progress, sustain, best);
+    }
+
+    synchronized long measure(String key, long now, int width, long target, long progress, long amount,
+                              long count, boolean consecutive, int sustain, boolean best) {
+        if (!best) return contract(key, now, width, target, progress, amount, count, consecutive, sustain);
+        if (consecutive || sustain != 0 || now < 0 || width < 1 || width > Window.LIMIT
+                || target < 1 || key.length() > 21840 || progress < 0 || progress > target) return 0;
+        advance(now);
+        String id = "best/" + key;
+        Window history = orders.get(id);
+        if (progress == 0 || progress == target || history != null && history.obsolete(now)) {
+            if (orders.remove(id) != null) dirty.run();
+            history = null;
+        }
+        if (amount <= 0 || progress == target) return progress;
+        if (history == null) history = new Window();
+        long next = history.recordBest(now, width, target, progress, amount);
+        if (next == target) orders.remove(id);
+        else orders.put(id, history);
+        // A below-peak event also changes which units can contribute after restart.
+        dirty.run();
+        return next;
+    }
+
     /** Fixed intervals start on the first qualifying event. Excess never funds a future batch. */
     synchronized long contract(String key, long now, int width, long target, long progress,
                                long amount, long quota, boolean consecutive) {
