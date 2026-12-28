@@ -140,3 +140,14 @@ if (project.hasProperty('editorTest')) {
 }
 
 jar.manifest.attributes('MixinConfigs': 'questweft.mixins.json')
+
+// KubeJS discovers this bridge only when installed. Never bundle its runtime.
+repositories {
+    maven {
+        url = findProperty('questweftKubeMaven') ?: 'https://maven.latvian.dev/releases'
+        content { includeModule 'dev.latvian.mods', 'kubejs-forge' }
+    }
+}
+dependencies {
+    compileOnly('dev.latvian.mods:kubejs-forge:2001.6.5-build.26@jar') { transitive = false }
+}

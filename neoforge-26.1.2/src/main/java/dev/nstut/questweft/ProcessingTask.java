@@ -37,8 +37,16 @@ public final class ProcessingTask extends Task {
         window = edit.width();
     }
 
+    private final boolean exclusive;
+    private static final ThreadLocal<Boolean> IN_PAYMENT = new ThreadLocal<>();
+
     public ProcessingTask(long id, Quest quest, Identifier key) {
+        this(id, quest, key, false);
+    }
+
+    public ProcessingTask(long id, Quest quest, Identifier key, boolean exclusive) {
         super(id, quest);
+        this.exclusive = exclusive;
         this.key = key;
         GENERATION.incrementAndGet();
     }
@@ -58,6 +66,10 @@ public final class ProcessingTask extends Task {
     }
 
     @Override public TaskType getType() { return TaskTypes.TYPES.get(key); }
+    @Override public String formatProgress(TeamData team, long progress) {
+        return sustain > 0 ? Picker.clock(progress - 1) : super.formatProgress(team, progress);
+    }
+
     @Override public long getMaxProgress() { return sustain > 0 ? sustain + 1L : Math.max(1, Window.target(count, batches)); }
     @Override public int autoSubmitOnPlayerTick() { return window > 0 ? 1 : 0; }
 
@@ -90,11 +102,11 @@ public final class ProcessingTask extends Task {
     private boolean peak() { return kind().equals("questweft:efficiency"); }
     private boolean power() { return peak() || kind().startsWith("questweft:energy_"); }
     private boolean allowsRecipe() {
-        return !power() && !kind().equals("questweft:item_throughput") && !kind().equals("questweft:item_delivery");
+        return !exclusive && !power() && !kind().equals("questweft:item_throughput") && !kind().equals("questweft:item_delivery");
     }
     private String countLabel() {
         if (peak()) return "questweft.editor.bp";
-        return kind().startsWith("questweft:") ? "questweft.editor.units" : "questweft.editor.count";
+        return exclusive || kind().startsWith("questweft:") ? "questweft.editor.units" : "questweft.editor.count";
     }
 
     private String orderKey(Object team) {
@@ -120,6 +132,46 @@ public final class ProcessingTask extends Task {
         return Quantity.efficiency(useful, supplied);
     }
 
+    public static boolean surrender(BlockEntity source, Identifier key, Object operation, ItemStack offered,
+                                    java.util.function.BooleanSupplier consume) {
+        if (source == null || operation == null || offered == null || offered.isEmpty() || consume == null
+                || IN_PAYMENT.get() != null || !(source.getLevel() instanceof ServerLevel level)
+                || !level.getServer().isSameThread() || source.isRemoved()) return false;
+        var file = ServerQuestFile.exists() ? ServerQuestFile.getInstance() : null;
+        if (file == null) return false;
+        Bindings state = Bindings.of(level.getServer());
+        var team = state.owner(source, key, operation);
+        if (team == null) return false;
+        var data = file.getNullableTeamData(team);
+        if (data == null || data.isLocked()) return false;
+        ProcessingTask selected = null;
+        long remaining = 0;
+        int amount = offered.getCount();
+        for (var task : state.processingTasks(file, key)) {
+            if (!task.exclusive || task.window != 0 || task.consecutive || task.sustain != 0
+                    || !task.input.isEmpty() || !task.recipe.isEmpty() || task.output.isEmpty()
+                    || !matches(task.output, offered) || state.wasLocked(team, operation, task)
+                    || (task.selection.scope != Selection.Scope.SINGLE && task.selection.scope != Selection.Scope.LINKED)
+                    || !state.accepts(team, source, task.selection) || file.getTask(task.id) != task
+                    || data.isCompleted(task) || !data.canStartTasks(task.getQuest()) || !task.checkTaskSequence(data)) continue;
+            long target = Window.target(task.count, task.batches);
+            long progress = data.getProgress(task);
+            if (target <= progress || progress < 0) continue;
+            if (selected != null) return false;
+            selected = task;
+            remaining = target - progress;
+        }
+        if (selected == null || amount <= 0 || amount > remaining) return false;
+        IN_PAYMENT.set(Boolean.TRUE);
+        try {
+            if (!consume.getAsBoolean()) return false;
+            selected.update(data, level.getServer(), amount, operation);
+            return true;
+        } finally {
+            IN_PAYMENT.remove();
+        }
+    }
+
     public static void quantity(BlockEntity source, Identifier key, Object operation, @org.jetbrains.annotations.Nullable Identifier recipe,
                               ItemStack input, ItemStack output, String fluid, long amount) {
         if (amount <= 0) return;
@@ -134,7 +186,7 @@ public final class ProcessingTask extends Task {
         // Freeze eligibility before any completion can unlock the next task or quest.
         var eligible = new java.util.ArrayList<ProcessingTask>();
         for (var task : state.processingTasks(file, key)) {
-            if (state.wasLocked(team, operation, task)) continue;
+            if (task.exclusive || state.wasLocked(team, operation, task)) continue;
             if (!state.accepts(team, source, task.selection) || file.getTask(task.id) != task || (!task.recipe.isEmpty() && (recipe == null || !task.recipe.equals(recipe.toString())))
                     || !matches(task.input, input) || !(fluid == null ? matches(task.output, output) : task.output.isEmpty() || task.output.equals(fluid))
                     || data.isCompleted(task) || !data.canStartTasks(task.getQuest()) || !task.checkTaskSequence(data)) continue;
@@ -147,14 +199,19 @@ public final class ProcessingTask extends Task {
 
     @Override public void fillConfigGroup(EditableConfigGroup group) {
         super.fillConfigGroup(group);
-        selection.edit(group, false, false);
+        selection.edit(group, false, false, exclusive);
         if (allowsRecipe()) group.addString("recipe", recipe, v -> recipe = v, "", null).setNameKey("questweft.editor.recipe");
         if (allowsRecipe() && !kind().equals("questweft:fluid_production")) group.addString("input", input, v -> input = v, "", null).setNameKey("questweft.editor.input");
-        if (!power()) group.addString("output", output, v -> output = v, "", null).setNameKey(kind().equals("questweft:fluid_production") ? "questweft.editor.fluid" : "questweft.editor.output");
+        if (!power()) group.addString("output", output, v -> output = v, "", null).setNameKey(exclusive ? "questweft.editor.payment" : kind().equals("questweft:fluid_production") ? "questweft.editor.fluid" : "questweft.editor.output");
+        if (allowsRecipe() && !kind().equals("questweft:fluid_production"))
+            Picker.item(group, "choose_input", false, id -> input = id);
+        if (!power() && !kind().equals("questweft:fluid_production"))
+            Picker.item(group, "choose_output", false, id -> output = id);
+        if (kind().equals("questweft:fluid_production")) Picker.fluid(group, id -> output = id);
         WindowEditor edit = new WindowEditor(window, sustain, consecutive);
-        if (!peak()) group.addInt("window", window, v -> { edit.window = v; applyEditor(edit); }, 0, 0, Window.LIMIT).setNameKey("questweft.editor.window");
-        if (!peak()) group.addInt("sustain", sustain, v -> { edit.sustain = v; applyEditor(edit); }, 0, 0, Integer.MAX_VALUE).setNameKey("questweft.editor.sustain");
-        if (!peak()) group.addBool("consecutive", consecutive, v -> { edit.consecutive = v; applyEditor(edit); }, false).setNameKey("questweft.editor.consecutive");
+        if (!peak() && !exclusive) group.addInt("window", window, v -> { edit.window = v; applyEditor(edit); }, 0, 0, Window.LIMIT).setNameKey("questweft.editor.window");
+        if (!peak() && !exclusive) group.addInt("sustain", sustain, v -> { edit.sustain = v; applyEditor(edit); }, 0, 0, Integer.MAX_VALUE).setNameKey("questweft.editor.sustain");
+        if (!peak() && !exclusive) group.addBool("consecutive", consecutive, v -> { edit.consecutive = v; applyEditor(edit); }, false).setNameKey("questweft.editor.consecutive");
         if (!peak()) group.addInt("batches", batches, v -> batches = v, 1, 1, Integer.MAX_VALUE).setNameKey("questweft.editor.batches");
         group.addLong("count", count, v -> count = v, 1, 1, peak() ? 10000L : Long.MAX_VALUE).setNameKey(countLabel());
     }

@@ -50,7 +50,22 @@ ResourceEvents.delivered(machine, token, surrenderedStack);
 
 These are independent examples. Emit only the evidence the machine can prove. A recipe ID may be null, in which case recipe-filtered tasks cannot match. Pass an empty input stack if the input is unknown. Registered item IDs compare by item type. A fluid filter compares the exact provider string. Use positive integer quantities. Efficiency rounds down and rejects supplied energy less than one or useful energy outside the supplied range. Do not emit duplicate production for vanilla furnaces.
 
-## Optional KubeJS bridge
+## Optional KubeJS binding
+
+When KubeJS is installed, use `QuestweftEvents` from a trusted server completion handler. On 1.12.2 the legacy binding event has no server script filter. Only call the bridge on the logical server. The core loads without KubeJS. No startup script or Java class lookup is required.
+
+```js
+// The machine just committed one conversion using 1,000 FE.
+var operation = QuestweftEvents.token()
+QuestweftEvents.converted(machine, operation, 850, 1000)
+QuestweftEvents.consumed(machine, operation, 1000)
+```
+
+Use the same operation object for every notification about this transaction during the tick. Creating a new token on a retry defeats duplicate detection. For a new transaction, create another token. Use the actual block entity, registry identifier and Minecraft stacks expected by the Java API. Pass amounts as nonnegative safe integers. Never trust a packet from a client to declare production.
+
+The binding exposes `produced`, `fluidProduced`, `generated`, `consumed`, `converted`, `transferred` and `delivered` with the same parameter order as ResourceEvents. The [smoke test](../tools/kube-check.js) checks binding discovery, identity and amount validation on modern server scripts. For 1.12.2, place the file directly in the kubejs directory and replace console.info with log.info. Remove it after testing. A passing smoke test does not prove that a pack script observes the right operation.
+
+### Older startup bridge
 
 Copy [questweft.js](../examples/questweft.js) into `kubejs/startup_scripts` and restart. This opt-in script defines `global.questweft`. It assumes the core is installed and the pack permits Java class access. No script is required for the furnace. The bridge follows the `java()` binding on KubeJS branch 1605 and `Java.loadClass` on branches 2001, 2101 and 2601. It has no 1.12.2 target.
 
@@ -61,4 +76,4 @@ global.questweft.converted(machine, transaction, 850, 1000)
 global.questweft.consumed(machine, transaction, 1000)
 ```
 
-Pass the actual Minecraft block entity and a stable Java transaction object. The script forwards all seven event methods above. JavaScript numeric amounts must be safe integers. The bridge registers no listeners and never reads inventory changes. Avoid invoking it from player packets or untrusted input. Remove the startup script when removing Questweft. Run `node tools/check-kubejs.cjs` to check dispatch and validation. Actual KubeJS class loading and callbacks still need in-game acceptance.
+Pass the actual Minecraft block entity and a stable Java transaction object. The script forwards all seven event methods above. JavaScript numeric amounts must be safe integers. The bridge registers no listeners and never reads inventory changes. Avoid invoking it from player packets or untrusted input. Remove the startup script when removing Questweft. Run `node tools/check-kubejs.cjs` to check dispatch and validation. Choose one bridge per operation to avoid duplicate reports.

@@ -34,7 +34,15 @@ def check(bundle, target):
             require(archive.read(maven) == raw, maven)
             with ZipFile(io.BytesIO(raw)) as jar:
                 require(jar.testzip() is None, name)
+                if repo == "Questweft":
+                    for bridge in ("KubePlugin", "KubeEvents", "Picker"):
+                        require(f"dev/nstut/questweft/{bridge}.class" in jar.namelist(), (name, bridge))
+                    if target == "forge-1.12.2":
+                        require(b"before:kubejs" in jar.read("dev/nstut/questweft/Questweft.class"), name)
+                    else:
+                        require(jar.read("kubejs.plugins.txt").strip() == b"dev.nstut.questweft.KubePlugin", name)
                 for entry in jar.namelist():
+                    require(not entry.startswith(("dev/latvian/kubejs/", "dev/latvian/mods/")), entry)
                     require(not any(token in entry.lower() for token in
                                     ('loopback', 'gametest', 'editorfixture', '/fixture/', 'test.class')), entry)
                 metadata = {'forge-1.12.2': 'mcmod.info'}.get(target,
@@ -48,6 +56,10 @@ def check(bundle, target):
 
 if __name__ == '__main__':
     folder = Path(sys.argv[1])
+    actual = set(folder.glob("questweft-*-preview.zip"))
+    expected = set()
     for target in TARGETS:
         archive, = folder.glob(f'questweft-*-{target}-preview.zip')
+        expected.add(archive)
         print(target, check(archive, target), 'runtime jars verified')
+    require(actual == expected, f"Unexpected preview archives: {actual - expected}")

@@ -92,3 +92,14 @@ if (project.hasProperty('editorTest')) {
     sourceSets.main.java.srcDir 'src/editorTest/java'
     tasks.withType(Jar).configureEach { enabled = false }
 }
+
+// KubeJS discovers this bridge only when installed. Never bundle its runtime.
+repositories {
+    maven {
+        url = findProperty('questweftKubeMaven') ?: 'https://maven.latvian.dev/releases'
+        content { includeModule 'dev.latvian.mods', 'kubejs-neoforge' }
+    }
+}
+dependencies {
+    compileOnly('dev.latvian.mods:kubejs-neoforge:26.1.2-8.0.3@jar') { transitive = false }
+}

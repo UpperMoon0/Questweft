@@ -31,6 +31,8 @@ final class Bindings extends SavedData {
     private static final boolean CHUNKS = net.neoforged.fml.ModList.get().isLoaded("ftbchunks");
     private final MinecraftServer server;
     private record Search(UUID team, Selection.Region region) {}
+    private record StockQuery(Search search, ResourceLocation metric, String filter, Selection.Aggregate aggregate) {}
+    private final Map<StockQuery, Long> totals = new HashMap<>();
     private final Map<Search, Set<BlockEntity>> searches = new HashMap<>();
     private final Map<ResourceLocation, Integer> lastFailure = new HashMap<>();
     private final Map<UUID, LinkedHashMap<Position, Binding>> bindings = new HashMap<>();
@@ -70,6 +72,7 @@ final class Bindings extends SavedData {
         if (server.getTickCount() % 20 == 0) windows.prune(server.overworld().getGameTime());
         readings.clear();
         searches.clear();
+        totals.clear();
         operations.clear();
         lockedAtCommit.clear();
     }
@@ -214,6 +217,7 @@ final class Bindings extends SavedData {
 
     private void changed(UUID team) {
         searches.clear();
+        totals.clear();
         current.keySet().removeIf(s -> s.team.equals(team));
         if (!previous.isEmpty()) previous.keySet().removeIf(s -> s.team.equals(team));
         setDirty();
@@ -318,6 +322,7 @@ final class Bindings extends SavedData {
             previous = now == tick + 1 ? current : Map.of();
             current = new HashMap<>();
             searches.clear();
+            totals.clear();
             readings.clear();
             tick = now;
         }
@@ -356,25 +361,50 @@ final class Bindings extends SavedData {
                 }
             }
         } else if (!sel.inventory()) {
-            var candidates = searches.computeIfAbsent(new Search(sub.team, sel.region()), k -> candidates(sub.team, sel));
-            Set<Object> handlers = Collections.newSetFromMap(new IdentityHashMap<>());
-            for (var entity : candidates) {
-                if (entity.isRemoved()) continue;
-                Object identity;
-                try {
-                    identity = Metrics.identity(key, entity);
-                    if (identity == null || seen.contains(identity)) continue;
-                    Object handler = handler(key, entity, filter);
-                    if (handler == null || !handlers.add(handler)) continue;
+            var search = new Search(sub.team, sel.region());
+            var candidates = searches.computeIfAbsent(search, k -> candidates(sub.team, sel));
+            // Instantaneous stock uses a single tick snapshot. Streaks and adapter metrics
+            // must still check their source identities on every subscription.
+            var query = condition.duration() == 0 && key.getNamespace().equals("questweft")
+                    && (key.getPath().equals("items") || key.getPath().equals("fluid") || key.getPath().equals("energy"))
+                    ? new StockQuery(search, key, filter, sel.aggregation) : null;
+            Long cached = query == null ? null : totals.get(query);
+            if (cached != null && candidates.stream().noneMatch(BlockEntity::isRemoved)) {
+                reading = cached;
+            } else {
+                Set<Object> handlers = Collections.newSetFromMap(new IdentityHashMap<>());
+                for (var entity : candidates) {
+                    if (entity.isRemoved()) {
+                        // A cached search may outlive a link within this tick. Never use a partial linked total.
+                        if (sel.scope == Selection.Scope.LINKED) {
+                            reading = -1;
+                            break;
+                        }
+                        continue;
+                    }
+                    Object identity;
+                    try {
+                        identity = Metrics.identity(key, entity);
+                        if (identity == null || seen.contains(identity)) continue;
+                        Object handler = handler(key, entity, filter);
+                        if (handler == null || !handlers.add(handler)) continue;
+                    }
+                    catch (RuntimeException failure) { continue; }
+                    long value = readings.computeIfAbsent(new Reading(entity, key, filter), k -> read(k, probe));
+                    if (value < 0) continue;
+                    seen.add(identity);
+                    reading = sel.combine(reading, value);
                 }
-                catch (RuntimeException failure) { continue; }
-                long value = readings.computeIfAbsent(new Reading(entity, key, filter), k -> read(k, probe));
-                if (value < 0) continue;
-                seen.add(identity);
-                reading = sel.combine(reading, value);
+                if (query != null) totals.put(query, reading);
             }
         }
         if (sel.aggregation == Selection.Aggregate.INVALID) reading = -1;
+        if (condition.duration() == 0 && !sel.inventory()) {
+            long next = condition.progress(reading, 0, false);
+            current.put(sub, new Streak(List.of(), next, next, 0));
+            if (data.getProgress(task) != next) data.setProgress(task, next);
+            return;
+        }
         var before = previous.get(sub);
         long old = data.getProgress(task);
         boolean consecutive = before != null && before.sources.size() == seen.size() && before.sources.stream().allMatch(ref -> seen.contains(ref.get())) && before.published == old;

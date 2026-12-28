@@ -2,6 +2,7 @@ package dev.nstut.questweft;
 
 import dev.ftb.mods.ftbquests.quest.*;
 import dev.nstut.questweft.api.ResourceEvents;
+import dev.nstut.questweft.api.Processing;
 import dev.ftb.mods.ftbquests.quest.task.TaskTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.*;
@@ -231,6 +232,43 @@ public class QuestweftGameTest {
             task.onCreated();
             tasks.add(task);
         }
+        String orderId = "questweft:test_surrender";
+        var orderKey = ResourceLocation.parse(orderId);
+        if (!TaskTypes.TYPES.containsKey(orderKey)) Processing.registerSurrender(orderId, "minecraft:item/bread");
+        var order = TaskTypes.TYPES.get(orderKey).createTask(51101, quest);
+        var rival = TaskTypes.TYPES.get(orderKey).createTask(51102, quest);
+        var payment = new CompoundTag();
+        payment.putLong("count", 5L);
+        payment.putString("output", "minecraft:bread");
+        order.readData(payment, level.registryAccess());
+        rival.readData(payment, level.registryAccess());
+        order.onCreated();
+        rival.onCreated();
+        tasks.add((ProcessingTask) order);
+        tasks.add((ProcessingTask) rival);
+        var bread = new ItemStack(Items.BREAD, 3);
+        java.util.function.BooleanSupplier reject = () -> { throw new AssertionError("Unsafe consumption"); };
+        test.assertTrue(!Processing.surrender(furnace, orderId, new Object(), bread, reject), "Ambiguous order");
+        payment.putString("output", "minecraft:stone");
+        rival.readData(payment, level.registryAccess());
+        Processing.record(furnace, orderId, new Object(), null, ItemStack.EMPTY, bread);
+        test.assertTrue(!Processing.surrender(furnace, orderId, new Object(), bread, () -> false)
+                && data.getProgress(order) == 0, "Failed debit or ordinary event counted");
+        test.assertTrue(!Processing.surrender(hopper, orderId, new Object(), bread, reject), "Non-primary source");
+        var debit = new Object();
+        test.assertTrue(Processing.surrender(furnace, orderId, debit, bread, () -> {
+            test.assertTrue(!Processing.surrender(furnace, orderId, new Object(), bread, reject), "Reentrancy");
+            bread.shrink(3);
+            return true;
+        }) && bread.isEmpty() && data.getProgress(order) == 3, "Payment was lost");
+        var two = new ItemStack(Items.BREAD, 2);
+        test.assertTrue(!Processing.surrender(furnace, orderId, debit, two, reject), "Double spend");
+        test.assertTrue(!Processing.surrender(furnace, orderId, new Object(), new ItemStack(Items.BREAD, 3), reject), "Excess payment");
+        test.assertTrue(Processing.surrender(furnace, orderId, new Object(), two, () -> {
+            two.shrink(2);
+            return true;
+        }) && data.isCompleted(order) && data.getProgress(rival) == 0, "Exact order failed");
+        System.out.println("Questweft exclusive debit checks passed");
         for (var indexed : tasks) test.assertTrue(file.getTask(indexed.id) == indexed, "Resource task missing from FTB index");
         Object token = new Object();
         ResourceEvents.generated(furnace, token, 123);
@@ -271,7 +309,7 @@ public class QuestweftGameTest {
         });
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", timeoutTicks = 320)
     public static void sharedFactory(GameTestHelper test) {
         var level = test.getLevel();
         var base = test.absolutePos(BlockPos.ZERO);
@@ -282,6 +320,11 @@ public class QuestweftGameTest {
         var placed = new java.util.ArrayList<BlockPos>();
         var subscribers = new java.util.ArrayList<MeasurementTask>();
         int[] reads = {0};
+        Runnable cleanup = () -> {
+            state.bind(data.getTeamId(), null);
+            for (var task : subscribers) task.deleteSelf();
+            for (var pos : placed) level.removeBlock(pos, false);
+        };
         try {
             for (int i = 0; i < 256; i++) {
                 var pos = new BlockPos((base.getX() & ~15) + i % 16, 112, (base.getZ() & ~15) + i / 16);
@@ -304,19 +347,58 @@ public class QuestweftGameTest {
                 task.onCreated();
                 subscribers.add(task);
             }
-            long start = System.nanoTime();
-            for (var task : subscribers) {
-                task.measure(data, level.getServer());
-                task.measure(data, level.getServer());
-                test.assertTrue(data.getProgress(task) == 512, "Incomplete aggregate " + data.getProgress(task));
-            }
-            test.assertTrue(reads[0] == 256, "Duplicate probes " + reads[0]);
-            System.out.println("Questweft factory 256 barrels, 32 tasks twice, 256 reads in ns " + (System.nanoTime() - start));
-        } finally {
-            state.bind(data.getTeamId(), null);
-            for (var task : subscribers) task.deleteSelf();
-            for (var pos : placed) level.removeBlock(pos, false);
+            test.onEachTick(new Runnable() {
+                int round;
+                long total, worst;
+                @Override public void run() {
+                    if (round >= 100) return;
+                    boolean passed = false;
+                    try {
+                        int extra = round % 2;
+                        var first = (BarrelBlockEntity) level.getBlockEntity(placed.get(0));
+                        first.setItem(0, new ItemStack(Items.BREAD, 2 + extra));
+                        long start = System.nanoTime();
+                        for (var task : subscribers) {
+                            task.measure(data, level.getServer());
+                            task.measure(data, level.getServer());
+                            test.assertTrue(data.getProgress(task) == 512 + extra, "Incorrect aggregate " + data.getProgress(task));
+                        }
+                        long elapsed = System.nanoTime() - start;
+                        if (round == 99) {
+                            var check = subscribers.getLast();
+                            check.selection.aggregation = Selection.Aggregate.HIGHEST;
+                            check.measure(data, level.getServer());
+                            test.assertTrue(data.getProgress(check) == 3, "Mixed sum and maximum snapshots");
+                            level.removeBlock(placed.getFirst(), false);
+                            var afterRemoval = new MeasurementTask(53040, quest, ResourceLocation.parse("questweft:items"),
+                                    (be, filter) -> { throw new AssertionError("Repeated probe"); });
+                            afterRemoval.readData(config, level.registryAccess());
+                            afterRemoval.onCreated();
+                            subscribers.add(afterRemoval);
+                            afterRemoval.measure(data, level.getServer());
+                            test.assertTrue(data.getProgress(afterRemoval) == 0, "Partial linked stock after removal");
+                            test.assertTrue(state.release(level.dimension(), placed.getFirst()), "Missing link");
+                            afterRemoval.measure(data, level.getServer());
+                            test.assertTrue(data.getProgress(afterRemoval) == 510, "Explicit unlink did not refresh totals");
+                            System.out.println("Questweft linked removal and explicit unlink passed");
+                        }
+                        total += elapsed;
+                        worst = Math.max(worst, elapsed);
+                        test.assertTrue(reads[0] == 256 * ++round, "Incorrect probe count " + reads[0]);
+                        passed = true;
+                    } finally {
+                        if (!passed || round == 100) cleanup.run();
+                    }
+                    if (round == 100) {
+                        System.out.println("Questweft factory 256 barrels, 32 tasks twice per tick for 100 ticks, "
+                                + reads[0] + " reads, mean ns " + total / round + ", max ns " + worst);
+                        test.succeed();
+                    }
+                }
+            });
+        } catch (RuntimeException | Error error) {
+            cleanup.run();
+            throw error;
         }
-        test.succeed();
     }
 }

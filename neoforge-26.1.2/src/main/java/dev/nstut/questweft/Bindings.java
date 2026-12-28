@@ -367,7 +367,14 @@ final class Bindings extends SavedData {
             var candidates = searches.computeIfAbsent(new Search(sub.team, sel.region()), k -> candidates(sub.team, sel));
             Set<Object> handlers = Collections.newSetFromMap(new IdentityHashMap<>());
             for (var entity : candidates) {
-                if (entity.isRemoved()) continue;
+                if (entity.isRemoved()) {
+                    // A cached search may outlive a link within this tick. Never use a partial linked total.
+                    if (sel.scope == Selection.Scope.LINKED) {
+                        reading = -1;
+                        break;
+                    }
+                    continue;
+                }
                 Object identity;
                 try {
                     identity = Metrics.identity(key, entity);

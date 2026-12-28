@@ -45,3 +45,15 @@ These boundaries follow vanilla hopper code and the corresponding Forge or NeoFo
 | 1.21.1 and 26.1.2 | `HopperBlockEntity.ejectItems` | Static method with level, position and hopper |
 
 The thread-local stack tracks up to 32 nested push attempts by source identity. An interrupted call cannot hold a world open. The next tick drops unmatched frames. At capacity the oldest frame is evicted, so extreme recursion can undercount. The acceptance report distinguishes live push tests from bytecode and accounting checks.
+
+## Optional KubeJS references
+
+| Minecraft | Compile reference | Binding point |
+|---|---|---|
+| 1.12.2 | 1.1.0.65, CurseForge file 3052392 | Forge BindingsEvent |
+| 1.16.5 | 1605.3.19-build.299, CurseForge file 3647098 | KubeJSPlugin.addBindings |
+| 1.20.1 | 2001.6.5-build.26 | KubeJSPlugin.addBindings |
+| 1.21.1 | 2101.7.2-build.382 | KubeJSPlugin.registerBindings |
+| 26.1.2 | 26.1.2-8.0.3 | KubeJSPlugin.registerBindings |
+
+These are compile-only references. Install the appropriate KubeJS runtime and its dependencies only for scripting. Version 26.1.2-8.0.9 requires a newer NeoForge than this project's pinned build. The 26.1.2 tests used 8.0.3. See [resource events](resources.md) for callback semantics.

@@ -73,8 +73,19 @@ Use JDK 21, Python 3 and a graphical display on a disposable development machine
 python3 tools/loopback.py
 ```
 
-For software rendering on Linux, run the second command under Xvfb with `LIBGL_ALWAYS_SOFTWARE=1`. Reserve local port 25674. Only the test process listens on 127.0.0.1. It uses two Minecraft development profiles and separate client directories. A test-only mixin increases the GameTest player limit. The first player disconnects after both clients observe their own progress. Reconnecting must restore the same team, preserve production and deliver the new stock values to both clients. The players then join one FTB party and explicitly bind a hopper to the party. Three loaves must move to the barrel, both clients must observe three transfers and neither former team can receive credit. Check the printed run directory for individual logs. Remove disposable worlds when done. Run a normal build without the profile to restore standard outputs.
+For software rendering on Linux, run the second command under Xvfb with `LIBGL_ALWAYS_SOFTWARE=1`. Reserve local port 25674. Only the test process listens on 127.0.0.1. It uses two Minecraft development profiles and separate client directories. A test-only mixin increases the GameTest player limit. The first player disconnects after both clients observe their own progress. Reconnecting must restore the same team, preserve production and deliver the new stock values to both clients. The players then join one FTB party and explicitly bind a hopper to the party. Three loaves must move to the barrel, both clients must observe three transfers and neither former team can receive credit. The second player then leaves. Only the remaining party may receive two further transfers. The departing player must see the newly bound stock on their personal team. Check the printed run directory for individual logs. Remove disposable worlds when done. Run a normal build without the profile to restore standard outputs.
 
 ## Verify preview bundles
 
 Keep the five repositories as sibling checkouts. After building the target jars, run `python3 tools/catalog.py > docs/task-index.md` in the core checkout to regenerate the task table. Run `python3 tools/check-preview.py /path/to/bundles` to check the ZIP manifests, matching local and bundled Maven binaries, task translations, mod metadata and fixture exclusions. This checks packaging integrity. Use the game fixtures separately to validate behavior.
+
+## Consuming an order on 1.20.1 and later
+
+Use `Processing.registerSurrender("example:order", "minecraft:item/bread")` when one physical delivery must pay exactly one order. Configure an exact item ID and a primary or linked source. The item match checks the registry ID. Validate components or NBT separately in your provider. Rolling windows, recipe and input filters are unsupported for these orders.
+
+```java
+boolean paid = Processing.surrender(source, "example:order", transaction, offer,
+        () -> terminal.removeExactlyIfUnchanged(offer));
+```
+
+Here the terminal method belongs to your mod. It must check and remove the entire offer synchronously on the server thread, or leave it intact and return false. Never submit another event, edit quest state or change bindings during the callback. The API refuses an ambiguous order, an excess offer, a duplicate operation and an ineligible source. Do not also report the same payment through a second hook. This API does not provide crash-atomic storage across mods.

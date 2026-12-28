@@ -25,6 +25,20 @@ public final class LoopbackClient {
         var root = Path.of(System.getProperty("questweft.loopbackDir"));
         long items = file.selfTeamData.getProgress(stock);
         long made = file.selfTeamData.getProgress(output);
+        if (Files.exists(root.resolve("leaving"))) {
+            if (!Files.exists(root.resolve("split"))) return;
+            var split = Files.readString(root.resolve("split")).split(" ");
+            if (split.length != 2) return;
+            String expected = firstTeam ? Files.readString(root.resolve("party")) : split[0];
+            if (!file.selfTeamData.getTeamId().toString().equals(expected)) return;
+            long target = firstTeam ? 5 : Long.parseLong(split[1]);
+            long transferred = file.selfTeamData.getProgress(file.getTask(Loopback.MOVED));
+            if (transferred > target) throw new AssertionError("Unexpected post-split credit");
+            if (transferred == target && (firstTeam || items == 11) && !Files.exists(root.resolve(name + "-split"))) {
+                Files.writeString(root.resolve(name + "-split"), name + " after leave transfers=" + transferred + " stock=" + items);
+            }
+            return;
+        }
         if (Files.exists(root.resolve("joining"))) {
             if (!Files.exists(root.resolve("party"))) return;
             if (!file.selfTeamData.getTeamId().toString().equals(Files.readString(root.resolve("party")))) return;

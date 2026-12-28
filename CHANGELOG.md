@@ -2,6 +2,9 @@
 
 ## 0.0.1 · Unreleased
 
+- Fixed same-tick removal of a linked target on 1.16.5 and later. Incomplete links make the reading unavailable. NeoForge 1.21.1 also shares identical instantaneous stock totals within a tick.
+- Added native item and block selection and optional KubeJS event bindings on all targets. Added minutes and seconds for timed progress from 1.16.5, plus fluid stock selection and exclusive order debits from 1.20.1.
+
 - Added consecutive interval quotas for operation and resource contracts, plus an optional KubeJS startup script. Update client and server together.
 - Added sustained rolling quotas to processing orders on all five ports. Back up worlds before downgrading. Update the server and all clients together.
 - Added hopper push throughput, furnace production and five provider-driven resource tasks with quantity-aware rolling progress across all five builds.

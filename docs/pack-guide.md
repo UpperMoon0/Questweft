@@ -28,6 +28,8 @@ Use [contracts](contracts.md) for payout and renewal rules. Use the matching int
 
 ## Select one face
 
+Use the item picker to replace a stock ID, or the block picker to choose infrastructure with a block item. The processing editor offers item choices for ingredient and result fields. For fluid stock, 1.20.1 and later also have a fluid picker. A choice replaces the corresponding typed ID when saved. Empty choices leave text intact. Use the text field to clear a filter or supply a registry ID without a matching item. A stock choice keeps the face suffix, including an invalid suffix you still need to correct. Quantities and stack metadata in a picker do not change the objective.
+
 The item, fluid and energy stock filters accept an optional suffix. Use `minecraft:bread@north`, `minecraft:water@down` or simply `@west` for any resource exposed on the west face. Directions are world directions. Choose one of up, down, north, south, east or west. An empty suffix or unknown direction gives no valid reading. With no @ sign the core requests the unsided capability. A vanilla chest uses local slots so a double chest still requires both halves. Player inventories, infrastructure, processing events and integration filters use their own formats.
 
 Never add the six faces together. They often expose the same storage. The same caveat applies to multiple proxy blocks pointing to one network. Use the integration's network task when available. For upper bounds prefer explicit links and avoid proxies. Area and claim totals change when chunks unload.

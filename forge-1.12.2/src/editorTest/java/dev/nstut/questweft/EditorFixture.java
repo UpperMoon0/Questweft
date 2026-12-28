@@ -46,7 +46,9 @@ public final class EditorFixture {
             if (id.endsWith("items")) {
                 fields.getValue("grace").setValueFromString(null, "40", false);
                 fields.getValue("threshold").setValueFromString(null, "128", false);
-                fields.getValue("filter").setValueFromString(null, "minecraft:bread", false);
+                fields.getValue("filter").setValueFromString(null, "minecraft:apple@north", false);
+                ((com.feed_the_beast.ftblib.lib.config.ConfigItemStack) fields.getValue("choose_item"))
+                        .setStack(new net.minecraft.item.ItemStack(net.minecraft.init.Items.BREAD));
             } else if (id.endsWith("production") || id.endsWith("efficiency")) {
                 fields.getValue("count").setValueFromString(null, "7500", false);
                 if (id.endsWith("production")) fields.getValue("window").setValueFromString(null, "1200", false);
@@ -61,7 +63,7 @@ public final class EditorFixture {
             }
             NBTTagCompound saved = new NBTTagCompound();
             task.writeData(saved);
-            if (id.endsWith("items") ? saved.getLong("threshold") != 128 || saved.getInteger("grace") != 40 :
+            if (id.endsWith("items") ? !"minecraft:bread@north".equals(saved.getString("filter")) || saved.getLong("threshold") != 128 || saved.getInteger("grace") != 40 :
                     id.endsWith("compound") ? saved.getInteger("required") != 1 :
                     saved.getBoolean("consecutive") != intervals || saved.getLong("count") != 7500
                     || saved.getInteger("window") != (sustained || intervals ? 1200 : 0)

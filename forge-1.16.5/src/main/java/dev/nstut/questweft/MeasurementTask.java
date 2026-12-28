@@ -46,6 +46,10 @@ public final class MeasurementTask extends Task {
         Bindings.of(server).sample(data, this, key, probe, filter, condition());
     }
 
+    @Override public String formatProgress(TeamData team, long progress) {
+        return duration > 0 ? Picker.clock(progress) : super.formatProgress(team, progress);
+    }
+
     @Override public ITextComponent getAltTitle() {
         return new net.minecraft.util.text.TranslationTextComponent("questweft.goal", getType().getDisplayName(),
                 new String[]{"≥","≤","=","⚠"}[comparison.ordinal()],
@@ -56,6 +60,8 @@ public final class MeasurementTask extends Task {
         super.getConfig(group);
         selection.edit(group, key.toString().equals("questweft:items"), true);
         group.addString("filter", filter, v -> filter = v, "", null);
+        if (key.toString().equals("questweft:items")) Picker.item(group, "choose_item", false, id -> filter = Picker.withSide(filter, id));
+        if (key.toString().equals("questweft:infrastructure")) Picker.item(group, "choose_block", true, id -> filter = id);
         group.addLong("threshold", threshold, v -> threshold = v, 1, 0, Long.MAX_VALUE);
         group.addInt("duration", duration, v -> duration = v, 0, 0, Integer.MAX_VALUE);
         group.addInt("grace", grace, v -> grace = v, 0, 0, Window.LIMIT).setNameKey("questweft.editor.grace");

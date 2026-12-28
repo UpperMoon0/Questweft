@@ -27,7 +27,7 @@ public final class EditorFixture {
         var task = type.createTask(10004, quest);
         CompoundTag config = new CompoundTag();
         config.putLong("threshold", 64);
-        config.putString("filter", "minecraft:bread");
+        config.putString("filter", "minecraft:apple@north");
         config.putInt("duration", 1200);
         config.putInt("grace", 40);
         task.readData(config);
@@ -43,6 +43,9 @@ public final class EditorFixture {
         var check = new CompoundTag();
         task.writeData(check);
         if (check.getLong("threshold") != 64) throw new AssertionError("Cancel committed changes");
+        var selected = fields.getValues().stream().filter(v -> v.getPath().endsWith(".choose_item"))
+                .map(dev.ftb.mods.ftblibrary.config.ItemStackConfig.class::cast).findFirst().orElseThrow();
+        selected.setCurrentValue(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BREAD));
         value.setCurrentValue(128L);
         group.save(true);
         task.writeData(check);
@@ -62,7 +65,7 @@ public final class EditorFixture {
         restored.writeData(after);
         if (after.getLong("threshold") != 128 || after.getInt("duration") != 1200
                 || after.getInt("grace") != 40
-                || !"minecraft:bread".equals(after.getString("filter"))) throw new AssertionError("Editor reload failed");
+                || !"minecraft:bread@north".equals(after.getString("filter"))) throw new AssertionError("Editor reload failed");
         System.out.println("Questweft editor cancel, save and reload passed with 40 ticks of grace");
         restored.onEditButtonClicked(mc::stop);
     }

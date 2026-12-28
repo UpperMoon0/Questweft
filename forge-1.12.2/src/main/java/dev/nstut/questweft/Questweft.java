@@ -18,9 +18,15 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.FMLCommonHandler;
 
 @Mod(modid = "questweft", name = "Questweft", useMetadata = true, acceptedMinecraftVersions = "[1.12.2]",
-        dependencies = "required-after:ftblib@[5.4.7.2,);required-after:ftbquests@[1202.9.0.15,)")
+        dependencies = "required-after:ftblib@[5.4.7.2,);required-after:ftbquests@[1202.9.0.15,);before:kubejs")
 @Mod.EventBusSubscriber(modid = "questweft")
 public final class Questweft {
+    @Mod.EventHandler
+    public void optionalBindings(net.minecraftforge.fml.common.event.FMLPreInitializationEvent event) {
+        if (net.minecraftforge.fml.common.Loader.isModLoaded("kubejs"))
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(KubePlugin.class);
+    }
+
     @SubscribeEvent
     public static void register(RegistryEvent.Register<TaskType> event) {
         CompoundTask.register(event);

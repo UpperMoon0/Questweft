@@ -36,7 +36,8 @@ public final class EditorFixture {
             target.getConfig(fields);
             for (ConfigValue field : fields.getValues()) {
                 switch(field.id) {
-                    case "filter": field.value = "minecraft:bread"; break;
+                    case "filter": field.value = "minecraft:apple@north"; break;
+                    case "choose_item": field.value = new net.minecraft.item.ItemStack(net.minecraft.item.Items.BREAD); break;
                     case "threshold": field.value = 64L; break;
                     case "grace": field.value = 40; break;
                     case "duration": field.value = 1200; break;
@@ -57,7 +58,7 @@ public final class EditorFixture {
             boolean valid;
             if (id.endsWith("items")) {
                 valid = data.getLong("threshold") == 64 && data.getInt("duration") == 1200 && data.getInt("grace") == 40
-                        && "minecraft:bread".equals(data.getString("filter"));
+                        && "minecraft:bread@north".equals(data.getString("filter"));
             } else if (id.endsWith("compound")) {
                 valid = data.getInt("required") == 1 && "2345 6789".equals(data.getString("members"));
             } else if (id.endsWith("efficiency")) {

@@ -17,6 +17,24 @@ public final class Processing {
         TaskTypes.register(key, (taskId, quest) -> new ProcessingTask(taskId, quest, key), () -> Icon.getIcon(icon));
     }
 
+    /** Register an exclusive, cumulative order. Ordinary record calls cannot advance this task. */
+    public static void registerSurrender(String id, String icon) {
+        Identifier key = Identifier.parse(id);
+        if (TaskTypes.TYPES.containsKey(key)) throw new IllegalStateException("Duplicate task " + id);
+        TaskTypes.register(key, (taskId, quest) -> new ProcessingTask(taskId, quest, key, true), () -> Icon.getIcon(icon));
+    }
+
+    /**
+     * Offer a homogeneous batch from an explicitly linked source to a single exact order.
+     * The callback must recheck and remove exactly the offered batch synchronously or return
+     * false without mutation. It must never edit quests, change bindings or submit other events.
+     * Returns false without invoking the callback for absent, ambiguous or oversized orders.
+     */
+    public static boolean surrender(BlockEntity source, String id, Object operation, ItemStack offered,
+                                    java.util.function.BooleanSupplier consume) {
+        return ProcessingTask.surrender(source, Identifier.parse(id), operation, offered, consume);
+    }
+
     /** Use the same operation object for all notifications of one completion in this server tick. */
     public static void record(BlockEntity source, String id, Object operation, @org.jetbrains.annotations.Nullable Identifier recipe,
                               ItemStack input, ItemStack output) {

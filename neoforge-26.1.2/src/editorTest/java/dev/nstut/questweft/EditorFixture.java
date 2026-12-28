@@ -27,7 +27,7 @@ public final class EditorFixture {
         var task = type.create(10004, quest);
         Json5Object config = new Json5Object();
         config.addProperty("threshold", 64);
-        config.addProperty("filter", "minecraft:bread");
+        config.addProperty("filter", "minecraft:apple@north");
         config.addProperty("duration", 1200);
         config.addProperty("grace", 40);
         task.readData(config, net.minecraft.core.RegistryAccess.EMPTY);
@@ -46,6 +46,12 @@ public final class EditorFixture {
         var check = new Json5Object();
         task.writeData(check, net.minecraft.core.RegistryAccess.EMPTY);
         if (Json5Util.getLong(check, "threshold").orElseThrow() != 64) throw new AssertionError("Cancel committed changes");
+        var selected = fields.getValues().stream().filter(v -> v.getPath().endsWith(".choose_item"))
+                .map(dev.ftb.mods.ftblibrary.client.config.editable.EditableItemStack.class::cast).findFirst().orElseThrow();
+        // The title screen has no world registry components. Use a local holder without mutating the registry.
+        var bread = new net.minecraft.core.Holder.Direct<net.minecraft.world.item.Item>(
+                net.minecraft.world.item.Items.BREAD, net.minecraft.core.component.DataComponentMap.EMPTY);
+        selected.updateValue(new net.minecraft.world.item.ItemStack(bread, 1));
         value.updateValue(128L);
         group.save(true);
         task.writeData(check, net.minecraft.core.RegistryAccess.EMPTY);
@@ -66,7 +72,7 @@ public final class EditorFixture {
         restored.writeData(after, net.minecraft.core.RegistryAccess.EMPTY);
         if (Json5Util.getLong(after, "threshold").orElseThrow() != 128 || Json5Util.getInt(after, "duration").orElseThrow() != 1200
                 || Json5Util.getInt(after, "grace").orElseThrow() != 40
-                || !"minecraft:bread".equals(Json5Util.getString(after, "filter").orElseThrow())) throw new AssertionError("Editor reload failed");
+                || !"minecraft:bread@north".equals(Json5Util.getString(after, "filter").orElseThrow())) throw new AssertionError("Editor reload failed");
         System.out.println("Questweft editor cancel, save and reload passed with 40 ticks of grace");
         restored.onEditButtonClicked(mc::stop, restored.getAltTitle());
     }

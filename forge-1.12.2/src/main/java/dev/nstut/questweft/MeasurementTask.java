@@ -95,6 +95,8 @@ public final class MeasurementTask extends Task {
         selection.edit(config, isItemStock(), true);
         config.addString("filter", () -> filter, v -> filter = v.trim(), "")
                 .setDisplayName(new TextComponentTranslation("questweft.filter"));
+        if (String.valueOf(type.getRegistryName()).equals("questweft:items")) Picker.item(config, "choose_item", false, id -> filter = Picker.withSide(filter, id));
+        if (String.valueOf(type.getRegistryName()).equals("questweft:infrastructure")) Picker.item(config, "choose_block", true, id -> filter = id);
         config.addEnum("comparison", () -> comparison, v -> comparison = v,
                 NameMap.create(Condition.MINIMUM, Condition.MINIMUM, Condition.MAXIMUM, Condition.EXACT))
                 .setDisplayName(new TextComponentTranslation("questweft.comparison"));

@@ -64,7 +64,9 @@ public final class Loopback {
         System.out.println("QUESTWEFT_LOCAL_READY");
         test.onEachTick(new Runnable() {
             int phase;
-            TeamData owner, other, shared;
+            TeamData owner, other, shared, departed;
+            dev.ftb.mods.ftbteams.data.PartyTeam party;
+            long baseline;
             final java.nio.file.Path root = java.nio.file.Path.of(System.getProperty("questweft.loopbackDir"));
             boolean seen(String name) { return java.nio.file.Files.exists(root.resolve(name)); }
             @Override public void run() {
@@ -78,15 +80,40 @@ public final class Loopback {
                     return;
                 }
                 if (a == null || b == null) return;
+                if (phase == 5) {
+                    stock.measure(departed, server);
+                    test.assertTrue(departed.getProgress(moved) == baseline, "Former party member received transfer credit");
+                    test.assertTrue(shared.getProgress(moved) <= 5, "Duplicate post-split transfer");
+                    if (seen("WeftA-split") && seen("WeftB-split")) {
+                        test.assertTrue(shared.getProgress(moved) == 5 && hopper.isEmpty()
+                                && otherBarrel.getItem(0).getCount() == 8, "Post-split transfer");
+                        bindings.bind(shared.getTeamId(), null);
+                        bindings.bind(departed.getTeamId(), null);
+                        System.out.println("QUESTWEFT_LOCAL_SYNC_OK");
+                        test.succeed();
+                    }
+                    return;
+                }
                 if (phase == 4) {
                     test.assertTrue(owner.getProgress(moved) == 0 && other.getProgress(moved) == 0, "Old team received party transfer");
                     test.assertTrue(shared.getProgress(moved) <= 3, "Party received double credit");
                     if (seen("WeftA-party") && seen("WeftB-party")) {
                         test.assertTrue(shared.getProgress(moved) == 3 && hopper.isEmpty()
                                 && otherBarrel.getItem(0).getCount() == 6, "Incorrect party transfer");
-                        bindings.bind(shared.getTeamId(), null);
-                        System.out.println("QUESTWEFT_LOCAL_SYNC_OK");
-                        test.succeed();
+                        try {
+                            java.nio.file.Files.createFile(root.resolve("leaving"));
+                            party.leave(b.getUUID());
+                            departed = file.getTeamData(b).orElseThrow();
+                            test.assertTrue(departed != shared && file.getTeamData(a).orElseThrow() == shared, "Party leave");
+                            baseline = departed.getProgress(moved);
+                            test.assertTrue(bindings.bind(departed.getTeamId(), barrel), "Former member link");
+                            barrel.setItem(0, new ItemStack(Items.BREAD, 11));
+                            java.nio.file.Files.writeString(root.resolve("split"), departed.getTeamId() + " " + baseline);
+                            hopper.setItem(0, new ItemStack(Items.BREAD, 2));
+                            phase = 5;
+                        } catch (Exception ex) {
+                            throw new IllegalStateException("Party leave failed", ex);
+                        }
                     }
                     return;
                 }
@@ -119,7 +146,7 @@ public final class Loopback {
                     bindings.bind(other.getTeamId(), null);
                     try {
                         java.nio.file.Files.createFile(root.resolve("joining"));
-                        var party = dev.ftb.mods.ftbteams.data.TeamManagerImpl.INSTANCE.createParty(a, "Weft team");
+                        party = dev.ftb.mods.ftbteams.data.TeamManagerImpl.INSTANCE.createParty(a, "Weft team");
                         party.join(b);
                         shared = file.getTeamData(a).orElseThrow();
                         test.assertTrue(shared.getTeamId().equals(party.getTeamId())

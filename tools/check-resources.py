@@ -25,7 +25,9 @@ for folder in ["forge-1.12.2", "forge-1.16.5", "forge-1.20.1", "neoforge-1.21.1"
     )
     registrar = (main / "Questweft.java").read_text(encoding="utf8")
     events = (main / "api/ResourceEvents.java").read_text(encoding="utf8")
+    bridge = (main / "KubeEvents.java").read_text(encoding="utf8")
     for function, task in methods.items():
+        assert "public void " + function + "(" in bridge and "ResourceEvents." + function + "(" in bridge, (folder, function)
         assert re.search(r'Processing.register\((event, )?"questweft:' + task + '"', registrar), (folder, task)
         assert labels["ftbquests.task.questweft." + task].strip(), (folder, task)
         assert "public static void " + function + "(" in events and '"' + task + '"' in events, (folder, task)

@@ -156,3 +156,14 @@ if (providers.gradleProperty('multiplayerTest').isPresent()) {
         }
     }
 }
+
+// KubeJS discovers this bridge only when installed. Never bundle its runtime.
+repositories {
+    maven {
+        url = findProperty('questweftKubeMaven') ?: 'https://maven.latvian.dev/releases'
+        content { includeModule 'dev.latvian.mods', 'kubejs-neoforge' }
+    }
+}
+dependencies {
+    compileOnly('dev.latvian.mods:kubejs-neoforge:2101.7.2-build.382@jar') { transitive = false }
+}

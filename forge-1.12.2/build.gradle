@@ -94,3 +94,14 @@ if (project.hasProperty('editorTest')) {
     tasks.withType(Jar).configureEach { enabled = false }
 }
 jar.manifest.attributes('FMLCorePlugin': 'dev.nstut.questweft.coremod.FurnacePlugin', 'FMLCorePluginContainsFMLMod': 'true')
+
+// KubeJS discovers this bridge only when installed. Never bundle its runtime.
+repositories {
+    maven {
+        url = findProperty('questweftKubeMaven') ?: 'https://www.cursemaven.com'
+        content { includeModule 'curse.maven', 'kubejs-238086' }
+    }
+}
+dependencies {
+    compileOnly('curse.maven:kubejs-238086:3052392@jar') { transitive = false }
+}

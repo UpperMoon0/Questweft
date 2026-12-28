@@ -57,6 +57,10 @@ public final class ProcessingTask extends Task {
     }
 
     @Override public TaskType getType() { return TaskTypes.TYPES.get(key); }
+    @Override public String formatProgress(TeamData team, long progress) {
+        return sustain > 0 ? Picker.clock(progress - 1) : super.formatProgress(team, progress);
+    }
+
     @Override public long getMaxProgress() { return sustain > 0 ? sustain + 1L : Math.max(1, Window.target(count, batches)); }
     @Override public int autoSubmitOnPlayerTick() { return window > 0 ? 1 : 0; }
 
@@ -172,6 +176,10 @@ public final class ProcessingTask extends Task {
         if (allowsRecipe()) group.addString("recipe", recipe, v -> recipe = v, "", null).setNameKey("questweft.editor.recipe");
         if (allowsRecipe() && !kind().equals("questweft:fluid_production")) group.addString("input", input, v -> input = v, "", null).setNameKey("questweft.editor.input");
         if (!power()) group.addString("output", output, v -> output = v, "", null).setNameKey(kind().equals("questweft:fluid_production") ? "questweft.editor.fluid" : "questweft.editor.output");
+        if (allowsRecipe() && !kind().equals("questweft:fluid_production"))
+            Picker.item(group, "choose_input", false, id -> input = id);
+        if (!power() && !kind().equals("questweft:fluid_production"))
+            Picker.item(group, "choose_output", false, id -> output = id);
         WindowEditor edit = new WindowEditor(window, sustain, consecutive);
         if (!peak()) group.addInt("window", window, v -> { edit.window = v; applyEditor(edit); }, 0, 0, Window.LIMIT).setNameKey("questweft.editor.window");
         if (!peak()) group.addInt("sustain", sustain, v -> { edit.sustain = v; applyEditor(edit); }, 0, 0, Integer.MAX_VALUE).setNameKey("questweft.editor.sustain");

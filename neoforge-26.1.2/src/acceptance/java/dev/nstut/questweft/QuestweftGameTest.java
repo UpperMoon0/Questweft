@@ -2,6 +2,7 @@ package dev.nstut.questweft;
 
 import dev.ftb.mods.ftbquests.quest.*;
 import dev.nstut.questweft.api.ResourceEvents;
+import dev.nstut.questweft.api.Processing;
 import dev.ftb.mods.ftbquests.quest.task.TaskTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.*;
@@ -144,6 +145,43 @@ public class QuestweftGameTest {
             task.onCreated();
             tasks.add(task);
         }
+        String orderId = "questweft:test_surrender";
+        var orderKey = Identifier.parse(orderId);
+        if (!TaskTypes.TYPES.containsKey(orderKey)) Processing.registerSurrender(orderId, "minecraft:item/bread");
+        var order = TaskTypes.TYPES.get(orderKey).create(51101, quest);
+        var rival = TaskTypes.TYPES.get(orderKey).create(51102, quest);
+        var payment = new Json5Object();
+        payment.addProperty("count", 5L);
+        payment.addProperty("output", "minecraft:bread");
+        order.readData(payment, level.registryAccess());
+        rival.readData(payment, level.registryAccess());
+        order.onCreated();
+        rival.onCreated();
+        tasks.add((ProcessingTask) order);
+        tasks.add((ProcessingTask) rival);
+        var bread = new ItemStack(Items.BREAD, 3);
+        java.util.function.BooleanSupplier reject = () -> { throw new AssertionError("Unsafe consumption"); };
+        test.assertTrue(!Processing.surrender(furnace, orderId, new Object(), bread, reject), "Ambiguous order");
+        payment.addProperty("output", "minecraft:stone");
+        rival.readData(payment, level.registryAccess());
+        Processing.record(furnace, orderId, new Object(), null, ItemStack.EMPTY, bread);
+        test.assertTrue(!Processing.surrender(furnace, orderId, new Object(), bread, () -> false)
+                && data.getProgress(order) == 0, "Failed debit or ordinary event counted");
+        test.assertTrue(!Processing.surrender(hopper, orderId, new Object(), bread, reject), "Non-primary source");
+        var debit = new Object();
+        test.assertTrue(Processing.surrender(furnace, orderId, debit, bread, () -> {
+            test.assertTrue(!Processing.surrender(furnace, orderId, new Object(), bread, reject), "Reentrancy");
+            bread.shrink(3);
+            return true;
+        }) && bread.isEmpty() && data.getProgress(order) == 3, "Payment was lost");
+        var two = new ItemStack(Items.BREAD, 2);
+        test.assertTrue(!Processing.surrender(furnace, orderId, debit, two, reject), "Double spend");
+        test.assertTrue(!Processing.surrender(furnace, orderId, new Object(), new ItemStack(Items.BREAD, 3), reject), "Excess payment");
+        test.assertTrue(Processing.surrender(furnace, orderId, new Object(), two, () -> {
+            two.shrink(2);
+            return true;
+        }) && data.isCompleted(order) && data.getProgress(rival) == 0, "Exact order failed");
+        System.out.println("Questweft exclusive debit checks passed");
         for (var indexed : tasks) test.assertTrue(file.getTask(indexed.id) == indexed, "Resource task missing from FTB index");
         Object token = new Object();
         ResourceEvents.generated(furnace, token, 123);

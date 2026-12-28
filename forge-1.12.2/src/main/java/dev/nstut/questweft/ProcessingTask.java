@@ -221,6 +221,10 @@ public final class ProcessingTask extends Task {
                 .setDisplayName(new TextComponentTranslation("questweft.input"));
         if (!power()) config.addString("output", () -> output, v -> output = v, "")
                 .setDisplayName(new TextComponentTranslation(kind().equals("questweft:fluid_production") ? "questweft.editor.fluid" : "questweft.output"));
+        if (allowsRecipe() && !kind().equals("questweft:fluid_production"))
+            Picker.item(config, "choose_input", false, id -> input = id);
+        if (!power() && !kind().equals("questweft:fluid_production"))
+            Picker.item(config, "choose_output", false, id -> output = id);
         config.addLong("count", () -> count, v -> count = v, 1L, 1L, peak() ? 10000L : Long.MAX_VALUE)
                 .setDisplayName(new TextComponentTranslation(countLabel()));
         WindowEditor edit = new WindowEditor(window, sustain, consecutive);

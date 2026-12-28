@@ -63,7 +63,7 @@ try:
     for name in ['second', 'rejoin']:
         if children[name].poll() not in (None, 0):
             raise RuntimeError(f'{name} failed during disconnect')
-    for key in ['WeftA-first', 'WeftB-first', 'WeftA-back', 'WeftB-after', 'WeftA-party', 'WeftB-party']:
+    for key in ['WeftA-first', 'WeftB-first', 'WeftA-back', 'WeftB-after', 'WeftA-party', 'WeftB-party', 'WeftA-split', 'WeftB-split']:
         print((root / key).read_text())
 finally:
     for process in children.values():
