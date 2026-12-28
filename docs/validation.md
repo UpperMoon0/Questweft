@@ -12,6 +12,22 @@ In one party, payments of one and two units produced a shared bar of two. Each p
 
 The server reported a passing GameTest and saved all dimensions. A separate check of the compressed player files found the partial receipt in the first player's previous save and three units in each final save. The launcher now checks those fields at disconnect and shutdown. These checks do not simulate a power loss during the filesystem write.
 
+## Installed combined packs
+
+Install the listed loader in a disposable directory with the [pinned FTB dependencies](compatibility.md), Questweft and all available adapters and their dependencies. The 1.20.1 fixture also installed GuideME and MixinExtras 0.4.1. Use a separate world for each mod list. Start the loader's dedicated server on loopback, wait for startup, run `help questweft`, `save-all` and `stop`. The table identifies the tested core by the first 12 hexadecimal digits of its SHA-256. All runs below used normal packaged JARs, without development source sets.
+
+| Loader | Core digest prefix | Adapters | Server result |
+| --- | --- | ---: | --- |
+| Forge 14.23.5.2864 | `39e2492d707e` | 4 | Started, listed personal orders, saved and stopped |
+| Forge 36.2.42 | `1a2cb42a2af2` | 4 | Started, listed personal orders, saved and stopped |
+| Forge 47.4.21 | `d9d93ff9e722` | 4 | Started, listed personal orders, saved and stopped |
+| NeoForge 21.1.240 | `3dbfd684fa9f` | 4 | Started, listed personal orders, saved and stopped |
+| NeoForge 26.1.2.76 | `1de089f30884` | 1 | Started, listed personal orders, saved and stopped |
+
+The installed client on each row reached the main menu under software rendering and exited normally. Client and dedicated server manifests matched for every tested mod, including all 22 Questweft runtime artifacts. Each client used a synthetic offline UUID. The software renderer reported unsupported GLSL 4.60 on 1.20.1 and 1.21.1. The menu checks do not establish compatibility with every in-world shader. Authentication, Realms and update services were unavailable. These checks do not require online services. The launcher must exclude the actual vanilla client filename from the Forge or NeoForge module path where the loader supplies an ignore list. An initial attempt on 1.20.1 and 1.21.1 substituted the loader profile name and caused a duplicate Minecraft module error.
+
+The 1.12.2 menu reported 19 active mods. Java 8 treated the legacy AE2 signature as unsigned because its signing algorithm is disabled. No security policy was relaxed. Forge also reported missing `minecraft:textures/block/texture.png` and `create:textures/block/palettes/vertical_framed_glass.png` resources. Client startup does not verify gameplay, integrated saves or the editor on that installed pack.
+
 ## Automated checks
 
 JVM counts and artifact replays apply to the packaged candidates. In-game evidence combines runs across development revisions. The modern standalone editor, KubeJS and selected machine fixtures predate the player hand-in and best-window changes. The 1.21.1 connected test covers the newer commands and stock edit synchronization. All profiles use disposable worlds or temporary tasks.
@@ -94,6 +110,12 @@ The unit suite on each port checks cross-team reuse of the same operation object
 * Forge 1.20.1 and NeoForge 1.21.1 and 26.1.2 use two real barrels with a test resolver declaring one an alias. The two linked views of 32 loaves must show 32. After the alias is rebound to another team, that team must receive zero. The same suites exercise exclusive payment reuse in both directions and nested delivery callbacks. This simulated alias does not validate every external storage mod.
 * Two local NeoForge 1.21.1 clients sent four competing payment offers on a shared order and four reward claims. The server accepted one debit and one XP payout. After leaving, the former party member could not spend against the old terminal. New offers contributed two units to the party and one to the departed member's team. This checks ordinary server ordering within a running world. It does not establish crash atomicity or authenticated multiplayer behavior.
 
+### Interrupted debit and recirculation
+
+Forge 1.20.1 (8/8), NeoForge 1.21.1 (7/7) and NeoForge 26.1.2 (3/3) passed the updated server suites. A provider deliberately removed an item and threw before confirming the debit. The task gave no credit and refused that operation again within the tick. A subsequent valid operation succeeded. An exception cannot undo an external provider's inventory change. This test simulates a callback fault, not a process crash or a durable transaction.
+
+A blocked hopper retained three bread. After the destination was cleared, the test returned the transferred stack to the hopper and let it push the same three bread again. Gross throughput increased by six. Delivery did not increase, and the furnace credited just the one newly smelted ingot.
+
 ## Reproduction caveats
 
 The first repeated NeoForge 1.21.1 GameTest run lost the diagnostic order because GameTestServer created fresh level data and restarted the clock. The rollback guard discarded the old entries. The test-only startup fixture now reads Time from level.dat. The order must still come from the saved Questweft data. Production never overrides the clock. Both updated NeoForge runs passed all seven tests. The second process restored the rolling order and the FTB snapshot. Both combined Forge 1.20.1 runs passed eight tests, including the north-face barrel read and a rolling-order recovery on the second launch. The first full Create test attempt also collided with local core republication. The successful run used a fixed binary snapshot.
@@ -109,7 +131,7 @@ The editor uses temporary tasks. The 1.12.2 and 1.16.5 hand-in and best-window c
 
 * Full legacy gameplay parity, additional recipe paths, player-built rail routes, additional delivery providers, additional partial crafting retries and shared storage exposed through arbitrary proxies.
 * A basic rolling count can be met by a burst. Select sustained mode to require the quota in every trailing window. Unfinished rolling histories use saved game time. Older builds have no rolling buckets to recover. A completed milestone can outlive the state it measured.
-* Multi-client editor saves and live reward cycles outside the 1.21.1 loopback profile, cross-server team changes, authenticated reconnections and prolonged production-scale load. Editor fixtures use temporary tasks and local configuration callbacks.
+* Multi-client editor saves and live reward cycles outside the 1.21.1 loopback profile, cross-server team changes and prolonged production-scale load. Editor fixtures use temporary tasks and local configuration callbacks.
 * Live Jenkins reconciliation, verified downstream CI and central publication and promotion. See [NsTut-CICD #1608](https://github.com/UpperMoon0/NsTut-CICD/pull/1608).
 
 Use a disposable world. This preview has no stable release approval.
