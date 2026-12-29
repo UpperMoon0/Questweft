@@ -1,0 +1,29 @@
+PROVIDER_MOD seed refinedstorage loaded=true
+PROVIDER_MOD seed questweft_refined_storage loaded=true
+PROVIDER_TASK seed 19A2EE1584EF094F questweft:items MeasurementTask progress=23
+PROVIDER_TASK seed 435BD76B7D6451AA questweft:infrastructure MeasurementTask progress=23
+PROVIDER_TASK seed 53B104318990F716 questweft_ae2:online MeasurementTask progress=23
+PROVIDER_TASK seed 59E72AFA5C92125A questweft_refined_storage:online MeasurementTask progress=17
+PROVIDER_TASK seed 7BEE388F4621214D questweft_refined_storage:disk_percent MeasurementTask progress=17
+PROVIDER_TASK seed 1FAE7FF5E00499B7 questweft_create:rpm MeasurementTask progress=23
+PROVIDER_TASK seed 23E72E6200EFCB62 questweft_mekanism:machine_active MeasurementTask progress=23
+PROVIDER_UNRELATED 5
+PROVIDER_SAVED seed
+[15:43:43] [Server thread/INFO] [minecraft/GameTestServer]: All 1 required tests passed :)
+d461e7523d9e4eaebf005d83042e1225d6a7a00bf90508b872712183bd365920 seed-factory_goals.snbt
+85164b152927d034e288d46528db19327d5f300e04772827e89fce38ddf68193 seed-825aeb94-1e3d-361c-9365-6e51a5ac3ebb.snbt
+Excluded refined-storage-ZITLFjjf_mapped_official_1.20.1.jar questweft-refined-storage-forge-1.20.1-0.0.1_mapped_official_1.20.1.jar
+PROVIDER_MOD absent refinedstorage loaded=false
+PROVIDER_MOD absent questweft_refined_storage loaded=false
+PROVIDER_TASK absent 19A2EE1584EF094F questweft:items MeasurementTask progress=23
+PROVIDER_TASK absent 435BD76B7D6451AA questweft:infrastructure MeasurementTask progress=23
+PROVIDER_TASK absent 53B104318990F716 questweft_ae2:online MeasurementTask progress=23
+PROVIDER_TASK absent 59E72AFA5C92125A ftbquests:custom CustomTask progress=17
+PROVIDER_TASK absent 7BEE388F4621214D ftbquests:custom CustomTask progress=17
+PROVIDER_TASK absent 1FAE7FF5E00499B7 questweft_create:rpm MeasurementTask progress=23
+PROVIDER_TASK absent 23E72E6200EFCB62 questweft_mekanism:machine_active MeasurementTask progress=23
+PROVIDER_UNRELATED 5
+PROVIDER_SAVED absent
+[15:45:48] [Server thread/INFO] [minecraft/GameTestServer]: All 1 required tests passed :)
+71bf6a53b9f08b98d415a8a624effa49568fdbfa7b2fb9178af9fb42dc511e13 absent-factory_goals.snbt
+85164b152927d034e288d46528db19327d5f300e04772827e89fce38ddf68193 absent-825aeb94-1e3d-361c-9365-6e51a5ac3ebb.snbt

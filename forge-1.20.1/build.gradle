@@ -177,6 +177,10 @@ if (project.hasProperty('multiplayerTest')) {
         sourceSets.main.java.exclude '**/Loopback*.java'
         sourceSets.main.java.srcDir '../tools/forge-1.20.1/diagnostics/java'
     }
+    if (project.hasProperty('providerTest')) {
+        sourceSets.main.java.exclude '**/Loopback*.java'
+        sourceSets.main.java.srcDir '../tools/forge-1.20.1/provider/java'
+    }
     if (project.hasProperty('authorTest')) {
         sourceSets.main.java.exclude '**/Loopback*.java', '**/EditorFixture.java'
         sourceSets.main.java.srcDir 'src/editorTest/java'
