@@ -91,6 +91,20 @@ class ControllerTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             capture_storage(log, {"finish": {}})
 
+    @patch.dict("os.environ", JAVA_TOOL_OPTIONS="-Dweft.storage=ae2 -Dweft.destination=barrel")
+    def test_two_exporters(self):
+        log = self.source / "console.log"
+        sample = dict(mode="ae2", aeBusy=False, rsBusy=False, sticks=64, nuggets=0, aeCredit=1,
+                      rsCredit=0, rival=0, aeUptime=4, rsUptime=3, sharedBarrel=True,
+                      full=False, aeDelivered=64, rsDelivered=1)
+        log.write_text("QUESTWEFT_STORAGE finish " + json.dumps(sample))
+        capture_storage(log, {"finish": {}})
+        for key, value in (("rsCredit", 1), ("aeDelivered", 65), ("rsDelivered", 0),
+                           ("full", True), ("sharedBarrel", False)):
+            log.write_text("QUESTWEFT_STORAGE finish " + json.dumps({**sample, key: value}))
+            with self.assertRaises(ValueError):
+                capture_storage(log, {"finish": {}})
+
     def test_smoke(self):
         self.assertTrue(all(not values for values in self.invoke(True).values()))
 

@@ -85,6 +85,7 @@ def segment(directory, command, port, phases, forced, smoke, timeout):
 def capture_storage(log, snapshots):
     requested = next((arg.split("=", 1)[1] for arg in os.getenv("JAVA_TOOL_OPTIONS", "").split()
                       if arg.startswith("-Dweft.storage=")), "off")
+    barrel = "-Dweft.destination=barrel" in os.getenv("JAVA_TOOL_OPTIONS", "").split()
     for line in log.read_text(encoding="utf8", errors="replace").splitlines():
         if "QUESTWEFT_STORAGE " not in line:
             continue
@@ -92,8 +93,17 @@ def capture_storage(log, snapshots):
         row = json.loads(raw)
         check(phase in snapshots and "storage" not in snapshots[phase], "unexpected storage checkpoint")
         check(row["mode"] in ("ae2", "rs", "both") and row["rival"] == 0, "invalid storage mode or rival progress")
+        check(not barrel or row.get("sharedBarrel") is True, "missing shared delivery evidence")
+        if row.get("sharedBarrel"):
+            finished = phase == "finish"
+            check(row.get("full") is (not finished), f"{phase}: unexpected barrel state")
+            for name, key, total in (("ae2", "aeDelivered", 64), ("rs", "rsDelivered", 81)):
+                expected = total if row["mode"] in (name, "both") else 1
+                check(type(row.get(key)) is int and row[key] == (expected if finished else 0),
+                      f"{phase}: wrong shared delivery from {name}")
         for network, key, output, target in (("ae2", "ae", "sticks", 64), ("rs", "rs", "nuggets", 81)):
             if row["mode"] not in (network, "both"):
+                check(row[key + "Credit"] == 0 and row[output] == 0, "unexpected inactive grid output")
                 continue
             busy, count, credit = row[key + "Busy"], row[output], row[key + "Credit"]
             check(type(busy) is bool and type(count) is int and 0 <= count <= target
@@ -102,7 +112,7 @@ def capture_storage(log, snapshots):
             check(phase != "before" or (busy and count == 0), "order never started")
             check(phase != "finish" or credit == 1, "order never completed")
         snapshots[phase]["storage"] = row
-    if requested != "off":
+    if requested != "off" or barrel:
         check(all(row.get("storage", {}).get("mode") == requested for row in snapshots.values()),
               "missing requested storage evidence")
 

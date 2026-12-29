@@ -31,12 +31,14 @@ Use `-Dweft.destination=barrel` alongside the storage selector to attach a real 
 ```sh
 for mode in ae2 rs
 do
-    JAVA_TOOL_OPTIONS="-Dweft.storage=$mode -Dweft.destination=barrel" python3 -B tools/factory_restart.py \
-        /data/new-server "/data/results/barrel-$mode" --accept-eula --port 25676 --timeout 420
+    JAVA_TOOL_OPTIONS="-Dweft.storage=$mode -Dweft.destination=barrel" nice -n 1 python3 -B tools/factory_restart.py \
+        /data/new-server "/data/results/barrel-$mode" --accept-eula --port 25676 --timeout 900
 done
 ```
 
 The fixture fills every slot with stone before starting either order. It checks the barrel on both sides of the restart and waits for completed output in internal storage. Then it opens three slots and drives the two exporters again. `aeDelivered` and `rsDelivered` report the two item counts in the barrel. Each exporter must drain its selected item from internal storage. The output totals include both storage and barrel to detect duplication. The quest tasks count completed crafting orders. They do not award a second credit for the delivery.
+
+An initial AE2 clean restart stopped because the CPU became active before the export bus. The fixture now waits for both exporters to be online before any submission or checkpoint. It stops on timeout if the exporters remain unavailable.
 
 The forced exit follows an explicit server save. This fixture does not exercise arbitrary mid-save crashes, unloaded targets, or retry after upstream cancellation.
 
@@ -53,3 +55,7 @@ The forced exit follows an explicit server save. This fixture does not exercise 
 Create and Mekanism each finished four operations per run. The machines had one gravel and two ingots before and after the restart with five inputs still pending. Zero online ticks at restart is the initial sample before the uptime counter advances in the new process. Each checkpoint includes physical item counts and the owning team's corresponding FTB counters.
 
 Related follow-ups are [Create #3](https://github.com/UpperMoon0/Questweft-Create/issues/3), [Mekanism #3](https://github.com/UpperMoon0/Questweft-Mekanism/issues/3), [AE2 #3](https://github.com/UpperMoon0/Questweft-AE2/issues/3) and [Refined Storage #3](https://github.com/UpperMoon0/Questweft-Refined-Storage/issues/3).
+
+## Observed shared barrel deliveries
+
+The [AE2 order snapshots](evidence/1.21.1/storage-barrel-ae2.json) use the same five gameplay binaries and initial level metadata as the concurrent test. The downstream delivery fixture JAR hash starts with `07daf21a`. All three AE2 runs retained a full barrel and zero credits while the stick job was active. After three slots opened, the barrel received 64 sticks from AE2 and one control diamond from Refined Storage. The AE2 task received one credit. The other task and the rival team each stayed at zero. The clean and forced paths resumed at one tick of network uptime. Both networks remained online through delivery at 813 and 814 ticks respectively.
