@@ -1,0 +1,33 @@
+[14:09:05] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.EditorFixture:checkObservationPackets:43]: QUESTWEFT_OBSERVATION_PACKETS_OK
+[14:09:05] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.EditorInteraction:checkAdvice:63]: QUESTWEFT_LOW_ADVICE_OK
+[14:09:05] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.EditorInteraction:check:108]: QUESTWEFT_NATIVE_EDITOR_OK questweft:items >= 33 items bread for 1200 ticks
+[14:09:05] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.EditorInteraction:check:108]: QUESTWEFT_NATIVE_EDITOR_OK questweft:infrastructure >= 33 stone for 1200 ticks
+[14:09:05] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.EditorInteraction:check:108]: QUESTWEFT_NATIVE_EDITOR_OK questweft_ae2:online >= 33 networks  for 1200 ticks
+[14:09:05] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.EditorInteraction:check:108]: QUESTWEFT_NATIVE_EDITOR_OK questweft_refined_storage:disk_percent >= 33% refinedstorage:1k_storage_disk for 1200 ticks
+[14:09:05] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.EditorInteraction:check:108]: QUESTWEFT_NATIVE_EDITOR_OK questweft_create:rpm >= 33 RPM create:millstone for 1200 ticks
+[14:09:05] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.EditorInteraction:check:108]: QUESTWEFT_NATIVE_EDITOR_OK questweft_mekanism:machine_active >= 33 active machines mekanism:basic_smelting_factory for 1200 ticks
+[14:09:05] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.EditorFixture:checkDraft:81]: QUESTWEFT_PREVIEW_OK >= 64 items bread@north once / >= 64 items bread@north for 1200 ticks
+[14:09:05] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.EditorFixture:client:183]: QUESTWEFT_CONFIG_OK questweft:items {filter:"minecraft:bread@north",duration:1200,corners:"",comparison:"MINIMUM",scope:"SINGLE",grace:40,aggregation:"SUM",threshold:64L,radius:16,dimension:""}
+[14:09:05] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.EditorFixture:client:183]: QUESTWEFT_CONFIG_OK questweft:compound {members:"2345 6789",required:1}
+[14:09:05] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.EditorFixture:client:183]: QUESTWEFT_CONFIG_OK questweft:efficiency {recipe:"",count:32L,aggregation:"SUM",best:0b,consecutive:0b,output:"",batches:1,input:"",corners:"",scope:"SINGLE",renew:1b,window:0,radius:16,dimension:"",sustain:0}
+[14:09:05] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.EditorFixture:client:183]: QUESTWEFT_CONFIG_OK questweft:hand_in {recipe:"",count:32L,aggregation:"SUM",best:0b,consecutive:0b,output:"minecraft:stick",batches:3,input:"",corners:"",scope:"SINGLE",renew:1b,window:0,radius:16,dimension:"",sustain:0}
+[14:09:05] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.EditorFixture:client:183]: QUESTWEFT_CONFIG_OK questweft:item_throughput {recipe:"",count:32L,aggregation:"SUM",best:1b,consecutive:0b,output:"minecraft:stick",batches:3,input:"",corners:"",scope:"SINGLE",renew:1b,window:1200,radius:16,dimension:"",sustain:0}
+[14:09:05] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.EditorFixture:client:183]: QUESTWEFT_CONFIG_OK questweft:item_production {recipe:"",count:32L,aggregation:"SUM",best:0b,consecutive:0b,output:"minecraft:stick",batches:3,input:"",corners:"",scope:"SINGLE",renew:1b,window:1200,radius:16,dimension:"",sustain:6000}
+[14:09:09] [IO-Worker-9/INFO] [STDOUT/]: [dev.nstut.questweft.EditorFixture:lambda$client$1:97]: QUESTWEFT_LAYOUT Saved screenshot as objective-1.png
+[14:09:12] [IO-Worker-9/INFO] [STDOUT/]: [dev.nstut.questweft.EditorFixture:lambda$client$1:97]: QUESTWEFT_LAYOUT Saved screenshot as objective-2.png
+BUILD SUCCESSFUL in 1m 11s
+
+Editor profile inputs (SHA-256)
+1ec591be89774594d45b28c8e3a14674d979dad36553c277dd7653141695b236  forge-1.16.5/src/editorTest/java/dev/nstut/questweft/EditorFixture.java
+0f75d4407d0f1e0acc2c216537876246512ba85980cce23e9eaeef08f03016a1  forge-1.16.5/src/editorTest/java/dev/nstut/questweft/EditorInteraction.java
+d056c527429b6fedba3de49e571dbd4634b4d8e470cc0816ebc1c35f89b68ae8  mods/AE2-dev.jar
+b2ff7911ed5c7f0fff542af638130e8dde466877b04b7e4f13dd4f3dd01bbf73  mods/Create-dev.jar
+1e25748db22b60e69b65b9edb0ecc7d80e52f7ea214c0f4e34a035c34adf0794  mods/Mekanism-1.16.5-10.1.2.457_mapped_official_1.16.5.jar
+3ce1a2cafc3471878163f0338ce5ef0fda051ce25d94d9ea4e4a357947e71370  mods/Mekanism-dev.jar
+745d99b42a38878ae22c3ff5d1589aa7ec677ec1bb6fe01991b8b343d3813675  mods/Refined-Storage-dev.jar
+b90dc12cb6b2a0830212922cb35c83964cceeba1d7945d061a0929ac164ba0d6  mods/appliedenergistics2-8.4.7_mapped_official_1.16.5.jar
+df38e7dcc50cfc6616aba229e812cd81b5e93eda516f0b955c5c83f3369d3daa  mods/create-328085-3536025_mapped_official_1.16.5.jar
+5623f3927c970cb7875765928056a038103b41f124230d4b40c4242bdf0357f6  mods/flywheel-486392-3459739_mapped_official_1.16.5.jar
+6ce1bb8552bfd67b3d172156d9c18e8e69d47fe0106c4e492af0ade53b231324  mods/refined-storage-ubJGKwUA_mapped_official_1.16.5.jar
+9ecc92a1c7d3a411f3a6b5fc0407df582989c53570773d0b8e9ee5da473e145a  screenshots/objective-1.png
+f67e5db438371a0d1bbfeef988f0701dd770b905c3a2c35132f4536ab8f20a17  screenshots/objective-2.png

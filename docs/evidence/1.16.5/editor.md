@@ -1,0 +1,25 @@
+# Forge 1.16.5 editor and build checks
+
+All five MIT 0.0.1 projects built independently with Forge 36.2.42, ForgeGradle 6.0.54, official mappings, Gradle 8.14 and a Corretto 8u514 toolchain. [JUnit results and packaged SHA-256 hashes](tests.txt) cover 119 tests. Run `bash ../gradlew build` in each forge-1.16.5 directory, starting with core. For adapters point `-PquestweftMaven=file:///path/to/local-repo` at the local core JAR and generated Maven POM in dev/nstut/questweft/questweft-forge-1.16.5/0.0.1. No publication is required.
+
+| Project | Tested commit | Pinned runtime |
+| --- | --- | --- |
+| Questweft | c933b75 | FTB Quests 1605.3.7-build.199, FTB Teams 1605.3.0-build.157, FTB Library 1605.3.5-build.724, Architectury 1.32.68, Item Filters 3376819 |
+| Questweft-Create | 894cde4 | Create 0.3.2g, Flywheel 3459739 |
+| Questweft-Mekanism | 06a8fe1 | Mekanism 10.1.2.457 |
+| Questweft-AE2 | ede06fe | AE2 8.4.7 |
+| Questweft-Refined-Storage | 1b753d0 | Refined Storage 1.9.18 |
+
+## Native editor run for #13 and #14
+
+Use mapped development JARs of the four adapters and their upstream mods in the core module's build/run-client/mods. For each adapter combine build/classes/java/main and build/resources/main using build/tmp/jar/MANIFEST.MF from its normal build. Use ForgeGradle's mapped upstream dependencies. On a display or Xvfb run from forge-1.16.5 with a disposable client directory.
+
+```sh
+QUESTWEFT_EDITOR_PACK=1 QUESTWEFT_CAPTURE_EDITOR=1 bash ../gradlew -PeditorTest runClient
+```
+
+The recorded software-rendered run skipped downloadAssets using the 1.16 asset index and built-in English assets. The [client log](editor.txt) records six successful FTB creation callbacks. Scripted native controls rejected “33 RPM”, a lone minus for duration and an invalid filter. Correcting the draft retained 33 and 1,200 ticks. Display-name searches selected bread, stone, a 1k disk, a millstone and a basic smelting factory. AE2 online took an empty filter. The fixture compared the preview with the reloaded task title. The common value 33 exercises serialization even where a single machine cannot meet it.
+
+The separate stock example compared one-time and sustained previews and verified cancellation. Both [scale 1](objective-1.png) and [scale 2](objective-2.png) show 64 items for 1,200 ticks at 854 × 480. The short row leaves the full target in the tooltip. The client also exercised status packet serialization and condition-specific advice.
+
+The fixture starts from a local chapter and uses FTB callbacks with synthetic text and button input. It bypasses quest-tree placement, network persistence and a second player's session. It does not establish missing-provider behavior or multiplayer repair after restart.
