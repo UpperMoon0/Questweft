@@ -123,9 +123,15 @@ public class QuestweftGameTest {
             test.assertTrue(data.getProgress(aliases) == 32, "Alias doubled the same stock");
             test.assertTrue(bindings.release(level.dimension(), alias.getBlockPos()), "Unlink alias");
             test.assertTrue(bindings.bind(other.getTeamId(), alias), "Link rival alias");
+            test.assertTrue(bindings.targetStatus(other.getTeamId(), aliases.selection) == Observation.Status.VALUE,
+                    "The proxy itself should be authorized");
+            test.assertTrue(bindings.backingStatus(other.getTeamId(), barrel) == Observation.Status.DENIED,
+                    "Foreign backing must report denied without resolving its location for the viewer");
+            test.assertTrue(bindings.backingStatus(data.getTeamId(), barrel) == Observation.Status.VALUE,
+                    "Owner lost access to backing");
             aliases.measure(other, level.getServer());
             test.assertTrue(other.getProgress(aliases) == 0, "Alias exposed another team's inventory");
-            System.out.println("Questweft alias deduplication and rival ownership passed");
+            System.out.println("Questweft alias deduplication and rival ownership passed, authorized proxy with denied backing");
         } finally {
             ALIASES.remove(alias);
             bindings.release(level.dimension(), alias.getBlockPos());

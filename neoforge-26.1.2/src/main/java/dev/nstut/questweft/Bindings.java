@@ -364,6 +364,12 @@ final class Bindings extends SavedData {
         return Observation.Status.VALUE;
     }
 
+    // A valid proxy link does not grant access to the physical inventory.
+    Observation.Status backingStatus(UUID team, BlockEntity target) {
+        if (!team.equals(attributed(target))) return Observation.Status.DENIED;
+        return resolve(location(target)) == target ? Observation.Status.VALUE : Observation.Status.UNKNOWN;
+    }
+
     Observation.Status unavailable(UUID team, Selection sel, Metrics.Failure reason) {
         var status = targetStatus(team, sel);
         if (status != Observation.Status.VALUE) return status;
@@ -391,6 +397,7 @@ final class Bindings extends SavedData {
         Set<Object> seen = Collections.newSetFromMap(new IdentityHashMap<>());
         long reading = -1;
         Metrics.Failure failureReason = Metrics.Failure.UNKNOWN;
+        var backingAccess = Observation.Status.VALUE;
         if (sel.inventory() && key.toString().equals("questweft:items")) {
             var item = Identifier.tryParse(filter);
             if (filter.isEmpty() || (item != null && BuiltInRegistries.ITEM.containsKey(item)
@@ -455,7 +462,8 @@ final class Bindings extends SavedData {
                     }
                     if (backing instanceof BlockEntity && backing != entity) {
                         BlockEntity target = (BlockEntity) backing;
-                        if (!sub.team.equals(attributed(target)) || resolve(location(target)) != target) {
+                        backingAccess = backingStatus(sub.team, target);
+                        if (backingAccess != Observation.Status.VALUE) {
                             reading = -1;
                             break;
                         }
@@ -494,8 +502,9 @@ final class Bindings extends SavedData {
                 consecutive ? before.progress : 0, next, consecutive ? before.misses : 0);
         if (misses > 0) next = before.progress;
         var reason = failureReason;
+        var access = backingAccess;
         if (observations.requested(sub.team, task.id) && !sel.inventory())
-            observations.report(server, data, task, reading, next, misses, () -> unavailable(sub.team, sel, reason));
+            observations.report(server, data, task, reading, next, misses, () -> access == Observation.Status.VALUE ? unavailable(sub.team, sel, reason) : access);
         boolean publish = condition.duration() == 0 || next <= 1 || next % 20 == 0 || next == condition.maximum();
         current.put(sub, new Streak(seen.stream().map(WeakReference::new).toList(), next, publish ? next : old, misses));
         if (publish && old != next) data.setProgress(task, next);
