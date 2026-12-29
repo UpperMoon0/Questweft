@@ -1,0 +1,71 @@
+{
+  "disk": "91bc7d10-7606-438a-90fa-44bfd1c9b983",
+  "runs": {
+    "control": {
+      "control": {
+        "samples": 176,
+        "uptime_first": 20,
+        "uptime_last": 195
+      },
+      "task": "cdb873b1-e470-4961-8969-e44f51a42dd5",
+      "verify": {
+        "samples": 25,
+        "uptime_first": 2,
+        "uptime_last": 26
+      },
+      "blocked": 15,
+      "delivered": 81,
+      "crafts": 9,
+      "jobs": 1,
+      "rival": 0
+    },
+    "clean": {
+      "clean": {
+        "samples": 19,
+        "uptime_first": 20,
+        "uptime_last": 38
+      },
+      "task": "15d93e78-3b15-4fa3-aa65-49602d8715a0",
+      "resume": {
+        "samples": 124,
+        "uptime_first": 2,
+        "uptime_last": 125,
+        "first_crafts": 5
+      },
+      "verify": {
+        "samples": 25,
+        "uptime_first": 2,
+        "uptime_last": 26
+      },
+      "blocked": 15,
+      "delivered": 81,
+      "crafts": 9,
+      "jobs": 1,
+      "rival": 0
+    },
+    "crash": {
+      "crash": {
+        "samples": 19,
+        "uptime_first": 20,
+        "uptime_last": 38
+      },
+      "task": "917b9495-470c-40be-be1f-596b96103604",
+      "resume": {
+        "samples": 125,
+        "uptime_first": 2,
+        "uptime_last": 126,
+        "first_crafts": 5
+      },
+      "verify": {
+        "samples": 25,
+        "uptime_first": 2,
+        "uptime_last": 26
+      },
+      "blocked": 15,
+      "delivered": 81,
+      "crafts": 9,
+      "jobs": 1,
+      "rival": 0
+    }
+  }
+}

@@ -1,0 +1,3 @@
+clean 0
+resume 0
+verify 0
