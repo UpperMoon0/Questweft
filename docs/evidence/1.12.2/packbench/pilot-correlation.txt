@@ -1,0 +1,10 @@
+verified=200 over50ms=3 p95Ns=9122791 p99Ns=84074565 maxNs=150845494
+sample=1 start=2026-12-29T14:36:33.759536557Z markerNs=99246402 gameNs=150845494
+  jdk.ExecutionSample 2026-12-29T14:36:33.766132754Z durationNs=0 java.util.HashMap.resize <- java.util.HashMap.putVal <- java.util.HashMap.put <- sun.net.www.protocol.jar.URLJarFile.getManifest <- net.minecraft.launchwrapper.LaunchClassLoader.findClass <- java.lang.ClassLoader.loadClass <- java.lang.ClassLoader.loadClass <- appeng.me.cache.CraftingGridCache.beginCraftingJob <- dev.nstut.questweft.PackBench.craft <- dev.nstut.questweft.PackBench.observe <- net.minecraftforge.fml.common.eventhandler.ASMEventHandler_115_PackBench_observe_WorldTickEvent.invoke <- net.minecraftforge.fml.common.eventhandler.ASMEventHandler.invoke <- net.minecraftforge.fml.common.eventhandler.EventBus.post
+sample=2 start=2026-12-29T14:36:33.908123764Z markerNs=124026737 gameNs=124027969
+sample=11 start=2026-12-29T14:36:34.218941540Z markerNs=17583443 gameNs=17582132
+sample=12 start=2026-12-29T14:36:34.437628653Z markerNs=17452780 gameNs=17445900
+sample=105 start=2026-12-29T14:36:38.907945655Z markerNs=84656126 gameNs=84074565
+  jdk.ExecutionSample 2026-12-29T14:36:38.908674604Z durationNs=0 mekanism.common.tile.component.TileComponentConfig.isEjecting <- mekanism.common.tile.component.TileComponentEjector.getEjecting <- mekanism.common.tile.component.TileComponentEjector.outputItems <- mekanism.common.tile.component.TileComponentEjector.tick <- mekanism.common.tile.prefab.TileEntityBasicBlock.func_73660_a <- net.minecraft.world.World.func_72939_s <- net.minecraft.world.WorldServer.func_72939_s <- net.minecraft.server.MinecraftServer.func_71190_q
+  jdk.ExecutionSample 2026-12-29T14:36:38.984158396Z durationNs=0 mekanism.common.tile.component.TileComponentUpgrade.tick <- mekanism.common.tile.prefab.TileEntityBasicBlock.func_73660_a <- net.minecraft.world.World.func_72939_s <- net.minecraft.world.WorldServer.func_72939_s <- net.minecraft.server.MinecraftServer.func_71190_q
+overlappingServerEvents=8 overlappingGCPauses=0
