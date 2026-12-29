@@ -66,8 +66,15 @@ public final class EditorDraft {
         if (!filter.matches("[a-z0-9_.-]+:[a-z0-9_./-]+") || filter.equals("minecraft:air"))
             return "Check the resource filter";
         ResourceLocation id = new ResourceLocation(filter);
-        if (rule.picker == Objective.Picker.BLOCK)
-            return ForgeRegistries.BLOCKS.containsKey(id) ? "" : "Choose a registered block";
+        if (rule.picker == Objective.Picker.BLOCK) {
+            if (!ForgeRegistries.BLOCKS.containsKey(id)) return "Choose a registered block";
+            if (key.equals("questweft:infrastructure")) {
+                net.minecraft.block.Block block = ForgeRegistries.BLOCKS.getValue(id);
+                if (block.getBlockState().getValidStates().stream().noneMatch(block::hasTileEntity))
+                    return "Choose a block with a tile entity";
+            }
+            return "";
+        }
         return ForgeRegistries.ITEMS.containsKey(id) ? "" : "Choose a registered item";
     }
 }

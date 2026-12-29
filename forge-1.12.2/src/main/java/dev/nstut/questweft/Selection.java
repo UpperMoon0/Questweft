@@ -29,6 +29,10 @@ final class Selection {
         } catch (NumberFormatException ignored) { }
     }
 
+    boolean sumsMany() {
+        return aggregation == Aggregate.SUM && scope != Scope.SINGLE && scope != Scope.INVALID;
+    }
+
     String problem(boolean items) {
         if (scope == Scope.INVALID || aggregation == Aggregate.INVALID) return "Choose a valid scope and aggregation";
         if (!items && (scope == Scope.PLAYER || scope == Scope.TEAM)) return "Inventory scope needs item stock";

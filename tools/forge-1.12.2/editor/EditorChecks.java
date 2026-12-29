@@ -221,6 +221,13 @@ public final class EditorChecks {
                 if (restart) verifyPreviousProcess();
                 open(TaskType.createTask(new Quest(new Chapter(new ClientQuestFile())), test[0]));
                 check(editor.getTitle().contains("(once)") || !EditorDraft.valid(fields), editor.getTitle());
+                if (index == 2) {
+                    number("threshold", "33");
+                    check(!EditorDraft.valid(fields) && editor.getTitle().contains("0 or 1"), editor.getTitle());
+                    button("buttonAccept");
+                    check(screen() == editor && saves == 0, "Single machine accepted 33");
+                    System.out.println("FULL_EDITOR_FLAG rejected single machine target 33");
+                }
                 number("threshold", threshold);
                 number("duration", "1200");
                 number("duration", "-1");

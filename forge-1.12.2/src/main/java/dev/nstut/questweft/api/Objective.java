@@ -11,6 +11,15 @@ public final class Objective {
     public enum Picker { TEXT, ITEM, BLOCK, DISK, NONE }
     public enum Problem { UNKNOWN, LINK, CLAIM, UNLOADED, REPLACED, OFFLINE, STRUCTURE, LOCKED, FILTER, WAITING, DIMENSION }
 
+    private boolean flag;
+
+    /** Each source returns zero or one. Only sums across sources can exceed one. */
+    public static void flag(String key) {
+        Objects.requireNonNull(RULES.get(key), key).flag = true;
+    }
+
+    public boolean isFlag() { return flag; }
+
     private java.util.function.Predicate<String> accepts = filter -> false;
     private static final Map<String, Objective> RULES = new HashMap<>();
     private static final Objective DEFAULT = new Objective(Picker.TEXT, "", tile -> Problem.UNKNOWN);
@@ -46,6 +55,7 @@ public final class Objective {
     static {
         register("questweft:items", Picker.ITEM, "items", tile -> Problem.UNKNOWN);
         register("questweft:infrastructure", Picker.BLOCK, "blocks", tile -> Problem.UNKNOWN);
+        flag("questweft:infrastructure");
         register("questweft:energy", Picker.TEXT, "FE", tile -> Problem.UNKNOWN);
         register("questweft:fluid", Picker.TEXT, "mB", tile -> Problem.UNKNOWN);
     }

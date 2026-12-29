@@ -89,6 +89,17 @@ public class SelectionTest {
         assertEquals(-1, selection.combine(-1, 5));
     }
 
+    @Test public void flagThresholdsRequireSeveralSourcesAndSum() {
+        Selection selection = new Selection();
+        assertTrue(dev.nstut.questweft.api.Objective.get("questweft:infrastructure").isFlag());
+        assertFalse(dev.nstut.questweft.api.Objective.get("questweft:items").isFlag());
+        assertFalse(selection.sumsMany());
+        selection.scope = Selection.Scope.LINKED;
+        assertTrue(selection.sumsMany());
+        selection.aggregation = Selection.Aggregate.HIGHEST;
+        assertFalse(selection.sumsMany());
+    }
+
     @Test public void legacyScopeDraftRequiresUsableDimensionAndCorners() {
         Selection selection = new Selection();
         Bindings bindings = new Bindings("test");

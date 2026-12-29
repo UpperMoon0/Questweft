@@ -123,6 +123,10 @@ public final class MeasurementTask extends Task {
         if (comparison == Condition.INVALID) return "Choose a comparison";
         String scope = selection.problem(isItemStock());
         if (!scope.isEmpty()) return scope;
+        if (objective().isFlag() && threshold > 1 && !selection.sumsMany())
+            return "Use 0 or 1, or sum multiple targets";
+        if ((selection.scope == Selection.Scope.PLAYER || selection.scope == Selection.Scope.TEAM)
+                && filter.contains("@")) return "Remove the face for inventory stock";
         return EditorDraft.problem(String.valueOf(type.getRegistryName()), filter);
     }
 
