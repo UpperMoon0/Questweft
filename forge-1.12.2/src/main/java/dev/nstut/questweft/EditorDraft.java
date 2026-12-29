@@ -35,6 +35,11 @@ public final class EditorDraft {
         return null;
     }
 
+    /** FTBLib calls the creation callback even when it just restored a cancelled draft. */
+    public static boolean cancelled(ConfigGroup group) {
+        return find(group) != null;
+    }
+
     public static boolean valid(ConfigGroup group) {
         MeasurementTask task = find(group);
         return task == null || task.problem().isEmpty();

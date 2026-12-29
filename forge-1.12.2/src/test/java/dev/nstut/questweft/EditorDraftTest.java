@@ -16,7 +16,7 @@ public class EditorDraftTest {
         assertTrue(EditorDraft.problem("example:custom", "ignore@literal").isEmpty());
     }
 
-    @Test public void pinnedNativeEditorGuardsBothSavePathsAndLeavesCancelAlone() throws Exception {
+    @Test public void pinnedNativeEditorGuardsBothSavePathsAndSkipsCancelledSubmissions() throws Exception {
         String name = "com.feed_the_beast.ftblib.lib.gui.misc.GuiEditConfig";
         EditorTransformer transformer = new EditorTransformer();
         try (InputStream in = getClass().getResourceAsStream("/" + name.replace('.', '/') + ".class")) {
@@ -31,11 +31,11 @@ public class EditorDraftTest {
                     if (!(i instanceof MethodInsnNode)) continue;
                     MethodInsnNode call = (MethodInsnNode) i;
                     if (!call.owner.equals("dev/nstut/questweft/EditorDraft")) continue;
-                    assertTrue(m.name.equals("getTitle") || m.name.equals("onClosedByKey") || m.name.equals("lambda$new$1"));
+                    assertTrue(m.name.equals("onClosed") || m.name.equals("getTitle") || m.name.equals("onClosedByKey") || m.name.equals("lambda$new$1"));
                     hooks++;
                 }
             }
-            assertEquals(3, hooks);
+            assertEquals(4, hooks);
         }
     }
 }
