@@ -81,7 +81,7 @@ public final class SharedClaims {
                     && saved.getInteger("XpTotal") == expected
                     && operation.toString().equals(saved.getCompoundTag("ForgeData").getString(MARKER))
                     && recorded(request)) {
-                journal.resolve(operation, true, true);
+                if (journal.resolve(operation, true, true)) HandIns.verifiedReward(team, reward.id);
             } else HandIns.review(player, operation);
         } catch (IOException failure) {
             HandIns.review(player, operation);

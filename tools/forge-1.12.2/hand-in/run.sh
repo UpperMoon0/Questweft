@@ -12,7 +12,7 @@ for step in "$@"; do
     ln -s "$root/disposable/libraries" "$work/libraries"
     cp disposable/{forge-*.jar,minecraft_server*.jar,eula.txt} "$work/"
     cp disposable/mods/{ftb-library-*,ftb-quests-*,item-filters-*}.jar \
-        disposable/mods/questweft-forge-1.12.2-0.0.1.jar hand-in.jar "$work/mods/"
+        ../../forge-1.12.2/build/libs/questweft-forge-1.12.2-0.0.1.jar hand-in.jar "$work/mods/"
     touch "$work/disposable-hand-in-world"
     printf '%s\n' server-ip=127.0.0.1 server-port=25587 online-mode=false level-name=world \
         level-type=FLAT level-seed=1122 view-distance=3 generate-structures=false snooper-enabled=false > "$work/server.properties"

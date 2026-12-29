@@ -123,7 +123,7 @@ public class HandInJournalTest {
         assertTrue(new HandInJournal(dir).begin(order("second", null, TEAM, 1)));
     }
 
-    @Test public void corruptOrSwappedFilesFailClosedEvenForAFreshOperation() throws IOException {
+    @Test public void corruptOrSwappedReceiptsFenceOnlyAffectedPayments() throws IOException {
         Path dir = temp.newFolder().toPath();
         HandInJournal journal = new HandInJournal(dir);
         assertTrue(journal.begin(order("one", PAYER, TEAM, 1)));
@@ -132,12 +132,78 @@ public class HandInJournalTest {
         byte[] damaged = Files.readAllBytes(file);
         damaged[damaged.length - 1] ^= 1;
         byte[] swapped = Files.readAllBytes(dir.resolve(id("two") + ".receipt"));
-        for (byte[] bytes : new byte[][]{new byte[0], damaged, swapped}) {
+        byte[] guard = Files.readAllBytes(dir.resolve(id("one") + ".guard"));
+        int attempt = 0;
+        for (byte[] bytes : new byte[][]{new byte[0], damaged, swapped, guard}) {
             Files.write(file, bytes);
             HandInJournal restart = new HandInJournal(dir);
-            assertThrows(IOException.class, () -> restart.begin(order("fresh", PAYER, TEAM, 1)));
+            assertFalse(restart.begin(order("fresh", PAYER, TEAM, 1)));
+            assertEquals(id("one"), restart.conflict(1, RIVAL, PAYER));
+            assertEquals(id("one"), restart.conflict(1, TEAM, OTHER));
+            assertNull(restart.conflict(1, RIVAL, OTHER));
+            assertTrue(restart.begin(order("other" + attempt, PAYER, TEAM, 100 + attempt)));
+            ++attempt;
+            assertEquals(1L, restart.open().stream().filter(e -> e.stage() == DAMAGED && e.request().operation().equals(id("one"))).count());
+            assertThrows(IOException.class, () -> restart.begin(order("one", OTHER, RIVAL, 3)));
+            assertThrows(IOException.class, () -> restart.advance(id("one"), PENDING, DEBITED));
+            assertThrows(IOException.class, () -> restart.resolve(id("one"), true, true));
             assertArrayEquals(bytes, Files.readAllBytes(file));
             assertNull(restart.read(id("fresh")));
         }
+    }
+
+    @Test public void orphanGuardNeverAuthorizesReplayOrSettlement() throws IOException {
+        Path dir = temp.newFolder().toPath();
+        HandInJournal journal = new HandInJournal(dir);
+        UUID op = id("one");
+        assertTrue(journal.begin(order("one", PAYER, TEAM, 1)));
+        assertTrue(journal.resolve(op, true, true));
+        Files.delete(dir.resolve(op + ".receipt"));
+        HandInJournal restart = new HandInJournal(dir);
+        assertEquals(op, restart.conflict(1, TEAM, OTHER));
+        assertEquals(op, restart.conflict(1, RIVAL, PAYER));
+        assertTrue(restart.begin(order("other", OTHER, RIVAL, 1)));
+        assertThrows(IOException.class, () -> restart.read(op));
+        assertThrows(IOException.class, () -> restart.begin(order("one", OTHER, RIVAL, 2)));
+        assertThrows(IOException.class, () -> restart.resolve(op, true, false));
+        assertEquals(1L, restart.open().stream().filter(e -> e.stage() == DAMAGED && e.request().operation().equals(id("one"))).count());
+        assertFalse(Files.exists(dir.resolve(op + ".receipt")));
+    }
+
+    @Test public void legacyReceiptGetsGuardWithoutChangingSettlement() throws IOException {
+        Path dir = temp.newFolder().toPath();
+        HandInJournal journal = new HandInJournal(dir);
+        UUID op = id("old");
+        assertTrue(journal.begin(order("old", PAYER, TEAM, 1)));
+        assertTrue(journal.resolve(op, true, true));
+        Path guard = dir.resolve(op + ".guard");
+        Path receipt = dir.resolve(op + ".receipt");
+        Files.delete(guard);
+        byte[] original = Files.readAllBytes(receipt);
+        HandInJournal restart = new HandInJournal(dir);
+        assertNull(restart.conflict(1, TEAM, PAYER));
+        assertTrue(Files.exists(guard));
+        assertArrayEquals(original, Files.readAllBytes(receipt));
+        assertEquals(SETTLED, restart.read(op).stage());
+        Files.write(receipt, new byte[0]);
+        assertEquals(op, new HandInJournal(dir).conflict(1, TEAM, PAYER));
+    }
+
+    @Test public void unidentifiableDamageBlocksEntireIndexUntilRestart() throws IOException {
+        Path dir = temp.newFolder().toPath();
+        HandInJournal journal = new HandInJournal(dir);
+        assertTrue(journal.begin(order("one", PAYER, TEAM, 1)));
+        Path receipt = dir.resolve(id("one") + ".receipt");
+        Path guard = dir.resolve(id("one") + ".guard");
+        byte[] validGuard = Files.readAllBytes(guard);
+        Files.write(receipt, new byte[0]);
+        Files.write(guard, new byte[0]);
+        HandInJournal restart = new HandInJournal(dir);
+        IOException failure = assertThrows(IOException.class, () -> restart.conflict(2, RIVAL, OTHER));
+        Files.write(guard, validGuard);
+        assertSame(failure, assertThrows(IOException.class, () -> restart.begin(order("other", OTHER, RIVAL, 2))));
+        assertTrue(new HandInJournal(dir).begin(order("other", OTHER, RIVAL, 2)));
+        Files.delete(guard);
+        assertThrows(IOException.class, () -> new HandInJournal(dir).conflict(3, RIVAL, OTHER));
     }
 }

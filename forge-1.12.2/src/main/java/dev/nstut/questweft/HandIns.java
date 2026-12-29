@@ -132,8 +132,8 @@ final class HandIns {
                 if (!confirmed(server, player, team, task, operation)) throw new IOException("Unconfirmed player save");
             }
             if (!journal.advance(operation, PENDING, DEBITED)) throw new IOException("Unexpected debit state");
-            boolean automatic = canAutoClaim(team, task);
-            credit.run();
+            Automatic automatic = new Automatic(team, task, player);
+            try (Automatic ignored = automatic) { credit.run(); }
             credited = true;
             if (!journal.advance(operation, DEBITED, CREDITED)) throw new IOException("Unexpected credit state");
             if (player != null) settle(server, player, team, task, request, automatic);
@@ -149,19 +149,42 @@ final class HandIns {
         }
     }
 
-    private static boolean canAutoClaim(QuestData team, ProcessingTask task) {
-        if (task.quest.isComplete(team) || team.getTaskData(task).progress >= task.getMaxProgress()) return false;
-        for (Reward reward : task.quest.rewards)
-            if (reward.getAutoClaimType() != RewardAutoClaim.DISABLED) return true;
-        return false;
+    // Only grants proven inside this exact synchronous completion callback count.
+    private static final ThreadLocal<Automatic> ACTIVE = new ThreadLocal<>();
+    private static final class Automatic implements AutoCloseable {
+        final Automatic parent = ACTIVE.get();
+        final QuestData team;
+        final Set<Integer> outstanding = new HashSet<>();
+
+        Automatic(QuestData team, ProcessingTask task, EntityPlayerMP player) {
+            this.team = team;
+            if (!task.quest.isComplete(team) && team.getTaskData(task).progress < task.getMaxProgress()) {
+                for (Reward reward : task.quest.rewards) {
+                    if (reward.getAutoClaimType() == RewardAutoClaim.DISABLED) continue;
+                    if (player == null || !reward.isTeamReward() || !team.isRewardClaimed(player.getUniqueID(), reward))
+                        outstanding.add(reward.id);
+                }
+            }
+            ACTIVE.set(this);
+        }
+
+        @Override public void close() {
+            if (parent == null) ACTIVE.remove();
+            else ACTIVE.set(parent);
+        }
+    }
+
+    static void verifiedReward(QuestData team, int reward) {
+        Automatic automatic = ACTIVE.get();
+        if (automatic != null && automatic.team == team) automatic.outstanding.remove(reward);
     }
 
     private static void settle(MinecraftServer server, EntityPlayerMP player, QuestData team, ProcessingTask task,
-                               HandInJournal.Request request, boolean automatic) throws IOException {
+                               HandInJournal.Request request, Automatic automatic) throws IOException {
         NBTTagCompound saved = saveTeam(team);
         long expected = task.personal() ? Math.max(request.before(), task.personalProgress(player))
                 : request.before() + request.amount();
-        boolean autoClaim = automatic && request.before() < expected && expected == task.getMaxProgress()
+        boolean autoClaim = !automatic.outstanding.isEmpty() && request.before() < expected && expected == task.getMaxProgress()
                 && task.quest.isComplete(team);
         if (!autoClaim && team.getTaskData(task).progress == expected
                 && saved.getCompoundTag("Tasks").getLong(task.getCodeString()) == expected)
@@ -193,8 +216,12 @@ final class HandIns {
             if (entry.stage() == PENDING && teamId(team).equals(request.team()) && candidate instanceof ProcessingTask) {
                 ProcessingTask task = (ProcessingTask) candidate;
                 if (task.quest.id == request.quest() && confirmed(server, player, team, task, operation)) {
-                    boolean automatic = canAutoClaim(team, task);
-                    if (task.restoreMilestone(player, team, journal, request)) {
+                    Automatic automatic = new Automatic(team, task, player);
+                    boolean restored;
+                    try (Automatic ignored = automatic) {
+                        restored = task.restoreMilestone(player, team, journal, request);
+                    }
+                    if (restored) {
                         settle(server, player, team, task, request, automatic);
                         player.sendMessage(new TextComponentString("Restored the previous hand-in without another payment."));
                         return true;

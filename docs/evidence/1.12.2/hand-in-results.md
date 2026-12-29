@@ -42,3 +42,7 @@ The linked event extract includes the fixture's state and operation lines, the o
 ## Scope
 
 The fixture uses synthetic server players and direct calls to production payment, replay, permission and FTB reward methods. Reconnection is exercised by recreating those identities from disk. TCP clients, command parsing, GUI interactions, automatic rewards, repeatable quests and third-party storage providers remain outside this run. The provider case implements the callback in the test mod. The post-credit stop occurs after settlement. The tests do not interrupt the write of an individual file.
+
+## Guard regression
+
+[Second series](hand-in-guard-events.txt) uses the same test steps after adding separate guards, damaged-operation reporting and automatic XP callback checks. The runner now copies the production JAR directly from the module build. Its SHA-256 was `b3853146b6f803161eb9dce3736b107459672aa5c50508de4f0e3b4668782cc2`. All seven forced halts and fourteen subsequent clean exits met the same ledger checks. The [multiplayer repair fixture](repairs/README.md) separately checks a synchronous automatic grant.
