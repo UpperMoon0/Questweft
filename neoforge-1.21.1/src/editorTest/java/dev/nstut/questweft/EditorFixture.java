@@ -15,9 +15,23 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 /** Display a native task editor with a transient quest in an isolated client run. */
 @EventBusSubscriber(modid = "questweft", value = Dist.CLIENT)
 public final class EditorFixture {
-    private static int ticks;
+    private static int ticks, capture;
     @SubscribeEvent public static void tick(ClientTickEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
+        if (capture != 0) {
+            if (++capture == 30 || capture == 90) {
+                int scale = capture == 30 ? 2 : 3;
+                mc.options.guiScale().set(scale);
+                mc.resizeDisplay();
+            }
+            if (capture == 75 || capture == 140) {
+                String name = "objective-" + mc.options.guiScale().get() + ".png";
+                net.minecraft.client.Screenshot.grab(mc.gameDirectory, name, mc.getMainRenderTarget(),
+                        message -> System.out.println("Questweft layout " + message.getString()));
+            }
+            if (capture == 170) mc.stop();
+            return;
+        }
         if (!(mc.screen instanceof TitleScreen) || mc.getOverlay() != null || ++ticks != 30) return;
         var file = new ClientQuestFile();
         var quest = new Quest(10001, new Chapter(10002, file, new ChapterGroup(10003, file)));
@@ -46,6 +60,21 @@ public final class EditorFixture {
                 .map(dev.ftb.mods.ftblibrary.config.ItemStackConfig.class::cast).findFirst().orElseThrow();
         selected.setCurrentValue(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BREAD));
         value.setCurrentValue(128L);
+        var preview = fields.getValues().stream().filter(v -> v.id.equals("preview"))
+                .map(dev.ftb.mods.ftblibrary.config.StringConfig.class::cast).findFirst().orElseThrow();
+        var duration = fields.getValues().stream().filter(v -> v.id.equals("duration"))
+                .map(dev.ftb.mods.ftblibrary.config.IntConfig.class::cast).findFirst().orElseThrow();
+        if (duration.parse(null, "") || duration.parse(null, "-") || duration.parse(null, "-1") || duration.parse(null, "2147483648")
+                || value.parse(null, "128 RPM") || duration.getValue() != 1200 || value.getValue() != 128L)
+            throw new AssertionError("Invalid fields accepted or draft lost");
+        duration.setCurrentValue(0);
+        String instant = preview.getStringForGUI("").getString();
+        if (!instant.contains("once") || !instant.contains("bread@north") || !instant.contains("128 items"))
+            throw new AssertionError("One-time preview " + instant);
+        duration.setCurrentValue(1200);
+        String sustained = preview.getStringForGUI("").getString();
+        if (!sustained.contains("1200 ticks") || sustained.contains("once"))
+            throw new AssertionError("Sustained preview " + sustained);
         group.save(true);
         task.writeData(check, net.minecraft.core.RegistryAccess.EMPTY);
         var restored = type.createTask(10005, quest);
@@ -66,8 +95,14 @@ public final class EditorFixture {
         if (after.getLong("threshold") != 128 || after.getInt("duration") != 1200
                 || after.getInt("grace") != 40
                 || !"minecraft:bread@north".equals(after.getString("filter"))) throw new AssertionError("Editor reload failed");
+        var info = new dev.ftb.mods.ftblibrary.util.TooltipList();
+        preview.addInfo(info);
+        if (!restored.getAltTitle().getString().equals(info.getLines().getFirst().getString())
+                || !restored.getAltTitle().getString().endsWith(sustained))
+            throw new AssertionError("Preview differs from reopened objective");
         System.out.println("Questweft editor cancel, save and reload passed with 40 ticks of grace");
         restored.onEditButtonClicked(mc::stop, restored.getAltTitle());
+        if ("1".equals(System.getenv("QUESTWEFT_CAPTURE_EDITOR"))) capture = 1;
     }
 
     private static void checkSustained(Quest quest) {

@@ -6,14 +6,14 @@ import java.util.function.Consumer;
 
 /** Native selection action. An untouched empty picker never clears a typed ID. */
 final class Picker {
-    static void item(dev.ftb.mods.ftblibrary.config.ConfigGroup group, String id, boolean block, Consumer<String> apply) {
+    static dev.ftb.mods.ftblibrary.config.ConfigValue<ItemStack> item(dev.ftb.mods.ftblibrary.config.ConfigGroup group, String id, boolean block, Consumer<String> apply) {
         Consumer<ItemStack> select = stack -> {
             if (stack == null || stack.isEmpty()) return;
             if (block) {
                 if (stack.getItem() instanceof BlockItem) apply.accept(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(((BlockItem)stack.getItem()).getBlock()).toString());
             } else apply.accept(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
         };
-        group.addItemStack(id, ItemStack.EMPTY, select, ItemStack.EMPTY, true, true).setNameKey("questweft.pick." + id);
+        return group.addItemStack(id, ItemStack.EMPTY, select, ItemStack.EMPTY, true, true).setNameKey("questweft.pick." + id);
     }
 
     static String withSide(String filter, String id) {
@@ -21,8 +21,8 @@ final class Picker {
         return at < 0 ? id : id + filter.substring(at);
     }
 
-    static void fluid(dev.ftb.mods.ftblibrary.config.ConfigGroup group, Consumer<String> apply) {
-        group.addFluidStack("choose_fluid", dev.architectury.fluid.FluidStack.empty(), stack -> {
+    static dev.ftb.mods.ftblibrary.config.ConfigValue<dev.architectury.fluid.FluidStack> fluid(dev.ftb.mods.ftblibrary.config.ConfigGroup group, Consumer<String> apply) {
+        return group.addFluidStack("choose_fluid", dev.architectury.fluid.FluidStack.empty(), stack -> {
             if (stack != null && !stack.isEmpty()) apply.accept(net.minecraft.core.registries.BuiltInRegistries.FLUID.getKey(stack.getFluid()).toString());
         }, dev.architectury.fluid.FluidStack.empty(), true).setNameKey("questweft.pick.choose_fluid");
     }

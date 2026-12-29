@@ -52,7 +52,12 @@ public class QuestweftGameTest {
         var data = new TeamData(UUID.randomUUID(), file);
         var other = new TeamData(UUID.randomUUID(), file);
         var bindings = Bindings.of(level.getServer());
+        var stockKey = ResourceLocation.parse("questweft:items");
+        test.assertTrue(bindings.unavailable(data.getTeamId(), task.selection, stockKey) == Observation.Status.LINK,
+                "Missing target diagnostic");
         test.assertTrue(bindings.bind(data.getTeamId(), barrel), "Initial binding failed");
+        test.assertTrue(bindings.unavailable(data.getTeamId(), task.selection, stockKey) == Observation.Status.UNKNOWN,
+                "Stale link diagnostic");
         test.assertTrue(!bindings.bind(other.getTeamId(), barrel), "Duplicate binding accepted");
         barrel.setItem(0, new ItemStack(Items.BREAD, 32));
         barrel.setItem(1, new ItemStack(Items.STONE, 64));
@@ -83,7 +88,8 @@ public class QuestweftGameTest {
             bindings.release(level.dimension(), alias.getBlockPos());
             level.removeBlock(alias.getBlockPos(), false);
         }
-        test.runAfterDelay(2, () -> {
+        test.runAfterDelay(3, () -> {
+            test.assertTrue(!bindings.hasSamples(data.getTeamId()), "Idle task retained after polling stopped");
             barrel.clearContent();
             task.measure(data, level.getServer());
             test.assertTrue(data.getProgress(task) == 0, "Stale inventory");
@@ -286,7 +292,7 @@ public class QuestweftGameTest {
         test.assertTrue(!Processing.surrender(hopper, orderId, new Object(), bread, reject), "Non-primary source");
         // An external provider can fail after taking items. Never retry the same receipt
         // or issue credit for a callback that failed to confirm the debit.
-        var interrupted = new Object();
+        var interrupted = UUID.randomUUID();
         var escrow = new ItemStack(Items.BREAD, 1);
         var fault = new IllegalStateException("Injected interruption after removal");
         try {
@@ -300,6 +306,23 @@ public class QuestweftGameTest {
         }
         test.assertTrue(escrow.isEmpty() && data.getProgress(order) == 0, "Unconfirmed payment credited");
         test.assertTrue(!Processing.surrender(furnace, orderId, interrupted, bread, reject), "Interrupted receipt replayed");
+        // A deserialized UUID has fresh Java identity and bypasses the tick-local token guard.
+        test.assertTrue(!Processing.surrender(furnace, orderId, UUID.fromString(interrupted.toString()),
+                new ItemStack(Items.BREAD), reject), "Reconstructed operation replayed");
+        try {
+            var journal = HandIns.journal(level.getServer());
+            var request = new HandInJournal.Request(interrupted, null, data.getTeamId(), 51001, 51101,
+                    "minecraft:bread", 1, 0);
+            var pending = new HandInJournal.Entry(request, HandInJournal.Stage.PENDING);
+            test.assertTrue(pending.equals(journal.read(interrupted)), "Uncertain external debit lost");
+            test.assertTrue(!journal.resolve(interrupted, false, true), "Unauthorized resolution");
+            escrow.grow(1); // Test operator restores the withheld bread before voiding.
+            test.assertTrue(escrow.getCount() == 1 && journal.resolve(interrupted, true, false)
+                    && !journal.resolve(interrupted, true, true) && data.getProgress(order) == 0,
+                    "Resolution changed quest progress or settled twice");
+        } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException(e);
+        }
         System.out.println("Questweft interrupted debit refused credit and replay");
         var priorDelivery = new Object();
         ResourceEvents.delivered(furnace, priorDelivery, bread);

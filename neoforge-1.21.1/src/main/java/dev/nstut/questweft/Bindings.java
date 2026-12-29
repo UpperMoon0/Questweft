@@ -76,7 +76,16 @@ final class Bindings extends SavedData {
     }
 
 
+    final Observation observations = new Observation();
+
     void releaseSamples() {
+        observations.expire(server.getTickCount());
+        // With no sample, the next observation cannot continue a streak. Drop task
+        // references even if the last team disconnected and sample() never runs again.
+        if (tick != server.getTickCount() && (!current.isEmpty() || !previous.isEmpty())) {
+            previous = Collections.emptyMap();
+            current = new HashMap<>();
+        }
         if (server.getTickCount() % 20 == 0) windows.prune(server.overworld().getGameTime());
         readings.clear();
         searches.clear();
@@ -326,6 +335,33 @@ final class Bindings extends SavedData {
         return candidates;
     }
 
+    boolean hasSamples(UUID team) {
+        return current.keySet().stream().anyMatch(s -> s.team.equals(team))
+                || previous.keySet().stream().anyMatch(s -> s.team.equals(team));
+    }
+
+    Observation.Status unavailable(UUID team, Selection sel, ResourceLocation key) {
+        if (sel.scope == Selection.Scope.SINGLE || sel.scope == Selection.Scope.LINKED || sel.scope == Selection.Scope.RADIUS) {
+            var links = bindings.get(team);
+            if (links == null || links.isEmpty()) return Observation.Status.LINK;
+            for (var link : links.values()) {
+                if (!sel.dimensionMatches(link.dimension.location())) continue;
+                var level = server.getLevel(link.dimension);
+                if (level == null || level.getChunkSource().getChunkNow(link.pos.getX() >> 4, link.pos.getZ() >> 4) == null)
+                    return Observation.Status.UNLOADED;
+                var entity = resolve(link);
+                if (entity == null) return Observation.Status.LINK;
+                if (!team.equals(attributed(entity))) return Observation.Status.DENIED;
+                if (sel.scope != Selection.Scope.LINKED) break;
+            }
+        }
+        if (key.getNamespace().equals("questweft_mekanism") && key.getPath().endsWith("_formed"))
+            return Observation.Status.STRUCTURE;
+        if (key.getPath().equals("online") && (key.getNamespace().equals("questweft_ae2")
+                || key.getNamespace().equals("questweft_refined_storage"))) return Observation.Status.NETWORK;
+        return Observation.Status.UNKNOWN;
+    }
+
     void sample(TeamData data, MeasurementTask task, ResourceLocation key, Metrics.Probe probe,
                 String filter, Condition condition) {
         int now = server.getTickCount();
@@ -443,6 +479,7 @@ final class Bindings extends SavedData {
             }
         }
         if (sel.aggregation == Selection.Aggregate.INVALID) reading = -1;
+        observations.report(data, task, sel.inventory() ? -1 : reading, () -> unavailable(sub.team, sel, key));
         if (condition.duration() == 0 && !sel.inventory()) {
             long next = condition.progress(reading, 0, false);
             current.put(sub, new Streak(List.of(), next, next, 0));

@@ -37,6 +37,39 @@ The command reads only the caller's FTB team. It reports cumulative credit, fixe
 
 A server tick gives each attributable operation token one team. The token is compared by Java object identity. A machine can report several kinds of evidence with that token, each once. A payment reserves the entire token, even on refusal. A normal event and a payment cannot share a token, in either order. Notifications submitted during the debit callback are ignored. Issue a fresh token for a new offer after checking its source again.
 
-This guard lasts one server tick. It cannot recognize an event replayed with a different token or after a restart. Providers must suppress retries and use their own persistent transaction identifiers for asynchronous delivery. Each player command is a new offer, so another valid command can spend more items on an unfinished order.
+This guard lasts one server tick. It cannot recognize an event replayed with a different token or after a restart. Providers must suppress retries and use their own persistent transaction identifiers for asynchronous delivery. Without an explicit operation UUID, each player command is a new offer. See the NeoForge 1.21.1 exception below.
 
 Inventory saves, quest progress and reward claims are separate writes. A crash between writes can leave a payment or reward out of sync. Stop further payments for that order, back up the affected world, compare the player's inventory with team progress and reward state, and reconcile any discrepancy once. Restore player data, team data and world state together if rolling back. Avoid automatically retrying an uncertain debit.
+
+### NeoForge 1.21.1 operation receipts
+
+For a payment you may need to replay, generate a unique random UUID **before** sending it. Keep the UUID and original command in an independent ledger. For example, send one of the following commands, replacing the example UUID with your own.
+
+```text
+/questweft deliver 3 15b8b51c-9667-4dd7-8e08-c67b26631ed8
+/questweft personal 6A04000000000007 1 a7ea185b-4417-4678-958d-41cc19cc2d41
+```
+
+Omitting the UUID generates a new offer each time. A UUID is consumed once the server records a valid offer. Reusing it across players, teams or tasks cannot charge again. Invalid offers rejected before recording can become valid later. If the server stops, resend only the exact original command with the original UUID. Never generate a replacement UUID to retry.
+
+The world stores one receipt per recorded operation in `questweft/hand-ins`. Retain these files with the save, including void and settled receipts. They prevent replay. The first hand-in after startup reads existing receipts to rebuild the list of blocked orders. Each accepted player payment synchronously checkpoints the payer before updating team progress and reads back the save files. Include these costs in capacity tests.
+
+| Stage | Evidence and action |
+| --- | --- |
+| PENDING | The request was recorded before the debit callback. The callback might already have removed items. If the payer's saved debit marker and terms match, the original team and progress still match, and eligibility is intact, replay can restore the missing team milestone once. This never charges or awards personal XP again. |
+| DEBITED | The player's saved marker or a provider callback confirmed removal. Updating FTB may already have triggered other mods. Check the original team before correcting anything. |
+| CREDITED | The progress callback returned. Check team persistence, provider state and any automatic rewards. Automatic rewards on a final payment require review. A successful external callback alone cannot prove durable provider state. |
+| SETTLED or VOID | The receipt is final. A second resolution has no effect. Settling a player hand-in confirms the hand-in only. Later manual FTB reward claims use separate saves. |
+
+An open player receipt blocks fresh offers on the same task for the original team or payer, even after a party change. An interrupted external callback blocks that team's task until reviewed. A CREDITED external receipt permits subsequent distinct operations. A provider that needs restart protection must supply a stable UUID token. An ordinary object has only in-tick identity. A false callback result asserts that nothing changed. Throw on uncertain removal and stop submitting further offers. The server may throw an unchecked I/O exception if the journal fails after provider removal.
+
+### Operator review on NeoForge 1.21.1
+
+1. Pause further payments and rewards on the order. Back up the complete save. Run `/questweft receipts` from the console or with permission level 2. It lists open operation IDs, payer or provider, original team, quest, task, offer and prior team progress.
+2. Compare your pre-payment ledger with the player's `playerdata/<uuid>.dat`, the original team's `ftbquests/<team>.snbt` and the provider log for this exact operation. The latest player checkpoint records `NeoForgeData.questweft:last_debit`. Later payments can replace it. Check inventory, individual units, XP, team progress, repeat resets and claimed rewards separately. Never substitute the payer's new team.
+3. Leave ambiguous cases open. If no debit occurred or the transaction was fully reversed, run `/questweft receipts <uuid> void`. If independently verified evidence shows a missing debit, credit or payout, first reconcile it once through the responsible system, record the correction in the ledger and verify the resulting balances. Only then run `/questweft receipts <uuid> settled`. Both commands only acknowledge the result. Neither changes inventory, progress or rewards.
+4. Repeat the listing after a restart. No settled or void receipt should reappear. If receipts are damaged, restore the journal and affected saves from a consistent backup. Do not delete individual receipt files.
+
+This procedure handles interruptions across separate saves. It cannot prove external inventory persistence, guarantee atomic native FTB reward claims, or protect against independent file restores. Other ports retain their existing tick-local guard.
+
+The [dedicated restart fixture](../tools/hand-in-server/README.md) checks personal payments with server-side test players and records inventory, individual progress, team progress and XP across process exits. Use the separate [loopback profile](api.md#account-free-multiplayer-checks) for networked clients.

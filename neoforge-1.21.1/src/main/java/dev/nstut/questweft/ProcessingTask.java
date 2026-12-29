@@ -109,6 +109,27 @@ public final class ProcessingTask extends Task {
     private String receiptKey() { return "questweft:v1:" + Long.toHexString(id); }
     private String terms() { return output + "/" + count + "/" + batches + "/" + personalXp; }
 
+    String paymentTerms() {
+        return kind() + "/" + terms() + "/" + orderKey("") + "/" + best + "/" + consecutive + "/" + sustain;
+    }
+
+    boolean restoreMilestone(ServerPlayer player, TeamData team, HandInJournal journal, HandInJournal.Request request)
+            throws java.io.IOException {
+        if (IN_PAYMENT.get() != null || team.isLocked() || !team.canStartTasks(getQuest())
+                || !checkTaskSequence(team) || !exclusive || !output.equals(request.item())) return false;
+        long units = personal() ? personalProgress(player) : request.before() + request.amount();
+        if (units < request.amount() || units > getMaxProgress()) return false;
+        IN_PAYMENT.set(Boolean.TRUE);
+        try {
+            if (!journal.advance(request.operation(), HandInJournal.Stage.PENDING, HandInJournal.Stage.DEBITED))
+                return false;
+            if (team.getProgress(this) < units) team.setProgress(this, units);
+            return journal.advance(request.operation(), HandInJournal.Stage.DEBITED, HandInJournal.Stage.CREDITED);
+        } finally {
+            IN_PAYMENT.remove();
+        }
+    }
+
     long personalProgress(net.minecraft.server.level.ServerPlayer player) {
         net.minecraft.nbt.CompoundTag persisted = player.getPersistentData().getCompound(PLAYER_SAVE);
         if (!persisted.contains(receiptKey())) return 0;
@@ -118,7 +139,7 @@ public final class ProcessingTask extends Task {
     }
 
     boolean payPersonal(TeamData data, net.minecraft.server.MinecraftServer server,
-            net.minecraft.server.level.ServerPlayer player, int amount) {
+            net.minecraft.server.level.ServerPlayer player, int amount, java.util.UUID operation) {
         if (!personal() || IN_PAYMENT.get() != null || !player.isAlive() || player.isSpectator() || player.isCreative()
                 || window != 0 || sustain != 0 || best || consecutive || output.isEmpty() || !input.isEmpty()
                 || !recipe.isEmpty() || (selection.scope != Selection.Scope.SINGLE && selection.scope != Selection.Scope.LINKED)
@@ -132,17 +153,20 @@ public final class ProcessingTask extends Task {
         if (next < 0 || held.isEmpty() || !matches(output, held)) return false;
         IN_PAYMENT.set(Boolean.TRUE);
         try {
-            net.minecraft.nbt.CompoundTag persistent = player.getPersistentData().getCompound(PLAYER_SAVE);
-            net.minecraft.nbt.CompoundTag receipt = new net.minecraft.nbt.CompoundTag();
-            receipt.putString("terms", terms());
-            receipt.putLong("units", next);
-            persistent.put(receiptKey(), receipt);
-            player.getPersistentData().put(PLAYER_SAVE, persistent);
-            held.shrink(amount);
-            if (next == target && personalXp > 0) player.giveExperiencePoints(personalXp);
-            // FTB displays one shared milestone. Never sum two partial personal payments.
-            if (data.getProgress(this) < next) data.setProgress(this, next);
-            return true;
+            return HandIns.submit(server, player, data, this, operation, output, amount, () -> {
+                net.minecraft.nbt.CompoundTag persistent = player.getPersistentData().getCompound(PLAYER_SAVE);
+                net.minecraft.nbt.CompoundTag receipt = new net.minecraft.nbt.CompoundTag();
+                receipt.putString("terms", terms());
+                receipt.putLong("units", next);
+                persistent.put(receiptKey(), receipt);
+                player.getPersistentData().put(PLAYER_SAVE, persistent);
+                held.shrink(amount);
+                if (next == target && personalXp > 0) player.giveExperiencePoints(personalXp);
+                return true;
+            }, () -> {
+                // FTB displays one shared milestone. Never sum two partial personal payments.
+                if (data.getProgress(this) < next) data.setProgress(this, next);
+            });
         } finally {
             IN_PAYMENT.remove();
         }
@@ -215,6 +239,11 @@ public final class ProcessingTask extends Task {
 
     public static boolean surrender(BlockEntity source, ResourceLocation key, Object operation, ItemStack offered,
                                     java.util.function.BooleanSupplier consume) {
+        return surrender(source, key, operation, offered, consume, null);
+    }
+
+    static boolean surrender(BlockEntity source, ResourceLocation key, Object operation, ItemStack offered,
+                             java.util.function.BooleanSupplier consume, ServerPlayer player) {
         if (source == null || operation == null || offered == null || offered.isEmpty() || consume == null
                 || IN_PAYMENT.get() != null || !(source.getLevel() instanceof ServerLevel level)
                 || !level.getServer().isSameThread() || source.isRemoved()) return false;
@@ -245,9 +274,10 @@ public final class ProcessingTask extends Task {
         if (selected == null || amount <= 0 || amount > remaining) return false;
         IN_PAYMENT.set(Boolean.TRUE);
         try {
-            if (!consume.getAsBoolean()) return false;
-            selected.update(data, level.getServer(), amount, operation);
-            return true;
+            var order = selected;
+            var receipt = operation instanceof java.util.UUID uuid ? uuid : java.util.UUID.randomUUID();
+            return HandIns.submit(level.getServer(), player, data, order, receipt, order.output, amount, consume,
+                    () -> order.update(data, level.getServer(), amount, operation));
         } finally {
             IN_PAYMENT.remove();
         }

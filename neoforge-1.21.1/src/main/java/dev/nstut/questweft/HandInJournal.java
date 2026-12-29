@@ -1,0 +1,148 @@
+package dev.nstut.questweft;
+
+import java.io.*;
+import java.nio.file.*;
+import java.util.*;
+import java.util.zip.CRC32;
+
+/** One world, one server thread. Never remove a terminal receipt: it is the replay guard. */
+final class HandInJournal {
+    enum Stage { PENDING, DEBITED, CREDITED, VOID, SETTLED }
+    record Request(UUID operation, UUID player, UUID team, long quest, long task, String item, int amount, long before) {
+        Request {
+            Objects.requireNonNull(operation);
+            Objects.requireNonNull(team);
+            if (item.isBlank() || amount < 1 || before < 0) throw new IllegalArgumentException("Invalid hand-in");
+        }
+    }
+    record Entry(Request request, Stage stage) {
+        boolean pending() { return stage != Stage.VOID && stage != Stage.SETTLED; }
+    }
+
+    private final Path directory;
+    // Built once per server from disk. Operator listings always re-read the receipts.
+    private Map<UUID, Entry> blocked;
+
+    private static boolean blocks(Entry entry) {
+        return entry.pending() && (entry.request().player() != null || entry.stage() != Stage.CREDITED);
+    }
+
+    UUID conflict(Request request) throws IOException {
+        if (blocked == null) {
+            var index = new HashMap<UUID, Entry>();
+            for (var entry : open()) {
+                if (blocks(entry)) index.put(entry.request().operation(), entry);
+            }
+            blocked = index;
+        }
+        for (var entry : blocked.values()) {
+            var other = entry.request();
+            if (other.task() == request.task() && (other.team().equals(request.team())
+                    || request.player() != null && request.player().equals(other.player())))
+                return other.operation();
+        }
+        return null;
+    }
+
+    HandInJournal(Path directory) {
+        this.directory = directory;
+    }
+
+    boolean begin(Request request) throws IOException {
+        if (read(request.operation()) != null || conflict(request) != null) return false;
+        write(new Entry(request, Stage.PENDING));
+        return true;
+    }
+
+    boolean advance(UUID operation, Stage expected, Stage next) throws IOException {
+        Entry entry = read(operation);
+        if (entry == null || entry.stage() != expected) return false;
+        if (!(expected == Stage.PENDING && (next == Stage.DEBITED || next == Stage.VOID)
+                || expected == Stage.DEBITED && next == Stage.CREDITED)) return false;
+        write(new Entry(entry.request(), next));
+        return true;
+    }
+
+    // Acknowledge verified evidence only. This operation never calls a provider or grants a reward.
+    boolean resolve(UUID operation, boolean authorized, boolean paid) throws IOException {
+        if (!authorized) return false;
+        Entry entry = read(operation);
+        if (entry == null || !entry.pending()) return false;
+        write(new Entry(entry.request(), paid ? Stage.SETTLED : Stage.VOID));
+        return true;
+    }
+
+    List<Entry> open() throws IOException {
+        List<Entry> open = new ArrayList<>();
+        if (Files.notExists(directory)) return open;
+        try (var files = Files.newDirectoryStream(directory, "*.receipt")) {
+            for (var file : files) {
+                String name = file.getFileName().toString();
+                Entry entry = read(UUID.fromString(name.substring(0, name.indexOf('.'))));
+                if (entry != null && entry.pending()) open.add(entry);
+            }
+        } catch (IllegalArgumentException e) {
+            throw new IOException("Invalid receipt filename", e);
+        }
+        return open;
+    }
+
+    private Path file(UUID operation) { return directory.resolve(operation + ".receipt"); }
+
+    Entry read(UUID operation) throws IOException {
+        byte[] bytes;
+        try {
+            bytes = Files.readAllBytes(file(operation));
+        } catch (NoSuchFileException missing) {
+            return null;
+        }
+        CRC32 crc = new CRC32();
+        if (bytes.length < Long.BYTES) throw new EOFException("Truncated receipt " + operation);
+        crc.update(bytes, 0, bytes.length - Long.BYTES);
+        try (var in = new DataInputStream(new ByteArrayInputStream(bytes))) {
+            if (in.readInt() != 1 || !operation.equals(UUID.fromString(in.readUTF())))
+                throw new IOException("Wrong receipt " + operation);
+            UUID player = in.readBoolean() ? UUID.fromString(in.readUTF()) : null;
+            Request request = new Request(operation, player, UUID.fromString(in.readUTF()),
+                    in.readLong(), in.readLong(), in.readUTF(), in.readInt(), in.readLong());
+            Stage stage = Stage.valueOf(in.readUTF());
+            if (in.readLong() != crc.getValue() || in.read() != -1) throw new IOException("Damaged receipt " + operation);
+            return new Entry(request, stage);
+        } catch (IllegalArgumentException e) {
+            throw new IOException("Invalid receipt " + operation, e);
+        }
+    }
+
+    private void write(Entry entry) throws IOException {
+        Request request = entry.request();
+        Files.createDirectories(directory);
+        Path temporary = Files.createTempFile(directory, "hand-in-", ".tmp");
+        try {
+            try (var stream = new FileOutputStream(temporary.toFile())) {
+                CRC32 crc = new CRC32();
+                var out = new DataOutputStream(new java.util.zip.CheckedOutputStream(stream, crc));
+                out.writeInt(1);
+                out.writeUTF(request.operation().toString());
+                out.writeBoolean(request.player() != null);
+                if (request.player() != null) out.writeUTF(request.player().toString());
+                out.writeUTF(request.team().toString());
+                out.writeLong(request.quest());
+                out.writeLong(request.task());
+                out.writeUTF(request.item());
+                out.writeInt(request.amount());
+                out.writeLong(request.before());
+                out.writeUTF(entry.stage().name());
+                out.writeLong(crc.getValue());
+                out.flush();
+                stream.getChannel().force(true);
+            }
+            Files.move(temporary, file(request.operation()), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+            if (blocked != null) {
+                if (blocks(entry)) blocked.put(request.operation(), entry);
+                else blocked.remove(request.operation());
+            }
+        } finally {
+            Files.deleteIfExists(temporary);
+        }
+    }
+}

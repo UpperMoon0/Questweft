@@ -73,6 +73,10 @@ public final class Loopback {
         config.putBoolean("best", true);
         rate.readData(config, level.registryAccess());
         rate.onCreated();
+        UUID personalId = UUID.fromString("8caf79ba-7802-45ca-b069-02d7d2281301");
+        UUID teamId = UUID.fromString("8caf79ba-7802-45ca-b069-02d7d2281302");
+        String personalOffer = "questweft personal 71A017 1 " + personalId;
+        String teamOffer = "questweft deliver 3 " + teamId;
         var bindings = Bindings.of(server);
         var pos = new BlockPos(1, 1, 1);
         test.setBlock(pos, Blocks.BARREL);
@@ -151,6 +155,11 @@ public final class Loopback {
                                     member.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.BREAD, 6));
                                 }
                                 int baseA = a.totalExperience, baseB = b.totalExperience;
+                                server.getCommands().performPrefixedCommand(a.createCommandSourceStack(), personalOffer);
+                                server.getCommands().performPrefixedCommand(b.createCommandSourceStack(), personalOffer);
+                                test.assertTrue(a.getMainHandItem().getCount() == 6 && b.getMainHandItem().getCount() == 6
+                                        && personal.personalProgress(a) == 1 && personal.personalProgress(b) == 0,
+                                        "Old operation reused after party change");
                                 server.getCommands().performPrefixedCommand(b.createCommandSourceStack(), "questweft personal 71A017 2");
                                 test.assertTrue(personal.personalProgress(a) == 1 && personal.personalProgress(b) == 2
                                         && shared.getProgress(personal) == 2 && !shared.isCompleted(personal), "Pooled partial payments");
@@ -232,7 +241,7 @@ public final class Loopback {
                     test.assertTrue(bindings.bind(other.getTeamId(), otherBarrel), "Second binding");
                     a.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
                     a.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.BREAD, 5));
-                    server.getCommands().performPrefixedCommand(a.createCommandSourceStack(), "questweft personal 71A017 1");
+                    server.getCommands().performPrefixedCommand(a.createCommandSourceStack(), personalOffer);
                     test.assertTrue(personal.personalProgress(a) == 1 && personal.personalProgress(b) == 0
                             && a.getMainHandItem().getCount() == 4, "Partial personal debit");
                     otherBarrel.setItem(0, new ItemStack(Items.BREAD, 5));
@@ -265,8 +274,10 @@ public final class Loopback {
                 test.assertTrue(other.getProgress(stock) == (phase == 3 ? 3 : 5) && other.getProgress(output) == 0, "Team leak");
                 if (phase == 2) {
                     test.assertTrue(file.getTeamData(a).orElseThrow().getTeamId().equals(owner.getTeamId()), "Rejoin changed team");
+                    a.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                    server.getCommands().performPrefixedCommand(a.createCommandSourceStack(), personalOffer);
                     test.assertTrue(personal.personalProgress(a) == 1 && personal.personalProgress(b) == 0
-                            && a.getMainHandItem().getCount() == 4, "Receipt or inventory lost on reconnect");
+                            && a.getMainHandItem().getCount() == 4, "Personal operation replayed on reconnect");
                     System.out.println("QUESTWEFT_LOCAL_UUID distinct synthetic UUIDs and persisted partial payment");
                     test.assertTrue(owner.getProgress(rate) == 13, "Peak lost on expiry");
                     dev.nstut.questweft.api.ResourceEvents.produced(barrel, new Object(), null, ItemStack.EMPTY, new ItemStack(Items.BREAD, 8));
@@ -274,21 +285,50 @@ public final class Loopback {
                     var status = new java.util.ArrayList<Object>();
                     rate.status(owner, server, (key, values) -> { status.add(key); status.addAll(Arrays.asList(values)); });
                     test.assertTrue(status.equals(List.of("best", 20, 8L, 50L, 13L)), "Incorrect status " + status);
-                    a.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
                     a.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.BREAD, 5));
                     var sender = a.createCommandSourceStack();
                     server.getCommands().performPrefixedCommand(sender, "questweft deliver 4");
                     test.assertTrue(a.getMainHandItem().getCount() == 5 && owner.getProgress(handIn) == 0, "Overpayment consumed");
-                    server.getCommands().performPrefixedCommand(sender, "questweft deliver 3");
+                    server.getCommands().performPrefixedCommand(sender, teamOffer);
                     server.getCommands().performPrefixedCommand(sender, "questweft deliver 1");
                     test.assertTrue(a.getMainHandItem().getCount() == 2 && owner.getProgress(handIn) == 3
                             && other.getProgress(handIn) == 0, "Wrong debit or attribution");
+                    try {
+                        var journal = HandIns.journal(server);
+                        var personalRequest = new HandInJournal.Request(personalId, a.getUUID(), owner.getTeamId(),
+                                0x71A002L, 0x71A017L, "minecraft:bread", 1, 0);
+                        var teamRequest = new HandInJournal.Request(teamId, a.getUUID(), owner.getTeamId(),
+                                0x71A015L, 0x71A013L, "minecraft:bread", 3, 0);
+                        for (var request : List.of(personalRequest, teamRequest)) {
+                            test.assertTrue(new HandInJournal.Entry(request, HandInJournal.Stage.SETTLED)
+                                    .equals(journal.read(request.operation())), "Payment not checkpointed " + request);
+                        }
+                        // A separate request stopped before removal. Only the operator may void it.
+                        UUID pending = UUID.fromString("8caf79ba-7802-45ca-b069-02d7d2281303");
+                        test.assertTrue(journal.begin(new HandInJournal.Request(pending, a.getUUID(), owner.getTeamId(),
+                                0x71A002L, 0x71A017L, "minecraft:bread", 1, 1)), "Cannot seed pending receipt");
+                        String resolve = "questweft receipts " + pending;
+                        server.getCommands().performPrefixedCommand(b.createCommandSourceStack(), resolve + " settled");
+                        test.assertTrue(journal.read(pending).stage() == HandInJournal.Stage.PENDING,
+                                "Rival resolved a receipt");
+                        var operator = server.createCommandSourceStack().withPermission(2);
+                        server.getCommands().performPrefixedCommand(operator, resolve + " void");
+                        server.getCommands().performPrefixedCommand(operator, resolve + " settled");
+                        test.assertTrue(journal.read(pending).stage() == HandInJournal.Stage.VOID
+                                && a.getMainHandItem().getCount() == 2 && personal.personalProgress(a) == 1,
+                                "Repeated resolution changed a void receipt or payer");
+                    } catch (java.io.IOException e) {
+                        throw new java.io.UncheckedIOException(e);
+                    }
                     int beforeXP = a.totalExperience;
                     test.assertTrue(owner.isCompleted(repeat), "Order did not unlock the reward");
                     owner.claimReward(a, reward, false);
                     test.assertTrue(owner.getCompletionCount(repeat) == 1 && owner.getProgress(handIn) == 0
                             && a.totalExperience == beforeXP + 3, "First payout or renewal failed");
                     a.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.BREAD, 3));
+                    server.getCommands().performPrefixedCommand(sender, teamOffer);
+                    test.assertTrue(a.getMainHandItem().getCount() == 3 && owner.getProgress(handIn) == 0
+                            && a.totalExperience == beforeXP + 3, "Replayed payment on renewed order");
                     server.getCommands().performPrefixedCommand(sender, "questweft deliver 3");
                     test.assertTrue(owner.isCompleted(repeat) && a.getMainHandItem().isEmpty(), "Second debit failed");
                     owner.claimReward(a, reward, false);

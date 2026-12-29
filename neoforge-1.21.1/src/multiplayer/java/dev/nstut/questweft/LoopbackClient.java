@@ -11,7 +11,7 @@ import java.nio.file.*;
 @EventBusSubscriber(modid = "questweft", value = Dist.CLIENT)
 public final class LoopbackClient {
     private static boolean paid, claimed;
-    private static long sent = -1;
+    private static long sent = -1, waitingSince;
     @SubscribeEvent public static void tick(ClientTickEvent.Post event) throws Exception {
         var mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null) return;
@@ -66,6 +66,19 @@ public final class LoopbackClient {
         if (!firstTeam && (items > 5 || made != 0)) throw new AssertionError("Other team's progress arrived");
         if (firstTeam ? items != (rejoin ? 19 : 37) || made != (rejoin ? 21 : 13) : items != 5 && items != 3) return;
         if (sent != items) {
+            // Ask through the ordinary FTB tooltip, including on the non-operator client.
+            var tooltip = new dev.ftb.mods.ftblibrary.util.TooltipList();
+            stock.addMouseOverText(tooltip, file.selfTeamData);
+            var lines = tooltip.getLines().stream().map(net.minecraft.network.chat.Component::getString).toList();
+            String expected = "Current " + items + " items · Target " + stock.getMaxProgress() + " items";
+            if (!lines.contains(expected)) {
+                if (waitingSince == 0) waitingSince = System.nanoTime();
+                if (System.nanoTime() - waitingSince > 45_000_000_000L)
+                    throw new AssertionError("Missing team observation " + expected + " in " + lines);
+                return;
+            }
+            waitingSince = 0;
+            System.out.println("QUESTWEFT_TOOLTIP " + name + " " + lines);
             sent = items;
             String row = name + " stock=" + items + " output=" + made + " rejoin=" + rejoin;
             System.out.println("QUESTWEFT_CLIENT " + row);
