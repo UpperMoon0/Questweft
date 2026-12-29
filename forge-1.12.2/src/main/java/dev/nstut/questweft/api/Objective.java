@@ -1,0 +1,43 @@
+package dev.nstut.questweft.api;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
+import java.util.function.Function;
+import net.minecraft.tileentity.TileEntity;
+
+/** Optional hints registered alongside a provider's task types on both sides. */
+public final class Objective {
+    public enum Picker { TEXT, ITEM, BLOCK, DISK, NONE }
+    public enum Problem { UNKNOWN, LINK, CLAIM, UNLOADED, REPLACED, OFFLINE, STRUCTURE, LOCKED, FILTER, WAITING }
+
+    private static final Map<String, Objective> RULES = new HashMap<>();
+    private static final Objective DEFAULT = new Objective(Picker.TEXT, "", tile -> Problem.UNKNOWN);
+
+    public final Picker picker;
+    public final String unit;
+    private final Function<TileEntity, Problem> unavailable;
+
+    private Objective(Picker picker, String unit, Function<TileEntity, Problem> unavailable) {
+        this.picker = Objects.requireNonNull(picker);
+        this.unit = Objects.requireNonNull(unit);
+        this.unavailable = Objects.requireNonNull(unavailable);
+    }
+
+    /** Called only for an authorized loaded target that returned no reading. Do not load chunks. */
+    public Problem problem(TileEntity tile) { return unavailable.apply(tile); }
+
+    public static void register(String id, Picker picker, String unit, Function<TileEntity, Problem> unavailable) {
+        if (RULES.putIfAbsent(id, new Objective(picker, unit, unavailable)) != null)
+            throw new IllegalStateException("Duplicate objective " + id);
+    }
+
+    public static Objective get(String id) { return RULES.getOrDefault(id, DEFAULT); }
+
+    static {
+        register("questweft:items", Picker.ITEM, "items", tile -> Problem.UNKNOWN);
+        register("questweft:infrastructure", Picker.BLOCK, "blocks", tile -> Problem.UNKNOWN);
+        register("questweft:energy", Picker.TEXT, "FE", tile -> Problem.UNKNOWN);
+        register("questweft:fluid", Picker.TEXT, "mB", tile -> Problem.UNKNOWN);
+    }
+}

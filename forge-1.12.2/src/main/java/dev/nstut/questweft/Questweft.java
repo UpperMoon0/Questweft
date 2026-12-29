@@ -21,7 +21,7 @@ import net.minecraftforge.fml.common.FMLCommonHandler;
         dependencies = "required-after:ftblib@[5.4.7.2,);required-after:ftbquests@[1202.9.0.15,);before:kubejs")
 @Mod.EventBusSubscriber(modid = "questweft")
 public final class Questweft {
-    static boolean deliver(net.minecraft.server.MinecraftServer server, net.minecraft.entity.player.EntityPlayerMP player, short team, int amount) {
+    static boolean deliver(net.minecraft.server.MinecraftServer server, net.minecraft.entity.player.EntityPlayerMP player, short team, int amount, java.util.UUID operation) {
         if (amount < 1 || !player.isEntityAlive() || player.isSpectator() || player.isCreative()) return false;
         net.minecraft.item.ItemStack held = player.getHeldItemMainhand();
         if (held.isEmpty() || held.getCount() < amount) return false;
@@ -29,14 +29,15 @@ public final class Questweft {
         if (terminal == null) return false;
         net.minecraft.item.ItemStack offer = held.copy();
         offer.setCount(amount);
-        return dev.nstut.questweft.api.Processing.surrender(terminal, "questweft:hand_in", new Object(), offer, () -> {
+        return ProcessingTask.surrender(terminal, new net.minecraft.util.ResourceLocation("questweft:hand_in"), operation, offer, () -> {
             if (player.getHeldItemMainhand() != held || held.getCount() < amount) return false;
             held.shrink(amount);
             return true;
-        });
+        }, player);
     }
     @Mod.EventHandler
     public void optionalBindings(net.minecraftforge.fml.common.event.FMLPreInitializationEvent event) {
+        Observation.register();
         if (net.minecraftforge.fml.common.Loader.isModLoaded("kubejs"))
             net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(KubePlugin.class);
     }
@@ -68,10 +69,10 @@ public final class Questweft {
     public static void cleanOrders(net.minecraftforge.fml.common.gameevent.TickEvent.ServerTickEvent event) {
         if (event.phase != net.minecraftforge.fml.common.gameevent.TickEvent.Phase.END) return;
         MinecraftServer server = FMLCommonHandler.instance().getMinecraftServerInstance();
-        if (server != null && server.getTickCounter() % 20 == 0 && server.getWorld(0) != null) {
+        if (server != null && server.getWorld(0) != null) {
             Bindings state = Bindings.of(server);
-            state.advanceOperations(server.getTickCounter());
-            state.windows.prune(server.getWorld(0).getTotalWorldTime());
+            state.endTick(server.getTickCounter());
+            if (server.getTickCounter() % 20 == 0) state.windows.prune(server.getWorld(0).getTotalWorldTime());
         }
     }
 
@@ -86,29 +87,34 @@ public final class Questweft {
                 return sender instanceof net.minecraft.entity.player.EntityPlayerMP || super.checkPermission(server, sender);
             }
             @Override public String getUsage(ICommandSender sender) {
-                return "/questweft personal <task-id> <amount> | /questweft deliver <amount> | /questweft status <task-id> | /questweft links [page] | /questweft release <x> <y> <z> | /questweft <bind|add> <player> <x> <y> <z> | /questweft unbind <player>";
+                return "/questweft personal <task-id> <amount> [uuid] | /questweft deliver <amount> [uuid] | /questweft receipts [<uuid> <settled|void>] | /questweft status <task-id> | /questweft links [page] | /questweft release <x> <y> <z> | /questweft <bind|add> <player> <x> <y> <z> | /questweft unbind <player>";
             }
 
             @Override public void execute(MinecraftServer server, ICommandSender sender, String[] args)
                     throws CommandException {
-                if (args.length == 2 && args[0].equals("deliver")) {
+                if ((args.length == 2 || args.length == 3) && args[0].equals("deliver")) {
                     net.minecraft.entity.player.EntityPlayerMP player = getCommandSenderAsPlayer(sender);
                     QuestData own = ServerQuestFile.INSTANCE.getData(player);
                     int amount = parseInt(args[1], 1);
-                    if (own == null || !deliver(server, player, own.getTeamUID(), amount))
+                    java.util.UUID operation = HandIns.operation(args, 2);
+                    if (own != null && HandIns.resume(server, player, own, operation)) return;
+                    if (own == null || !deliver(server, player, own.getTeamUID(), amount, operation))
                         throw new CommandException("questweft.hand_in.refused");
                     sender.sendMessage(new net.minecraft.util.text.TextComponentTranslation("questweft.hand_in.paid", amount));
                     return;
                 }
-                if (args.length == 3 && args[0].equals("personal")) {
+                if ((args.length == 3 || args.length == 4) && args[0].equals("personal")) {
                     net.minecraft.entity.player.EntityPlayerMP player = getCommandSenderAsPlayer(sender);
                     QuestData own = ServerQuestFile.INSTANCE.getData(player);
                     int id;
                     try { id = Integer.parseUnsignedInt(args[1], 16); }
                     catch (NumberFormatException ex) { throw new CommandException("questweft.status.missing"); }
                     Object task = ServerQuestFile.INSTANCE.getTask(id);
+                    int amount = parseInt(args[2], 1);
+                    java.util.UUID operation = HandIns.operation(args, 3);
+                    if (own != null && HandIns.resume(server, player, own, operation)) return;
                     if (own == null || !(task instanceof ProcessingTask)
-                            || !((ProcessingTask) task).payPersonal(own, server, player, parseInt(args[2], 1)))
+                            || !((ProcessingTask) task).payPersonal(own, server, player, amount, operation))
                         throw new CommandException("questweft.hand_in.refused");
                     ((ProcessingTask) task).personalStatus(player, (key, values) -> sender.sendMessage(
                             new net.minecraft.util.text.TextComponentTranslation("questweft.status." + key, values)));
@@ -147,6 +153,10 @@ public final class Questweft {
                     return;
                 }
                 if (!sender.canUseCommand(2, getName())) throw new CommandException("commands.generic.permission");
+                if (args.length >= 1 && args[0].equals("receipts")) {
+                    HandIns.receipts(server, sender, args);
+                    return;
+                }
                 if (args.length == 4 && args[0].equals("release")) {
                     BlockPos pos = parseBlockPos(sender, args, 1, false);
                     Bindings.of(server).release(sender.getEntityWorld().provider.getDimension(), pos);

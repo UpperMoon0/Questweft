@@ -9,6 +9,9 @@ import com.feed_the_beast.ftbquests.quest.task.Task;
 import com.feed_the_beast.ftbquests.quest.task.TaskData;
 import com.feed_the_beast.ftbquests.quest.task.TaskType;
 import dev.nstut.questweft.api.Metrics;
+import dev.nstut.questweft.api.Objective;
+import dev.nstut.questweft.api.Objective.Problem;
+import com.feed_the_beast.ftbquests.client.ClientQuestFile;
 import java.lang.ref.WeakReference;
 import java.util.*;
 import com.feed_the_beast.ftblib.lib.util.misc.NameMap;
@@ -93,28 +96,94 @@ public final class MeasurementTask extends Task {
     public void getConfig(ConfigGroup config) {
         super.getConfig(config);
         selection.edit(config, isItemStock(), true);
-        config.addString("filter", () -> filter, v -> filter = v.trim(), "")
-                .setDisplayName(new TextComponentTranslation("questweft.filter"));
-        if (String.valueOf(type.getRegistryName()).equals("questweft:items")) Picker.item(config, "choose_item", false, id -> filter = Picker.withSide(filter, id));
-        if (String.valueOf(type.getRegistryName()).equals("questweft:infrastructure")) Picker.item(config, "choose_block", true, id -> filter = id);
+        Objective.Picker picker = objective().picker;
+        if (picker != Objective.Picker.NONE || !filter.isEmpty())
+            config.addString("filter", () -> filter, v -> filter = v.trim(), "")
+                    .setDisplayName(new TextComponentTranslation("questweft.filter"));
+        if (picker == Objective.Picker.ITEM)
+            Picker.item(config, "choose_item", false, id -> filter = isItemStock() ? Picker.withSide(filter, id) : id);
+        if (picker == Objective.Picker.BLOCK)
+            Picker.item(config, "choose_block", true, id -> filter = id);
+        if (picker == Objective.Picker.DISK)
+            Picker.item(config, "choose_disk", false, true, id -> filter = id);
         config.addEnum("comparison", () -> comparison, v -> comparison = v,
                 NameMap.create(Condition.MINIMUM, Condition.MINIMUM, Condition.MAXIMUM, Condition.EXACT))
                 .setDisplayName(new TextComponentTranslation("questweft.comparison"));
         config.addLong("threshold", () -> threshold, v -> threshold = v, 1L, 0L, Long.MAX_VALUE)
-                .setDisplayName(new TextComponentTranslation("questweft.threshold"));
+                .setDisplayName(new TextComponentTranslation("questweft.threshold").appendText(unit()));
         config.addInt("duration", () -> duration, v -> duration = v, 0, 0, Integer.MAX_VALUE)
                 .setDisplayName(new TextComponentTranslation("questweft.duration"));
         config.addInt("grace", () -> grace, v -> grace = v, 0, 0, Window.LIMIT)
                 .setDisplayName(new TextComponentTranslation("questweft.editor.grace"));
     }
 
+    private Objective objective() { return Objective.get(String.valueOf(type.getRegistryName())); }
+
+    private String unit() { return objective().unit.isEmpty() ? "" : " " + objective().unit; }
+
     @Override @SideOnly(Side.CLIENT)
     public String getAltTitle() {
         return getType().getDisplayName() + (filter.isEmpty() ? "" : " " + filter) + " " + comparison.name()
-                + " " + threshold + (duration == 0 ? "" : " (" + duration + "t)");
+                + " " + threshold + unit() + (duration == 0 ? " (once)" : " for " + duration + " ticks");
+    }
+
+    boolean observable(QuestData team) {
+        return selection.scope != Selection.Scope.PLAYER && selection.scope != Selection.Scope.TEAM
+                && quest.isVisible(team) && !isComplete(team);
+    }
+
+    @SideOnly(Side.CLIENT)
+    void receive(QuestData team, Observation.Reply reply) {
+        Data d = (Data) team.getTaskData(this);
+        if (d == null || d.generation != reply.generation || !observable(team)) return;
+        d.reply = reply;
+        d.received = System.nanoTime();
+    }
+
+    @Override @SideOnly(Side.CLIENT)
+    public void addMouseOverText(List<String> lines, TaskData data) {
+        super.addMouseOverText(lines, data);
+        if (!(data instanceof Data) || data.isComplete() || !ClientQuestFile.existsWithTeam()
+                || data.data != ClientQuestFile.INSTANCE.self || !observable(data.data)) return;
+        Data d = (Data) data;
+        long now = System.nanoTime();
+        if (d.requested == 0 || now - d.requested >= 500_000_000L) {
+            d.requested = now;
+            Observation.Request request = new Observation.Request();
+            request.id = id;
+            if (d.generation == 0) d.generation = now;
+            request.generation = d.generation;
+            request.sendToServer();
+        }
+        Observation.Reply reply = d.reply;
+        if (reply == null || now - d.received > 2_000_000_000L || reply.team != d.data.getTeamUID()) return;
+        if (reply.value < 0) {
+            lines.add(new TextComponentTranslation("questweft.status." + reply.problem.name()).getFormattedText());
+        } else {
+            lines.add("Current: " + reply.value + unit());
+            lines.add(comparison.name() + " " + threshold + unit());
+            if (duration > 0) lines.add(Math.max(0, duration - reply.streak) + " / " + duration + " ticks left");
+            else lines.add("One reading every 20 ticks");
+            if (reply.misses > 0) lines.add("Grace left: " + Math.max(0, grace - reply.misses) + " ticks");
+        }
     }
 
     private static final class Data extends TaskData<MeasurementTask> {
+        private Problem problem;
+        private Observation.Reply reply;
+        private long requested, received, generation;
+        private final Runnable cleanup = this::forgetSample;
+
+        private void forgetSample() {
+            previous.clear();
+            bindings.clear();
+            teammates = Collections.emptySet();
+            qualifyingPlayer = null;
+            sampled = false;
+            misses = 0;
+            streak = 0;
+        }
+
         private int lastTick;
         private long streak;
         private int misses;
@@ -172,13 +241,18 @@ public final class MeasurementTask extends Task {
             boolean consecutive = sampled && tick == lastTick + 1;
             lastTick = tick;
             sampled = true;
+            problem = Problem.UNKNOWN;
+            Bindings state = Bindings.of(server);
+            state.subscriptions.touch(cleanup, tick);
             if (task.selection.scope == Selection.Scope.PLAYER || task.selection.scope == Selection.Scope.TEAM) {
                 samplePlayers(server, consecutive);
                 return;
             }
-            Bindings state = Bindings.of(server);
             Bindings.Target primary = state.get(data.getTeamUID());
             List<Bindings.Target> targets = Placements.select(state, data, task.selection, tick);
+            if (primary == null && (task.selection.scope == Selection.Scope.SINGLE
+                    || task.selection.scope == Selection.Scope.LINKED || task.selection.scope == Selection.Scope.RADIUS))
+                problem = Problem.LINK;
             int count = 0;
             long value = -1;
             StockViews views = new StockViews();
@@ -187,11 +261,14 @@ public final class MeasurementTask extends Task {
                 if (!task.selection.includes(primary, target)) continue;
                 Short claim = Claims.owner(target);
                 if (claim != null && claim != data.getTeamUID()) {
+                    problem = Problem.CLAIM;
                     value = -1;
                     break;
                 }
                 TileEntity tile = target.resolve();
                 if (tile == null) {
+                    net.minecraft.world.WorldServer world = net.minecraftforge.common.DimensionManager.getWorld(target.dimension);
+                    problem = world == null || !world.isBlockLoaded(target.pos, false) ? Problem.UNLOADED : Problem.REPLACED;
                     value = -1;
                     break;
                 }
@@ -200,7 +277,10 @@ public final class MeasurementTask extends Task {
                 try {
                     if (stock == null) {
                         reading = task.probe.read(tile, task.filter);
-                        if (reading < 0) continue;
+                        if (reading < 0) {
+                            problem = task.objective().problem(tile);
+                            continue;
+                        }
                         source = task.identity.apply(tile);
                     } else {
                         Object view = stock.identity(tile, task.filter);
@@ -247,6 +327,7 @@ public final class MeasurementTask extends Task {
                 consecutive = false;
             }
             publish(value, consecutive);
+            state.observations.sampled(server, data, task, problem, value, streak, misses);
         }
 
         private void publish(long value, boolean consecutive) {

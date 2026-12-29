@@ -106,12 +106,39 @@ public final class ProcessingTask extends Task {
 
     private int personalXp;
 
+    int payout(EntityPlayerMP player, int amount) {
+        return personal() && personalProgress(player) + amount == getMaxProgress() ? personalXp : 0;
+    }
+
+    boolean handIn() { return exclusive; }
     boolean personal() { return kind().equals("questweft:personal_hand_in"); }
 
     // Stored alongside inventory and XP in the player's own save, independent of party changes.
     private static final String PLAYER_SAVE = "PlayerPersisted";
     private String receiptKey() { return "questweft:v1:" + Long.toHexString(id); }
     private String terms() { return output + "/" + count + "/" + batches + "/" + personalXp; }
+
+    String paymentTerms(QuestData team) {
+        return kind() + "/" + terms() + "/" + orderKey(team.getTeamID()) + "/" + best + "/" + consecutive + "/" + sustain;
+    }
+
+    boolean restoreMilestone(EntityPlayerMP player, QuestData team, HandInJournal journal, HandInJournal.Request request)
+            throws java.io.IOException {
+        if (IN_PAYMENT.get() != null || !quest.canStartTasks(team) || !exclusive || !output.equals(request.item())) return false;
+        TaskData entry = team.taskData.get(id);
+        if (entry == null || entry.task != this || entry.progress != request.before()) return false;
+        long units = personal() ? personalProgress(player) : request.before() + request.amount();
+        if (units < request.amount() || units > getMaxProgress()) return false;
+        IN_PAYMENT.set(Boolean.TRUE);
+        try {
+            if (!journal.advance(request.operation(), HandInJournal.Stage.PENDING, HandInJournal.Stage.DEBITED))
+                return false;
+            if (entry.progress < units) entry.setProgress(units);
+            return journal.advance(request.operation(), HandInJournal.Stage.DEBITED, HandInJournal.Stage.CREDITED);
+        } finally {
+            IN_PAYMENT.remove();
+        }
+    }
 
     long personalProgress(net.minecraft.entity.player.EntityPlayerMP player) {
         net.minecraft.nbt.NBTTagCompound persisted = player.getEntityData().getCompoundTag(PLAYER_SAVE);
@@ -122,7 +149,7 @@ public final class ProcessingTask extends Task {
     }
 
     boolean payPersonal(QuestData data, net.minecraft.server.MinecraftServer server,
-            net.minecraft.entity.player.EntityPlayerMP player, int amount) {
+            net.minecraft.entity.player.EntityPlayerMP player, int amount, UUID operation) {
         if (!personal() || IN_PAYMENT.get() != null || !player.isEntityAlive() || player.isSpectator() || player.isCreative()
                 || window != 0 || sustain != 0 || best || consecutive || output.isEmpty() || !input.isEmpty()
                 || !recipe.isEmpty() || (selection.scope != Selection.Scope.SINGLE && selection.scope != Selection.Scope.LINKED)
@@ -139,17 +166,20 @@ public final class ProcessingTask extends Task {
         if (next < 0 || held.isEmpty() || !matches(output, held)) return false;
         IN_PAYMENT.set(Boolean.TRUE);
         try {
-            net.minecraft.nbt.NBTTagCompound persistent = player.getEntityData().getCompoundTag(PLAYER_SAVE);
-            net.minecraft.nbt.NBTTagCompound receipt = new net.minecraft.nbt.NBTTagCompound();
-            receipt.setString("terms", terms());
-            receipt.setLong("units", next);
-            persistent.setTag(receiptKey(), receipt);
-            player.getEntityData().setTag(PLAYER_SAVE, persistent);
-            held.shrink(amount);
-            if (next == target && personalXp > 0) player.addExperience(personalXp);
-            // FTB displays one shared milestone. Never sum two partial personal payments.
-            if (entry.progress < next) entry.setProgress(next);
-            return true;
+            return HandIns.submit(server, player, data, this, operation, output, amount, () -> {
+                net.minecraft.nbt.NBTTagCompound persistent = player.getEntityData().getCompoundTag(PLAYER_SAVE);
+                net.minecraft.nbt.NBTTagCompound receipt = new net.minecraft.nbt.NBTTagCompound();
+                receipt.setString("terms", terms());
+                receipt.setLong("units", next);
+                persistent.setTag(receiptKey(), receipt);
+                player.getEntityData().setTag(PLAYER_SAVE, persistent);
+                held.shrink(amount);
+                if (next == target && personalXp > 0) player.addExperience(personalXp);
+                return true;
+            }, () -> {
+                // FTB displays one shared milestone. Never sum two partial personal payments.
+                if (entry.progress < next) entry.setProgress(next);
+            });
         } finally {
             IN_PAYMENT.remove();
         }
@@ -223,18 +253,23 @@ public final class ProcessingTask extends Task {
 
     public static void quantity(TileEntity tile, ResourceLocation key, Object operation, ResourceLocation recipe,
                               ItemStack input, ItemStack output, String fluid, long amount) {
-        dispatch(tile, key, operation, recipe, input, output, fluid, amount, null);
+        dispatch(tile, key, operation, recipe, input, output, fluid, amount, null, null);
     }
 
     public static boolean surrender(TileEntity source, ResourceLocation key, Object operation, ItemStack offered,
                                     java.util.function.BooleanSupplier consume) {
+        return surrender(source, key, operation, offered, consume, null);
+    }
+
+    static boolean surrender(TileEntity source, ResourceLocation key, Object operation, ItemStack offered,
+                             java.util.function.BooleanSupplier consume, EntityPlayerMP player) {
         if (source == null || offered == null || offered.isEmpty() || consume == null) return false;
-        return dispatch(source, key, operation, null, ItemStack.EMPTY, offered, null, offered.getCount(), consume);
+        return dispatch(source, key, operation, null, ItemStack.EMPTY, offered, null, offered.getCount(), consume, player);
     }
 
     private static boolean dispatch(TileEntity tile, ResourceLocation key, Object operation, ResourceLocation recipe,
                                     ItemStack input, ItemStack output, String fluid, long amount,
-                                    java.util.function.BooleanSupplier consume) {
+                                    java.util.function.BooleanSupplier consume, EntityPlayerMP player) {
         if (IN_PAYMENT.get() != null) return false;
         if (amount <= 0) return false;
         if (!(tile.getWorld() instanceof net.minecraft.world.WorldServer) || tile.isInvalid() || operation == null) return false;
@@ -292,9 +327,9 @@ public final class ProcessingTask extends Task {
             if (paid < 0 || paid >= targetCount || amount > targetCount - paid) return false;
             IN_PAYMENT.set(Boolean.TRUE);
             try {
-                if (!consume.getAsBoolean()) return false;
-                order.update(server, amount, operation);
-                return true;
+                UUID receipt = operation instanceof UUID ? (UUID) operation : UUID.randomUUID();
+                return HandIns.submit(server, player, team, order.task, receipt, order.task.output, (int) amount,
+                        consume, () -> order.update(server, amount, operation));
             } finally {
                 IN_PAYMENT.remove();
             }

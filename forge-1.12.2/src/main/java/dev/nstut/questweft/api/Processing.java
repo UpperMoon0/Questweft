@@ -30,7 +30,11 @@ public final class Processing {
         event.getRegistry().register(provider.type);
     }
 
-    /** Use a dedicated token for this tick. Recheck and debit the entire stack, or return false without mutation. */
+    /**
+     * Pass a stable UUID to prevent replay after a restart. Other tokens only identify one tick.
+     * Recheck and debit the entire stack, or return false without mutation. Throw on uncertain
+     * removal and reconcile the receipt before retrying. The provider must prove its own persistence.
+     */
     public static boolean surrender(TileEntity source, String id, Object operation, net.minecraft.item.ItemStack offered,
                                     java.util.function.BooleanSupplier consume) {
         return ProcessingTask.surrender(source, new ResourceLocation(id), operation, offered, consume);

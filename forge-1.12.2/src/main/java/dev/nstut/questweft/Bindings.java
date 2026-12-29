@@ -56,6 +56,17 @@ public final class Bindings extends WorldSavedData {
         return operations.accept(team, id, token, exclusive);
     }
     final Claims claims = new Claims();
+    final Observation observations = new Observation();
+    final IdleSubscriptions subscriptions = new IdleSubscriptions();
+
+    void endTick(int tick) {
+        subscriptions.expire(tick);
+        observations.expire(tick);
+        if (onlineTick != tick && !online.isEmpty()) online.clear();
+        claims.expire(tick);
+        advanceOperations(tick);
+    }
+
     private int onlineTick = -1;
 
     List<UUID> online(MinecraftServer server, short team) {
@@ -92,7 +103,11 @@ public final class Bindings extends WorldSavedData {
     void unbind(short team) {
         List<Target> old = links.remove(team);
         if (old != null) {
-            for (Target target : old) owners.get(target.dimension).remove(target.pos);
+            for (Target target : old) {
+                Map<BlockPos, Short> index = owners.get(target.dimension);
+                index.remove(target.pos);
+                if (index.isEmpty()) owners.remove(target.dimension);
+            }
             markDirty();
         }
     }
@@ -101,6 +116,7 @@ public final class Bindings extends WorldSavedData {
         Map<BlockPos, Short> index = owners.get(dimension);
         Short team = index == null ? null : index.remove(pos);
         if (team == null) return;
+        if (index.isEmpty()) owners.remove(dimension);
         List<Target> list = links.get(team);
         list.removeIf(t -> t.dimension == dimension && pos.equals(t.pos));
         if (list.isEmpty()) links.remove(team);

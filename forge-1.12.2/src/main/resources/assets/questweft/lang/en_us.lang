@@ -67,3 +67,15 @@ questweft.editor.personal_xp=XP per player on completion (once)
 questweft.status.personal=Your hand-in: %s / %s. XP on completion: %s.
 questweft.status.changed=Order terms changed. Ask the pack author for a new task ID.
 questweft.status.refused=Nothing consumed. Check the task ID, prerequisites, held item, remaining units and primary link.
+
+questweft.pick.choose_disk=Choose disk and tier
+questweft.status.UNKNOWN=No reading. Check target and filter.
+questweft.status.LINK=Use your linker on a target.
+questweft.status.CLAIM=Access denied. Check team claims.
+questweft.status.UNLOADED=Visit the target to load it.
+questweft.status.REPLACED=Target changed. Link it again.
+questweft.status.OFFLINE=Grid offline. Check power and cables.
+questweft.status.STRUCTURE=Check the frame and reform it.
+questweft.status.LOCKED=Finish prerequisite quests first.
+questweft.status.FILTER=Check the selected filter.
+questweft.status.WAITING=Waiting for a fresh reading.

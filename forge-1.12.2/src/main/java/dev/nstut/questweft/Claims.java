@@ -15,6 +15,10 @@ final class Claims {
     private int tick = -1;
     private final Map<Short, List<ChunkDimPos>> byTeam = new HashMap<>();
 
+    void expire(int now) {
+        if (tick != now && !byTeam.isEmpty()) byTeam.clear();
+    }
+
     static Short owner(Bindings.Target target) {
         return Loader.isModLoaded("ftbutilities") ? Utilities.owner(target) : null;
     }

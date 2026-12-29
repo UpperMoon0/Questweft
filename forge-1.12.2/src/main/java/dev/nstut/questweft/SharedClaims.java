@@ -1,0 +1,91 @@
+package dev.nstut.questweft;
+
+import com.feed_the_beast.ftbquests.quest.ServerQuestFile;
+import com.feed_the_beast.ftbquests.quest.reward.Reward;
+import com.feed_the_beast.ftbquests.quest.reward.XPReward;
+import com.feed_the_beast.ftbquests.quest.task.Task;
+import com.feed_the_beast.ftbquests.util.ServerQuestData;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.server.MinecraftServer;
+
+import java.io.IOException;
+import java.util.UUID;
+
+/** Legacy FTB marks the claim (or resets the quest) before it invokes the XP reward. */
+public final class SharedClaims {
+    private static final String MARKER = "questweft:last_shared_xp";
+
+    public interface Original {
+        void questweft$claim(EntityPlayerMP player, Reward reward, boolean notify);
+    }
+
+    private SharedClaims() {}
+
+    private static boolean handIn(Reward reward) {
+        for (Task task : reward.quest.tasks)
+            if (task instanceof ProcessingTask && ((ProcessingTask) task).handIn()) return true;
+        return false;
+    }
+
+    static boolean recorded(HandInJournal.Request request) throws IOException {
+        ServerQuestFile file = ServerQuestFile.INSTANCE;
+        Reward reward = file.getReward((int) request.task());
+        if (reward == null || reward.getClass() != XPReward.class || !reward.isTeamReward()
+                || reward.quest.id != request.quest() || ((XPReward) reward).xp != request.amount()) return false;
+        ServerQuestData team = file.getData((short) request.team().getLeastSignificantBits());
+        if (team == null) return false;
+        NBTTagCompound saved = HandIns.saveTeam(team);
+        boolean claimed = team.isRewardClaimed(request.player(), reward);
+        for (int id : saved.getIntArray("ClaimedTeamRewards")) if (id == reward.id) return claimed;
+        // Legacy FTB clears all progress and claims on the final repeatable reward.
+        // There is no persistent completion counter on this port.
+        if (claimed || !reward.quest.canRepeat || !handIn(reward) || !saved.hasKey("Tasks")) return false;
+        for (Task task : reward.quest.tasks) {
+            if (team.getTaskData(task).progress != 0 || saved.getCompoundTag("Tasks").hasKey(task.getCodeString()))
+                return false;
+        }
+        return true;
+    }
+
+    public static void run(ServerQuestData team, EntityPlayerMP player, Reward reward, boolean notify) {
+        MinecraftServer server = player.getServer();
+        if (server == null || !server.isCallingFromMinecraftThread()) return;
+        HandInJournal journal = HandIns.journal(server);
+        UUID operation = UUID.randomUUID();
+        UUID payer = player.getUniqueID();
+        try {
+            // Check prior receipts before checking edited reward types, scopes or tasks.
+            UUID conflict = journal.conflict(reward.id, HandIns.teamId(team), payer);
+            if (conflict != null) {
+                HandIns.review(player, conflict);
+                return;
+            }
+            if (reward.getClass() != XPReward.class || !reward.isTeamReward() || !handIn(reward)) {
+                ((Original) team).questweft$claim(player, reward, notify);
+                return;
+            }
+            if (team.isRewardClaimed(payer, reward) || !reward.quest.isComplete(team)) return;
+            int amount = ((XPReward) reward).xp;
+            if (amount <= 0) return;
+            long expected = (long) player.experienceTotal + amount;
+            HandInJournal.Request request = new HandInJournal.Request(operation, payer, HandIns.teamId(team),
+                    reward.quest.id, reward.id, "shared_xp", amount, player.experienceTotal);
+            if (!journal.begin(request)) return;
+            ((Original) team).questweft$claim(player, reward, notify);
+            boolean exact = player.experienceTotal == expected;
+            player.getEntityData().setString(MARKER, operation.toString());
+            HandIns.savePlayer(server, player);
+            NBTTagCompound saved = HandIns.playerSnapshot(server, player);
+            if (exact && player.experienceTotal == expected && saved.hasKey("XpTotal")
+                    && saved.getInteger("XpTotal") == expected
+                    && operation.toString().equals(saved.getCompoundTag("ForgeData").getString(MARKER))
+                    && recorded(request)) {
+                journal.resolve(operation, true, true);
+            } else HandIns.review(player, operation);
+        } catch (IOException failure) {
+            HandIns.review(player, operation);
+            HandIns.LOG.error("Could not verify shared XP claim {}", operation, failure);
+        }
+    }
+}

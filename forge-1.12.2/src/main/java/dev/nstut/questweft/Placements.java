@@ -23,7 +23,7 @@ public final class Placements {
         if (tag.hasKey("questweft_uid")) {
             Map<Short, Set<TileEntity>> teams = WORLDS.get(tile.getWorld());
             Set<TileEntity> old = teams == null ? null : teams.get(tag.getShort("questweft_uid"));
-            if (old != null) old.remove(tile);
+            if (old != null && old.remove(tile) && old.isEmpty()) teams.remove(tag.getShort("questweft_uid"));
         }
         tag.setShort("questweft_uid", data.getTeamUID());
         tag.setString("questweft_team", data.getTeamID());
@@ -50,7 +50,7 @@ public final class Placements {
         if (teams == null) return;
         for (TileEntity tile : event.getChunk().getTileEntityMap().values()) {
             Set<TileEntity> set = teams.get(tile.getTileData().getShort("questweft_uid"));
-            if (set != null) set.remove(tile);
+            if (set != null && set.remove(tile) && set.isEmpty()) teams.remove(tile.getTileData().getShort("questweft_uid"));
         }
     }
 
