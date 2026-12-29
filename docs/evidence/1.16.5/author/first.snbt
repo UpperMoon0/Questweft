@@ -1,0 +1,105 @@
+{
+	id: "000000000071A001"
+	group: ""
+	order_index: 0
+	filename: "000000000071A001"
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			x: 0.0d
+			y: 0.0d
+			id: "58D479B440379A67"
+			tasks: [{
+				id: "17A6D4F05453B727"
+				type: "questweft:items"
+				scope: "LINKED"
+				aggregation: "SUM"
+				dimension: ""
+				radius: 16
+				corners: ""
+				filter: "minecraft:bread"
+				threshold: 10L
+				duration: 60
+				grace: 0
+				comparison: "MINIMUM"
+			}]
+		}
+		{
+			x: 2.0d
+			y: 0.0d
+			id: "54EE68DBF5D66412"
+			tasks: [{
+				id: "603376C4B4CEDCEE"
+				type: "questweft_create:rpm"
+				scope: "LINKED"
+				aggregation: "SUM"
+				dimension: ""
+				radius: 16
+				corners: ""
+				filter: "create:millstone"
+				threshold: 32L
+				duration: 60
+				grace: 0
+				comparison: "MINIMUM"
+			}]
+		}
+		{
+			x: 4.0d
+			y: 0.0d
+			id: "43762D2003928C45"
+			tasks: [{
+				id: "21772FD7042F202C"
+				type: "questweft_mekanism:machine_active"
+				scope: "LINKED"
+				aggregation: "SUM"
+				dimension: ""
+				radius: 16
+				corners: ""
+				filter: "mekanism:basic_smelting_factory"
+				threshold: 1L
+				duration: 60
+				grace: 0
+				comparison: "MINIMUM"
+			}]
+		}
+		{
+			x: 6.0d
+			y: 0.0d
+			id: "05FCAE220081C18F"
+			tasks: [{
+				id: "4030F8BDC68B5282"
+				type: "questweft_ae2:controller"
+				scope: "LINKED"
+				aggregation: "SUM"
+				dimension: ""
+				radius: 16
+				corners: ""
+				filter: ""
+				threshold: 1L
+				duration: 60
+				grace: 0
+				comparison: "MINIMUM"
+			}]
+		}
+		{
+			x: 8.0d
+			y: 0.0d
+			id: "2E3C0CE2B0A698D4"
+			tasks: [{
+				id: "69ED8C73FA9A1BEA"
+				type: "questweft_refined_storage:disk_percent"
+				scope: "LINKED"
+				aggregation: "SUM"
+				dimension: ""
+				radius: 16
+				corners: ""
+				filter: "refinedstorage:1k_storage_disk"
+				threshold: 50L
+				duration: 60
+				grace: 0
+				comparison: "MINIMUM"
+			}]
+		}
+	]
+}
