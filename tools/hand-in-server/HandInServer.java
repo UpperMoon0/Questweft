@@ -28,6 +28,8 @@ public final class HandInServer {
     private static final String STEP = System.getProperty("handIn.step", "");
     private static final String PHASE = System.getProperty("handIn.phase", "");
     private static final UUID OP = id("receipt-" + STEP);
+    private static final boolean SHARED = STEP.equals("claim") || STEP.equals("split");
+    private static final long REWARD = 0x751004L;
     private static final long TASK = 0x751003L;
     private static boolean ran, armed;
     private static Path receipt;
@@ -36,7 +38,7 @@ public final class HandInServer {
     private static void check(boolean ok, String why) { if (!ok) throw new AssertionError(why); }
     private static void interrupt(String where) {
         if (armed && STEP.equals(where)) {
-            System.out.println("HAND_IN_HALT " + where + " operation=" + OP);
+            System.out.println("HAND_IN_HALT " + where + " operation=" + (PHASE.equals("move") ? CREDIT : OP));
             System.out.flush();
             Runtime.getRuntime().halt(71);
         }
@@ -46,18 +48,27 @@ public final class HandInServer {
         Payer(ServerLevel level, String name) { super(level, new GameProfile(id("OfflinePlayer:" + name), name)); }
 
         @Override public CompoundTag getPersistentData() {
-            if (armed && Files.exists(receipt)) interrupt("before");
+            if (armed && STEP.equals("before") && Files.exists(receipt)) interrupt("before");
             return super.getPersistentData();
         }
 
         @Override public void giveExperiencePoints(int points) {
             super.giveExperiencePoints(points);
             interrupt("xp");
+            if (armed && SHARED) {
+                check(points == 7 && totalExperience == 7, "Wrong grant");
+                if (STEP.equals("split")) ((PlayerSave) serverLevel().getServer().getPlayerList()).questweft$save(this);
+                System.out.println("HAND_IN_NATIVE XP granted in memory, player checkpoint=" + STEP.equals("split"));
+                interrupt(STEP);
+            }
         }
     }
 
     @SubscribeEvent public static void saved(PlayerEvent.SaveToFile event) {
-        if (event.getEntity() instanceof Payer) interrupt("removed");
+        if (event.getEntity() instanceof Payer) {
+            interrupt("removed");
+            if (PHASE.equals("crash")) interrupt("party");
+        }
     }
 
     @SubscribeEvent public static void tick(ServerTickEvent.Post event) {
@@ -79,21 +90,35 @@ public final class HandInServer {
         var file = ServerQuestFile.INSTANCE;
         var payer = new Payer(level, "WeftA");
         var other = new Payer(level, "WeftB");
+        if (STEP.equals("party")) {
+            party(server, new Payer[]{payer, other, new Payer(level, "WeftC")});
+            return;
+        }
         var team = file.getOrCreateTeamData(payer.getUUID());
         var rival = file.getOrCreateTeamData(other.getUUID());
         var task = (ProcessingTask) file.getTask(TASK);
+        check(task != null || PHASE.equals("crash"), "Task missing after restart");
         if (task == null) {
             var chapter = new Chapter(0x751001, file, file.getDefaultChapterGroup());
             chapter.onCreated();
             var quest = new Quest(0x751002, chapter);
             quest.onCreated();
-            task = (ProcessingTask) TaskTypes.TYPES.get(ResourceLocation.parse("questweft:personal_hand_in")).createTask(TASK, quest);
+            task = (ProcessingTask) TaskTypes.TYPES.get(ResourceLocation.parse(SHARED ? "questweft:hand_in" : "questweft:personal_hand_in")).createTask(TASK, quest);
             var config = new CompoundTag();
             config.putLong("count", 3);
             config.putString("output", "minecraft:bread");
-            config.putInt("personal_xp", 7);
+            if (!SHARED) config.putInt("personal_xp", 7);
             task.readData(config, level.registryAccess());
             task.onCreated();
+            if (SHARED) {
+                var reward = new dev.ftb.mods.ftbquests.quest.reward.XPReward(REWARD, quest, 7);
+                var tag = new CompoundTag();
+                tag.putBoolean("team_reward", true);
+                tag.putString("auto", "disabled");
+                tag.putInt("xp", 7);
+                reward.readData(tag, level.registryAccess());
+                reward.onCreated();
+            }
         }
         var pos = new BlockPos(0, 100, 0);
         level.getChunkAt(pos);
@@ -102,6 +127,10 @@ public final class HandInServer {
         var journal = HandIns.journal(server);
         receipt = server.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT)
                 .resolve("questweft/hand-ins/" + OP + ".receipt");
+        if (SHARED) {
+            shared(server, payer, other, task, team, rival);
+            return;
+        }
         if (PHASE.equals("crash")) {
             payer.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BREAD, 8));
             ((PlayerSave) server.getPlayerList()).questweft$save(payer);
@@ -140,6 +169,218 @@ public final class HandInServer {
         snapshot(payer, task, team, 5, 3, 3, 7);
         check(rival.getProgress(task) == 0 && other.totalExperience == 0, "Rival credit");
         check(journal.open().isEmpty(), "Unexpected unresolved operations");
+    }
+
+    private static void shared(MinecraftServer server, Payer payer, Payer other, ProcessingTask task,
+                               TeamData team, TeamData rival) throws Exception {
+        var file = ServerQuestFile.INSTANCE;
+        var reward = file.getReward(REWARD);
+        check(reward instanceof dev.ftb.mods.ftbquests.quest.reward.XPReward && reward.isTeamReward(), "Shared XP reward missing");
+        var save = (PlayerSave) server.getPlayerList();
+        if (PHASE.equals("crash")) {
+            payer.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BREAD, 8));
+            save.questweft$save(payer);
+            team.markDirty();
+            file.saveNow();
+            server.saveEverything(true, true, true);
+            snapshot(payer, task, team, 8, 0, 0, 0);
+            check(Questweft.deliver(server, payer, team.getTeamId(), 3, OP), "Shared debit failed");
+            check(team.isCompleted(task.getQuest()) && team.isRewardReadyToClaim(payer.getUUID(), reward), "Reward not ready");
+            snapshot(payer, task, team, 5, 0, 3, 0);
+            armed = true;
+            team.claimReward(payer, reward, false);
+            throw new AssertionError("Missed native claim interruption");
+        }
+        check(server.getPlayerList().load(payer).isPresent(), "Payer missing");
+        var entry = HandIns.journal(server).read(OP);
+        check(entry != null && entry.stage() == HandInJournal.Stage.SETTLED
+                && entry.request().player().equals(payer.getUUID()) && entry.request().team().equals(team.getTeamId())
+                && entry.request().amount() == 3 && entry.request().task() == TASK, "Missing payment receipt");
+        System.out.println("HAND_IN_RECEIPT " + entry);
+        boolean split = STEP.equals("split");
+        boolean recover = PHASE.equals("recover");
+        snapshot(payer, task, team, 5, 0, 3, recover && !split ? 0 : 7);
+        check(team.isCompleted(task.getQuest()) && team.isRewardClaimed(payer.getUUID(), reward) == !recover,
+                "Wrong native claim state");
+        check(HandIns.resume(server, payer, team, OP) && !Questweft.deliver(server, payer, team.getTeamId(), 3, OP),
+                "Replayed shared debit");
+        if (recover) {
+            check(team.isRewardReadyToClaim(payer.getUUID(), reward), "Unexpected payout guard");
+            System.out.println("HAND_IN_NATIVE paid=" + payer.totalExperience + " ready=true settledPayment=true");
+            var journal = HandIns.journal(server);
+            var open = journal.open();
+            check(open.size() == 1, "Expected one pending reward");
+            var pending = open.getFirst();
+            var request = pending.request();
+            check(pending.stage() == HandInJournal.Stage.PENDING && request.task() == REWARD
+                    && request.amount() == 7 && request.item().equals("shared_xp")
+                    && request.team().equals(team.getTeamId()) && request.player().equals(payer.getUUID()), "Wrong claim receipt");
+            System.out.println("HAND_IN_REWARD " + pending);
+            team.claimReward(payer, reward, false);
+            team.claimReward(other, reward, false);
+            check(payer.totalExperience == (split ? 7 : 0) && other.totalExperience == 0
+                    && !team.isRewardClaimed(payer.getUUID(), reward)
+                    && !journal.resolve(request.operation(), false, true), "Uncertain claim replayed or resolved");
+            if (split) {
+                // This specific fixture has independent evidence that all seven XP persisted.
+                // Simulate operator repair without replaying an already-paid reward.
+                check(team.markRewardAsClaimed(payer.getUUID(), reward, System.currentTimeMillis()), "Repair failed");
+                team.saveIfChanged();
+                check(journal.resolve(request.operation(), true, true), "Claim settlement refused");
+                System.out.println("HAND_IN_OPERATOR marked existing payout claimed without another grant");
+            } else {
+                check(journal.resolve(request.operation(), true, false), "Claim void refused");
+                team.claimReward(payer, reward, false);
+            }
+            check(!journal.resolve(request.operation(), true, !split), "Settled claim resolved twice");
+        }
+        check(HandIns.journal(server).open().isEmpty(), "Reward remains unresolved");
+        check(team.isRewardClaimed(payer.getUUID(), reward) && team.isRewardClaimed(other.getUUID(), reward),
+                "Shared claim not visible to second identity");
+        team.claimReward(payer, reward, false);
+        team.claimReward(other, reward, false);
+        check(other.totalExperience == 0 && rival.getProgress(task) == 0, "Rival paid");
+        snapshot(payer, task, team, 5, 0, 3, 7);
+    }
+
+    private static final long AUTO = 0x753003L, AWARD = 0x753004L, MOVE = 0x753006L, MID = 0x753008L;
+    private static final UUID CREDIT = id("mid-credit");
+
+    private static ProcessingTask personal(Chapter chapter, ServerLevel level, long id) {
+        var quest = new Quest(id - 1, chapter);
+        quest.onCreated();
+        var task = (ProcessingTask) TaskTypes.TYPES.get(ResourceLocation.parse("questweft:personal_hand_in"))
+                .createTask(id, quest);
+        var config = new CompoundTag();
+        config.putLong("count", 3);
+        config.putString("output", "minecraft:bread");
+        task.readData(config, level.registryAccess());
+        task.onCreated();
+        return task;
+    }
+
+    private static void party(MinecraftServer server, Payer[] players) throws Exception {
+        var manager = dev.ftb.mods.ftbteams.data.TeamManagerImpl.INSTANCE;
+        var level = server.overworld();
+        var file = ServerQuestFile.INSTANCE;
+        var journal = HandIns.journal(server);
+        boolean start = PHASE.equals("crash");
+        boolean moved = PHASE.equals("move");
+        var owner = players[0];
+        var payer = players[2];
+        if (start) {
+            for (var player : players) {
+                manager.playerLoggedIn(null, player.getUUID(), player.getGameProfile().getName());
+                player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BREAD, 12));
+            }
+            var party = manager.createParty(owner, "Weft party");
+            party.join(null, players[1].getGameProfile());
+            party.join(null, payer.getGameProfile());
+            var chapter = new Chapter(0x753001, file, file.getDefaultChapterGroup());
+            chapter.onCreated();
+            var first = personal(chapter, level, AUTO);
+            var reward = new dev.ftb.mods.ftbquests.quest.reward.XPReward(AWARD, first.getQuest(), 7);
+            var tag = new CompoundTag();
+            tag.putBoolean("team_reward", true);
+            tag.putString("auto", "no_toast");
+            tag.putInt("xp", 7);
+            reward.readData(tag, level.registryAccess());
+            reward.onCreated();
+            personal(chapter, level, MOVE);
+            personal(chapter, level, MID);
+            var pos = new BlockPos(0, 100, 0);
+            level.getChunkAt(pos);
+            level.setBlockAndUpdate(pos, Blocks.BARREL.defaultBlockState());
+            check(Bindings.of(server).bind(party.getTeamId(), level.getBlockEntity(pos)), "Party link failed");
+            manager.saveNow();
+            file.markDirty();
+            file.saveNow();
+            server.saveEverything(true, true, true);
+        }
+        var party = (dev.ftb.mods.ftbteams.data.PartyTeam) manager.getTeamForPlayerID(owner.getUUID()).orElseThrow();
+        var team = file.getTeamData(owner).orElseThrow();
+        var first = (ProcessingTask) file.getTask(AUTO);
+        var reward = file.getReward(AWARD);
+        var transfer = (ProcessingTask) file.getTask(MOVE);
+        var mid = (ProcessingTask) file.getTask(MID);
+        check(party.getMembers().size() == 3 && team.getTeamId().equals(party.getTeamId()), "Party membership");
+        if (start) {
+            for (int amount : new int[]{1, 2}) {
+                for (var player : players) {
+                    var op = id(player.getUUID() + "-partial-" + amount);
+                    file.withPlayerContext(player, () -> check(first.payPersonal(team, server, player, amount, op),
+                            "Personal payment denied"));
+                    var entry = journal.read(op);
+                    System.out.println("HAND_IN_PARTIAL " + entry);
+                    if (player == owner && amount == 2 && entry.stage() == HandInJournal.Stage.CREDITED) {
+                        check(owner.totalExperience == 7 && team.isRewardClaimed(owner.getUUID(), reward)
+                                && journal.open().size() == 1, "Unconfirmed automatic payout");
+                        check(journal.resolve(op, true, true), "First acknowledgement failed");
+                        System.out.println("HAND_IN_OPERATOR acknowledged first auto-claim payment");
+                    }
+                    check(journal.read(op).stage() == HandInJournal.Stage.SETTLED, "Payment stuck");
+                }
+            }
+        } else {
+            if (moved) {
+                check(server.getPlayerList().getPlayer(payer.getUUID()) == null, "Payer online");
+                party.leave(payer.getUUID());
+            }
+            for (var player : players) check(server.getPlayerList().load(player).isPresent(), "Missing member save");
+        }
+        for (var player : players) {
+            int held = player != payer || start ? 9 : moved ? 6 : 3;
+            snapshot(player, first, team, held, 3, 3, player == owner ? 7 : 0);
+            check(team.isRewardClaimed(player.getUUID(), reward), "Shared reward not claimed");
+        }
+        if (start) {
+            for (var player : players) manager.playerLoggedOut(player);
+            manager.saveNow();
+            file.saveNow();
+            server.saveEverything(true, true, true);
+            armed = true;
+            transfer.payPersonal(team, server, payer, 3, OP);
+            throw new AssertionError("Missed payment interruption");
+        }
+        if (moved) {
+            var current = file.getTeamData(payer).orElseThrow();
+            check(!current.getTeamId().equals(team.getTeamId()), "Offline reassignment failed");
+            check(HandIns.resume(server, payer, current, OP) && journal.read(OP).stage() == HandInJournal.Stage.PENDING
+                    && current.getProgress(transfer) == 0 && team.getProgress(transfer) == 0, "Receipt crossed teams");
+            System.out.println("HAND_IN_MOVE old=" + team.getTeamId() + " new=" + current.getTeamId() + " pending=true");
+            party.join(null, payer.getGameProfile());
+            check(file.getTeamData(payer).orElseThrow().getTeamId().equals(team.getTeamId()), "Rejoin failed");
+            check(HandIns.resume(server, payer, team, OP) && journal.read(OP).stage() == HandInJournal.Stage.SETTLED,
+                    "Original party recovery failed");
+            snapshot(payer, transfer, team, 6, 3, 3, 0);
+            manager.saveNow();
+            file.saveNow();
+            server.saveEverything(true, true, true);
+            dev.ftb.mods.ftbquests.events.ObjectCompletedEvent.QUEST.register(event -> {
+                if (event.getQuest() != mid.getQuest()) return dev.architectury.event.EventResult.pass();
+                check(team.getProgress(mid) == 3, "Missing in-memory credit");
+                team.markDirty();
+                team.saveIfChanged();
+                System.out.println("HAND_IN_CREDIT persisted FTB task before journal advance " + CREDIT);
+                interrupt("party");
+                return dev.architectury.event.EventResult.pass();
+            });
+            armed = true;
+            mid.payPersonal(team, server, payer, 3, CREDIT);
+            throw new AssertionError("Missed FTB credit interruption");
+        }
+        check(team.isCompleted(mid.getQuest()), "Missing quest completion");
+        var entry = journal.read(CREDIT);
+        System.out.println("HAND_IN_CREDIT " + entry);
+        snapshot(payer, mid, team, 3, 3, 3, 0);
+        check(HandIns.resume(server, payer, team, CREDIT) && HandIns.resume(server, payer, team, OP), "Unknown operation");
+        if (PHASE.equals("recover")) {
+            check(entry.stage() == HandInJournal.Stage.DEBITED && entry.equals(journal.read(CREDIT)), "Ambiguous replay");
+            check(journal.resolve(CREDIT, true, true), "Operator settlement failed");
+        }
+        check(!journal.resolve(CREDIT, true, false) && journal.open().isEmpty(), "Unexpected open receipt");
+        snapshot(payer, mid, team, 3, 3, 3, 0);
+        snapshot(payer, transfer, team, 3, 3, 3, 0);
     }
 
     private static void snapshot(Payer player, ProcessingTask task, TeamData team, int held, int personal, int shared, int xp) {

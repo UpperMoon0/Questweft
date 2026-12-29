@@ -23,17 +23,23 @@ printf '%s\n' 'server-ip=127.0.0.1' 'server-port=25681' 'online-mode=false' 'enf
 shift 3
 if [[ $# = 0 ]]; then set -- before removed credited xp; fi
 for step in "$@"; do
-    case "$step" in before|removed|credited|xp) ;; *) exit 2 ;; esac
-    for phase in crash recover verify; do
+    case "$step" in before|removed|credited|xp|claim|split|party) ;; *) exit 2 ;; esac
+    # FTB Quest definitions are global to the server config. Isolate each case.
+    test ! -e "config-$step"
+    phases=(crash recover verify)
+    if [[ $step = party ]]; then phases=(crash move recover verify); fi
+    for phase in "${phases[@]}"; do
         log=$step-$phase.log
         expected=0
-        if [[ $phase = crash ]]; then expected=71; fi
+        if [[ $phase = crash || $phase = move ]]; then expected=71; fi
         status=0
-        timeout 180 java -Xmx1900m -XX:ActiveProcessorCount=2 -XX:TieredStopAtLevel=1 -DhandIn.step="$step" -DhandIn.phase="$phase" \
+        timeout 360 java -Xmx1900m -XX:ActiveProcessorCount=1 -XX:TieredStopAtLevel=1 -DhandIn.step="$step" -DhandIn.phase="$phase" \
             @libraries/net/neoforged/neoforge/21.1.240/unix_args.txt --world "world-$step" nogui > "$log" 2>&1 || status=$?
         if [[ $status != "$expected" ]]; then tail -80 "$log"; exit 1; fi
         grep HAND_IN_ "$log"
-        if [[ $phase = crash ]]; then grep -q "HAND_IN_HALT $step " "$log"
+        if [[ $step = claim || $step = split ]]; then python3 "$fixture/audit.py" "world-$step" "$phase"; fi
+        if [[ $phase = crash || $phase = move ]]; then grep -q "HAND_IN_HALT $step " "$log"
         else grep -q "HAND_IN_PASS $step $phase" "$log"; fi
     done
+    mv config "config-$step"
 done
