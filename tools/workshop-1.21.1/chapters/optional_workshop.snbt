@@ -1,0 +1,20 @@
+{
+  id: "00000000051AF006"
+  filename: "optional_workshop"
+  group: ""
+  order_index: 6
+  quests: [
+    {
+      id: "00000000051AE006"
+      x: 0.0
+      y: 0.0
+      tasks: [
+        {
+          id: "00000000051AD006"
+          type: "weftworkshop:occupied"
+          threshold: 1L
+        }
+      ]
+    }
+  ]
+}

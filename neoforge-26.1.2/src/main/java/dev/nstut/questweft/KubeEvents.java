@@ -15,6 +15,25 @@ public final class KubeEvents {
         return (long) value;
     }
 
+    /** Convert whole server seconds without truncation or wraparound. */
+    public int ticks(double seconds) {
+        long whole = units(seconds);
+        if (whole > Integer.MAX_VALUE / 20) throw new IllegalArgumentException("Duration exceeds tick range");
+        return (int) whole * 20;
+    }
+
+    public void producedBatch(BlockEntity source, Object token, Identifier recipe, ItemStack input, ItemStack[] actual) {
+        if (actual != null) ResourceEvents.producedBatch(source, token, recipe, input, java.util.Arrays.asList(actual));
+    }
+
+    public void fluidOutput(BlockEntity source, String taskType, Object token, String fluid, double amount) {
+        dev.nstut.questweft.api.Processing.recordFluid(source, taskType, token, fluid, units(amount));
+    }
+
+    public void itemOutput(BlockEntity source, String taskType, Object token, ItemStack item, double amount) {
+        dev.nstut.questweft.api.Processing.recordQuantity(source, taskType, token, item, units(amount));
+    }
+
     public void produced(BlockEntity source, Object token, Identifier recipe, ItemStack input, ItemStack result) {
         ResourceEvents.produced(source, token, recipe, input, result);
     }

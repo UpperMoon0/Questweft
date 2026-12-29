@@ -1,0 +1,78 @@
+{
+  "id": "00000000051AF001",
+  "filename": "workshop",
+  "group": "",
+  "order_index": 1,
+  "quests": [
+    {
+      "id": "00000000051AE001",
+      "x": 0.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "00000000051AD001",
+          "type": "questweft:items",
+          "scope": "LINKED",
+          "filter": "minecraft:bread",
+          "threshold": 4,
+          "duration": 40,
+          "grace": 5
+        }
+      ]
+    },
+    {
+      "id": "00000000051AE002",
+      "x": 2.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "00000000051AD002",
+          "type": "questweft:furnace_lit",
+          "scope": "LINKED",
+          "threshold": 1,
+          "duration": 40
+        }
+      ]
+    },
+    {
+      "id": "00000000051AE003",
+      "x": 4.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "00000000051AD003",
+          "type": "questweft:item_production",
+          "scope": "LINKED",
+          "output": "minecraft:iron_ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "00000000051AE004",
+      "x": 6.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "00000000051AD004",
+          "type": "questweft:hand_in",
+          "output": "minecraft:bread",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "00000000051AE005",
+      "x": 8.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "00000000051AD005",
+          "type": "questweft:compound",
+          "members": "00000000051AD001 00000000051AD002 00000000051AD003 00000000051AD004",
+          "required": 4
+        }
+      ]
+    }
+  ]
+}
