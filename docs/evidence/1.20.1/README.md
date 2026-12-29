@@ -62,3 +62,7 @@ The [restart check](multiplayer.txt) used a copy of the completed two-client wor
 See the [14 non-operator diagnostic captures and recorded transitions](diagnostics/README.md) for #14.
 
 The [combined server checks](combined-game.txt) passed all eight required tests, including recovery from a lost primary link without erasing rolling output. The timing update through 20d309e uses matching clocks or tick units on both sides of the progress bar and omits the processing start marker. The server asserted that internal progress 8 of 10 displays as 7t of 9t, and progress 601 of 1201 as 0:30 of 1:00. The revised core passed 53 JVM tests and the packaged replays.
+
+## Standalone adapter GameTests
+
+Using f3f0d4b and the four adapter revisions above, all 11 [standalone tests](adapter-games.txt) passed in addition to the eight combined tests. From each adapter root, run `./gradlew -p forge-1.20.1 --max-workers=2 "-PquestweftMaven=$repo" -Pacceptance -x downloadAssets runGameTestServer` with the [staged artifacts](clients.md). Replace `-Pacceptance` with `-PcreateGameTests` for Create and add `-PwithGenerators` for Mekanism. Use a fresh flat world on loopback for each test. The Cloud runs used seed 1048576 with structure generation off.

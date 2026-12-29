@@ -21,3 +21,16 @@ The [disk audit](both-ledgers.json) checks the stopped copies' FTB team SNBT, bi
 The forced exit followed explicit FTB and world saves. No run interrupted an in-progress disk write. This scenario tested a blocked downstream destination. Neither network used the barrel as an external storage mount. The test did not unload an active job's chunk or force an upstream cancellation.
 
 Related adapter requests are [Create #3](https://github.com/UpperMoon0/Questweft-Create/issues/3), [Mekanism #3](https://github.com/UpperMoon0/Questweft-Mekanism/issues/3), [AE2 #3](https://github.com/UpperMoon0/Questweft-AE2/issues/3) and [Refined Storage #3](https://github.com/UpperMoon0/Questweft-Refined-Storage/issues/3).
+
+### Separate storage runs
+
+The [AE2 snapshots](ae2.json) and [Refined Storage snapshots](rs.json) came from the same stopped seed and 19 identical binaries as the shared barrel. The restart fixture is recorded at [09b2b85](https://github.com/UpperMoon0/Questweft/commit/09b2b85). For each separate run only the selected network was built. Outputs stayed in internal storage. The millstone and smelting factory were present throughout.
+
+| Network | Uninterrupted | Clean restart | SIGKILL after save |
+| --- | --- | --- | --- |
+| AE2 | 64 sticks, 1 credit | 64 sticks, 1 credit | 64 sticks, 1 credit |
+| Refined Storage | 81 nuggets, 1 credit | 81 nuggets, 1 credit | 81 nuggets, 1 credit |
+
+Every job was busy at both initial checkpoints, with zero finished items or credits. The active Refined Storage order UUID survived each restart. In both separate series the machines resumed with one gravel, two iron and five pending. They finished with four gravel, four ingots, no pending input and eight machine credits. The rival and inactive network received zero. The [AE2 disk audit](ae2-ledgers.json) and [Refined Storage disk audit](rs-ledgers.json) independently read the final FTB counters and the stop-time ledgers from each restarted world.
+
+The three storage selections together exercised nine paths in fifteen dedicated server processes. These runs used the source revisions in [controls.json](controls.json), including core 62194d6. Subsequent changes to the separate load-comparison fixture do not alter these recorded binary hashes.
