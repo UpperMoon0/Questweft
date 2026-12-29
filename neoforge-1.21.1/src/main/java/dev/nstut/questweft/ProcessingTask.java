@@ -102,6 +102,7 @@ public final class ProcessingTask extends Task {
 
     private int personalXp;
 
+    boolean handIn() { return exclusive; }
     boolean personal() { return kind().equals("questweft:personal_hand_in"); }
 
     // Stored alongside inventory and XP in the player's own save, independent of party changes.

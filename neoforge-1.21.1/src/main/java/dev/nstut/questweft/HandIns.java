@@ -39,15 +39,28 @@ final class HandIns {
         player.getPersistentData().putUUID(LAST, operation);
         player.getPersistentData().putString(TERMS, task.paymentTerms());
         ((PlayerSave) server.getPlayerList()).questweft$save(player);
+        if (server.isSingleplayerOwner(player.getGameProfile())) server.saveEverything(true, true, true);
         return confirmed(server, player, task, operation);
     }
 
     private static boolean confirmed(MinecraftServer server, ServerPlayer player, ProcessingTask task, UUID operation)
             throws IOException {
-        var file = server.getWorldPath(LevelResource.PLAYER_DATA_DIR).resolve(player.getUUID() + ".dat");
-        var saved = NbtIo.readCompressed(file, NbtAccounter.unlimitedHeap()).getCompound("NeoForgeData");
+        var saved = playerSnapshot(server, player).getCompound("NeoForgeData");
         return saved.hasUUID(LAST) && operation.equals(saved.getUUID(LAST))
                 && task.paymentTerms().equals(saved.getString(TERMS));
+    }
+
+    static net.minecraft.nbt.CompoundTag playerSnapshot(MinecraftServer server, ServerPlayer player) throws IOException {
+        return readPlayer(server.getWorldPath(LevelResource.ROOT), player.getUUID(),
+                server.isSingleplayerOwner(player.getGameProfile()));
+    }
+
+    static net.minecraft.nbt.CompoundTag readPlayer(java.nio.file.Path root, UUID id, boolean host) throws IOException {
+        if (host) {
+            var data = NbtIo.readCompressed(root.resolve("level.dat"), NbtAccounter.unlimitedHeap());
+            return data.getCompound("Data").getCompound("Player");
+        }
+        return NbtIo.readCompressed(root.resolve("playerdata").resolve(id + ".dat"), NbtAccounter.unlimitedHeap());
     }
 
     // Called only on the server thread inside the existing reentrancy guard.
@@ -72,11 +85,12 @@ final class HandIns {
             if (player != null && !checkpoint(server, player, task, operation))
                 throw new IOException("Player save did not confirm debit");
             if (!journal.advance(operation, PENDING, DEBITED)) throw new IOException("Unexpected debit state");
+            boolean automatic = canAutoClaim(team, task);
             credit.run();
             credited = true;
             if (!journal.advance(operation, DEBITED, CREDITED)) throw new IOException("Unexpected credit state");
             // Providers cannot prove durable removal via BooleanSupplier. Preserve their receipts.
-            if (player != null) settle(server, player, team, task, request);
+            if (player != null) settle(server, player, team, task, request, automatic);
             return true;
         } catch (IOException failure) {
             review(player, operation);
@@ -91,16 +105,31 @@ final class HandIns {
         }
     }
 
+    static boolean canAutoClaim(TeamData team, ProcessingTask task) {
+        if (team.isCompleted(task.getQuest()) || team.getProgress(task) >= task.getMaxProgress()) return false;
+        for (var reward : task.getQuest().getRewards()) {
+            if (reward.getAutoClaimType() == dev.ftb.mods.ftbquests.quest.reward.RewardAutoClaim.DISABLED) continue;
+            if (reward.isTeamReward()) {
+                var submitter = ServerQuestFile.INSTANCE.getCurrentPlayer();
+                if (submitter != null && team.isRewardReadyToClaim(submitter.getUUID(), reward)) return true;
+            } else {
+                for (var member : team.getOnlineMembers())
+                    if (team.isRewardReadyToClaim(member.getUUID(), reward)) return true;
+            }
+        }
+        return false;
+    }
+
     private static void settle(MinecraftServer server, ServerPlayer player, TeamData team, ProcessingTask task,
-                               HandInJournal.Request request) throws IOException {
+                               HandInJournal.Request request, boolean automatic) throws IOException {
         UUID operation = request.operation();
         team.saveIfChanged();
         var file = server.getWorldPath(ServerQuestFile.FTBQUESTS_DATA).resolve(team.getTeamId() + ".snbt");
         var saved = SNBT.read(file);
         long expected = task.personal() ? Math.max(request.before(), task.personalProgress(player))
                 : request.before() + request.amount();
-        boolean autoClaim = expected == task.getMaxProgress() && task.getQuest().getRewards().stream()
-                .anyMatch(r -> r.getAutoClaimType() != dev.ftb.mods.ftbquests.quest.reward.RewardAutoClaim.DISABLED);
+        boolean autoClaim = automatic && request.before() < expected && expected == task.getMaxProgress()
+                && team.isCompleted(task.getQuest());
         if (!autoClaim && saved != null && team.getProgress(task) == expected
                 && saved.getCompound("task_progress").getLong(task.getCodeString()) == expected)
             journal(server).resolve(operation, true, true);
@@ -119,9 +148,13 @@ final class HandIns {
             if (entry.stage() == PENDING && team.getTeamId().equals(r.team())
                     && ServerQuestFile.INSTANCE.getTask(r.task()) instanceof ProcessingTask task
                     && task.getQuest().getId() == r.quest() && team.getProgress(task) == r.before()
-                    && confirmed(server, player, task, operation)
-                    && task.restoreMilestone(player, team, journal, r)) {
-                settle(server, player, team, task, r);
+                    && confirmed(server, player, task, operation)) {
+                boolean automatic = canAutoClaim(team, task);
+                if (!task.restoreMilestone(player, team, journal, r)) {
+                    review(player, operation);
+                    return true;
+                }
+                settle(server, player, team, task, r, automatic);
                 player.sendSystemMessage(Component.literal("Restored the previous hand-in without another payment."));
             } else review(player, operation);
             return true;
@@ -132,7 +165,7 @@ final class HandIns {
         }
     }
 
-    private static void review(ServerPlayer player, UUID operation) {
+    static void review(ServerPlayer player, UUID operation) {
         LOG.warn("Hand-in {} needs operator review", operation);
         if (player != null) player.sendSystemMessage(Component.literal(
                 "Do not retry payment. Ask an operator to review hand-in " + operation));
@@ -163,7 +196,15 @@ final class HandIns {
         var source = context.getSource();
         UUID operation = UuidArgument.getUuid(context, "operation");
         try {
-            if (journal(source.getServer()).resolve(operation, source.hasPermission(2), paid)) {
+            if (!source.hasPermission(2)) return 0;
+            var journal = journal(source.getServer());
+            var entry = journal.read(operation);
+            if (paid && entry != null && entry.pending() && entry.request().item().equals("shared_xp")
+                    && !SharedClaims.recorded(source.getServer(), entry.request())) {
+                source.sendFailure(Component.literal("Verify the XP ledger and restore the original FTB claim before settling."));
+                return 0;
+            }
+            if (journal.resolve(operation, true, paid)) {
                 source.sendSuccess(() -> Component.literal("Recorded " + operation + " as " + (paid ? SETTLED : VOID)
                         + ". Inventory, progress and payouts unchanged."), true);
                 return 1;
