@@ -189,7 +189,7 @@ public final class EditorFixture {
             System.out.println("QUESTWEFT_CONFIG_OK "+id+" "+saved);
             if (id.equals("questweft:items")) {
                 EditorDraft preview = (EditorDraft) field(fields, "preview");
-                if (!copy.getAltTitle().getString().endsWith(preview.fullPreview().getString()))
+                if (!((MeasurementTask) copy).fullObjective().getString().endsWith(preview.fullPreview().getString()))
                     throw new AssertionError("Reopened objective differs from preview");
                 if (standalone) shown = copy;
             }

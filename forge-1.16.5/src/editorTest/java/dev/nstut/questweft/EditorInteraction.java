@@ -220,7 +220,7 @@ final class EditorInteraction {
         Task copy = TaskType.createTask(new Quest(chapter), metric);
         copy.readData(data);
         if (!expected.equals(data.getString("filter")) || data.getLong("threshold") != threshold || data.getInt("duration") != 1200
-                || !copy.getAltTitle().getString().endsWith(terms))
+                || !((MeasurementTask) copy).fullObjective().getString().endsWith(terms))
             throw new AssertionError(metric + " " + terms + " " + data);
         if (!"1:00".equals(copy.formatMaxProgress()) || !"0:30".equals(copy.formatProgress(null, 600)))
             throw new AssertionError("Mixed clock and tick units");

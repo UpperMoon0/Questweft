@@ -64,6 +64,15 @@ public final class MeasurementTask extends Task {
     }
 
     @Override public void addMouseOverText(TooltipList list, TeamData data) {
+        // FTB has already added the cached task title above the progress row.
+        // Keep the original terms available even after completion.
+        if (title.isEmpty()) {
+            ITextComponent heading = getTitle();
+            if (!heading.getString().equals(fullObjective().getString())) {
+                list.add(heading.getString().equals(getType().getDisplayName().getString())
+                        ? terms(comparison, threshold, filter, duration) : fullObjective());
+            }
+        }
         if (data == null || data.isCompleted(this)) { hover.clear(); return; }
         if (!active(data)) {
             hover.clear();
@@ -105,6 +114,24 @@ public final class MeasurementTask extends Task {
     }
 
     @Override public ITextComponent getAltTitle() {
+        ITextComponent full = fullObjective();
+        if (getQuestFile().isServerSide()) return full;
+        return Heading.fit(full, getType().getDisplayName());
+    }
+
+    // Quest and task titles are cached across resizes. Reserve room for FTB's
+    // icon and controls even at the minimum 320 logical pixels.
+    private static final class Heading {
+        static ITextComponent fit(ITextComponent full, ITextComponent metric) {
+            net.minecraft.client.gui.FontRenderer font = net.minecraft.client.Minecraft.getInstance().font;
+            int budget = 240;
+            if (font.width(full) <= budget) return full;
+            if (font.width(metric) <= budget) return metric;
+            return new StringTextComponent(font.plainSubstrByWidth(metric.getString(), budget - font.width("...")) + "...");
+        }
+    }
+
+    ITextComponent fullObjective() {
         return objective(comparison, threshold, filter, duration);
     }
 
