@@ -72,7 +72,7 @@ public final class HandInServer {
 
     @SubscribeEvent public static void tick(ServerTickEvent event) {
         if (event.phase != net.minecraftforge.event.TickEvent.Phase.END) return;
-        if (ran || STEP.isEmpty() || !Files.isRegularFile(Path.of("disposable-hand-in-world"))) return;
+        if (ran || STEP.isEmpty() || STEP.equals("events") || !Files.isRegularFile(Path.of("disposable-hand-in-world"))) return;
         ran = true;
         try {
             run(event.getServer());

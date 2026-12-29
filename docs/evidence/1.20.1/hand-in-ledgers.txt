@@ -1,0 +1,26 @@
+events live exit=0 log-sha256=839567c8784dfea51e4700bee538288aa32b1b9442e3718a441cf0de56853ed1
+HAND_IN_NESTED attempted=1 reentered=0 teammateXP=7 sharedClaims=1
+HAND_IN_PERSONAL requested=7 actual=0 personal=3 team=0 stage=PENDING retries=2
+HAND_IN_PERSONAL requested=7 actual=3 personal=3 team=0 stage=PENDING retries=2
+HAND_IN_SHARED requested=7 actual=0 stage=PENDING retries=5 edit=individual
+HAND_IN_SHARED requested=7 actual=3 stage=PENDING retries=5 edit=removed-hand-in
+HAND_IN_PASS events live payer=6 teammate=7 bread=9 pending=4
+HAND_IN_DISK events bread=9 payerXP=6 mateXP=7 sharedClaims=1
+
+removed crash exit=71 log-sha256=266ab89a2e0fa50607a923526c7c54335008b721d7410c1dee1b7101e7424824
+HAND_IN_LEDGER removed crash held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+HAND_IN_HALT removed operation=22d6a01c-b07a-32e9-a301-9d4631bf2608
+HAND_IN_DISK world-removed crash bread=5 personal=3 progress=0 xp=7 claims=0
+
+removed recover exit=0 log-sha256=3dc370208e05651c7fdc2e5274942aa3745f6d6f079fa824ab2ce83cdb324fb3
+HAND_IN_RECEIPT Entry[request=Request[operation=22d6a01c-b07a-32e9-a301-9d4631bf2608, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=PENDING]
+HAND_IN_LEDGER removed recover held/personal/team/xp expected=5/3/0/7 actual=5/3/0/7
+HAND_IN_LEDGER removed recover held/personal/team/xp expected=5/3/3/7 actual=5/3/3/7
+HAND_IN_PASS removed recover
+HAND_IN_DISK world-removed recover bread=5 personal=3 progress=3 xp=7 claims=0
+
+removed verify exit=0 log-sha256=99156af671add7e63c61b9043cf6545c5ac832fd0a99f8d487867d2f68dbf7bb
+HAND_IN_RECEIPT Entry[request=Request[operation=22d6a01c-b07a-32e9-a301-9d4631bf2608, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=SETTLED]
+HAND_IN_LEDGER removed verify held/personal/team/xp expected=5/3/3/7 actual=5/3/3/7
+HAND_IN_PASS removed verify
+HAND_IN_DISK world-removed verify bread=5 personal=3 progress=3 xp=7 claims=0

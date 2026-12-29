@@ -2,6 +2,7 @@
 set -euo pipefail
 fixture=$(realpath "$(dirname "$0")")
 cd "$fixture/../../../forge-1.20.1"
+if [[ $# = 0 ]]; then echo "Usage: bash run.sh UNUSED_DIRECTORY [CASE ...]" >&2; exit 2; fi
 if [[ $1 = /* ]]; then out=$1; else out="$PWD/$1"; fi
 shift
 if [[ ${HAND_IN_EULA:-} != true ]]; then
@@ -26,15 +27,24 @@ for step in "$@"; do
         'level-seed=1048576' 'spawn-protection=0' 'allow-nether=false' > "$dir/server.properties"
     for phase in "${phases[@]}"; do
         log="$dir/$phase.log"
-        if ! timeout 480 bash ../gradlew --console=plain --max-workers=2 -I "$fixture/server.init.gradle" \
-            -PhandInTest -PhandInDir="$dir" -PhandInStep="$step" -PhandInPhase="$phase" \
-            -x downloadAssets runServer > "$log" 2>&1; then
+        status=0
+        expected=0
+        if [[ -f "$out/launch.json" ]]; then
+            if [[ $phase = crash || $phase = move ]]; then expected=71; fi
+            timeout 480 python3 "$fixture/restart.py" "$dir" "$phase" > "$log" 2>&1 || status=$?
+        else
+            # The Gradle task checks the first child exit code itself.
+            timeout 480 bash ../gradlew --console=plain --max-workers=2 -I "$fixture/server.init.gradle" \
+                -PhandInTest -PhandInDir="$dir" -PhandInStep="$step" -PhandInPhase="$phase" \
+                -x downloadAssets runServer > "$log" 2>&1 || status=$?
+        fi
+        if [[ $status != "$expected" ]]; then
             tail -80 "$log"
             exit 1
         fi
         grep HAND_IN_ "$log"
         if [[ $phase = crash || $phase = move ]]; then grep -q "HAND_IN_HALT $step " "$log"
         else grep -q "HAND_IN_PASS $step $phase" "$log"; fi
-        if [[ $step = split || $step = claim ]]; then python3 "$fixture/audit.py" "$dir/world-$step" "$phase"; fi
+        if [[ $step != party ]]; then python3 "$fixture/audit.py" "$dir/world-$step" "$phase"; fi
     done
 done

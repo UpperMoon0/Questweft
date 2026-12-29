@@ -1,4 +1,4 @@
-"""Independent disk checks for the deliberately tiny shared XP fixture, using Python 3."""
+"""Inspect the exact one-stack Forge test fixture, independently of the Java receipt reader."""
 from gzip import decompress
 from itertools import permutations
 from pathlib import Path
@@ -7,6 +7,7 @@ import sys
 import uuid
 
 PAYER = uuid.UUID("7bbdb0b1-1967-335b-be5d-3c1a10fe3328")
+MATE = uuid.UUID("825aeb94-1e3d-361c-9365-6e51a5ac3ebb")
 
 
 def require(condition, reason):
@@ -14,24 +15,48 @@ def require(condition, reason):
         raise ValueError(reason)
 
 
-def audit(root, phase):
-    require(root.name in ("world-split", "world-claim"), "use a disposable shared reward world")
-    require(phase in ("crash", "recover", "verify"), "unknown phase")
-    paid = root.name == "world-split" or phase != "crash"
-    xp = 7 if paid else 0
-    data = decompress((root / "playerdata" / f"{PAYER}.dat").read_bytes())
-    # This fixed fixture stores one plain stack. Accept any order of the three typed fields.
-    fields = [b"\x01\x00\x05Count\x05", b"\x01\x00\x04Slot\x00",
-              b"\x08\x00\x02id\x00\x0fminecraft:bread"]
-    inventory = b"\x09\x00\x09Inventory\x0a\x00\x00\x00\x01"
-    require(any(inventory + b"".join(order) + b"\0" in data for order in permutations(fields)),
-            "expected five bread in slot zero and no other stacks")
+def player(root, person, xp, bread):
+    data = decompress((root / "playerdata" / f"{person}.dat").read_bytes())
     require(data.count(b"\x03\x00\x07XpTotal" + xp.to_bytes(4, "big")) == 1, "wrong XP")
+    if bread:
+        fields = [b"\x01\x00\x05Count" + bytes([bread]), b"\x01\x00\x04Slot\x00",
+                  b"\x08\x00\x02id\x00\x0fminecraft:bread"]
+        inventory = b"\x09\x00\x09Inventory\x0a\x00\x00\x00\x01"
+        require(any(inventory + b"".join(order) + b"\0" in data for order in permutations(fields)),
+                f"expected {bread} bread in slot zero and no other stacks")
+    return data
+
+
+def audit(root, phase):
+    if root.name == "world-events" and phase == "live":
+        player(root, PAYER, 6, 9)
+        player(root, MATE, 7, 0)
+        team, = (root / "ftbquests").glob("*.snbt")
+        require(re.search(r'claimed_rewards:\s*\{\s*"0{32}:000000000075400C": [1-9]\d*L\s*\}',
+                          team.read_text()), "wrong nested claim record")
+        print("HAND_IN_DISK events bread=9 payerXP=6 mateXP=7 sharedClaims=1")
+        return
+    shared = root.name in ("world-split", "world-claim")
+    require(shared or root.name in ("world-before", "world-removed", "world-credited", "world-xp"),
+            "use a disposable hand-in world")
+    require(phase in ("crash", "recover", "verify"), "unknown phase")
+    crash = phase == "crash"
+    debited = not crash or root.name not in ("world-before", "world-xp")
+    bread = 5 if debited else 8
+    xp = 7 if debited and not (crash and root.name == "world-claim") else 0
+    data = player(root, PAYER, xp, bread)
+    personal = 3 if debited and not shared else 0
+    require(data.count(b"questweft:v1:751003") == (1 if personal else 0), "wrong personal receipt count")
+    require(data.count(b"\x04\x00\x05units" + (3).to_bytes(8, "big")) == (1 if personal else 0),
+            "wrong personal units")
     team = (root / "ftbquests" / f"{PAYER}.snbt").read_text()
-    require(re.search(r"task_progress:\s*\{\s*0000000000751003: 3L\s*\}", team), "wrong team progress")
-    flags = re.findall(r'"00000000000000000000000000000000:0000000000751004": [1-9]\d*L', team)
-    require(len(flags) == (0 if phase == "crash" else 1), "wrong shared claim count")
-    print(f"HAND_IN_DISK {root.name} {phase} bread=5 progress=3 xp={xp} claims={len(flags)}")
+    progress = 3 if shared or not crash or root.name == "world-credited" else 0
+    expected = "0000000000751003: 3L" if progress else ""
+    require(re.search(r"task_progress:\s*\{\s*" + expected + r"\s*\}", team), "wrong team progress")
+    flags = re.findall(r'"0{32}:0000000000751004": [1-9]\d*L', team)
+    require(len(flags) == (1 if shared and not crash else 0), "wrong shared claim count")
+    print(f"HAND_IN_DISK {root.name} {phase} bread={bread} personal={personal} "
+          f"progress={progress} xp={xp} claims={len(flags)}")
 
 
 if __name__ == "__main__":

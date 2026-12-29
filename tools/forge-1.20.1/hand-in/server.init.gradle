@@ -6,8 +6,8 @@ gradle.projectsEvaluated {
     def step = p.property('handInStep')
     def phase = p.property('handInPhase')
     if (!new File(dir, 'disposable-hand-in-world').isFile()) throw new GradleException('Missing test marker')
-    p.tasks.named('runServer').configure { server ->
-        server.runConfig.get().workingDirectory(dir)
+    p.tasks.matching { it.name == 'runServer' }.configureEach { server ->
+        server.doFirst { server.runConfig.get().workingDirectory(dir) }
         server.jvmArgs('-XX:ActiveProcessorCount=2', '-XX:TieredStopAtLevel=1')
         server.maxHeapSize = '1900m'
         server.systemProperty('handIn.step', step)
@@ -15,6 +15,12 @@ gradle.projectsEvaluated {
         server.args('--world', "world-$step")
         server.ignoreExitValue = true
         server.doLast {
+            // Reuse this exact ForgeGradle launcher for subsequent isolated JVMs.
+            // Retain only the Forge-specific environment, never the whole shell environment.
+            def env = server.environment.findAll { key, value -> key in ['MOD_CLASSES', 'MCP_MAPPINGS', 'FORGE_SPEC'] }
+            def cmd = [server.javaLauncher.get().executablePath.asFile.absolutePath] + server.allJvmArgs +
+                    ['-cp', server.classpath.asPath, server.mainClass.get()] + server.args
+            new File(dir.parentFile, 'launch.json').text = groovy.json.JsonOutput.toJson([cmd:cmd, env:env])
             int expected = phase in ['crash', 'move'] ? 71 : 0
             int actual = server.executionResult.get().exitValue
             if (actual != expected) throw new GradleException("Server exit $actual, expected $expected")

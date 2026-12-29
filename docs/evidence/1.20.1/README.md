@@ -1,0 +1,44 @@
+# Forge 1.20.1 verification
+
+The implementation starts at [62194d6](https://github.com/UpperMoon0/Questweft/commit/62194d6). It ports the receipt checks through 903cd25 and editor and diagnostic behavior through cf1f1ff. Use Java 17, the repository Gradle 8.14 wrapper and the [pinned Forge module](../../../forge-1.20.1/build.gradle). Local checks used Corretto 17.0.21.1, Forge 47.4.21, Architectury 9.2.14, FTB Library 2001.2.13, Teams 2001.3.2 and Quests 2001.4.22.
+
+## Hand-in recovery for #11
+
+See the [dedicated restart results](hand-ins.md) and [independent ledger](hand-in-ledgers.txt).
+
+Players can give an operation UUID to `/questweft deliver <amount> <uuid>` or `/questweft personal <task-hex> <amount> <uuid>`. Save that ID before payment. After interruption, reconnect and repeat the same command with the same ID. A saved player marker, matching terms, unchanged original team and task progress, and a pending receipt can allow the server to restore the milestone. Reusing a terminal ID cannot start a payment. Stop on an operator review message.
+
+1. Suspend offers and payouts on the affected order. Back up the entire world, including `questweft/hand-ins`. Use `/questweft receipts` from the console or an account with permission level 2. Match operation, original team, player or provider, quest, task, item, amount and prior progress.
+2. Compare the independent transaction record with player inventory, XP, ForgeData and FTB team SNBT. An integrated host uses the player record in level.dat. An external provider must prove removal independently. Never infer a debit from a pending receipt. Leave uncertain receipts open.
+3. If there was no debit or the operation was fully reversed, acknowledge it with `/questweft receipts <uuid> void`. If any confirmed effect is missing, correct it once in the responsible system, verify all balances and record the correction before using `/questweft receipts <uuid> settled`. These commands only finalize a receipt. A second resolution has no effect.
+4. For `shared_xp`, the task field is the reward ID and the prior value is the completion count. Forge FTB 2001 marks a claim before calling the reward and lacks the newer pre-claim event. Questweft journals before that mark and checks the saved XP delta and team claim or repeat count. If XP was paid and the claim disappeared, restore and save the original FTB claim before settling. Never void an uncertain payout. This guard covers native team XP on hand-in quests. Custom subclasses, item rewards and individual FTB claims are outside it.
+5. Restart and repeat the listing. Keep all terminal receipts with the save to prevent replay. Restore a consistent backup if files are damaged.
+
+## Packaged core checks
+
+Run from the core repository root.
+
+```sh
+./gradlew -p forge-1.20.1 --max-workers=2 build
+jar=forge-1.20.1/build/libs/questweft-forge-1.20.1-0.0.1.jar
+bash tools/replay-hand-ins.sh "$jar"
+bash tools/replay-jar.sh "$jar" --uuid-only
+```
+
+The build passed 49 JVM checks with zero skips, failures or errors. The journal subprocess exited with code 71 as requested. Separate reconciliation and verification processes passed. The UUID replay passed 10,000 player pairs, exclusive events and payment bounds. These checks exercise the packaged rules outside Minecraft.
+
+## Built artifacts
+
+Every row uses Minecraft 1.20.1, Forge 47.4.21 and MIT 0.0.1. The adapter builds consumed the local core JAR via a file-based Maven directory and `-PquestweftMaven=file:///absolute/path/to/local-artifacts`. No artifacts were uploaded. The [factory fixture](../../../tools/forge-1.20.1/factory-server/build.gradle) lists the dependency coordinates for each integration.
+
+| Repository | Revision | JVM checks passed | SHA-256 of installed JAR |
+| --- | --- | ---: | --- |
+| Questweft | [62194d6](https://github.com/UpperMoon0/Questweft/commit/62194d6) | 49 | `bf0758791963f3fee6cd743594d270a6537e5ff6fd3eea166ea7ec1cf1208a1f` |
+| Questweft-AE2 | [7935932](https://github.com/UpperMoon0/Questweft-AE2/commit/7935932) | 15 | `85d6259e0aa354b09063a8710f1eab6572bf24cc823f563809a64c3b0d59427b` |
+| Questweft-Create | [da2ceb3](https://github.com/UpperMoon0/Questweft-Create/commit/da2ceb3) | 28 | `9487f0a543f10285cd8660fed79ceb0bccb4b04fab1469007065f56ecacaf76e` |
+| Questweft-Mekanism | [44fa81a](https://github.com/UpperMoon0/Questweft-Mekanism/commit/44fa81a) | 18 | `f941b6a55489820158b30d68daa26724094009b0e3d0d4488a48b1b11990991b` |
+| Questweft-Refined-Storage | [0e11dcf](https://github.com/UpperMoon0/Questweft-Refined-Storage/commit/0e11dcf) | 10 | `4c4a8d3a64ded9a3d43d516b5555a7a66f99c6b7026dbd8c02c2b46ffefda1e8` |
+
+## Core GameTests
+
+Run `./gradlew -p forge-1.20.1 -Pacceptance -x downloadAssets runGameTestServer` against a fresh disposable world. All four required tests passed. The run included the scope selector return-value refactor after 62194d6. The [log extract](core-game.txt) records the interrupted debit, host and guest saves, ownership checks, linked inventory behavior, streak grace and recirculation. The barrel test asserted an active subscription before pausing and verified its release after polling stopped. The unloaded target check used a distant chunk and verified it remained absent.
