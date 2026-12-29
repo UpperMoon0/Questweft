@@ -362,6 +362,19 @@ public class QuestweftGameTest {
                 config.putString("output", "minecraft:iron_ingot");
             }
             if (kind.equals("fluid_production")) config.putString("output", "minecraft:water");
+            if (kind.equals("item_production")) {
+                config.putInt("window", 600);
+                config.putInt("sustain", 200);
+                task.readData(config, level.registryAccess());
+                test.assertTrue(task.formatMaxProgress().equals("0:10") && task.formatProgress(null, 1).equals("0:00")
+                        && task.formatProgress(null, 201).equals("0:10"), "Sustained time must exclude the initial marker");
+                config.putInt("sustain", 33);
+                task.readData(config, level.registryAccess());
+                test.assertTrue(task.formatMaxProgress().equals("33t") && task.formatProgress(null, 16).equals("15t"),
+                        "Subsecond precision must use ticks on both sides");
+                config.remove("sustain");
+                config.remove("window");
+            }
             task.readData(config, level.registryAccess());
             task.onCreated();
             tasks.add(task);
