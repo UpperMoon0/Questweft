@@ -32,3 +32,22 @@ All twelve disk audits matched across four forced exits and eight clean restarts
 The automatic reward retained the same pending UUID across both restarts. Its payment stayed credited. One FTB claim remained recorded with zero XP. Neither retry granted XP. The provider's initial refusal stayed void and the interrupted callback ended settled with five bread and three team units. All tested rival receipt commands failed permission checks and all rival ledgers stayed empty. The event extract includes the test JAR hash, selected server markers, operator listings, injected fault IDs and all audit results.
 
 The first XP pilot with a FakePlayer did not reach the automatic grant. FTBLib skipped that payer during team enumeration. Only the later EntityPlayerMP runs count toward the twelve audits.
+
+## Combined regression on e4759cb
+
+[Ten-case server and ledger extract](hand-in-series.txt) · [Operator procedure](hand-ins.md)
+
+This repeat uses the client field-hint build, the same server pins and the updated fault fixture from 35962d3. Repeat from tools/forge-1.12.2 on fresh disposable worlds with the same setup as above.
+
+```bash
+set -o pipefail
+bash compile-fixture.sh hand-in
+bash hand-in/run.sh before removed credited claim split party provider damaged orphan cancel | tee final-receipts.log
+python3 hand-in/report.py final-receipts.log
+```
+
+The runner expects exit 71 for the fault and zero for both restarts. It reads the world immediately after each exit. Keep the run folders for the report step, which matches those audits to the log, checks the same five JARs in every instance and reads the final world of each case again. It verifies that the damaged receipt differs from its original in the last bit only and that the missing receipt is still absent. Both guards must survive.
+
+The offline team change tests withholding recovery while the payer is on rival and resuming after return to alpha. The before-debit case uses a new offer after voiding the unpaid operation. The split case stops with XP persisted and the team claim absent. The fixture reconciles provable state and checks that the player keeps just seven XP. The cancelled automatic grant instead leaves two unresolved operations for review. The post-credit case interrupts after settlement. The suite does not simulate a torn player-file write or a TCP disconnect during a debit.
+
+All 30 disk audits passed across ten forced halts and twenty clean restarts. The report rechecked ten final saves and both guard faults. The two guard cases also accepted one unrelated control payment each. The provider case tested refusal and reconciliation separately.

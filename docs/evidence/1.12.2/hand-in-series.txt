@@ -1,0 +1,177 @@
+623fc574f0227fec6cc9e26c3879a605f9b4499c0078ff085291901a5495a6ac ftb-library-237167.jar
+3f6a674ac0d8678fd0b127e6930199f32848fe47d1689e44c72976bfb24c7385 ftb-quests-289412.jar
+ffca4b231f1607a434db302ba19ca216d6b9983af016a184db1018b4047ee94f hand-in.jar
+cdffbb810f75db50afce9681374f0604e4c1ed2dcfe768cff5b4e17d5384166b item-filters-309674.jar
+b0a53d4123f074362a4d46fa685bbe99e7bfc50b3e4d0c98ea830149a2a6529b questweft-forge-1.12.2-0.0.1.jar
+
+before
+crash HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=8 personal=0 progress=0 xp=0
+crash HAND_IN_HALT before operation=6399c366-027d-3200-902a-2ed5f8b63a00
+HAND_IN_DISK before crash bread=8 personal=0 progress=0 xp=0 claims=0 payerTeam=alpha rival=0
+recover HAND_IN_RECEIPT operation=6399c366-027d-3200-902a-2ed5f8b63a00 stage=PENDING quest=7671810 task=7671811 amount=3 payerTeam=31
+recover HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=8 personal=0 progress=0 xp=0
+recover HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=3 progress=3 xp=7
+recover HAND_IN_PASS before recover
+HAND_IN_DISK before recover bread=5 personal=3 progress=3 xp=7 claims=0 payerTeam=alpha rival=0
+verify HAND_IN_RECEIPT operation=6399c366-027d-3200-902a-2ed5f8b63a00 stage=VOID quest=7671810 task=7671811 amount=3 payerTeam=31
+verify HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=3 progress=3 xp=7
+verify HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=3 progress=3 xp=7
+verify HAND_IN_PASS before verify
+HAND_IN_DISK before verify bread=5 personal=3 progress=3 xp=7 claims=0 payerTeam=alpha rival=0
+
+removed
+crash HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=8 personal=0 progress=0 xp=0
+crash HAND_IN_HALT removed operation=22d6a01c-b07a-32e9-a301-9d4631bf2608
+HAND_IN_DISK removed crash bread=5 personal=3 progress=0 xp=7 claims=0 payerTeam=alpha rival=0
+recover HAND_IN_RECEIPT operation=22d6a01c-b07a-32e9-a301-9d4631bf2608 stage=PENDING quest=7671810 task=7671811 amount=3 payerTeam=31
+recover HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=3 progress=0 xp=7
+recover HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=3 progress=3 xp=7
+recover HAND_IN_PASS removed recover
+HAND_IN_DISK removed recover bread=5 personal=3 progress=3 xp=7 claims=0 payerTeam=alpha rival=0
+verify HAND_IN_RECEIPT operation=22d6a01c-b07a-32e9-a301-9d4631bf2608 stage=SETTLED quest=7671810 task=7671811 amount=3 payerTeam=31
+verify HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=3 progress=3 xp=7
+verify HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=3 progress=3 xp=7
+verify HAND_IN_PASS removed verify
+HAND_IN_DISK removed verify bread=5 personal=3 progress=3 xp=7 claims=0 payerTeam=alpha rival=0
+
+credited
+crash HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=8 personal=0 progress=0 xp=0
+crash HAND_IN_HALT credited operation=4601e593-311f-3389-9c10-62896d30bc73
+HAND_IN_DISK credited crash bread=5 personal=3 progress=3 xp=7 claims=0 payerTeam=alpha rival=0
+recover HAND_IN_RECEIPT operation=4601e593-311f-3389-9c10-62896d30bc73 stage=SETTLED quest=7671810 task=7671811 amount=3 payerTeam=31
+recover HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=3 progress=3 xp=7
+recover HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=3 progress=3 xp=7
+recover HAND_IN_PASS credited recover
+HAND_IN_DISK credited recover bread=5 personal=3 progress=3 xp=7 claims=0 payerTeam=alpha rival=0
+verify HAND_IN_RECEIPT operation=4601e593-311f-3389-9c10-62896d30bc73 stage=SETTLED quest=7671810 task=7671811 amount=3 payerTeam=31
+verify HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=3 progress=3 xp=7
+verify HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=3 progress=3 xp=7
+verify HAND_IN_PASS credited verify
+HAND_IN_DISK credited verify bread=5 personal=3 progress=3 xp=7 claims=0 payerTeam=alpha rival=0
+
+claim
+crash HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=8 personal=0 progress=0 xp=0
+crash HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=0 progress=3 xp=0
+crash HAND_IN_HALT claim operation=dade4719-929a-31d1-b46e-87e2f0d2db73
+HAND_IN_DISK claim crash bread=5 personal=0 progress=3 xp=0 claims=0 payerTeam=alpha rival=0
+recover HAND_IN_RECEIPT operation=dade4719-929a-31d1-b46e-87e2f0d2db73 stage=SETTLED quest=7671810 task=7671811 amount=3 payerTeam=31
+recover HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=0 progress=3 xp=0
+recover HAND_IN_REWARD operation=4bedb77a-0502-4095-b180-44852a9e3a14 xp=7
+recover HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=0 progress=3 xp=7
+recover HAND_IN_PASS claim recover
+HAND_IN_DISK claim recover bread=5 personal=0 progress=3 xp=7 claims=1 payerTeam=alpha rival=0
+verify HAND_IN_RECEIPT operation=dade4719-929a-31d1-b46e-87e2f0d2db73 stage=SETTLED quest=7671810 task=7671811 amount=3 payerTeam=31
+verify HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=0 progress=3 xp=7
+verify HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=0 progress=3 xp=7
+verify HAND_IN_PASS claim verify
+HAND_IN_DISK claim verify bread=5 personal=0 progress=3 xp=7 claims=1 payerTeam=alpha rival=0
+
+split
+crash HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=8 personal=0 progress=0 xp=0
+crash HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=0 progress=3 xp=0
+crash HAND_IN_HALT split operation=2b94d16f-fd1a-3b84-a03f-718b501db36f
+HAND_IN_DISK split crash bread=5 personal=0 progress=3 xp=7 claims=0 payerTeam=alpha rival=0
+recover HAND_IN_RECEIPT operation=2b94d16f-fd1a-3b84-a03f-718b501db36f stage=SETTLED quest=7671810 task=7671811 amount=3 payerTeam=31
+recover HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=0 progress=3 xp=7
+recover HAND_IN_REWARD operation=651dc096-e60c-47e8-b508-5c8a7685e5ef xp=7
+recover HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=0 progress=3 xp=7
+recover HAND_IN_PASS split recover
+HAND_IN_DISK split recover bread=5 personal=0 progress=3 xp=7 claims=1 payerTeam=alpha rival=0
+verify HAND_IN_RECEIPT operation=2b94d16f-fd1a-3b84-a03f-718b501db36f stage=SETTLED quest=7671810 task=7671811 amount=3 payerTeam=31
+verify HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=0 progress=3 xp=7
+verify HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=0 progress=3 xp=7
+verify HAND_IN_PASS split verify
+HAND_IN_DISK split verify bread=5 personal=0 progress=3 xp=7 claims=1 payerTeam=alpha rival=0
+
+party
+crash HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=8 personal=0 progress=0 xp=0
+crash HAND_IN_HALT party operation=76195471-9f10-32a1-a9bb-1636f829d08f
+HAND_IN_DISK party crash bread=5 personal=3 progress=0 xp=7 claims=0 payerTeam=alpha rival=0
+recover HAND_IN_RECEIPT operation=76195471-9f10-32a1-a9bb-1636f829d08f stage=PENDING quest=7671810 task=7671811 amount=3 payerTeam=32
+recover HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=3 progress=0 xp=7
+recover HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=3 progress=0 xp=7
+recover HAND_IN_PASS party recover
+HAND_IN_DISK party recover bread=5 personal=3 progress=0 xp=7 claims=0 payerTeam=rival rival=0
+verify HAND_IN_RECEIPT operation=76195471-9f10-32a1-a9bb-1636f829d08f stage=PENDING quest=7671810 task=7671811 amount=3 payerTeam=31
+verify HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=3 progress=0 xp=7
+verify HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=3 progress=3 xp=7
+verify HAND_IN_PASS party verify
+HAND_IN_DISK party verify bread=5 personal=3 progress=3 xp=7 claims=0 payerTeam=alpha rival=0
+
+provider
+crash HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=8 personal=0 progress=0 xp=0
+crash HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=8 personal=0 progress=0 xp=0
+crash HAND_IN_DECLINED operation=59e6b9e2-72ec-341f-8436-0ca9b264e57e stage=VOID
+crash HAND_IN_HALT provider operation=79580505-c7fa-3c6b-8887-f4f96ad5ecf1
+HAND_IN_DISK provider crash bread=5 personal=0 progress=0 xp=0 claims=0 payerTeam=alpha rival=0
+recover HAND_IN_RECEIPT operation=79580505-c7fa-3c6b-8887-f4f96ad5ecf1 stage=PENDING quest=7671810 task=7671811 amount=3 payerTeam=31
+recover HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=0 progress=0 xp=0
+recover HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=0 progress=3 xp=0
+recover HAND_IN_PASS provider recover
+HAND_IN_DISK provider recover bread=5 personal=0 progress=3 xp=0 claims=0 payerTeam=alpha rival=0
+verify HAND_IN_RECEIPT operation=79580505-c7fa-3c6b-8887-f4f96ad5ecf1 stage=SETTLED quest=7671810 task=7671811 amount=3 payerTeam=31
+verify HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=0 progress=3 xp=0
+verify HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=0 progress=3 xp=0
+verify HAND_IN_PASS provider verify
+HAND_IN_DISK provider verify bread=5 personal=0 progress=3 xp=0 claims=0 payerTeam=alpha rival=0
+
+damaged
+crash HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=8 personal=0 progress=0 xp=0
+crash HAND_IN_HALT damaged operation=7f2bc99f-23a2-3980-8e76-4e41c99418bc
+HAND_IN_CONTROL alpha=0
+HAND_IN_DISK damaged crash bread=5 personal=3 progress=0 xp=0 claims=0 payerTeam=alpha rival=0
+recover HAND_IN_PERMISSION 7f2bc99f-23a2-3980-8e76-4e41c99418bc rival=list,settled,void denied
+recover HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=3 progress=0 xp=0
+recover HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=4 personal=3 progress=0 xp=0
+recover HAND_IN_DAMAGE damaged original=blocked new=blocked control=SETTLED
+recover HAND_IN_PASS damaged recover
+HAND_IN_CONTROL alpha=1
+HAND_IN_DISK damaged recover bread=4 personal=3 progress=0 xp=0 claims=0 payerTeam=alpha rival=0
+verify HAND_IN_PERMISSION 7f2bc99f-23a2-3980-8e76-4e41c99418bc rival=list,settled,void denied
+verify HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=4 personal=3 progress=0 xp=0
+verify HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=4 personal=3 progress=0 xp=0
+verify HAND_IN_DAMAGE damaged original=blocked new=blocked control=SETTLED
+verify HAND_IN_PASS damaged verify
+HAND_IN_CONTROL alpha=1
+HAND_IN_DISK damaged verify bread=4 personal=3 progress=0 xp=0 claims=0 payerTeam=alpha rival=0
+GUARD_OK 7f2bc99f-23a2-3980-8e76-4e41c99418bc damaged
+
+orphan
+crash HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=8 personal=0 progress=0 xp=0
+crash HAND_IN_HALT orphan operation=407167bb-84aa-3b62-87fb-3415f7e34cb8
+HAND_IN_CONTROL alpha=0
+HAND_IN_DISK orphan crash bread=5 personal=3 progress=0 xp=0 claims=0 payerTeam=alpha rival=0
+recover HAND_IN_PERMISSION 407167bb-84aa-3b62-87fb-3415f7e34cb8 rival=list,settled,void denied
+recover HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=3 progress=0 xp=0
+recover HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=4 personal=3 progress=0 xp=0
+recover HAND_IN_DAMAGE orphan original=blocked new=blocked control=SETTLED
+recover HAND_IN_PASS orphan recover
+HAND_IN_CONTROL alpha=1
+HAND_IN_DISK orphan recover bread=4 personal=3 progress=0 xp=0 claims=0 payerTeam=alpha rival=0
+verify HAND_IN_PERMISSION 407167bb-84aa-3b62-87fb-3415f7e34cb8 rival=list,settled,void denied
+verify HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=4 personal=3 progress=0 xp=0
+verify HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=4 personal=3 progress=0 xp=0
+verify HAND_IN_DAMAGE orphan original=blocked new=blocked control=SETTLED
+verify HAND_IN_PASS orphan verify
+HAND_IN_CONTROL alpha=1
+HAND_IN_DISK orphan verify bread=4 personal=3 progress=0 xp=0 claims=0 payerTeam=alpha rival=0
+GUARD_OK 407167bb-84aa-3b62-87fb-3415f7e34cb8 orphan
+
+cancel
+crash HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=8 personal=0 progress=0 xp=0
+crash HAND_IN_PERMISSION 8c9c2c64-d1e5-4573-9fd0-9f8971aec495 rival=list,settled,void denied
+crash HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=0 progress=3 xp=0
+crash HAND_IN_CANCEL payment=CREDITED xp=PENDING operation=8c9c2c64-d1e5-4573-9fd0-9f8971aec495
+crash HAND_IN_HALT cancel operation=5794de01-a6e7-33d5-829f-104e567c5e8d
+HAND_IN_DISK cancel crash bread=5 personal=0 progress=3 xp=0 claims=1 payerTeam=alpha rival=0
+recover HAND_IN_PERMISSION 8c9c2c64-d1e5-4573-9fd0-9f8971aec495 rival=list,settled,void denied
+recover HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=0 progress=3 xp=0
+recover HAND_IN_CANCEL payment=CREDITED xp=PENDING operation=8c9c2c64-d1e5-4573-9fd0-9f8971aec495
+recover HAND_IN_PASS cancel recover
+HAND_IN_DISK cancel recover bread=5 personal=0 progress=3 xp=0 claims=1 payerTeam=alpha rival=0
+verify HAND_IN_PERMISSION 8c9c2c64-d1e5-4573-9fd0-9f8971aec495 rival=list,settled,void denied
+verify HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=0 progress=3 xp=0
+verify HAND_IN_CANCEL payment=CREDITED xp=PENDING operation=8c9c2c64-d1e5-4573-9fd0-9f8971aec495
+verify HAND_IN_PASS cancel verify
+HAND_IN_DISK cancel verify bread=5 personal=0 progress=3 xp=0 claims=1 payerTeam=alpha rival=0
+HAND_IN_SERIES_OK
