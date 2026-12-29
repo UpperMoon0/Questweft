@@ -1,0 +1,73 @@
+17573e0c3b2ff9d071a719a06a84c8cd89ca26d1ea3bd7f6e9f3842c4df88ea1  mods/Ce6I4WUE.jar
+ebdf868db673b2a22233e5e08e7c14ad937b10e2997c4c28a4511ffdd2544f8d  mods/KDvYkUg3.jar
+315fb3b2109ab44371766de5f37aeaa1d940e2e560cdfece1741387b34afe288  mods/KPid9MeX.jar
+2bc1f1b8601abd40180eab9666e34a947d1be9e9b878ffd788d4b44e7713313c  mods/OFVYKsAk.jar
+e7f7fbf6caaf6206dbd958fb8f9185f874a405289e62ae3e97209b455a89fb1a  mods/applied-energistics-2-223794.jar
+623fc574f0227fec6cc9e26c3879a605f9b4499c0078ff085291901a5495a6ac  mods/ftb-library-237167.jar
+3f6a674ac0d8678fd0b127e6930199f32848fe47d1689e44c72976bfb24c7385  mods/ftb-quests-289412.jar
+e458fe39aba9ba28122496e54f826e4f61df515ed1f8d0c70cc9e56f67a5404a  mods/ftb-utilities-237102.jar
+cdffbb810f75db50afce9681374f0604e4c1ed2dcfe768cff5b4e17d5384166b  mods/item-filters-309674.jar
+1539b9c706519c5bd6e1dcc84fdb6fd7169888296de279187cc86c5a29ed03e7  mods/melonlib-1027035.jar
+9293907825d431db479afd87fcc70b5d09b672231c2f66db2f41e74de02e4891  mods/mysticallib-277064.jar
+e7b92557a5ef2df0e9645dc4ae44221b29140ae948546aecbf0b69ed11f9dd8a  mods/questweft-create-forge-1.12.2-0.0.1.jar
+16934b663c71545d2c405fe161c5157664e89d03ae5f13475f3918ecc4797d56  mods/questweft-forge-1.12.2-0.0.1.jar
+4597a116e254893b92ad0524b65a215d941e822ce4c2d654f8200fb49abdd27d  mods/questweft-mekanism-forge-1.12.2-0.0.1.jar
+0f8c84393353cf478db4c9d03d9c683343abe15b30e7fc57ddeb7ea4efac3501  mods/questweft_ae2-forge-1.12.2-0.0.1.jar
+f6d7575a8001d30647be012dd8b29b2000ad50ad1b79fa7c950b3205d2815bf8  mods/questweft_refined_storage-forge-1.12.2-0.0.1.jar
+2f76a86e9dc9fa7a051857ca299754659856126f16a76b9c2e93c5b983a4d4b7  mods/storage.jar
+ff578d670d2c720a72f8fff31ea3d6868595c7e980ecdecba3254f307ef2c2a9  forge-1.12.2-14.23.5.2864.jar
+fe1f9274e6dad9191bf6e6e8e36ee6ebc737f373603df0946aafcded0d53167e  minecraft_server.1.12.2.jar
+Provider shared
+Starting seed in seed.tJxZPf
+Exit 0
+[14:22:22] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:snapshot:153]: STORAGE seed seed t=61 online=60 jobs=0 ingots=4 internal=0 delivered=0 fullSlots=27 team=0 rival=0
+[14:22:22] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:stop:204]: STORAGE seed saved
+Starting force in force.OfVYNB
+Exit 72
+[14:22:47] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:snapshot:149]: STORAGE force task=65e05b51-993f-403d-b420-7af2e8fe6889 requested=36 percent=0
+[14:22:47] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:snapshot:153]: STORAGE force blocked t=63 online=63 jobs=1 ingots=0 internal=0 delivered=0 fullSlots=27 team=0 rival=0
+[14:22:47] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.AEOrder:tick:153]: STORAGE force task=my8spp84-xz4mrt-8a36 online=32 busy=true nuggets=0 team=0 rival=0
+[14:22:47] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:stop:204]: STORAGE force saved
+Starting resume in force.OfVYNB
+Exit 0
+[14:23:12] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:snapshot:149]: STORAGE resume task=65e05b51-993f-403d-b420-7af2e8fe6889 requested=36 percent=75
+[14:23:12] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:snapshot:153]: STORAGE resume blocked t=32 online=32 jobs=1 ingots=0 internal=27 delivered=0 fullSlots=27 team=0 rival=0
+[14:23:12] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.AEOrder:tick:153]: STORAGE resume task=my8spp84-xz4mrt-8a36 online=1 busy=true nuggets=0 team=0 rival=0
+[14:23:17] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:snapshot:153]: STORAGE resume crafted t=131 online=131 jobs=0 ingots=0 internal=36 delivered=0 fullSlots=27 team=1 rival=0
+[14:23:17] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:snapshot:153]: STORAGE resume drained t=135 online=135 jobs=0 ingots=0 internal=0 delivered=36 fullSlots=25 team=1 rival=0
+[14:23:17] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:deliverShared:194]: STORAGE resume goldDelivered=36 remainingME=0
+[14:23:17] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.AEOrder:tick:169]: STORAGE resume online=104 nuggets=0 team=1 rival=0
+[14:23:17] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.AEOrder:tick:173]: STORAGE PASS resume
+[14:23:17] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:stop:204]: STORAGE resume saved
+STORAGE force restored task=65e05b51-993f-403d-b420-7af2e8fe6889
+task=my8spp84-xz4mrt-8a36
+Starting clean in clean.Nd5XEq
+Exit 0
+[14:23:40] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:snapshot:149]: STORAGE clean task=d35e8efa-a474-48de-9c17-efa5159e0b14 requested=36 percent=0
+[14:23:40] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:snapshot:153]: STORAGE clean blocked t=63 online=63 jobs=1 ingots=0 internal=0 delivered=0 fullSlots=27 team=0 rival=0
+[14:23:40] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.AEOrder:tick:153]: STORAGE clean task=my8squlh-br7gdo-8a36 online=32 busy=true nuggets=0 team=0 rival=0
+[14:23:40] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:stop:204]: STORAGE clean saved
+Starting resume in clean.Nd5XEq
+Exit 0
+[14:24:02] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:snapshot:149]: STORAGE resume task=d35e8efa-a474-48de-9c17-efa5159e0b14 requested=36 percent=75
+[14:24:02] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:snapshot:153]: STORAGE resume blocked t=32 online=32 jobs=1 ingots=0 internal=27 delivered=0 fullSlots=27 team=0 rival=0
+[14:24:02] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.AEOrder:tick:153]: STORAGE resume task=my8squlh-br7gdo-8a36 online=1 busy=true nuggets=0 team=0 rival=0
+[14:24:07] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:snapshot:153]: STORAGE resume crafted t=131 online=131 jobs=0 ingots=0 internal=36 delivered=0 fullSlots=27 team=1 rival=0
+[14:24:08] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:snapshot:153]: STORAGE resume drained t=135 online=135 jobs=0 ingots=0 internal=0 delivered=36 fullSlots=25 team=1 rival=0
+[14:24:08] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:deliverShared:194]: STORAGE resume goldDelivered=36 remainingME=0
+[14:24:08] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.AEOrder:tick:169]: STORAGE resume online=104 nuggets=0 team=1 rival=0
+[14:24:08] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.AEOrder:tick:173]: STORAGE PASS resume
+[14:24:08] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:stop:204]: STORAGE resume saved
+STORAGE clean restored task=d35e8efa-a474-48de-9c17-efa5159e0b14
+task=my8squlh-br7gdo-8a36
+Starting baseline in baseline.qf9Odf
+Exit 0
+[14:24:37] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:snapshot:149]: STORAGE baseline task=d7dd2f83-3bbf-4724-8dd4-3b97e4d82ec6 requested=36 percent=0
+[14:24:37] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:snapshot:153]: STORAGE baseline blocked t=63 online=63 jobs=1 ingots=0 internal=0 delivered=0 fullSlots=27 team=0 rival=0
+[14:24:37] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.AEOrder:tick:153]: STORAGE baseline task=my8ss1zi-2ipl9t-8a36 online=32 busy=true nuggets=0 team=0 rival=0
+[14:24:40] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:snapshot:153]: STORAGE baseline crafted t=131 online=131 jobs=0 ingots=0 internal=36 delivered=0 fullSlots=27 team=1 rival=0
+[14:24:40] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:snapshot:153]: STORAGE baseline drained t=135 online=135 jobs=0 ingots=0 internal=0 delivered=36 fullSlots=25 team=1 rival=0
+[14:24:40] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:deliverShared:194]: STORAGE baseline goldDelivered=36 remainingME=0
+[14:24:40] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.AEOrder:tick:169]: STORAGE baseline online=104 nuggets=0 team=1 rival=0
+[14:24:40] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.AEOrder:tick:173]: STORAGE PASS baseline
+[14:24:40] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:stop:204]: STORAGE baseline saved

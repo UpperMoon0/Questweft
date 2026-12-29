@@ -10,7 +10,7 @@ grep -Fxq 'server-port=25586' server.properties
 test -f mods/storage.jar
 sha256sum mods/*.jar forge-*.jar minecraft_server*.jar
 provider=${PROVIDER:-rs}
-case "$provider" in rs|ae2) ;; *) exit 2 ;; esac
+case "$provider" in rs|ae2|shared) ;; *) exit 2 ;; esac
 echo "Provider $provider"
 export JAVA_TOOL_OPTIONS=-XX:ActiveProcessorCount=2
 new_copy() {

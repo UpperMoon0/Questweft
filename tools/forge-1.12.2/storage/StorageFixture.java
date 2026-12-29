@@ -43,6 +43,7 @@ import net.minecraftforge.fml.common.gameevent.TickEvent;
         dependencies = "required-after:questweft_refined_storage")
 @Mod.EventBusSubscriber(modid = "weftstoragefixture")
 public final class StorageFixture {
+    static final boolean SHARED = "shared".equals(System.getProperty("weft.provider"));
     static final String MODE = System.getProperty("weft.storage", "off");
     static final BlockPos POS = new BlockPos(2052, 80, 2052);
     static final short TEAM = 51, RIVAL = 52;
@@ -71,15 +72,10 @@ public final class StorageFixture {
         chapter.id = TASK - 2;
         Quest quest = new Quest(chapter);
         quest.id = TASK - 1;
-        Task task = TaskType.createTask(quest, key);
-        task.id = TASK;
-        NBTTagCompound tag = new NBTTagCompound();
-        tag.setLong("count", 10);
-        tag.setString("output", "minecraft:iron_nugget");
-        task.readData(tag);
+        addTask(quest, key, TASK, "minecraft:iron_nugget");
+        if (SHARED) addTask(quest, "questweft_ae2:completed_job", TASK + 1, "minecraft:gold_nugget");
         file.chapters.add(chapter);
         chapter.quests.add(quest);
-        quest.tasks.add(task);
         file.refreshIDMap();
         file.saveNow();
         for (short id : new short[]{TEAM, RIVAL}) {
@@ -87,8 +83,19 @@ public final class StorageFixture {
             ForgeTeam team = new ForgeTeam(u, id, "storage" + id, TeamType.SERVER);
             u.addTeam(team);
             team.markDirty();
-            file.getData(id).createTaskData(task);
+            for (Task task : quest.tasks) file.getData(id).createTaskData(task);
         }
+    }
+
+    private static void addTask(Quest quest, String key, int taskId, String output) {
+        Task task = TaskType.createTask(quest, key);
+        task.id = taskId;
+        NBTTagCompound tag = new NBTTagCompound();
+        tag.setLong("count", 10);
+        tag.setString("output", output);
+        tag.setString("scope", "LINKED");
+        task.readData(tag);
+        quest.tasks.add(task);
     }
 
     private static void setup(MinecraftServer server, WorldServer world) {
@@ -117,9 +124,11 @@ public final class StorageFixture {
         exporter.markDirty();
     }
 
-    static long progress(short team) {
+    static long progress(short team) { return progress(team, false); }
+
+    static long progress(short team, boolean ae) {
         ServerQuestFile file = ServerQuestFile.INSTANCE;
-        return file.getData(team).getTaskData(file.getTask(TASK)).progress;
+        return file.getData(team).getTaskData(file.getTask(ae && SHARED ? TASK + 1 : TASK)).progress;
     }
 
     private static int count(ItemStack item) {
@@ -127,7 +136,7 @@ public final class StorageFixture {
         return result == null ? 0 : result.getCount();
     }
 
-    private static void snapshot(String label) {
+    static void snapshot(String label) {
         int delivered = 0, filled = 0;
         for (int i = 0; i < chest.getSizeInventory(); i++) {
             ItemStack stack = chest.getStackInSlot(i);
@@ -158,6 +167,36 @@ public final class StorageFixture {
         }
     }
 
+    static void startShared() {
+        check(count(new ItemStack(Items.IRON_INGOT)) == TOTAL / 9, "RS input lost");
+        check(network.getCraftingManager().request(null, NUGGET.copy(), TOTAL) != null, "RS order rejected");
+    }
+
+    static void seedShared() {
+        check(network.insertItem(new ItemStack(Items.IRON_INGOT), TOTAL / 9, Action.PERFORM) == null, "RS insert rejected");
+        snapshot("seed");
+    }
+
+    static boolean deliverShared(long me, boolean opened) {
+        int gold = 0;
+        for (int i = 0; i < chest.getSizeInventory(); i++) {
+            ItemStack stack = chest.getStackInSlot(i);
+            if (stack.getItem() == Items.GOLD_NUGGET) gold += stack.getCount();
+        }
+        check(me + gold == TOTAL, "Gold ledger mismatch");
+        if (!opened) {
+            snapshot("crafted");
+            check(gold == 0, "Unexpected gold in full chest");
+            chest.setInventorySlotContents(0, ItemStack.EMPTY);
+            chest.setInventorySlotContents(1, ItemStack.EMPTY);
+        } else if (me == 0 && count(NUGGET) == 0) {
+            snapshot("drained");
+            System.out.println("STORAGE " + MODE + " goldDelivered=" + gold + " remainingME=" + me);
+            return true;
+        }
+        return false;
+    }
+
     static void stop(MinecraftServer server, WorldServer world) throws Exception {
         server.saveAllWorlds(true);
         world.getChunkProvider().flushToDisk();
@@ -186,6 +225,11 @@ public final class StorageFixture {
             check(Bindings.of(server).terminal(TEAM) == world.getTileEntity(POS.north()), "Binding lost");
         }
         uptime = network.canRun() ? uptime + 1 : 0;
+        if (SHARED) {
+            ++ticks;
+            AEOrder.tick(server, world);
+            return;
+        }
         if (MODE.equals("resume")) {
             if (ticks == 4) snapshot("blocked");
         } else if (ticks == 25) {

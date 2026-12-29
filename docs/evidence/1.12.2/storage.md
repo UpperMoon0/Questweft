@@ -18,6 +18,7 @@ cp storage.jar "$server/mods/"
 cd "$server"
 PROVIDER=rs bash "$tools/storage/run.sh" > rs.log
 PROVIDER=ae2 bash "$tools/storage/run.sh" > ae2.log
+PROVIDER=shared bash "$tools/storage/run.sh" force clean baseline > shared.log
 ```
 
 The controller creates a stopped seed, then runs uninterrupted, clean-stop and abortive-exit copies sequentially. Force mode flushes world files and queued I/O before Forge exits with code 72. Each restart explicitly loads the previously unloaded target chunk and checks its binding. Only the original process submits an order. The script compares the provider job IDs before and after each restart and requires zero rival progress. Online ticks are consecutive within a process and reset on restart.
@@ -27,7 +28,9 @@ The controller creates a stopped seed, then runs uninterrupted, clean-stop and a
 * Refined Storage uses a creative controller, storage block, crafter and exporter. The fixture builder uses the offline UUID for WeftRS. The crafter converts four iron ingots into 36 nuggets. The full destination chest must stay blocked through the restart, with no credit while the job is pending. Once crafting finishes the network should hold 36 nuggets and the owner should have one completed job. Clearing a single chest slot should move all 36 nuggets to the chest without another credit.
 * Applied Energistics 2 uses a creative energy cell, drive with a 1k cell, single-block 1k crafting CPU, interface and molecular assembler. A standalone job should consume four iron ingots and deliver 36 nuggets into ME storage. The CPU should earn one completed job.
 
-Neither scenario forces an unsaved crash, retries a cancelled order or connects both networks to the same physical destination. The two server teams do not establish connected multiplayer behavior.
+* Shared mode connects a real AE2 export bus and an RS exporter to two faces of one chest. The two concurrent jobs convert four gold ingots on AE2 and four iron ingots on RS. Each task should credit the linked team once for its own completed job. After both networks hold the full 36 nuggets of their respective metal, the fixture opens two slots. The chest should receive all 72 items with both networks empty.
+
+The separate runs used the fixture in `1adf08f`. The shared run adds LINKED scope, two independently identified tasks and a chest served by both grids. The production JARs are unchanged. No scenario forces an unsaved crash or retries a cancelled order. The two server teams do not establish connected multiplayer behavior.
 
 ## Refined Storage observations
 
@@ -50,3 +53,15 @@ Each pending order reported 0% complete with all 27 chest slots full, zero avail
 | Uninterrupted | 0 | my8smcbz-dz759u-9y5f | 31 / n.a. / 72 | 36 | 1 / 0 |
 | Clean | 0, 0 | my8slc2o-kf8nt0-9y5f | 31 / 1 / 31 | 36 | 1 / 0 |
 | Forced after flush | 72, 0 | my8skcsa-fbnzsh-9y5f | 31 / 1 / 41 | 36 | 1 / 0 |
+
+## Shared chest observations
+
+[Raw process results and hashes](storage-shared.txt) cover concurrent orders on both grids. The checkpoint captured one busy AE2 CPU and a 0% RS job. Both teams had zero progress and all 27 chest slots were full. On each restart the fixture waited for the first active CPU tick before sampling both networks. By then RS had run for 32 ticks, reached 75% with 27 available iron nuggets, and still awarded zero credit. Both upstream IDs matched their pre-shutdown values. Neither job was cancelled or resubmitted.
+
+| Run | Exit codes | Online ticks at checkpoint / restart / finish (AE2, RS) | Chest gold / iron | Owner AE2 / RS | Rival AE2 / RS |
+| --- | --- | --- | --- | --- | --- |
+| Uninterrupted | 0 | 32, 63 / n.a. / 104, 135 | 36 / 36 | 1 / 1 | 0 / 0 |
+| Clean | 0, 0 | 32, 63 / 1, 32 / 104, 135 | 36 / 36 | 1 / 1 | 0 / 0 |
+| Forced after flush | 72, 0 | 32, 63 / 1, 32 / 104, 135 | 36 / 36 | 1 / 1 | 0 / 0 |
+
+The destination is a downstream chest served by two exporters. This check does not cover two external-storage mounts exposing the same inventory to stock probes.
