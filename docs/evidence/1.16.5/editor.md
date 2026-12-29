@@ -23,3 +23,7 @@ The recorded software-rendered run skipped downloadAssets using the 1.16 asset i
 The separate stock example compared one-time and sustained previews and verified cancellation. Both [scale 1](objective-1.png) and [scale 2](objective-2.png) show 64 items for 1,200 ticks at 854 × 480. The short row leaves the full target in the tooltip. The client also exercised status packet serialization and condition-specific advice.
 
 The fixture starts from a local chapter and uses FTB callbacks with synthetic text and button input. It bypasses quest-tree placement, network persistence and a second player's session. It does not establish missing-provider behavior or multiplayer repair after restart.
+
+## Missing resource follow-up
+
+The [repeat run](missing-target.txt) entered absent_provider:bread while editing stock. Saving was blocked, the missing mod or target message appeared in the draft, and 33 items and 1,200 ticks survived correction. All six creation callbacks passed again. This checks a missing resource namespace in an installed stock task. A removed adapter that no longer registers a task with FTB cannot open that task's creation editor.

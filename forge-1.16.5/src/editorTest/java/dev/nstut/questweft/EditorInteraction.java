@@ -77,6 +77,15 @@ final class EditorInteraction {
         StringConfig target = (StringConfig) value(group, "filter");
         edit(editor, target, null, invalid);
         Button save = field(editor, "buttonAccept", Button.class);
+        if (metric.equals("questweft:items")) {
+            edit(editor, target, null, "absent_provider:bread");
+            save.onClicked(MouseButton.LEFT);
+            if (!created.isEmpty() || !"questweft.editor.provider".equals(preview.problem())
+                    || preview.amount.value != 33L || preview.ticks.value != 1200)
+                throw new AssertionError("Unavailable target provider");
+            System.out.println("QUESTWEFT_MISSING_RESOURCE_PROVIDER_OK");
+            edit(editor, target, null, invalid);
+        }
         save.onClicked(MouseButton.LEFT);
         if (!created.isEmpty() || preview.amount.value != 33L || preview.ticks.value != 1200 || preview.problem().isEmpty())
             throw new AssertionError("Invalid draft " + metric);

@@ -34,6 +34,7 @@
   "questweft.editor.kinetic": "Choose a rotating Create block.",
   "questweft.editor.machine": "Choose a Mekanism machine with an active state.",
   "questweft.editor.disk": "Choose a Refined Storage disk.",
+  "questweft.editor.provider": "Missing mod or target. Pick another.",
   "questweft.editor.item": "Choose an item from the list.",
   "questweft.editor.block": "Choose a valid machine block.",
   "questweft.editor.fluid_required": "Choose a valid fluid.",

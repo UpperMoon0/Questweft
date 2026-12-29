@@ -58,6 +58,11 @@ public final class EditorRules {
                 case FLUID: present = Registry.FLUID.containsKey(id) && Registry.FLUID.get(id) != Fluids.EMPTY; break;
                 default: return error;
             }
+            // A namespace can be supplied by another mod. Only diagnose a missing
+            // provider after the active registry itself rejected the resource.
+            if (!present && !id.getNamespace().equals("minecraft")
+                    && !net.minecraftforge.fml.ModList.get().isLoaded(id.getNamespace()))
+                return "questweft.editor.provider";
             return present && accepts.test(id) ? "" : error;
         }
     }

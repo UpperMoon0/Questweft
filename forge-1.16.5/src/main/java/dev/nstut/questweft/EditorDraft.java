@@ -29,7 +29,13 @@ public final class EditorDraft extends StringConfig {
                 long threshold, int duration, Comparison comparison) {
         this.task = task;
         rule = EditorRules.forMetric(key);
-        filter = group.addString("filter", target, ignored -> {}, "");
+        filter = group.add("filter", new StringConfig() {
+            @Override public void addInfo(TooltipList list) {
+                super.addInfo(list);
+                String error = problem();
+                if (!error.isEmpty()) list.add(new TranslationTextComponent(error).withStyle(TextFormatting.RED));
+            }
+        }, target, ignored -> {}, "");
         boolean block = rule.kind() == EditorRules.Kind.BLOCK;
         String picker = block ? "choose_block" : "choose_item";
         picked = block || rule.kind() == EditorRules.Kind.ITEM
