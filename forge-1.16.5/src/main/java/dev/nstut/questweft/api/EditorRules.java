@@ -1,5 +1,6 @@
 package dev.nstut.questweft.api;
 
+import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraft.util.registry.Registry;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.item.Items;
@@ -53,9 +54,9 @@ public final class EditorRules {
             if (id == null || (kind == Kind.BLOCK && !id.toString().equals(filter))) return error;
             boolean present;
             switch (kind) {
-                case ITEM: present = Registry.ITEM.containsKey(id) && Registry.ITEM.get(id) != Items.AIR; break;
-                case BLOCK: present = Registry.BLOCK.containsKey(id) && Registry.BLOCK.get(id) != Blocks.AIR; break;
-                case FLUID: present = Registry.FLUID.containsKey(id) && Registry.FLUID.get(id) != Fluids.EMPTY; break;
+                case ITEM: present = ForgeRegistries.ITEMS.containsKey(id) && Registry.ITEM.get(id) != Items.AIR; break;
+                case BLOCK: present = ForgeRegistries.BLOCKS.containsKey(id) && Registry.BLOCK.get(id) != Blocks.AIR; break;
+                case FLUID: present = ForgeRegistries.FLUIDS.containsKey(id) && Registry.FLUID.get(id) != Fluids.EMPTY; break;
                 default: return error;
             }
             // A namespace can be supplied by another mod. Only diagnose a missing

@@ -1,5 +1,6 @@
 package dev.nstut.questweft;
 
+import net.minecraftforge.registries.ForgeRegistries;
 import dev.ftb.mods.ftbquests.quest.TeamData;
 import dev.ftb.mods.ftbquests.quest.ServerQuestFile;
 import dev.nstut.questweft.api.Metrics;
@@ -499,7 +500,7 @@ final class Bindings extends WorldSavedData {
         Metrics.Failure reason = Metrics.Failure.UNKNOWN;
         if (sel.inventory() && key.toString().equals("questweft:items")) {
             ResourceLocation item = ResourceLocation.tryParse(filter);
-            if (filter.isEmpty() || (item != null && Registry.ITEM.containsKey(item)
+            if (filter.isEmpty() || (item != null && ForgeRegistries.ITEMS.containsKey(item)
                     && Registry.ITEM.get(item) != net.minecraft.item.Items.AIR)) {
                 java.util.List<net.minecraft.entity.player.ServerPlayerEntity> members = new ArrayList<>(data.getOnlineMembers());
                 Streak prior = previous.get(sub);

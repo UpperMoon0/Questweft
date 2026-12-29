@@ -1,5 +1,6 @@
 package dev.nstut.questweft;
 
+import net.minecraftforge.registries.ForgeRegistries;
 import com.mojang.brigadier.context.CommandContext;
 import dev.ftb.mods.ftbquests.quest.ServerQuestFile;
 import dev.nstut.questweft.api.Metrics;
@@ -87,7 +88,7 @@ public final class Questweft {
                         : (net.minecraftforge.items.IItemHandler) view;
                 if (inventory == null) return -1;
                 ResourceLocation id = ResourceLocation.tryParse(filter);
-                if (!filter.isEmpty() && (id == null || !Registry.ITEM.containsKey(id))) return -1;
+                if (!filter.isEmpty() && (id == null || !ForgeRegistries.ITEMS.containsKey(id))) return -1;
                 net.minecraft.item.Item wanted = filter.isEmpty() ? null : Registry.ITEM.get(id);
                 if (wanted == net.minecraft.item.Items.AIR) return -1;
                 long amount = 0;
@@ -103,7 +104,7 @@ public final class Questweft {
                 net.minecraftforge.fluids.capability.IFluidHandler tanks = (net.minecraftforge.fluids.capability.IFluidHandler) view;
                 if (tanks == null) return -1;
                 ResourceLocation id = ResourceLocation.tryParse(filter);
-                if (!filter.isEmpty() && (id == null || !Registry.FLUID.containsKey(id))) return -1;
+                if (!filter.isEmpty() && (id == null || !ForgeRegistries.FLUIDS.containsKey(id))) return -1;
                 net.minecraft.fluid.Fluid wanted = filter.isEmpty() ? null : Registry.FLUID.get(id);
                 if (wanted == net.minecraft.fluid.Fluids.EMPTY) return -1;
                 long amount = 0;
