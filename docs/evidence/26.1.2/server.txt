@@ -23,3 +23,11 @@ Questweft RS physical barrel full partial retry circulation removal passed
 [14:18:33] [Server thread/INFO] [de.ns.qu.re.ControllerGameTest/]: Questweft Refined Storage controller acceptance passed
 [14:18:33] [Server thread/INFO] [minecraft/GameTestServer]: All 2 required tests passed :)
 BUILD SUCCESSFUL in 3m 30s
+
+Core 0f61c95 and adapter d9247da. Retest after labels and payment port, matching production JAR hashes below.
+8d6ffabd5c3a38391948600bd114818a89ce54867ddda3f3919e8bbaa8cb38e7  neoforge-26.1.2/build/libs/questweft-neoforge-26.1.2-0.0.1.jar
+4f05124e90827e14263bb469569c4c338992472ea556e5f892d8a37c05c14401  ../Questweft-Refined-Storage/neoforge-26.1.2/build/libs/questweft_refined_storage-neoforge-26.1.2-0.0.1.jar
+Questweft RS physical barrel full partial retry circulation removal passed
+[14:36:10] [Server thread/INFO] [de.ns.qu.re.ControllerGameTest/]: Questweft Refined Storage controller acceptance passed
+[14:36:11] [Server thread/INFO] [minecraft/GameTestServer]: All 2 required tests passed :)
+BUILD SUCCESSFUL in 2m 13s
