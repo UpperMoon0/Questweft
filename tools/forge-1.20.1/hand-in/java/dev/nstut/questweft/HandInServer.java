@@ -314,15 +314,15 @@ public final class HandInServer {
             for (int amount : new int[]{1, 2}) {
                 for (var player : players) {
                     var op = id(player.getUUID() + "-partial-" + amount);
-                    file.withPlayerContext(player, () -> check(first.payPersonal(team, server, player, amount, op),
-                            "Personal payment denied"));
+                    server.getCommands().performPrefixedCommand(player.createCommandSourceStack(),
+                            "questweft personal " + Long.toHexString(AUTO) + " " + amount + " " + op);
+                    check(file.getCurrentPlayer() == null, "Leaked command player context");
                     var entry = journal.read(op);
                     System.out.println("HAND_IN_PARTIAL " + entry);
-                    if (player == owner && amount == 2 && entry.stage() == HandInJournal.Stage.CREDITED) {
+                    if (player == owner && amount == 2) {
                         check(owner.totalExperience == 7 && team.isRewardClaimed(owner.getUUID(), reward)
-                                && journal.open().size() == 1, "Unconfirmed automatic payout");
-                        check(journal.resolve(op, true, true), "First acknowledgement failed");
-                        System.out.println("HAND_IN_OPERATOR acknowledged first auto-claim payment");
+                                && journal.open().isEmpty(), "Exact auto payout failed to settle");
+                        System.out.println("HAND_IN_AUTO verified seven XP and one flag, zero operator actions");
                     }
                     check(journal.read(op).stage() == HandInJournal.Stage.SETTLED, "Payment stuck");
                 }
@@ -357,7 +357,9 @@ public final class HandInServer {
             System.out.println("HAND_IN_MOVE old=" + team.getTeamId() + " new=" + current.getTeamId() + " pending=true");
             party.join(payer);
             check(file.getOrCreateTeamData(payer).getTeamId().equals(team.getTeamId()), "Rejoin failed");
-            check(HandIns.resume(server, payer, team, OP) && journal.read(OP).stage() == HandInJournal.Stage.SETTLED,
+            server.getCommands().performPrefixedCommand(payer.createCommandSourceStack(),
+                    "questweft personal " + Long.toHexString(MOVE) + " 3 " + OP);
+            check(file.getCurrentPlayer() == null && journal.read(OP).stage() == HandInJournal.Stage.SETTLED,
                     "Original party recovery failed");
             snapshot(payer, transfer, team, 6, 3, 3, 0);
             manager.saveNow();

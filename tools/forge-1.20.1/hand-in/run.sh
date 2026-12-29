@@ -45,6 +45,6 @@ for step in "$@"; do
         grep HAND_IN_ "$log"
         if [[ $phase = crash || $phase = move ]]; then grep -q "HAND_IN_HALT $step " "$log"
         else grep -q "HAND_IN_PASS $step $phase" "$log"; fi
-        if [[ $step != party ]]; then python3 "$fixture/audit.py" "$dir/world-$step" "$phase"; fi
+        python3 "$fixture/audit.py" "$dir/world-$step" "$phase"
     done
 done

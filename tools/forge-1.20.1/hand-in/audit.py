@@ -8,6 +8,7 @@ import uuid
 
 PAYER = uuid.UUID("7bbdb0b1-1967-335b-be5d-3c1a10fe3328")
 MATE = uuid.UUID("825aeb94-1e3d-361c-9365-6e51a5ac3ebb")
+THIRD = uuid.UUID("35965539-d250-36c3-8eaf-78c752a5e3f3")
 
 
 def require(condition, reason):
@@ -27,7 +28,35 @@ def player(root, person, xp, bread):
     return data
 
 
+def audit_party(root, phase):
+    require(phase in ("crash", "move", "recover", "verify"), "unknown party phase")
+    first = phase == "crash"
+    remaining = 6 if first else 3
+    for member, xp, bread in ((PAYER, 7, 9), (MATE, 0, 9), (THIRD, 0, remaining)):
+        data = player(root, member, xp, bread)
+        tasks = [b"753003"]
+        if member == THIRD:
+            tasks.append(b"753006")
+            if not first:
+                tasks.append(b"753008")
+        require(all(data.count(b"questweft:v1:" + task) == 1 for task in tasks),
+                f"missing party progress for {member}")
+        require(data.count(b"\x04\x00\x05units" + (3).to_bytes(8, "big")) == len(tasks),
+                f"wrong party units for {member}")
+    team, = (text for path in (root / "ftbquests").glob("*.snbt")
+             if 'name: "Weft_party#' in (text := path.read_text()))
+    progress = re.search(r"task_progress:\s*\{([^}]*)\}", team)
+    keys = ["753003"] if first else ["753003", "753006", "753008"]
+    require(progress and sorted(re.findall(r"0{10}(753\d{3}): 3L", progress[1])) == keys,
+            "wrong persisted party progress")
+    require(re.search(r'claimed_rewards:\s*\{\s*"0{32}:0000000000753004": [1-9]\d*L\s*\}', team),
+            "wrong automatic party claim")
+    print(f"HAND_IN_DISK party {phase} bread=9/9/{remaining} xp=7/0/0 teamTasks={len(keys)} sharedClaims=1")
+
+
 def audit(root, phase):
+    if root.name == "world-party":
+        return audit_party(root, phase)
     if root.name == "world-events" and phase == "live":
         player(root, PAYER, 6, 9)
         player(root, MATE, 7, 0)
