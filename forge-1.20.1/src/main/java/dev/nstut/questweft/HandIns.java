@@ -91,8 +91,10 @@ final class HandIns {
             if (player != null && !checkpoint(server, player, task, operation, expectedXp))
                 throw new IOException("Player save did not confirm debit");
             if (!journal.advance(operation, PENDING, DEBITED)) throw new IOException("Unexpected debit state");
-            boolean automatic = canAutoClaim(team, task);
-            credit.run();
+            var automatic = automaticRewards(team, task);
+            try (automatic) {
+                credit.run();
+            }
             credited = true;
             if (!journal.advance(operation, DEBITED, CREDITED)) throw new IOException("Unexpected credit state");
             // Providers cannot prove durable removal via BooleanSupplier. Preserve their receipts.
@@ -111,30 +113,52 @@ final class HandIns {
         }
     }
 
-    static boolean canAutoClaim(TeamData team, ProcessingTask task) {
-        if (team.isCompleted(task.getQuest()) || team.getProgress(task) >= task.getMaxProgress()) return false;
-        for (var reward : task.getQuest().getRewards()) {
-            if (reward.getAutoClaimType() == dev.ftb.mods.ftbquests.quest.reward.RewardAutoClaim.DISABLED) continue;
-            if (reward.isTeamReward()) {
-                var submitter = ServerQuestFile.INSTANCE.getCurrentPlayer();
-                if (submitter != null && !team.isRewardClaimed(submitter.getUUID(), reward)) return true;
-            } else {
-                for (var member : team.getOnlineMembers())
-                    if (!team.isRewardClaimed(member.getUUID(), reward)) return true;
+    // Only exact, durable grants observed inside this payment's completion callback count.
+    private static final ThreadLocal<Automatic> ACTIVE = new ThreadLocal<>();
+    private static final class Automatic implements AutoCloseable {
+        final Automatic parent = ACTIVE.get();
+        final TeamData team;
+        final java.util.Set<Long> outstanding = new java.util.HashSet<>();
+        Automatic(TeamData team) { this.team = team; }
+        public void close() {
+            if (parent == null) ACTIVE.remove();
+            else ACTIVE.set(parent);
+        }
+    }
+
+    static void verifiedReward(TeamData team, long reward) {
+        var automatic = ACTIVE.get();
+        if (automatic != null && automatic.team == team) automatic.outstanding.remove(reward);
+    }
+
+    private static Automatic automaticRewards(TeamData team, ProcessingTask task) {
+        var result = new Automatic(team);
+        if (!team.isCompleted(task.getQuest()) && team.getProgress(task) < task.getMaxProgress()) {
+            for (var reward : task.getQuest().getRewards()) {
+                if (reward.getAutoClaimType() == dev.ftb.mods.ftbquests.quest.reward.RewardAutoClaim.DISABLED) continue;
+                if (reward.isTeamReward()) {
+                    var submitter = ServerQuestFile.INSTANCE.getCurrentPlayer();
+                    if (submitter != null && !team.isRewardClaimed(submitter.getUUID(), reward))
+                        result.outstanding.add(reward.id);
+                } else {
+                    for (var member : team.getOnlineMembers())
+                        if (!team.isRewardClaimed(member.getUUID(), reward)) result.outstanding.add(reward.id);
+                }
             }
         }
-        return false;
+        ACTIVE.set(result);
+        return result;
     }
 
     private static void settle(MinecraftServer server, ServerPlayer player, TeamData team, ProcessingTask task,
-                               HandInJournal.Request request, boolean automatic) throws IOException {
+                               HandInJournal.Request request, Automatic automatic) throws IOException {
         UUID operation = request.operation();
         team.saveIfChanged();
         var file = server.getWorldPath(ServerQuestFile.FTBQUESTS_DATA).resolve(team.getTeamId() + ".snbt");
         var saved = SNBT.read(file);
         long expected = task.personal() ? Math.max(request.before(), task.personalProgress(player))
                 : request.before() + request.amount();
-        boolean autoClaim = automatic && request.before() < expected && expected == task.getMaxProgress()
+        boolean autoClaim = !automatic.outstanding.isEmpty() && request.before() < expected && expected == task.getMaxProgress()
                 && team.isCompleted(task.getQuest());
         if (!autoClaim && saved != null && team.getProgress(task) == expected
                 && saved.getCompound("task_progress").getLong(task.getCodeString()) == expected)
@@ -155,10 +179,12 @@ final class HandIns {
                     && ServerQuestFile.INSTANCE.getTask(r.task()) instanceof ProcessingTask task
                     && task.getQuest().getId() == r.quest() && team.getProgress(task) == r.before()
                     && confirmed(server, player, task, operation)) {
-                boolean automatic = canAutoClaim(team, task);
-                if (!task.restoreMilestone(player, team, journal, r)) {
-                    review(player, operation);
-                    return true;
+                var automatic = automaticRewards(team, task);
+                try (automatic) {
+                    if (!task.restoreMilestone(player, team, journal, r)) {
+                        review(player, operation);
+                        return true;
+                    }
                 }
                 settle(server, player, team, task, r, automatic);
                 player.sendSystemMessage(Component.literal("Restored the previous hand-in without another payment."));

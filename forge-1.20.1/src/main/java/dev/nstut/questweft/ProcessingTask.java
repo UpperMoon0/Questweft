@@ -184,6 +184,11 @@ public final class ProcessingTask extends Task {
 
     private final Observation.Hover hover = new Observation.Hover();
 
+    boolean canDescribe(TeamData team, ServerPlayer player) {
+        return !player.isSpectator() && !team.isLocked() && getQuest().isSearchable(team)
+                && team.canStartTasks(getQuest()) && checkTaskSequence(team);
+    }
+
     boolean observable(TeamData team) {
         return window > 0 && window <= Window.LIMIT && !consecutive && !exclusive && !invalidSustain()
                 && !team.isLocked() && !team.isCompleted(this) && team.canStartTasks(getQuest())
@@ -194,7 +199,7 @@ public final class ProcessingTask extends Task {
         long progress = team.getProgress(this);
         long rate = Bindings.of(server).windows.current(orderKey(team.getTeamId()), server.overworld().getGameTime(),
                 window, Window.target(count, batches), progress, sustain, best);
-        return new Observation.Reply(id, team.getTeamId(), Observation.Status.VALUE, rate, progress, 0, generation);
+        return new Observation.Reply(id, team.getTeamId(), Bindings.of(server).targetStatus(team.getTeamId(), selection), rate, progress, 0, generation);
     }
 
     void receive(Observation.Reply reply) {
@@ -202,20 +207,31 @@ public final class ProcessingTask extends Task {
     }
 
     @Override public void addMouseOverText(dev.ftb.mods.ftblibrary.util.TooltipList list, TeamData team) {
-        if (team == null || team.isCompleted(this) || window <= 0 || consecutive || exclusive) { hover.clear(); return; }
-        if (!observable(team)) {
+        if (team == null || team.isCompleted(this)) { hover.clear(); return; }
+        if (team.isLocked() || !team.canStartTasks(getQuest()) || !checkTaskSequence(team)) {
             hover.clear();
-            if (team.isLocked() || !team.canStartTasks(getQuest()) || !checkTaskSequence(team))
-                list.add(Observation.blocked(team, getQuest()));
+            list.add(Observation.blocked(team, getQuest()));
             return;
         }
+        if (!observable(team)) { hover.clear(); return; }
         var latest = hover.request(id, team.getTeamId());
         if (latest == null) {
             list.add(net.minecraft.network.chat.Component.translatable("questweft.observe.waiting"));
             return;
         }
-        list.add(net.minecraft.network.chat.Component.translatable("questweft.status.rolling",
-                window, latest.value(), Window.target(count, batches)));
+        if (latest.status() != Observation.Status.VALUE) {
+            list.add(net.minecraft.network.chat.Component.translatable("questweft.observe."
+                    + latest.status().name().toLowerCase(java.util.Locale.ROOT)));
+            if (latest.value() == 0) return;
+        }
+        var unit = net.minecraft.network.chat.Component.translatable(switch (kind()) {
+            case "questweft:fluid_production" -> "questweft.metric.questweft.fluid.unit";
+            case "questweft:energy_generation", "questweft:energy_consumption" -> "questweft.metric.questweft.energy.unit";
+            case "questweft:item_production", "questweft:item_delivery", "questweft:item_throughput" -> "questweft.metric.questweft.items.unit";
+            default -> "questweft.observe.units";
+        });
+        list.add(net.minecraft.network.chat.Component.translatable("questweft.observe.rolling",
+                window, latest.value(), Window.target(count, batches), unit));
         if (sustain > 0) list.add(net.minecraft.network.chat.Component.translatable("questweft.observe.rate_remaining",
                 Math.max(0L, sustain - Math.max(0L, latest.progress() - 1L))));
         if (latest.value() == 0) list.add(net.minecraft.network.chat.Component.translatable("questweft.status.hint"));
@@ -353,7 +369,7 @@ public final class ProcessingTask extends Task {
 
     @Override public void fillConfigGroup(ConfigGroup group) {
         super.fillConfigGroup(group);
-        selection.edit(group, false, false, exclusive);
+        var draft = selection.edit(group, false, false, exclusive);
         if (allowsRecipe()) group.addString("recipe", recipe, v -> recipe = v, "", null).setNameKey("questweft.editor.recipe");
         if (allowsRecipe() && !kind().equals("questweft:fluid_production")) group.addString("input", input, v -> input = v, "", null).setNameKey("questweft.editor.input");
         if (!power()) group.addString("output", output, v -> output = v, "", null).setNameKey(exclusive ? "questweft.editor.payment" : kind().equals("questweft:fluid_production") ? "questweft.editor.fluid" : "questweft.editor.output");
@@ -363,13 +379,31 @@ public final class ProcessingTask extends Task {
             Picker.item(group, "choose_output", false, id -> output = id);
         if (kind().equals("questweft:fluid_production")) Picker.fluid(group, id -> output = id);
         WindowEditor edit = new WindowEditor(window, sustain, consecutive);
-        if (!peak() && !exclusive) group.add("window", Picker.integer(0, Window.LIMIT), window, v -> { edit.window = v; applyEditor(edit); }, 0).setNameKey("questweft.editor.window");
-        if (!peak() && !exclusive) group.add("sustain", Picker.integer(0, Integer.MAX_VALUE), sustain, v -> { edit.sustain = v; applyEditor(edit); }, 0).setNameKey("questweft.editor.sustain");
-        if (!exclusive && !peak()) group.addBool("best", best, v -> best = v, false).setNameKey("questweft.editor.best");
-        if (!peak() && !exclusive) group.addBool("consecutive", consecutive, v -> { edit.consecutive = v; applyEditor(edit); }, false).setNameKey("questweft.editor.consecutive");
+        var width = !peak() && !exclusive ? group.add("window", Picker.integer(0, Window.LIMIT), window, v -> { edit.window = v; applyEditor(edit); }, 0).setNameKey("questweft.editor.window") : null;
+        var duration = !peak() && !exclusive ? group.add("sustain", Picker.integer(0, Integer.MAX_VALUE), sustain, v -> { edit.sustain = v; applyEditor(edit); }, 0).setNameKey("questweft.editor.sustain") : null;
+        var keepBest = !peak() && !exclusive ? group.addBool("best", best, v -> best = v, false).setNameKey("questweft.editor.best") : null;
+        var fixed = !peak() && !exclusive ? group.addBool("consecutive", consecutive, v -> { edit.consecutive = v; applyEditor(edit); }, false).setNameKey("questweft.editor.consecutive") : null;
         if (personal()) group.add("personal_xp", Picker.integer(0, 1000000), personalXp, v -> personalXp = v, 0).setNameKey("questweft.editor.personal_xp");
-        if (!peak()) group.add("batches", Picker.integer(1, Integer.MAX_VALUE), batches, v -> batches = v, 1).setNameKey("questweft.editor.batches");
-        group.add("count", Picker.amount(1, peak() ? 10000L : Long.MAX_VALUE), count, v -> count = v, 1L).setNameKey(countLabel());
+        var multiplier = !peak() ? group.add("batches", Picker.integer(1, Integer.MAX_VALUE), batches, v -> batches = v, 1).setNameKey("questweft.editor.batches") : null;
+        var units = group.add("count", Picker.amount(1, peak() ? 10000L : Long.MAX_VALUE), count, v -> count = v, 1L).setNameKey(countLabel());
+        group.add("validation", new Picker.Preview() {
+            @Override String problem() {
+                String problem = draft.problem();
+                if (!problem.isEmpty()) return problem;
+                if (keepBest != null && keepBest.getValue() &&
+                        (width.getValue() == 0 || duration.getValue() > 0 || fixed.getValue()))
+                    return "questweft.editor.invalid_interval";
+                if (multiplier != null && Window.target(units.getValue(), multiplier.getValue()) == 0)
+                    return "questweft.editor.bad_total";
+                return "";
+            }
+
+            @Override public net.minecraft.network.chat.Component getStringForGUI(String ignored) {
+                String problem = problem();
+                return problem.isEmpty() ? net.minecraft.network.chat.Component.translatable("questweft.editor.valid")
+                        : net.minecraft.network.chat.Component.translatable(problem).withStyle(net.minecraft.ChatFormatting.RED);
+            }
+        }, "", ignored -> {}, "").setNameKey("questweft.editor.validation").setCanEdit(false);
     }
 
     @Override public void writeData(CompoundTag tag) {

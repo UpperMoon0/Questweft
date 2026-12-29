@@ -129,6 +129,15 @@ public final class Questweft {
             throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         var source = context.getSource();
         var player = source.getPlayerOrException();
+        int[] result = {0};
+        ServerQuestFile.INSTANCE.withPlayerContext(player, () ->
+                result[0] = applyPayment(context, personal, operation, player));
+        return result[0];
+    }
+
+    private static int applyPayment(CommandContext<CommandSourceStack> context, boolean personal, UUID operation,
+                                    net.minecraft.server.level.ServerPlayer player) {
+        var source = context.getSource();
         var team = java.util.Optional.ofNullable(ServerQuestFile.INSTANCE.getOrCreateTeamData(player));
         if (team.isEmpty()) return 0;
         int amount = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(context, "amount");
@@ -161,7 +170,7 @@ public final class Questweft {
             line.accept("refused", new Object[0]);
             return 0;
         }
-        order.personalStatus(source.getPlayerOrException(), line);
+        order.personalStatus(player, line);
         return 1;
     }
 
@@ -188,15 +197,15 @@ public final class Questweft {
                         return 0;
                     }
                     Object task = ServerQuestFile.INSTANCE.getTask(id);
-                    if (!(task instanceof ProcessingTask)) {
+                    if (!(task instanceof ProcessingTask order) || !order.canDescribe(team.get(), source.getPlayerOrException())) {
                         line.accept("missing", new Object[0]);
                         return 0;
                     }
-                    if (((ProcessingTask) task).personal()) {
-                        ((ProcessingTask) task).personalStatus(source.getPlayerOrException(), line);
+                    if (order.personal()) {
+                        order.personalStatus(source.getPlayerOrException(), line);
                         return 1;
                     }
-                    ((ProcessingTask) task).status(team.get(), source.getServer(), line);
+                    order.status(team.get(), source.getServer(), line);
                     return 1;
                 })))
                 .then(literal("links").executes(context -> {

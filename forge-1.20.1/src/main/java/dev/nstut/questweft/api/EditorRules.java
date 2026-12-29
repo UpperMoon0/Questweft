@@ -32,6 +32,13 @@ public final class EditorRules {
             ResourceLocation id = ResourceLocation.tryParse(filter);
             // Block probes compare full ID strings. Item and fluid probes parse vanilla shorthand.
             if (id == null || (kind == Kind.BLOCK && !id.toString().equals(filter))) return error;
+            boolean registered = switch (kind) {
+                case ITEM -> BuiltInRegistries.ITEM.containsKey(id);
+                case BLOCK -> BuiltInRegistries.BLOCK.containsKey(id);
+                case FLUID -> BuiltInRegistries.FLUID.containsKey(id);
+                default -> false;
+            };
+            if (!registered) return "questweft.editor.missing_resource";
             boolean present = switch (kind) {
                 case ITEM -> BuiltInRegistries.ITEM.getOptional(id).filter(item -> item != Items.AIR).isPresent();
                 case BLOCK -> BuiltInRegistries.BLOCK.getOptional(id).filter(block -> block != Blocks.AIR).isPresent();
@@ -43,13 +50,16 @@ public final class EditorRules {
     }
 
     private static final Map<ResourceLocation, Rule> RULES = new HashMap<>();
+    private static final java.util.Set<ResourceLocation> FLAGS = new java.util.HashSet<>();
     private static final Rule TEXT = new Rule(Kind.TEXT, true, false, "", id -> true);
 
     static {
         register("questweft:items", Kind.ITEM, true, true, "questweft.editor.item", id -> true);
         register("questweft:fluid", Kind.FLUID, true, true, "questweft.editor.fluid_required", id -> true);
         register("questweft:energy", Kind.NONE, true, true, "questweft.editor.empty", id -> false);
-        register("questweft:infrastructure", Kind.BLOCK, true, false, "questweft.editor.block", id -> true);
+        register("questweft:infrastructure", Kind.BLOCK, true, false, "questweft.editor.infrastructure",
+                id -> BuiltInRegistries.BLOCK.get(id).defaultBlockState().hasBlockEntity());
+        flag("questweft:infrastructure");
     }
 
     private EditorRules() {}
@@ -58,6 +68,15 @@ public final class EditorRules {
         Rule rule = new Rule(Objects.requireNonNull(kind), optional, sided, Objects.requireNonNull(error), Objects.requireNonNull(accepts));
         if (RULES.putIfAbsent(ResourceLocation.parse(key), rule) != null)
             throw new IllegalStateException("Duplicate editor rule " + key);
+    }
+
+    /** A probe returns at most one per source. Only a sum over multiple sources may exceed one. */
+    public static void flag(String key) {
+        FLAGS.add(ResourceLocation.parse(key));
+    }
+
+    public static boolean isFlag(ResourceLocation key) {
+        return FLAGS.contains(key);
     }
 
     public static void noFilter(String key) {

@@ -1,6 +1,10 @@
 package dev.nstut.questweft;
 
 import dev.ftb.mods.ftblibrary.config.*;
+import dev.ftb.mods.ftblibrary.config.ui.EditStringConfigOverlay;
+import dev.ftb.mods.ftblibrary.ui.Widget;
+import dev.ftb.mods.ftblibrary.ui.Theme;
+import dev.ftb.mods.ftblibrary.ui.input.MouseButton;
 import net.minecraft.network.chat.Component;
 import java.util.Optional;
 import net.minecraft.world.item.ItemStack;
@@ -29,10 +33,50 @@ public final class Picker {
         return Optional.empty();
     }
 
+    // Keep FTB's native text field, focus and cancel handling. Show the allowed range
+    // inside this field's popup whenever the current text cannot be accepted.
+    static final class NumericOverlay<T extends Number> extends EditStringConfigOverlay<T> {
+        private final Component range;
+
+        NumericOverlay(Widget clicked, NumberConfig<T> field, ConfigCallback callback) {
+            super(clicked.getGui(), field, callback);
+            range = Component.translatable("questweft.editor.numeric", field.min.toString(), field.max.toString());
+            width = Math.max(width, getGui().getTheme().getStringWidth(range) + 8);
+            var offset = clicked instanceof PosProvider p ? p.getOverlayOffset() : PosProvider.Offset.NONE;
+            setPos(clicked.getX() - getGui().getX() + offset.x(), clicked.getY() - getGui().getY() + offset.y());
+        }
+
+        @Override public void alignWidgets() {
+            super.alignWidgets();
+            height += getGui().getTheme().getFontHeight() + 4;
+        }
+
+        boolean invalid() { return getWidgets().stream().anyMatch(widget ->
+                widget instanceof dev.ftb.mods.ftblibrary.ui.TextBox input && !input.isTextValid()); }
+
+        @Override public boolean mousePressed(MouseButton button) {
+            // FTB 2001 adds accept before cancel and otherwise saves the last valid value.
+            if (invalid() && getWidgets().stream().filter(dev.ftb.mods.ftblibrary.ui.Button.class::isInstance)
+                    .findFirst().filter(Widget::isMouseOver).isPresent()) return true;
+            return super.mousePressed(button);
+        }
+
+        @Override public void drawBackground(net.minecraft.client.gui.GuiGraphics graphics, Theme theme, int x, int y, int w, int h) {
+            super.drawBackground(graphics, theme, x, y, w, h);
+            theme.drawString(graphics, range, x + 3, y + 18, invalid()
+                    ? dev.ftb.mods.ftblibrary.icon.Color4I.rgb(0xff7070)
+                    : dev.ftb.mods.ftblibrary.icon.Color4I.WHITE, Theme.SHADOW);
+        }
+    }
+
     // FTB's integer decoder accepts empty signs as zero, treats leading zero as octal,
     // and increments before checking bounds. Keep a draft strictly decimal and unsigned.
     static IntConfig integer(int lower, int upper) {
         return new IntConfig(lower, upper) {
+            @Override public void onClicked(Widget clicked, MouseButton button, ConfigCallback callback) {
+                clicked.getGui().pushModalPanel(new NumericOverlay<>(clicked, this, callback));
+            }
+
             @Override public boolean parse(Consumer<Integer> setter, String text) {
                 if (text.isEmpty() || !text.chars().allMatch(c -> c >= '0' && c <= '9')) return false;
                 int parsed;
@@ -50,6 +94,10 @@ public final class Picker {
 
     static LongConfig amount(long lower, long upper) {
         return new LongConfig(lower, upper) {
+            @Override public void onClicked(Widget clicked, MouseButton button, ConfigCallback callback) {
+                clicked.getGui().pushModalPanel(new NumericOverlay<>(clicked, this, callback));
+            }
+
             @Override public boolean parse(Consumer<Long> setter, String text) {
                 if (text.isEmpty() || !text.chars().allMatch(c -> c >= '0' && c <= '9')) return false;
                 long parsed;

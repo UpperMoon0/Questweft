@@ -1,4 +1,5 @@
 {
+  "questweft.metric.questweft.items.unit.one": " item",
   "questweft.metric.questweft.items.unit": " items",
   "questweft.metric.questweft.fluid.unit": " mB",
   "questweft.metric.questweft.energy.unit": " FE",
@@ -53,7 +54,7 @@
   "questweft.observe.filter": "Unsupported filter. Choose a compatible target.",
   "questweft.editor.preview": "Objective preview",
   "questweft.goal": "%1$s %2$s",
-  "questweft.terms": "%1$s %2$s %3$s%4$s",
+  "questweft.terms": "%1$s %2$s%3$s%4$s",
   "questweft.editor.ticks": "Consecutive ticks",
   "questweft.editor.ticks.tooltip": "Enter a whole number from 0 to 2147483647. Use 0 for a single reading. 20 ticks is one second at full speed.",
   "questweft.duration": " for %s ticks",
@@ -142,5 +143,22 @@
   "questweft.status.refused": "Offer unconfirmed. Check the task ID, prerequisites, held item, remaining units and primary link.",
   "questweft.observe.cooldown": "On cooldown. Wait for the repeat timer.",
   "questweft.observe.excluded": "Another quest path excludes this objective. Check your chosen path.",
-  "questweft.observe.rate_remaining": "%s sustained ticks remaining"
+  "questweft.observe.rate_remaining": "%s sustained ticks remaining",
+  "questweft.editor.missing_resource": "Target unavailable. Check the provider and selected resource.",
+  "questweft.editor.numeric": "Enter a whole number from %s to %s.",
+  "questweft.editor.infrastructure": "Choose a block with a block entity, such as a barrel.",
+  "questweft.editor.flag": "Set the threshold to 0 or 1, or total several sources.",
+  "questweft.editor.bad_scope": "Choose a supported detection scope.",
+  "questweft.editor.bad_aggregation": "Choose how to combine readings.",
+  "questweft.editor.bad_comparison": "Choose a threshold comparison.",
+  "questweft.editor.bad_dimension": "Enter a dimension ID such as minecraft:overworld.",
+  "questweft.editor.bad_corners": "Enter six whole coordinates for the area corners (x1 y1 z1 x2 y2 z2).",
+  "questweft.editor.inventory_side": "Remove @side from the inventory filter.",
+  "questweft.editor.bad_total": "Reduce units or batches so their product fits in 9223372036854775807.",
+  "questweft.editor.validation": "Scope and quantities",
+  "questweft.editor.valid": "Valid",
+  "questweft.observe.dimension": "Wrong dimension. Check the objective and its primary link.",
+  "questweft.observe.rolling": "Last %s ticks: %s / %s%s credited.",
+  "questweft.observe.units": " units",
+  "questweft.duration.one": " for %s tick"
 }

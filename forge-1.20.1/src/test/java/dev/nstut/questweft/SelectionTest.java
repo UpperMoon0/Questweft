@@ -6,6 +6,17 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class SelectionTest {
+    @Test void inventoryDimensionsAreOptionalButMustParse() {
+        for (var scope : java.util.List.of(Selection.Scope.PLAYER, Selection.Scope.TEAM)) {
+            assertTrue(Selection.validDimension(scope, ""));
+            assertTrue(Selection.validDimension(scope, "minecraft:overworld"));
+            assertFalse(Selection.validDimension(scope, "Bad Dimension"));
+            assertFalse(Selection.validDimension(scope, "overworld"));
+        }
+        assertFalse(Selection.validDimension(Selection.Scope.AREA, ""));
+        assertFalse(Selection.validDimension(Selection.Scope.DIMENSION, ""));
+    }
+
     @Test void reversedAreaAndNegativeChunks() {
         Selection s = new Selection();
         s.scope = Selection.Scope.AREA;

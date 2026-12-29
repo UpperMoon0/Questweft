@@ -7,7 +7,7 @@ import java.util.zip.CRC32;
 
 /** One world, one server thread. Never remove a terminal receipt: it is the replay guard. */
 final class HandInJournal {
-    enum Stage { PENDING, DEBITED, CREDITED, VOID, SETTLED }
+    enum Stage { PENDING, DEBITED, CREDITED, VOID, SETTLED, DAMAGED }
     record Request(UUID operation, UUID player, UUID team, long quest, long task, String item, int amount, long before) {
         Request {
             Objects.requireNonNull(operation);
@@ -22,6 +22,7 @@ final class HandInJournal {
     private final Path directory;
     // Built once per server from disk. Operator listings always re-read the receipts.
     private Map<UUID, Entry> blocked;
+    private IOException indexFailure;
 
     private static boolean blocks(Entry entry) {
         return entry.pending() && (entry.request().player() != null || entry.stage() != Stage.CREDITED);
@@ -32,12 +33,17 @@ final class HandInJournal {
     }
 
     UUID conflict(long id, UUID team, UUID payer) throws IOException {
+        if (indexFailure != null) throw indexFailure;
         if (blocked == null) {
-            var index = new HashMap<UUID, Entry>();
-            for (var entry : open()) {
-                if (blocks(entry)) index.put(entry.request().operation(), entry);
+            try {
+                blocked = new HashMap<>();
+                for (var entry : scan(true)) {
+                    if (blocks(entry)) blocked.put(entry.request().operation(), entry);
+                }
+            } catch (IOException failure) {
+                indexFailure = failure;
+                throw failure;
             }
-            blocked = index;
         }
         for (var entry : blocked.values()) {
             var other = entry.request();
@@ -76,13 +82,31 @@ final class HandInJournal {
         return true;
     }
 
-    List<Entry> open() throws IOException {
+    List<Entry> open() throws IOException { return scan(false); }
+
+    private List<Entry> scan(boolean indexing) throws IOException {
         List<Entry> open = new ArrayList<>();
         if (Files.notExists(directory)) return open;
-        try (var files = Files.newDirectoryStream(directory, "*.receipt")) {
+        var scanned = new HashSet<UUID>();
+        try (var files = Files.newDirectoryStream(directory, "*.{receipt,guard}")) {
             for (var file : files) {
                 String name = file.getFileName().toString();
-                Entry entry = read(UUID.fromString(name.substring(0, name.indexOf('.'))));
+                UUID id = UUID.fromString(name.substring(0, name.indexOf('.')));
+                if (!scanned.add(id)) continue;
+                Entry entry;
+                try {
+                    entry = read(id);
+                } catch (IOException damage) {
+                    // A separate checksummed copy identifies the affected team, payer and task.
+                    // It can only fence an operation, never authorize recovery or settlement.
+                    entry = read(id, guard(id));
+                    if (entry == null || entry.stage() != Stage.PENDING) throw damage;
+                    entry = new Entry(entry.request(), Stage.DAMAGED);
+                    System.getLogger(HandInJournal.class.getName()).log(System.Logger.Level.ERROR,
+                            "Damaged hand-in " + id + ", preserving its payment fence", damage);
+                }
+                if (indexing && entry != null && Files.notExists(guard(id)))
+                    write(new Entry(entry.request(), Stage.PENDING), guard(id));
                 if (entry != null && entry.pending()) open.add(entry);
             }
         } catch (IllegalArgumentException e) {
@@ -93,10 +117,20 @@ final class HandInJournal {
 
     private Path file(UUID operation) { return directory.resolve(operation + ".receipt"); }
 
+    private Path guard(UUID operation) { return directory.resolve(operation + ".guard"); }
+
     Entry read(UUID operation) throws IOException {
+        var entry = read(operation, file(operation));
+        // A crash can leave only the initial guard. Its presence is never authority to pay.
+        if (entry == null && !Files.notExists(guard(operation)))
+            throw new IOException("Missing receipt for guarded hand-in " + operation);
+        return entry;
+    }
+
+    private Entry read(UUID operation, Path source) throws IOException {
         byte[] bytes;
         try {
-            bytes = Files.readAllBytes(file(operation));
+            bytes = Files.readAllBytes(source);
         } catch (NoSuchFileException missing) {
             return null;
         }
@@ -118,6 +152,16 @@ final class HandInJournal {
     }
 
     private void write(Entry entry) throws IOException {
+        UUID id = entry.request().operation();
+        if (entry.stage() == Stage.PENDING) write(entry, guard(id));
+        write(entry, file(id));
+        if (blocked != null) {
+            if (blocks(entry)) blocked.put(id, entry);
+            else blocked.remove(id);
+        }
+    }
+
+    private void write(Entry entry, Path target) throws IOException {
         Request request = entry.request();
         Files.createDirectories(directory);
         Path temporary = Files.createTempFile(directory, "hand-in-", ".tmp");
@@ -140,11 +184,7 @@ final class HandInJournal {
                 out.flush();
                 stream.getChannel().force(true);
             }
-            Files.move(temporary, file(request.operation()), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
-            if (blocked != null) {
-                if (blocks(entry)) blocked.put(request.operation(), entry);
-                else blocked.remove(request.operation());
-            }
+            Files.move(temporary, target, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
         } finally {
             Files.deleteIfExists(temporary);
         }
