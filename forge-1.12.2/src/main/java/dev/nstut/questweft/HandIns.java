@@ -154,6 +154,7 @@ final class HandIns {
     private static final class Automatic implements AutoCloseable {
         final Automatic parent = ACTIVE.get();
         final QuestData team;
+        boolean verified;
         final Set<Integer> outstanding = new HashSet<>();
 
         Automatic(QuestData team, ProcessingTask task, EntityPlayerMP player) {
@@ -176,7 +177,8 @@ final class HandIns {
 
     static void verifiedReward(QuestData team, int reward) {
         Automatic automatic = ACTIVE.get();
-        if (automatic != null && automatic.team == team) automatic.outstanding.remove(reward);
+        if (automatic != null && automatic.team == team && automatic.outstanding.remove(reward))
+            automatic.verified = true;
     }
 
     private static void settle(MinecraftServer server, EntityPlayerMP player, QuestData team, ProcessingTask task,
@@ -186,7 +188,13 @@ final class HandIns {
                 : request.before() + request.amount();
         boolean autoClaim = !automatic.outstanding.isEmpty() && request.before() < expected && expected == task.getMaxProgress()
                 && task.quest.isComplete(team);
-        if (!autoClaim && team.getTaskData(task).progress == expected
+        // The final shared automatic XP claim resets repeatable quests synchronously.
+        // Only SharedClaims can attest that the exact grant and reset are both durable.
+        boolean reset = task.quest.canRepeat && !task.personal() && automatic.verified
+                && automatic.outstanding.isEmpty() && expected == task.getMaxProgress()
+                && team.getTaskData(task).progress == 0 && saved.hasKey("Tasks", 10)
+                && !saved.getCompoundTag("Tasks").hasKey(task.getCodeString());
+        if (reset || !autoClaim && team.getTaskData(task).progress == expected
                 && saved.getCompoundTag("Tasks").getLong(task.getCodeString()) == expected)
             journal(server).resolve(request.operation(), true, true);
         else review(player, request.operation());
