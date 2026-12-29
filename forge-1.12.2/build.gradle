@@ -100,7 +100,7 @@ if (project.hasProperty('editorTest')) {
     if (fullEditor) {
         sourceSets.main.java.srcDir '../tools/forge-1.12.2/editor'
         tasks.withType(JavaExec).configureEach {
-            if (name == 'runClient') systemProperty 'questweft.fullEditor', 'true'
+            if (name == 'runClient' && !project.hasProperty('diagnosticRoot')) systemProperty 'questweft.fullEditor', 'true'
         }
     }
     tasks.withType(Jar).configureEach { enabled = false }

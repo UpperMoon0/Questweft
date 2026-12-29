@@ -9,7 +9,7 @@ import net.minecraft.tileentity.TileEntity;
 /** Optional hints registered alongside a provider's task types on both sides. */
 public final class Objective {
     public enum Picker { TEXT, ITEM, BLOCK, DISK, NONE }
-    public enum Problem { UNKNOWN, LINK, CLAIM, UNLOADED, REPLACED, OFFLINE, STRUCTURE, LOCKED, FILTER, WAITING }
+    public enum Problem { UNKNOWN, LINK, CLAIM, UNLOADED, REPLACED, OFFLINE, STRUCTURE, LOCKED, FILTER, WAITING, DIMENSION }
 
     private java.util.function.Predicate<String> accepts = filter -> false;
     private static final Map<String, Objective> RULES = new HashMap<>();

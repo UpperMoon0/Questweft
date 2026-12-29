@@ -79,3 +79,4 @@ questweft.status.STRUCTURE=Check the frame and reform it.
 questweft.status.LOCKED=Finish prerequisite quests first.
 questweft.status.FILTER=Check the selected filter.
 questweft.status.WAITING=Waiting for a fresh reading.
+questweft.status.DIMENSION=Check the linked dimension.

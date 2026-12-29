@@ -29,6 +29,20 @@ final class Selection {
         } catch (NumberFormatException ignored) { }
     }
 
+    String problem(boolean items) {
+        if (scope == Scope.INVALID || aggregation == Aggregate.INVALID) return "Choose a valid scope and aggregation";
+        if (!items && (scope == Scope.PLAYER || scope == Scope.TEAM)) return "Inventory scope needs item stock";
+        if (dimension.isEmpty() && (scope == Scope.DIMENSION || scope == Scope.AREA)) return "Enter a dimension number";
+        if (!dimension.isEmpty()) {
+            try {
+                if (!matchesDimension(Integer.parseInt(dimension))) return "Use a dimension number like 0 or -1";
+            } catch (NumberFormatException invalid) { return "Use a dimension number like 0 or -1"; }
+        }
+        if (scope == Scope.AREA && bounds == null) return "Enter both corners as x y z x y z";
+        if (scope == Scope.RADIUS && (radius < 0 || radius > 256)) return "Use a radius of 0 to 256 blocks";
+        return "";
+    }
+
     boolean matchesDimension(int id) {
         return dimension.isEmpty() || Integer.toString(id).equals(dimension);
     }

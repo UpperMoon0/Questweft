@@ -126,7 +126,8 @@ public final class Questweft {
                     try { id = Integer.parseUnsignedInt(args[1], 16); }
                     catch (NumberFormatException ex) { throw new CommandException("questweft.status.missing"); }
                     Object task = ServerQuestFile.INSTANCE.getTask(id);
-                    if (own == null || !(task instanceof ProcessingTask)) throw new CommandException("questweft.status.missing");
+                    if (own == null || !(task instanceof ProcessingTask) || !((ProcessingTask) task).quest.isVisible(own)
+                            || getCommandSenderAsPlayer(sender).isSpectator()) throw new CommandException("questweft.status.missing");
                     if (((ProcessingTask) task).personal()) {
                         ((ProcessingTask) task).personalStatus(getCommandSenderAsPlayer(sender), (key, values) -> sender.sendMessage(
                                 new net.minecraft.util.text.TextComponentTranslation("questweft.status." + key, values)));

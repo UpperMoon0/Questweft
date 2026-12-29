@@ -102,11 +102,11 @@ public final class MeasurementTask extends Task {
             config.addString("filter", () -> filter, v -> filter = v.trim(), "")
                     .setDisplayName(new TextComponentTranslation("questweft.filter"));
         if (picker == Objective.Picker.ITEM)
-            Picker.item(config, "choose_item", false, id -> filter = isItemStock() ? Picker.withSide(filter, id) : id);
+            Picker.item(config, "choose_item", false, false, () -> filter, id -> filter = isItemStock() ? Picker.withSide(filter, id) : id);
         if (picker == Objective.Picker.BLOCK)
-            Picker.item(config, "choose_block", true, id -> filter = id);
+            Picker.item(config, "choose_block", true, false, () -> filter, id -> filter = id);
         if (picker == Objective.Picker.DISK)
-            Picker.item(config, "choose_disk", false, true, id -> filter = id);
+            Picker.item(config, "choose_disk", false, true, () -> filter, id -> filter = id);
         config.addEnum("comparison", () -> comparison, v -> comparison = v,
                 NameMap.create(Condition.MINIMUM, Condition.MINIMUM, Condition.MAXIMUM, Condition.EXACT))
                 .setDisplayName(new TextComponentTranslation("questweft.comparison"));
@@ -121,6 +121,8 @@ public final class MeasurementTask extends Task {
     String problem() {
         if (duration < 0 || grace < 0) return "Use nonnegative ticks";
         if (comparison == Condition.INVALID) return "Choose a comparison";
+        String scope = selection.problem(isItemStock());
+        if (!scope.isEmpty()) return scope;
         return EditorDraft.problem(String.valueOf(type.getRegistryName()), filter);
     }
 
@@ -262,12 +264,16 @@ public final class MeasurementTask extends Task {
             if (primary == null && (task.selection.scope == Selection.Scope.SINGLE
                     || task.selection.scope == Selection.Scope.LINKED || task.selection.scope == Selection.Scope.RADIUS))
                 problem = Problem.LINK;
+            if (primary != null && !task.selection.matchesDimension(primary.dimension)
+                    && (task.selection.scope == Selection.Scope.SINGLE || task.selection.scope == Selection.Scope.RADIUS
+                    || task.selection.scope == Selection.Scope.LINKED)) problem = Problem.DIMENSION;
             int count = 0;
             long value = -1;
             StockViews views = new StockViews();
             Metric stock = Metric.stock(String.valueOf(task.type.getRegistryName()));
             for (Bindings.Target target : targets) {
                 if (!task.selection.includes(primary, target)) continue;
+                if (problem == Problem.DIMENSION) problem = Problem.UNKNOWN;
                 Short claim = Claims.owner(target);
                 if (claim != null && claim != data.getTeamUID()) {
                     problem = Problem.CLAIM;

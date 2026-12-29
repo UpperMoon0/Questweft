@@ -93,6 +93,7 @@ public final class ProcessingTask extends Task {
     void describe(QuestData team, MinecraftServer server, Observation.Reply reply) {
         reply.streak = team.getTaskData(this).progress;
         reply.value = current(team, server, reply.streak);
+        reply.problem = Bindings.of(server).targetProblem(team.getTeamUID(), selection);
     }
 
     private long current(QuestData team, MinecraftServer server, long progress) {
@@ -127,9 +128,12 @@ public final class ProcessingTask extends Task {
         }
         lines.add(new TextComponentTranslation("questweft.status.rolling", window, reply.value,
                 Window.target(count, batches)).getFormattedText());
+        if (reply.problem != null && reply.problem != dev.nstut.questweft.api.Objective.Problem.WAITING)
+            lines.add(new TextComponentTranslation("questweft.status." + reply.problem.name()).getFormattedText());
         if (best) lines.add("Best: " + reply.streak);
         if (sustain > 0) lines.add(Math.max(0, sustain - Math.max(0, reply.streak - 1)) + " ticks left");
-        if (reply.value == 0) lines.add("Check links, recipe and output.");
+        if (reply.value == 0 && reply.problem == dev.nstut.questweft.api.Objective.Problem.WAITING)
+            lines.add("Check links, recipe and output.");
     }
 
     private static final class Data extends TaskData<ProcessingTask> {

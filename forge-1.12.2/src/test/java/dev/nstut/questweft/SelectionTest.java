@@ -88,4 +88,27 @@ public class SelectionTest {
         selection.aggregation = Selection.Aggregate.INVALID;
         assertEquals(-1, selection.combine(-1, 5));
     }
+
+    @Test public void legacyScopeDraftRequiresUsableDimensionAndCorners() {
+        Selection selection = new Selection();
+        Bindings bindings = new Bindings("test");
+        assertEquals("LINK", bindings.targetProblem((short)1, selection).name());
+        bindings.add((short)1, target(0, 3));
+        selection.dimension = "-1";
+        assertEquals("DIMENSION", bindings.targetProblem((short)1, selection).name());
+        selection.scope = Selection.Scope.AREA;
+        for (String dim : new String[]{"", "minecraft:overworld", "02", "99999999999999"}) {
+            selection.dimension = dim;
+            assertTrue(selection.problem(false).contains("dimension"));
+        }
+        selection.dimension = "-1";
+        assertTrue(selection.problem(false).contains("corners"));
+        NBTTagCompound tag = selection.write(new NBTTagCompound());
+        tag.setString("corners", "0 0 -1 20 255 30");
+        selection.read(tag);
+        assertTrue(selection.problem(false).isEmpty());
+        selection.scope = Selection.Scope.PLAYER;
+        assertTrue(selection.problem(true).isEmpty());
+        assertFalse(selection.problem(false).isEmpty());
+    }
 }

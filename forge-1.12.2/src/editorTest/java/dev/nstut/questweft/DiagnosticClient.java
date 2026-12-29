@@ -42,6 +42,23 @@ public final class DiagnosticClient {
         ClientQuestFile file = ClientQuestFile.INSTANCE;
         Task task = file.getTask(0x654003);
         if (task == null) return;
+        boolean repairs = new File(root, "repairs").isFile();
+        if (repairs) {
+            if (stage == 14) {
+                if (new File(root, "complete").isFile()) {
+                    root = null;
+                    mc.shutdown();
+                }
+                return;
+            }
+            for (int i = 0; i < 5; i++) {
+                net.minecraft.nbt.NBTTagCompound sent = new net.minecraft.nbt.NBTTagCompound();
+                file.getTask(task.id + i).writeData(sent);
+                if (!sent.equals(net.minecraft.nbt.CompressedStreamTools.read(new File(root, i + ".nbt"))))
+                    throw new AssertionError("Editor mismatch " + i + " " + sent);
+            }
+            task = file.getTask(task.id + new int[]{0, 5, 6, 1, 2, 3, 4}[stage / 2]);
+        }
         if (tree == null) {
             tree = file.questTreeGui;
             tree.openGui();
@@ -54,7 +71,7 @@ public final class DiagnosticClient {
         if (tree.viewQuestPanel.panelTasks == null) return;
         for (Widget button : tree.viewQuestPanel.panelTasks.widgets) {
             if (!(button instanceof ButtonTask)) continue;
-            boolean rate = stage == 9;
+            boolean rate = !repairs && stage == 9;
             if (((ButtonTask)button).task.id != (rate ? task.id + 3 : task.id)) continue;
             int scale = new ScaledResolution(mc).getScaleFactor();
             Mouse.setCursorPosition((button.getX() + button.width / 2) * scale,
@@ -63,16 +80,23 @@ public final class DiagnosticClient {
             ((ButtonTask) button).addMouseOverText(lines);
             String text = net.minecraft.util.text.TextFormatting.getTextWithoutFormattingCodes(String.join(" | ", lines));
             if (ticks % 40 == 0) System.out.println("DIAG_POLL " + text);
-            String expected = reconnect ? EXPECT[8] : rival ? EXPECT[1] : EXPECT[stage];
+            String expected;
+            if (repairs) expected = new String[]{"Current: 63 items", "Current: 65 items", "Grid offline",
+                    "Current: 1 online", "Check the frame", "Current: 1", "Current: 0 RPM", "Current: 16 RPM",
+                    "Current: 0 active", "Current: 1 active", "Current: 0 items", "Current: 192 items",
+                    "Current: 0 disks", "Current: 3 disks"}[stage];
+            else expected = reconnect ? EXPECT[8] : rival ? EXPECT[1] : EXPECT[stage];
             if (!text.contains(expected)) { stable = 0; return; }
             if (++stable < 15) return;
             long progress = file.self.getTaskData(task).progress;
-            if (rival && progress != 0 || stage == 7 && progress != 0) throw new AssertionError(text);
-            if ((stage == 6 || stage == 8 || reconnect) && progress == 0) return;
+            if (!repairs && (rival || stage == 7) && progress != 0) throw new AssertionError(text);
+            if (!repairs && (stage == 6 || stage == 8 || reconnect) && progress == 0) return;
+            if (repairs && (stage % 2 == 1) != (progress > 0)) return;
             String label = mc.player.getName() + "-" + (reconnect ? "reconnect" : stage);
+            if (repairs) label = "repair-" + stage;
             System.out.println("DIAG_OK " + label + " progress=" + progress + " " + text);
             ScreenShotHelper.saveScreenshot(mc.gameDir, label + ".png", mc.displayWidth, mc.displayHeight, mc.getFramebuffer());
-            if (stage == 9 || rival || reconnect) {
+            if (!repairs && (stage == 9 || rival || reconnect)) {
                 root = null;
                 mc.shutdown();
             } else {

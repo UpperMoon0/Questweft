@@ -1,5 +1,7 @@
 package dev.nstut.questweft;
 
+import dev.nstut.questweft.api.Objective.Problem;
+
 import java.util.*;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
@@ -180,6 +182,28 @@ public final class Bindings extends WorldSavedData {
         Target target = get(team);
         if (target == null || !Short.valueOf(team).equals(validLink(Claims.owner(target), owner(target)))) return null;
         return target.resolve();
+    }
+
+    // A rolling total survives an outage. Diagnose links without probing a provider.
+    Problem targetProblem(short team, Selection selection) {
+        if (selection.scope != Selection.Scope.SINGLE && selection.scope != Selection.Scope.LINKED
+                && selection.scope != Selection.Scope.RADIUS) return Problem.WAITING;
+        if (get(team) == null) return Problem.LINK;
+        boolean matched = false;
+        for (Target target : all(team)) {
+            if (!selection.matchesDimension(target.dimension)) {
+                if (selection.scope == Selection.Scope.LINKED) continue;
+                return Problem.DIMENSION;
+            }
+            matched = true;
+            Short claim = Claims.owner(target);
+            if (claim != null && claim != team) return Problem.CLAIM;
+            WorldServer world = DimensionManager.getWorld(target.dimension);
+            if (world == null || !world.isBlockLoaded(target.pos, false)) return Problem.UNLOADED;
+            if (target.resolve() == null) return Problem.REPLACED;
+            if (selection.scope != Selection.Scope.LINKED) break;
+        }
+        return matched ? Problem.WAITING : Problem.DIMENSION;
     }
 
     Target get(short team) { return all(team).isEmpty() ? null : all(team).get(0); }
