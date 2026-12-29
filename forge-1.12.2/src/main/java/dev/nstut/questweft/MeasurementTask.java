@@ -95,6 +95,7 @@ public final class MeasurementTask extends Task {
     @Override @SideOnly(Side.CLIENT)
     public void getConfig(ConfigGroup config) {
         super.getConfig(config);
+        EditorDraft.attach(config, this);
         selection.edit(config, isItemStock(), true);
         Objective.Picker picker = objective().picker;
         if (picker != Objective.Picker.NONE || !filter.isEmpty())
@@ -117,6 +118,17 @@ public final class MeasurementTask extends Task {
                 .setDisplayName(new TextComponentTranslation("questweft.editor.grace"));
     }
 
+    String problem() {
+        if (duration < 0 || grace < 0) return "Use nonnegative ticks";
+        if (comparison == Condition.INVALID) return "Choose a comparison";
+        return EditorDraft.problem(String.valueOf(type.getRegistryName()), filter);
+    }
+
+    String preview() {
+        return comparison.name() + " " + threshold + unit()
+                + (duration == 0 ? " (once)" : " for " + duration + " ticks");
+    }
+
     private Objective objective() { return Objective.get(String.valueOf(type.getRegistryName())); }
 
     private String unit() { return objective().unit.isEmpty() ? "" : " " + objective().unit; }
@@ -135,43 +147,40 @@ public final class MeasurementTask extends Task {
     @SideOnly(Side.CLIENT)
     void receive(QuestData team, Observation.Reply reply) {
         Data d = (Data) team.getTaskData(this);
-        if (d == null || d.generation != reply.generation || !observable(team)) return;
-        d.reply = reply;
-        d.received = System.nanoTime();
+        if (d != null && observable(team)) d.hover.receive(reply);
     }
 
     @Override @SideOnly(Side.CLIENT)
     public void addMouseOverText(List<String> lines, TaskData data) {
         super.addMouseOverText(lines, data);
+        // ButtonTask supplies null while prerequisites are incomplete.
+        if (data == null && com.feed_the_beast.ftbquests.client.ClientQuestFile.existsWithTeam()) {
+            QuestData self = com.feed_the_beast.ftbquests.client.ClientQuestFile.INSTANCE.self;
+            if (quest.isVisible(self) && !quest.canStartTasks(self))
+                lines.add(new TextComponentTranslation("questweft.status.LOCKED").getFormattedText());
+            return;
+        }
         if (!(data instanceof Data) || data.isComplete() || !ClientQuestFile.existsWithTeam()
                 || data.data != ClientQuestFile.INSTANCE.self || !observable(data.data)) return;
         Data d = (Data) data;
-        long now = System.nanoTime();
-        if (d.requested == 0 || now - d.requested >= 500_000_000L) {
-            d.requested = now;
-            Observation.Request request = new Observation.Request();
-            request.id = id;
-            if (d.generation == 0) d.generation = now;
-            request.generation = d.generation;
-            request.sendToServer();
-        }
-        Observation.Reply reply = d.reply;
-        if (reply == null || now - d.received > 2_000_000_000L || reply.team != d.data.getTeamUID()) return;
+        Observation.Reply reply = d.hover.current(id, d.data.getTeamUID());
+        if (reply == null) return;
         if (reply.value < 0) {
             lines.add(new TextComponentTranslation("questweft.status." + reply.problem.name()).getFormattedText());
         } else {
-            lines.add("Current: " + reply.value + unit());
+            lines.add("Current: " + reply.value + (reply.value == 1 && unit().equals(" items") ? " item" : unit()));
             lines.add(comparison.name() + " " + threshold + unit());
             if (duration > 0) lines.add(Math.max(0, duration - reply.streak) + " / " + duration + " ticks left");
             else lines.add("One reading every 20 ticks");
+            if (reply.value == 0 && threshold > 0 && comparison != Condition.MAXIMUM)
+                lines.add("Check the filter and input side.");
             if (reply.misses > 0) lines.add("Grace left: " + Math.max(0, grace - reply.misses) + " ticks");
         }
     }
 
     private static final class Data extends TaskData<MeasurementTask> {
         private Problem problem;
-        private Observation.Reply reply;
-        private long requested, received, generation;
+        private final Observation.Hover hover = new Observation.Hover();
         private final Runnable cleanup = this::forgetSample;
 
         private void forgetSample() {
@@ -294,6 +303,7 @@ public final class MeasurementTask extends Task {
                             if (backing.resolve() != source || (linked == null && owner == null)
                                     || (linked != null && linked != data.getTeamUID())
                                     || (owner != null && owner != data.getTeamUID())) {
+                                problem = Problem.CLAIM;
                                 value = -1;
                                 break;
                             }

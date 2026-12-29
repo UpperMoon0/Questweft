@@ -11,6 +11,7 @@ public final class Objective {
     public enum Picker { TEXT, ITEM, BLOCK, DISK, NONE }
     public enum Problem { UNKNOWN, LINK, CLAIM, UNLOADED, REPLACED, OFFLINE, STRUCTURE, LOCKED, FILTER, WAITING }
 
+    private java.util.function.Predicate<String> accepts = filter -> false;
     private static final Map<String, Objective> RULES = new HashMap<>();
     private static final Objective DEFAULT = new Objective(Picker.TEXT, "", tile -> Problem.UNKNOWN);
 
@@ -31,6 +32,14 @@ public final class Objective {
         if (RULES.putIfAbsent(id, new Objective(picker, unit, unavailable)) != null)
             throw new IllegalStateException("Duplicate objective " + id);
     }
+
+    public static void disk(String id, String unit, Function<TileEntity, Problem> unavailable,
+                            java.util.function.Predicate<String> accepts) {
+        register(id, Picker.DISK, unit, unavailable);
+        get(id).accepts = Objects.requireNonNull(accepts);
+    }
+
+    public boolean accepts(String filter) { return accepts.test(filter); }
 
     public static Objective get(String id) { return RULES.getOrDefault(id, DEFAULT); }
 

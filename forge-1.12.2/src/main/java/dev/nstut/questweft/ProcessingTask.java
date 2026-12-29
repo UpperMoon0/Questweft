@@ -85,7 +85,55 @@ public final class ProcessingTask extends Task {
     @Override public int autoSubmitOnPlayerTick() { return window > 0 ? 1 : 0; }
     @Override public TaskData createData(QuestData data) { return new Data(this, data); }
 
+    boolean observable(QuestData team) {
+        return window > 0 && window <= Window.LIMIT && !consecutive && !exclusive && !invalidSustain()
+                && !isComplete(team) && quest.isVisible(team);
+    }
+
+    void describe(QuestData team, MinecraftServer server, Observation.Reply reply) {
+        reply.streak = team.getTaskData(this).progress;
+        reply.value = current(team, server, reply.streak);
+    }
+
+    private long current(QuestData team, MinecraftServer server, long progress) {
+        return Bindings.of(server).windows.current(orderKey(team.getTeamUID() + "/" + team.getTeamID()),
+                server.getWorld(0).getTotalWorldTime(), window, Window.target(count, batches), progress, sustain, best);
+    }
+
+    @SideOnly(Side.CLIENT)
+    void receive(QuestData team, Observation.Reply reply) {
+        Data d = (Data) team.getTaskData(this);
+        if (d != null && observable(team)) d.hover.receive(reply);
+    }
+
+    @Override @SideOnly(Side.CLIENT)
+    public void addMouseOverText(List<String> lines, TaskData data) {
+        super.addMouseOverText(lines, data);
+        // ButtonTask supplies null while prerequisites are incomplete.
+        if (data == null && com.feed_the_beast.ftbquests.client.ClientQuestFile.existsWithTeam()) {
+            QuestData self = com.feed_the_beast.ftbquests.client.ClientQuestFile.INSTANCE.self;
+            if (quest.isVisible(self) && !quest.canStartTasks(self))
+                lines.add(new TextComponentTranslation("questweft.status.LOCKED").getFormattedText());
+            return;
+        }
+        if (!(data instanceof Data) || !com.feed_the_beast.ftbquests.client.ClientQuestFile.existsWithTeam()
+                || data.data != com.feed_the_beast.ftbquests.client.ClientQuestFile.INSTANCE.self
+                || !observable(data.data)) return;
+        Observation.Reply reply = ((Data)data).hover.current(id, data.data.getTeamUID());
+        if (reply == null) return;
+        if (reply.value < 0) {
+            lines.add(new TextComponentTranslation("questweft.status.LOCKED").getFormattedText());
+            return;
+        }
+        lines.add(new TextComponentTranslation("questweft.status.rolling", window, reply.value,
+                Window.target(count, batches)).getFormattedText());
+        if (best) lines.add("Best: " + reply.streak);
+        if (sustain > 0) lines.add(Math.max(0, sustain - Math.max(0, reply.streak - 1)) + " ticks left");
+        if (reply.value == 0) lines.add("Check links, recipe and output.");
+    }
+
     private static final class Data extends TaskData<ProcessingTask> {
+        final Observation.Hover hover = new Observation.Hover();
         Data(ProcessingTask task, QuestData data) { super(task, data); }
         void update(MinecraftServer server, long amount, Object operation) {
             if (isComplete() || !task.quest.canStartTasks(data)) return;
@@ -208,8 +256,7 @@ public final class ProcessingTask extends Task {
         if (window <= 0 || consecutive) {
             line.accept(consecutive ? "fixed" : "units", new Object[]{progress, target});
         } else {
-            current = Bindings.of(server).windows.current(orderKey(data.getTeamUID() + "/" + data.getTeamID()), server.getWorld(0).getTotalWorldTime(),
-                    window, target, progress, sustain, best);
+            current = current(data, server, progress);
             if (best) line.accept("best", new Object[]{window, current, target, progress});
             else if (sustain > 0) line.accept("sustain", new Object[]{window, current, target, Math.max(0, progress - 1), sustain});
             else line.accept("rolling", new Object[]{window, current, target});

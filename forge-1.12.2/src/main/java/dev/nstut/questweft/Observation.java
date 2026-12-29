@@ -50,6 +50,31 @@ public final class Observation {
         channel.register(new Reply());
     }
 
+    static final class Hover {
+        private long requested, received, generation;
+        private Reply latest;
+
+        @SideOnly(Side.CLIENT)
+        Reply current(int id, short team) {
+            long now = System.nanoTime();
+            if (generation == 0) generation = now;
+            if (requested == 0 || now - requested >= 500_000_000L) {
+                requested = now;
+                Request request = new Request();
+                request.id = id;
+                request.generation = generation;
+                request.sendToServer();
+            }
+            return latest != null && latest.team == team && now - received <= 2_000_000_000L ? latest : null;
+        }
+
+        void receive(Reply reply) {
+            if (generation == 0 || generation != reply.generation) return;
+            latest = reply;
+            received = System.nanoTime();
+        }
+    }
+
     public static final class Request extends MessageToServer {
         int id, tick;
         short team;
@@ -80,8 +105,18 @@ public final class Observation {
             state.waiting.put(player.getUniqueID(), this);
             QuestData data = file.getData(player);
             Task task = file.getTask(id);
-            if (data == null || !(task instanceof MeasurementTask) || !((MeasurementTask) task).observable(data)) return;
+            if (data == null) return;
             team = data.getTeamUID();
+            if (task instanceof ProcessingTask) {
+                ProcessingTask order = (ProcessingTask) task;
+                if (!order.observable(data)) return;
+                Reply reply = reply();
+                if (!task.quest.canStartTasks(data)) reply.problem = Problem.LOCKED;
+                else order.describe(data, player.getServer(), reply);
+                reply.sendTo(player);
+                return;
+            }
+            if (!(task instanceof MeasurementTask) || !((MeasurementTask) task).observable(data)) return;
             if (task.quest.canStartTasks(data)) answered = false;
             else {
                 Reply reply = reply();
@@ -127,6 +162,8 @@ public final class Observation {
             Task task = ClientQuestFile.INSTANCE.getTask(id);
             if (task instanceof MeasurementTask)
                 ((MeasurementTask) task).receive(ClientQuestFile.INSTANCE.self, this);
+            else if (task instanceof ProcessingTask)
+                ((ProcessingTask) task).receive(ClientQuestFile.INSTANCE.self, this);
         }
     }
 }
