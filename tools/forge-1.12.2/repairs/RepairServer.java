@@ -110,7 +110,10 @@ public final class RepairServer {
         if (file == null) return;
         if (pos == null) {
             pos = world.getSpawnPoint().up(4);
-            seed(file);
+            if (new File("reopen").isFile()) {
+                check(file.getTask(ID) != null);
+                stage = 13;
+            } else seed(file);
             System.out.println("DIAG_READY");
         }
         Bindings state = Bindings.of(server);
@@ -224,6 +227,19 @@ public final class RepairServer {
                     }
                     break;
                 case 13:
+                    if (new File("reopen").isFile()) {
+                        String operation = "11330000-0000-4000-8000-000000000001";
+                        check(server.getCommandManager().executeCommand(player, "questweft receipts " + operation + " void") == 0);
+                        check(server.getCommandManager().executeCommand(player, "questweft deliver 3 " + operation) == 1);
+                        check(player.getHeldItemMainhand().getItem() == Items.BREAD
+                                && player.getHeldItemMainhand().getCount() == 5 && player.experienceTotal == 7
+                                && team.getTaskData(file.getTask(ID+8)).progress == 3
+                                && team.getTaskData(file.getTask(ID+4)).progress > 0
+                                && HandIns.journal(server).open().isEmpty()
+                                && HandIns.journal(server).read(UUID.fromString(operation)).stage() == HandInJournal.Stage.SETTLED);
+                        System.out.println("DIAG_REPLAY nonoperator=denied xp=7 bread=5 progress=3 open=0 receipt=SETTLED");
+                        new File("paid").createNewFile();
+                    }
                     new File("complete").createNewFile();
                     break;
                 default: return;

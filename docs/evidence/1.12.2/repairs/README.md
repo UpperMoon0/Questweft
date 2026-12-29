@@ -29,3 +29,14 @@ bash compile-fixture.sh repairs
 bash repairs/run.sh
 python3 repairs/audit.py diag-run.XXXXXX
 ```
+
+## Clean restart and command replay
+
+After stopping the original server, a second dedicated process opened a copy of its config and world with the five updated production JARs listed in the [build index](../README.md). FTB loaded one chapter, two quests, eight tasks and one reward. The returning client checked the same five editor records and [reported three installed disks](reopened-13.png) with progress 40/1,200. The server rejected the non-operator's receipt command, then executed the original delivery command with the same UUID. The receipt stayed SETTLED. [Independent disk results](reopen.txt) confirmed the same five bread, seven XP, three credited units and one reward. All subscriptions drained again. This run checks the persisted disk installation and newly active hold. It does not assume the timer accrues while the server is stopped.
+
+Use the first completed run's path for REOPEN_FROM. The script prints a new directory and leaves the original untouched.
+
+```sh
+REOPEN_FROM=diag-run.XXXXXX bash repairs/run.sh
+python3 repairs/audit.py diag-run.YYYYYY
+```

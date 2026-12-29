@@ -29,6 +29,7 @@ public final class DiagnosticClient {
     static void start() {
         root = new File(System.getProperty("questweft.diagnosticRoot"));
         if (!new File(root, "disposable-diagnostics").isFile()) throw new AssertionError("Disposable directory required");
+        if (new File(root, "reopen").isFile()) stage = 13;
         Minecraft mc = Minecraft.getMinecraft();
         mc.gameSettings.pauseOnLostFocus = false;
         mc.displayGuiScreen(new GuiConnecting(mc.currentScreen, mc, "127.0.0.1", 25585));
@@ -93,7 +94,7 @@ public final class DiagnosticClient {
             if (!repairs && (stage == 6 || stage == 8 || reconnect) && progress == 0) return;
             if (repairs && (stage % 2 == 1) != (progress > 0)) return;
             String label = mc.player.getName() + "-" + (reconnect ? "reconnect" : stage);
-            if (repairs) label = "repair-" + stage;
+            if (repairs) label = (new File(root, "reopen").isFile() ? "reopened-" : "repair-") + stage;
             System.out.println("DIAG_OK " + label + " progress=" + progress + " " + text);
             ScreenShotHelper.saveScreenshot(mc.gameDir, label + ".png", mc.displayWidth, mc.displayHeight, mc.getFramebuffer());
             if (!repairs && (stage == 9 || rival || reconnect)) {

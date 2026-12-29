@@ -11,7 +11,14 @@ cp disposable/{forge-*.jar,minecraft_server*.jar,eula.txt} "$work/"
 cp disposable/mods/{ftb-library-*,ftb-quests-*,item-filters-*}.jar \
    ../../forge-1.12.2/build/libs/questweft-forge-1.12.2-0.0.1.jar diagnostics.jar "$work/mods/"
 touch "$work/disposable-diagnostics" "$work/repairs"
-cp editor-run/editor-fixture/{0..4}.nbt "$work/"
+if [[ -n "${REOPEN_FROM:-}" ]]; then
+    test -f "$REOPEN_FROM/complete"
+    grep -q DIAG_IDLE_OK "$REOPEN_FROM/first.log"
+    cp -a "$REOPEN_FROM"/{config,world,0.nbt,1.nbt,2.nbt,3.nbt,4.nbt} "$work/"
+    touch "$work/reopen"
+else
+    cp editor-run/editor-fixture/{0..4}.nbt "$work/"
+fi
 cp repairs.jar disposable/mods/{Ce6I4WUE,KDvYkUg3,KPid9MeX,OFVYKsAk,applied-*,melonlib-*,mysticallib-*}.jar "$work/mods/"
 for project in Create Mekanism AE2 Refined-Storage; do
     cp ../../../Questweft-"$project"/forge-1.12.2/build/libs/*-0.0.1.jar "$work/mods/"
@@ -40,7 +47,11 @@ client() {
 trap 'touch "$work/finish"' EXIT
 start_server first
 client WeftA owner
-grep -q 'DIAG_OK repair-13' "$work/owner.log"
+if [[ -f "$work/reopen" ]]; then
+    grep -q 'DIAG_OK reopened-13' "$work/owner.log"
+else
+    grep -q 'DIAG_OK repair-13' "$work/owner.log"
+fi
 test -f "$work/paid"
 touch "$work/finish"
 wait "$pid"
