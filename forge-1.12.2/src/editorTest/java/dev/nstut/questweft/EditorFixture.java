@@ -35,6 +35,14 @@ public final class EditorFixture {
     @SubscribeEvent public static void client(TickEvent.ClientTickEvent event) throws Exception {
         if (event.phase != TickEvent.Phase.END || !(Minecraft.getMinecraft().currentScreen instanceof GuiMainMenu)
                 || ++ticks != 60) return;
+        if (Boolean.getBoolean("questweft.fullEditor")) {
+            Class.forName("dev.nstut.questweft.EditorChecks").getMethod("start").invoke(null);
+            return;
+        }
+        if (System.getProperty("questweft.diagnosticRoot") != null) {
+            DiagnosticClient.start();
+            return;
+        }
         if (Boolean.getBoolean("questweft.paymentTest")) {
             Minecraft.getMinecraft().gameSettings.pauseOnLostFocus = false;
             paymentWorld = "questweft-payment-" + java.util.UUID.randomUUID();
@@ -67,6 +75,9 @@ public final class EditorFixture {
                     fields.getValue("best").setValueFromString(null, "true", false);
                 }
             } else if (id.endsWith("items")) {
+                fields.getValue("duration").setValueFromString(null, "1200", false);
+                if (fields.getValue("duration").setValueFromString(null, "-1", false)
+                        || fields.getValue("duration").getInt() != 1200) throw new AssertionError("Negative duration");
                 fields.getValue("grace").setValueFromString(null, "40", false);
                 fields.getValue("threshold").setValueFromString(null, "128", false);
                 fields.getValue("filter").setValueFromString(null, "minecraft:apple@north", false);
@@ -108,9 +119,10 @@ public final class EditorFixture {
                 NBTTagCompound result = new NBTTagCompound();
                 copy.writeData(result);
                 if (bytes.isReadable() || !result.equals(saved)) throw new AssertionError(result);
-                if (sustained) {
-                    if (copy.getMaxProgress() != 6001L) throw new AssertionError(result);
-                    copy.getConfig(copy.createSubGroup(display));
+                if (sustained && copy.getMaxProgress() != 6001L) throw new AssertionError(result);
+                if (id.endsWith("items")) {
+                    draft = copy.createSubGroup(display);
+                    copy.getConfig(draft);
                 }
                 System.out.println("QUESTWEFT_CONFIG_OK " + id + " " + result);
             } finally {
@@ -118,7 +130,52 @@ public final class EditorFixture {
                 java.nio.file.Files.deleteIfExists(path.toPath());
             }
         }
-        new GuiEditConfig(display, (group, sender) -> {}).openGui();
+        editor = new GuiEditConfig(display, (group, sender) -> saved = true);
+        editor.openGui();
+        if (!editor.getTitle().contains("128 items for 1200 ticks")) throw new AssertionError(editor.getTitle());
+        draft.getValue("filter").setValueFromString(null, "minecraft:bread@wrong", false);
+        if (!editor.getTitle().contains("face")) throw new AssertionError(editor.getTitle());
+        click("buttonAccept");
+        editor.onClosedByKey(1);
+        if (saved || draft.getValue("threshold").getLong() != 128) throw new AssertionError("Invalid save");
+        System.out.println("QUESTWEFT_INVALID_SAVE_BLOCKED");
+    }
+
+    private static ConfigGroup draft;
+    private static GuiEditConfig editor;
+    private static boolean saved;
+    private static int frames;
+
+    private static void click(String button) throws Exception {
+        java.lang.reflect.Field field = GuiEditConfig.class.getDeclaredField(button);
+        field.setAccessible(true);
+        ((com.feed_the_beast.ftblib.lib.gui.Button) field.get(editor))
+                .onClicked(com.feed_the_beast.ftblib.lib.util.misc.MouseButton.LEFT);
+    }
+
+    @SubscribeEvent public static void capture(TickEvent.ClientTickEvent event) throws Exception {
+        if (editor == null || event.phase != TickEvent.Phase.END) return;
+        Minecraft mc = Minecraft.getMinecraft();
+        int frame = ++frames;
+        if (frame == 12 || frame == 30 || frame == 52) {
+            net.minecraft.util.ScreenShotHelper.saveScreenshot(mc.gameDir, "editor-" + frame + ".png",
+                    mc.displayWidth, mc.displayHeight, mc.getFramebuffer());
+        }
+        if (frame == 14) {
+            draft.getValue("filter").setValueFromString(null, "minecraft:bread@north", false);
+            editor.refreshWidgets();
+        }
+        if (frame == 4 || frame == 20 || frame == 40) org.lwjgl.input.Mouse.setCursorPosition(5, 5);
+        if (frame == 32) {
+            mc.gameSettings.guiScale = 1;
+            mc.displayGuiScreen(mc.currentScreen);
+        }
+        if (frame == 55) {
+            click("buttonAccept");
+            if (!saved) throw new AssertionError("Valid save refused");
+            System.out.println("QUESTWEFT_EDITOR_ACCEPTED " + editor.getTitle());
+            mc.shutdown();
+        }
     }
 
     // Opt in only on a disposable development client with an isolated game directory.

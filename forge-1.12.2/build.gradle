@@ -10,10 +10,16 @@ file('../gradle.properties').withInputStream { propertiesFile.load(it) }
 version = propertiesFile.mod_version
 group = 'dev.nstut.questweft'
 sourceCompatibility = targetCompatibility = '1.8'
+def fullEditor = project.hasProperty('editorTest') && project.hasProperty('fullEditor')
+def clientRoot = file(fullEditor ? '../tools/forge-1.12.2/editor-run' : 'run')
 minecraft {
     mappings channel:'stable', version:'39-1.12'
     runs {
-        client { workingDirectory project.file('run') }
+        client {
+            workingDirectory clientRoot
+            // ForgeGradle 3's forced System.exit also terminates the Gradle daemon.
+            if (project.hasProperty('editorTest')) forceExit = false
+        }
         server { workingDirectory project.file('run'); args 'nogui' }
     }
 }
@@ -72,7 +78,7 @@ tasks.withType(JavaExec).configureEach {
 // SRG-named FMLAT fields in development mods also need remapping into MCP names.
 if (gradle.startParameter.taskNames.any { it.endsWith('runClient') || it.endsWith('runServer') }) {
     def library = configurations.detachedConfiguration(dependencies.create('curse.maven:ftb-library-237167:2985811'))
-    def inputs = [library.singleFile] + fileTree('run/mods').matching { include '*.jar' }.files.sort()
+    def inputs = [library.singleFile] + fileTree(new File(clientRoot, 'mods')).matching { include '*.jar' }.files.sort()
     def rules = file("$buildDir/devAccess/dependencies_at.cfg")
     rules.parentFile.mkdirs()
     rules.withWriter('UTF-8') { writer ->
@@ -91,6 +97,12 @@ if (gradle.startParameter.taskNames.any { it.endsWith('runClient') || it.endsWit
 
 if (project.hasProperty('editorTest')) {
     sourceSets.main.java.srcDir 'src/editorTest/java'
+    if (fullEditor) {
+        sourceSets.main.java.srcDir '../tools/forge-1.12.2/editor'
+        tasks.withType(JavaExec).configureEach {
+            if (name == 'runClient') systemProperty 'questweft.fullEditor', 'true'
+        }
+    }
     tasks.withType(Jar).configureEach { enabled = false }
 }
 jar.manifest.attributes('FMLCorePlugin': 'dev.nstut.questweft.coremod.FurnacePlugin', 'FMLCorePluginContainsFMLMod': 'true')
@@ -104,4 +116,13 @@ repositories {
 }
 dependencies {
     compileOnly('curse.maven:kubejs-238086:3052392@jar') { transitive = false }
+}
+
+if (project.hasProperty('editorTest') && project.hasProperty('diagnosticRoot')) {
+    tasks.withType(JavaExec).configureEach {
+        if (name == 'runClient') {
+            systemProperty 'questweft.diagnosticRoot', file(project.property('diagnosticRoot')).absolutePath
+            args '--username', project.property('observer')
+        }
+    }
 }
