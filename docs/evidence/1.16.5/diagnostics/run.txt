@@ -1,0 +1,52 @@
+[14:15:33] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:setup:111]: DIAG_LOGIN uuid=380df991-f603-344c-a090-369bad2a924a team=380df991-f603-344c-a090-369bad2a924a rival=825aeb94-1e3d-361c-9365-6e51a5ac3ebb
+[14:15:33] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:server:166]: DIAG_SERVER step=0 progress=0
+[14:15:37] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:client:228]: DIAG_WAIT 0 hovered=false Items in stock >= 10 items bread for 1200 ticks / Complete the earlier tasks and prerequisites first.
+[14:15:42] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:client:228]: DIAG_WAIT 0 hovered=false Items in stock >= 10 items bread for 1200 ticks / Complete the earlier tasks and prerequisites first.
+[14:15:47] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:client:228]: DIAG_WAIT 0 hovered=false Items in stock >= 10 items bread for 1200 ticks / Complete the earlier tasks and prerequisites first.
+[14:15:52] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:client:228]: DIAG_WAIT 0 hovered=false Items in stock >= 10 items bread for 1200 ticks / Complete the earlier tasks and prerequisites first.
+[14:15:57] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:client:228]: DIAG_WAIT 0 hovered=false Items in stock >= 10 items bread for 1200 ticks / Complete the earlier tasks and prerequisites first.
+[14:16:02] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:client:228]: DIAG_WAIT 0 hovered=false Items in stock >= 10 items bread for 1200 ticks / Complete the earlier tasks and prerequisites first.
+[14:16:07] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:client:228]: DIAG_WAIT 0 hovered=false Items in stock >= 10 items bread for 1200 ticks / Complete the earlier tasks and prerequisites first.
+[14:16:08] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:client:231]: DIAG_VIEW 0 Items in stock >= 10 items bread for 1200 ticks / Complete the earlier tasks and prerequisites first.
+[14:16:08] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:server:166]: DIAG_SERVER step=1 progress=0
+[14:16:08] [IO-Worker-14/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:lambda$client$0:235]: DIAG_CAPTURE Saved screenshot as diagnostic-0.png
+[14:16:09] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:client:231]: DIAG_VIEW 1 Items in stock >= 10 items bread for 1200 ticks / 0:00 / 1200 [0%] / 1200 of 1200 ticks left · Grace remaining 100 ticks / Missing target. Use the linker on the machine.
+[14:16:09] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:server:166]: DIAG_SERVER step=2 progress=0
+[14:16:09] [IO-Worker-14/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:lambda$client$0:235]: DIAG_CAPTURE Saved screenshot as diagnostic-1.png
+[14:16:10] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:client:231]: DIAG_VIEW 2 Items in stock >= 10 items bread for 1200 ticks / 0:00 / 1200 [0%] / 1200 of 1200 ticks left · Grace remaining 100 ticks / Current 0 items · Target 10 items / Check the selected item and the input side.
+[14:16:10] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:server:166]: DIAG_SERVER step=3 progress=0
+[14:16:10] [IO-Worker-14/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:lambda$client$0:235]: DIAG_CAPTURE Saved screenshot as diagnostic-2.png
+[14:16:11] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:client:231]: DIAG_VIEW 3 Items in stock >= 10 items bread for 1200 ticks / 0:00 / 1200 [0%] / 1200 of 1200 ticks left · Grace remaining 100 ticks / Current 5 items · Target 10 items / Check the selected item and the input side.
+[14:16:11] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:server:166]: DIAG_SERVER step=4 progress=0
+[14:16:11] [IO-Worker-14/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:lambda$client$0:235]: DIAG_CAPTURE Saved screenshot as diagnostic-3.png
+[14:16:12] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:client:231]: DIAG_VIEW 4 Items in stock >= 10 items bread for 1200 ticks / 0:00 / 1200 [0%] / 1200 of 1200 ticks left · Grace remaining 100 ticks / Access blocked. Ask the team owner to check permissions.
+[14:16:12] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:server:166]: DIAG_SERVER step=5 progress=0
+[14:16:12] [IO-Worker-14/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:lambda$client$0:235]: DIAG_CAPTURE Saved screenshot as diagnostic-4.png
+[14:16:13] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:client:231]: DIAG_VIEW 5 Items in stock >= 10 items bread for 1200 ticks / 0:00 / 1200 [0%] / 1200 of 1200 ticks left · Grace remaining 100 ticks / Current 5 items · Target 10 items / Check the selected item and the input side.
+[14:16:13] [IO-Worker-14/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:lambda$client$0:235]: DIAG_CAPTURE Saved screenshot as diagnostic-5.png
+[14:16:13] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:server:166]: DIAG_SERVER step=6 progress=0
+[14:16:14] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:client:231]: DIAG_VIEW 6 Items in stock >= 10 items bread for 1200 ticks / 0:00 / 1200 [0%] / 1200 of 1200 ticks left · Grace remaining 100 ticks / Target unloaded. Return to the area.
+[14:16:14] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:server:166]: DIAG_SERVER step=7 progress=0
+[14:16:14] [IO-Worker-14/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:lambda$client$0:235]: DIAG_CAPTURE Saved screenshot as diagnostic-6.png
+[14:16:15] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:client:231]: DIAG_VIEW 7 Items in stock >= 10 items bread for 1200 ticks / 0:00 / 1200 [1%] / 1190 of 1200 ticks left · Grace remaining 100 ticks / Current 12 items · Target 10 items
+[14:16:15] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:server:166]: DIAG_SERVER step=8 progress=1
+[14:16:15] [IO-Worker-14/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:lambda$client$0:235]: DIAG_CAPTURE Saved screenshot as diagnostic-7.png
+[14:16:16] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:client:231]: DIAG_VIEW 8 Items in stock >= 10 items bread for 1200 ticks / 0:00 / 1200 [1%] / 1181 of 1200 ticks left · Grace remaining 88 ticks / Current 2 items · Target 10 items / Check the selected item and the input side.
+[14:16:16] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:server:166]: DIAG_SERVER step=9 progress=1
+[14:16:16] [IO-Worker-14/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:lambda$client$0:235]: DIAG_CAPTURE Saved screenshot as diagnostic-8.png
+[14:16:17] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:client:231]: DIAG_VIEW 9 Items in stock >= 10 items bread for 1200 ticks / 0:01 / 1200 [1%] / 1167 of 1200 ticks left · Grace remaining 100 ticks / Current 12 items · Target 10 items
+[14:16:17] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:server:166]: DIAG_SERVER step=10 progress=20
+[14:16:17] [IO-Worker-14/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:lambda$client$0:235]: DIAG_CAPTURE Saved screenshot as diagnostic-9.png
+[14:16:18] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:client:231]: DIAG_VIEW 10 Refined Storage · Storage network online >= 1 networks  for 1200 ticks / 0:00 / 1200 [0%] / 1200 of 1200 ticks left · Grace remaining 100 ticks / Network unavailable. Check power and reconnect the device.
+[14:16:18] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:server:166]: DIAG_SERVER step=11 progress=0
+[14:16:18] [IO-Worker-14/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:lambda$client$0:235]: DIAG_CAPTURE Saved screenshot as diagnostic-10.png
+[14:16:19] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:client:231]: DIAG_VIEW 11 Refined Storage · Storage network online >= 1 networks  for 1200 ticks / 0:00 / 1200 [1%] / 1186 of 1200 ticks left · Grace remaining 100 ticks / Current 1 networks · Target 1 networks
+[14:16:19] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:server:166]: DIAG_SERVER step=12 progress=0
+[14:16:19] [IO-Worker-14/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:lambda$client$0:235]: DIAG_CAPTURE Saved screenshot as diagnostic-11.png
+[14:16:20] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:client:231]: DIAG_VIEW 12 Induction Matrix formed >= 1  for 1200 ticks / 0:00 / 1200 [0%] / 1200 of 1200 ticks left · Grace remaining 100 ticks / Structure unavailable. Repair the casing and check the port.
+[14:16:20] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:server:166]: DIAG_SERVER step=13 progress=0
+[14:16:20] [IO-Worker-14/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:lambda$client$0:235]: DIAG_CAPTURE Saved screenshot as diagnostic-12.png
+[14:16:21] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:client:231]: DIAG_VIEW 13 Induction Matrix formed >= 1  for 1200 ticks / 0:00 / 1200 [1%] / 1198 of 1200 ticks left · Grace remaining 100 ticks / Current 1 · Target 1
+[14:16:21] [IO-Worker-14/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:lambda$client$0:235]: DIAG_CAPTURE Saved screenshot as diagnostic-13.png
+[14:16:23] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.LiveDiagnostics:client:200]: DIAG_PASS
+BUILD SUCCESSFUL in 3m 3s
