@@ -32,3 +32,11 @@ The [server chapter](evidence/0000000000721001.json5) has four distinct coordina
 | 1k disk against 33% | 0% | 50% |
 
 Progress was zero in each first phase and reached at least 20 ticks in each second phase. The two unavailable sources did not report a measured zero. These are threshold checks over part of the minute. This test does not claim a full 1,200-tick completion.
+
+## Player diagnostics
+
+WeftA saw [zero stock](evidence/zero.png) before losing access to the backing barrel. While the endpoint advertised 59 bread, the [denial](evidence/private.png) disclosed no quantity. [Restoring the link](evidence/recovered.png) produced eight. A remote barrel read nine before the fixture released the chunk ticket and nine after it returned. During [unload](evidence/unloaded.png) the server confirmed the target chunk was still absent after the screenshot.
+
+An RS drive changed from [online](evidence/network.png) to [unavailable](evidence/offline.png) when its creative controller was removed. [Replacing the controller](evidence/repaired.png) returned the count to one. The dependency case showed prerequisite advice before granting the predecessor, then the current quantity. For a real [furnace](evidence/smelt.png), the rolling line changed from zero to one of two items over 600 ticks. The sustained requirement still had all 200 ticks remaining. FTB's separate progress header displayed `0:00 / 201`, combining formatted time and the underlying progress maximum.
+
+The [23-step capture audit](evidence/diagnostics.txt) includes each native screenshot hash. A second non-operator, WeftB, saw a missing link and then its own three items. Reconnecting WeftA saw eight and then twelve. On a drop to two items, the [grace period](evidence/grace.png) preserved published progress at 60 ticks before expiry reset it to zero. Raising stock to seven restarted progress. Switching to spectator mode stopped server replies. The [expired reading](evidence/stale.png) gave way to a waiting message without a quantity, then survival mode produced a [fresh reading of thirteen](evidence/fresh.png). Selected full-size PNGs are included. Reproduction creates the remaining images locally.
