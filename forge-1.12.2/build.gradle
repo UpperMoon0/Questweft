@@ -11,7 +11,8 @@ version = propertiesFile.mod_version
 group = 'dev.nstut.questweft'
 sourceCompatibility = targetCompatibility = '1.8'
 def fullEditor = project.hasProperty('editorTest') && project.hasProperty('fullEditor')
-def clientRoot = file(fullEditor ? '../tools/forge-1.12.2/editor-run' : 'run')
+def clientRoot = file(fullEditor ? (project.hasProperty('missingRS') ?
+        '../tools/forge-1.12.2/missing-run' : '../tools/forge-1.12.2/editor-run') : 'run')
 minecraft {
     mappings channel:'stable', version:'39-1.12'
     runs {

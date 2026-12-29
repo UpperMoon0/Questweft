@@ -1,0 +1,18 @@
+{
+	x: -2.0d,
+	y: 0.0d,
+	tasks: [{
+		uid: "0ec712b7",
+		type: "questweft_create:rpm",
+		scope: "SINGLE",
+		aggregation: "SUM",
+		dimension: "",
+		corners: "",
+		radius: 16,
+		filter: "create:millstone",
+		comparison: "MINIMUM",
+		threshold: 16L,
+		duration: 100,
+		grace: 0
+	}]
+}

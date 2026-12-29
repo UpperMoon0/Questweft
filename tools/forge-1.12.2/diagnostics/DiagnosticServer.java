@@ -64,7 +64,7 @@ public final class DiagnosticServer {
     }
 
     @SubscribeEvent public static void tick(TickEvent.ServerTickEvent event) throws Exception {
-        if (new File("repairs").isFile() || event.phase != TickEvent.Phase.END || !new File("disposable-diagnostics").isFile()) return;
+        if (new File("authoring").isFile() || new File("repairs").isFile() || event.phase != TickEvent.Phase.END || !new File("disposable-diagnostics").isFile()) return;
         MinecraftServer server = FMLCommonHandler.instance().getMinecraftServerInstance();
         check(server.isDedicatedServer() && !server.isServerInOnlineMode());
         WorldServer world = server.getWorld(0);

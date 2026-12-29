@@ -40,7 +40,9 @@ public final class EditorFixture {
             return;
         }
         if (System.getProperty("questweft.diagnosticRoot") != null) {
-            DiagnosticClient.start();
+            if (new File(System.getProperty("questweft.diagnosticRoot"), "authoring").isFile())
+                Class.forName("dev.nstut.questweft.AuthorClient").getMethod("start").invoke(null);
+            else DiagnosticClient.start();
             return;
         }
         if (Boolean.getBoolean("questweft.paymentTest")) {

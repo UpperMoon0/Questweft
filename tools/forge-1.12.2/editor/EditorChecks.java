@@ -33,23 +33,23 @@ import org.lwjgl.input.Keyboard;
 /** Test-only client. Dispatch keys and hit-tested mouse presses through FTBLib 5.4.7.2. */
 @Mod.EventBusSubscriber(modid = "questweft", value = Side.CLIENT)
 public final class EditorChecks {
-    private static final String[][] CASES = {
+    static final String[][] CASES = {
             {"questweft:items", "choose_item", "Bread", "minecraft:bread", "items"},
             {"questweft_create:rpm", "choose_block", "Millstone", "create:millstone", "RPM"},
             {"questweft_mekanism:machine_active", "choose_block", "Crusher", "mekanism:machineblock", "active"},
             {"questweft_ae2:item_stock", "choose_item", "Iron Ingot", "minecraft:iron_ingot", "items"},
             {"questweft_refined_storage:disks", "choose_disk", "4k Storage Disk", "refinedstorage:storage_disk@1", "disks"}
     };
-    private static int index = -1, frame, saves;
-    private static GuiEditConfig editor;
-    private static ConfigGroup fields;
-    private static Task task;
-    private static String[] test;
-    private static String query;
-    private static String threshold;
-    private static NBTTagCompound original;
-    private static File folder;
-    private static boolean restart;
+    static int index = -1, frame, saves;
+    static GuiEditConfig editor;
+    static ConfigGroup fields;
+    static Task task;
+    static String[] test;
+    static String query;
+    static String threshold;
+    static NBTTagCompound original;
+    static File folder;
+    static boolean restart;
 
     public static void start() {
         Minecraft mc = Minecraft.getMinecraft();
@@ -60,21 +60,21 @@ public final class EditorChecks {
         index = 0;
     }
 
-    private static void check(boolean ok, Object message) {
+    static void check(boolean ok, Object message) {
         if (!ok) throw new AssertionError(test[0] + " frame=" + frame + " " + message);
     }
 
-    private static Object field(Object gui, String name) throws Exception {
+    static Object field(Object gui, String name) throws Exception {
         Field member = gui.getClass().getDeclaredField(name);
         member.setAccessible(true);
         return member.get(gui);
     }
 
-    private static GuiBase screen() {
+    static GuiBase screen() {
         return ((GuiWrapper) Minecraft.getMinecraft().currentScreen).getGui();
     }
 
-    private static void click(Widget button) {
+    static void click(Widget button) {
         GuiBase gui = screen();
         int x = button.getX() + button.width / 2;
         int y = button.getY() + button.height / 2;
@@ -84,11 +84,11 @@ public final class EditorChecks {
         gui.mouseReleased(MouseButton.LEFT);
     }
 
-    private static void button(String name) throws Exception {
+    static void button(String name) throws Exception {
         click((Widget) field(screen(), name));
     }
 
-    private static void row(String key) throws Exception {
+    static void row(String key) throws Exception {
         Panel rows = (Panel) field(editor, "configPanel");
         for (Widget row : rows.widgets) {
             if (row.getClass().getName().endsWith("$ButtonConfigEntry")
@@ -100,7 +100,7 @@ public final class EditorChecks {
         throw new AssertionError("Missing " + key);
     }
 
-    private static void type(String text) {
+    static void type(String text) {
         for (char c : text.toCharArray()) {
             int key = c == ' ' ? Keyboard.KEY_SPACE : c == '-' ? Keyboard.KEY_MINUS
                     : Keyboard.getKeyIndex(String.valueOf(c).toUpperCase(Locale.ROOT));
@@ -108,7 +108,13 @@ public final class EditorChecks {
         }
     }
 
-    private static void number(String key, String text) throws Exception {
+    static void number(String key, String text) throws Exception {
+        enterNumber(key, text);
+        boolean valid = text.matches("[0-9]+");
+        finishNumber(key, text, valid);
+    }
+
+    static void enterNumber(String key, String text) throws Exception {
         row(key);
         check(screen() instanceof GuiEditConfigValue, "No number editor");
         TextBox box = (TextBox) field(screen(), "textBox");
@@ -117,6 +123,9 @@ public final class EditorChecks {
         type(text);
         boolean valid = text.matches("[0-9]+");
         check(text.equals(box.getText()) && valid == box.isTextValid(), "Validation " + box.getText());
+    }
+
+    static void finishNumber(String key, String text, boolean valid) throws Exception {
         screen().keyPressed(Keyboard.KEY_RETURN, '\r');
         if (!valid) {
             check(screen() != editor, "Invalid value accepted " + text);
@@ -126,19 +135,19 @@ public final class EditorChecks {
         check(screen() == editor, "Did not return from " + key);
     }
 
-    private static void capture(String label) {
+    static void capture(String label) {
         Minecraft mc = Minecraft.getMinecraft();
         ScreenShotHelper.saveScreenshot(mc.gameDir, "full-" + index + "-" + label + ".png",
                 mc.displayWidth, mc.displayHeight, mc.getFramebuffer());
     }
 
-    private static NBTTagCompound state(Task current) {
+    static NBTTagCompound state(Task current) {
         NBTTagCompound tag = new NBTTagCompound();
         current.writeData(tag);
         return tag;
     }
 
-    private static void open(Task current) {
+    static void open(Task current) {
         task = current;
         saves = 0;
         ConfigGroup root = ConfigGroup.newGroup("ftbquests");
@@ -149,7 +158,7 @@ public final class EditorChecks {
         org.lwjgl.input.Mouse.setCursorPosition(5, 5);
     }
 
-    private static void verifyPreviousProcess() throws Exception {
+    static void verifyPreviousProcess() throws Exception {
         NBTTagCompound stored = CompressedStreamTools.read(new File(folder, index + ".nbt"));
         Task loaded = TaskType.createTask(new Quest(new Chapter(new ClientQuestFile())), test[0]);
         loaded.readData(stored);
@@ -162,7 +171,7 @@ public final class EditorChecks {
         check(stored.equals(state(loaded)), "Cancel changed previous process task");
     }
 
-    private static void reopen() throws Exception {
+    static void reopen() throws Exception {
         NBTTagCompound saved = state(task);
         check(saved.getString("filter").equals(test[3]), saved);
         check(saved.getLong("threshold") == Long.parseLong(threshold) && saved.getInteger("duration") == 1200, saved);
@@ -186,7 +195,7 @@ public final class EditorChecks {
         original = state(copy);
     }
 
-    private static boolean select() throws Exception {
+    static boolean select() throws Exception {
         GuiSelectItemStack picker = (GuiSelectItemStack) screen();
         Panel results = (Panel) field(picker, "panelStacks");
         if (results.widgets.isEmpty() || results.widgets.size() > 45) return false;
@@ -199,10 +208,10 @@ public final class EditorChecks {
             String key = String.valueOf(stack.getItem().getRegistryName());
             if (test[1].equals("choose_disk")) key += "@" + stack.getMetadata();
             if (!key.equals(test[3])) continue;
-            capture("search");
+            if (task != null) capture("search");
             click(result);
             button("buttonAccept");
-            check(screen() == editor && state(task).getString("filter").equals(key), state(task));
+            check(screen() == editor && fields.getValue("filter").getString().equals(key), key);
             System.out.println("FULL_EDITOR_PICK " + test[0] + " query=" + query + " selected=" + key);
             return true;
         }

@@ -1,5 +1,7 @@
 # Native objective editor on Forge 1.12.2
 
+[Blank-chapter follow-up](../authoring/README.md) exercises FTB creation packets and complete holds on a second client.
+
 [Issue #13](https://github.com/UpperMoon0/Questweft/issues/13) · [Client events](events.txt) · [Test driver](../../../../tools/forge-1.12.2/editor/EditorChecks.java)
 
 ## What ran

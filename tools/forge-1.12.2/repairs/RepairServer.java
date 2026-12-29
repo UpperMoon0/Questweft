@@ -108,12 +108,13 @@ public final class RepairServer {
         WorldServer world = server.getWorld(0);
         ServerQuestFile file = ServerQuestFile.INSTANCE;
         if (file == null) return;
+        boolean reader = new File("reader").isFile();
         if (pos == null) {
             pos = world.getSpawnPoint().up(4);
             if (new File("reopen").isFile()) {
                 check(file.getTask(ID) != null);
                 stage = 13;
-            } else seed(file);
+            } else if (!reader) seed(file);
             System.out.println("DIAG_READY");
         }
         Bindings state = Bindings.of(server);
@@ -132,8 +133,14 @@ public final class RepairServer {
             if (player.ticksExisted < 10 || stage >= 0 && !new File("step-" + stage).isFile()) continue;
             QuestData team = file.getData(player);
             short uid = team.getTeamUID();
-            check(uid == 31 && !player.canUseCommand(2,"questweft"));
+            check(uid == (reader ? 32 : 31) && !player.canUseCommand(2,"questweft"));
             BlockPos grid = pos.east(3), casing = pos.west(5);
+            // Authoring checks use the actual five FTB quests. Skip the two
+            // additional diagnostics and the payment used by the repair suite.
+            if (reader && stage == 1) {
+                place(world, player, grid.east(), RSBlocks.CONTROLLER, 1);
+                stage = 5;
+            }
             switch (stage) {
                 case -1:
                     world.setBlockState(pos, Blocks.CHEST.getDefaultState());
@@ -168,18 +175,20 @@ public final class RepairServer {
                     }
                     break;
                 case 5:
-                    check(state.bind(uid, world.getTileEntity(pos), true));
-                    UUID op = UUID.fromString("11330000-0000-4000-8000-000000000001");
-                    player.setHeldItem(EnumHand.MAIN_HAND, new ItemStack(Items.BREAD, 8));
-                    check(player.experienceTotal == 0);
-                    String command = "questweft deliver 3 " + op;
-                    check(server.getCommandManager().executeCommand(player, command) == 1);
-                    check(server.getCommandManager().executeCommand(player, command) == 1);
-                    System.out.println("DIAG_PAYMENT xp=" + player.experienceTotal + " bread=" + player.getHeldItemMainhand().getCount()
-                            + " progress=" + team.getTaskData(file.getTask(ID+8)).progress + " open=" + HandIns.journal(server).open().size());
-                    check(player.experienceTotal == 7 && player.getHeldItemMainhand().getCount() == 5
-                            && team.getTaskData(file.getTask(ID+8)).progress == 3 && HandIns.journal(server).open().isEmpty());
-                    new File("paid").createNewFile();
+                    if (!reader) {
+                        check(state.bind(uid, world.getTileEntity(pos), true));
+                        UUID op = UUID.fromString("11330000-0000-4000-8000-000000000001");
+                        player.setHeldItem(EnumHand.MAIN_HAND, new ItemStack(Items.BREAD, 8));
+                        check(player.experienceTotal == 0);
+                        String command = "questweft deliver 3 " + op;
+                        check(server.getCommandManager().executeCommand(player, command) == 1);
+                        check(server.getCommandManager().executeCommand(player, command) == 1);
+                        System.out.println("DIAG_PAYMENT xp=" + player.experienceTotal + " bread=" + player.getHeldItemMainhand().getCount()
+                                + " progress=" + team.getTaskData(file.getTask(ID+8)).progress + " open=" + HandIns.journal(server).open().size());
+                        check(player.experienceTotal == 7 && player.getHeldItemMainhand().getCount() == 5
+                                && team.getTaskData(file.getTask(ID+8)).progress == 3 && HandIns.journal(server).open().isEmpty());
+                        new File("paid").createNewFile();
+                    }
                     world.setBlockState(mill, ModBlocks.MILLSTONE.getDefaultState());
                     world.setBlockState(mill.down(), ModBlocks.HAND_CRANK.getDefaultState()
                             .withProperty(BlockHandCrank.FACING, EnumFacing.DOWN));

@@ -1,5 +1,7 @@
 # Live editor objectives and repairs on Forge 1.12.2
 
+[Native authoring follow-up](../authoring/README.md) starts with an empty chapter and uses the FTB network save path.
+
 [Audit and input hashes](audit.txt) · [Server fixture](../../../../tools/forge-1.12.2/repairs/RepairServer.java) · [Editor](../editor/README.md) · [Two-team diagnostics](../diagnostics/README.md)
 
 A new dedicated server imported the five objectives accepted by the mapped editor client. A separate Forge process joined over loopback as WeftA, a non-operator in team 31. On each test tick it compared all five objective NBT records received from the server to the saved drafts, hovered the corresponding native task button and checked the tooltip. Each below-target or unavailable state required zero progress. Each working state required positive progress. The panel stayed open throughout.
