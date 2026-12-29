@@ -6,6 +6,10 @@ For NeoForge 1.21.1 use JDK 21 and run `./gradlew :neoforge-1.21.1:build`. The f
 
 For the release check, keep all five checkouts as siblings. From their parent directory run `python3 Questweft/tools/verify-consumers.py /absolute/path/to/new-stage`. Use a fresh directory for each candidate. Keep the five release core JARs and their digests together. For an individual downstream rerun against that stage, append `-PquestweftMaven=file:///absolute/path/to/new-stage -Pcore_version=0.0.1`. ForgeGradle remaps the runtime binary for development. Install the original reobfuscated JAR in a normal Forge pack.
 
+Use Python 3.11 or newer with `javap` from JDK 25 on PATH. Set `JAVA_HOME_8`, `JAVA_HOME_21` and `JAVA_HOME_25` for the wrappers and ensure Gradle can discover JDKs 8 and 17 as compile toolchains. Use `--existing-core` when the five release builds already produced their binary JARs and `generatePomFileForModPublication` outputs. The verifier stages those exact files, records source revisions and hashes, checks both classpaths and inspects all 22 runtime JARs. It never uploads files. Run `python3 Questweft/tools/check-chapters.py` separately for structural checks.
+
+For a candidate with its own Maven coordinate, pass the exact version, for example `-Pcore_version=0.0.1-rc.1`. Its repository directory, POM version and filenames must agree. This changes the Core dependency only. The loader still expects mod version 0.0.1. Use a clean checkout and a fresh stage for each candidate.
+
 Register the following in common setup using `event.enqueueWork`. Use a unique namespace and supply the translation key `ftbquests.task.example.lit` and corresponding field labels.
 
 ```java
@@ -21,6 +25,12 @@ Import Metrics and Processing from `dev.nstut.questweft.api`. Read a server snap
 Use `Processing.register("example:pressed", "minecraft:item/iron_ingot")` for an operation counter. After the server commits a recipe, call `Processing.record(machine, "example:pressed", operation, recipeId, input, output)`. Send one event per completed operation and use the same operation object if several callbacks report that operation in the same tick. Use empty stacks for ambiguous inputs or outputs. The editor accepts optional exact recipe, input and output IDs and a count. Cross-tick retries require deduplication in the producer. Keep simulations, partial operations and transfers out of this API.
 
 This preview API may change before release. Test both a dedicated server and a client with your integration, then test the core without it.
+
+## Output-only providers on NeoForge 1.21.1 and 26.1.2
+
+Register a distinct ID in common setup for each kind of evidence. For example, `Processing.registerOutput("example:water_jobs", "minecraft:item/water_bucket", true, true)` uses a fluid output filter and counts jobs. Call `Processing.recordFluid(machine, "example:water_jobs", token, "minecraft:water", 1L)` once when a root order finishes. A 4,000 mB delivery completes one job. A separate volume objective registered with the last flag set to false takes the actual committed mB.
+
+For items, set the first flag to false and use `Processing.recordQuantity(machine, id, token, resultStack, amount)`. The stack identifies the item. The amount supplies the count. Job amounts must be one, quantity amounts must be positive and the resource must exist. Leave recipe and input blank. Output-only registration supplies an editor and counting API. A provider must still send the server callback. Check its own evidence before using a task in a pack.
 
 ## Acceptance fixtures
 

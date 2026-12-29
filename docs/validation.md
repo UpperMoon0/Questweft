@@ -1,5 +1,9 @@
 # Validation scope
 
+## Forge 1.16.5 provider removal
+
+The [seven-boot audit](evidence/1.16.5/provider-matrix/README.md) checked the full pack, Core alone, each integration in isolation and the restored pack. Nine definitions and two team ledgers matched their original bytes. Missing objectives stayed inactive. This dedicated-server test used a probe build and no connected players. Removing mods can still destroy world content. Back up the entire instance first.
+
 ## Account-free replay
 
 The [UUID test](../tools/UuidReplay.java) passed against the Forge 1.12.2, 1.16.5, 1.20.1 and NeoForge 1.21.1, 26.1.2 packaged cores. Each run used 10,000 deterministic player pairs. Recreating an equal UUID did not bypass the duplicate guard. A rival team and a newly assigned party could not reuse the original token. Completed, excess and underfunded personal offers were refused. This is a JVM test of the event ledger and payment rules. Minecraft save and network behavior require the [separate loopback profile](api.md#account-free-multiplayer-checks).

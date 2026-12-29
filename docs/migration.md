@@ -2,6 +2,8 @@
 
 Use the [workshop files](../examples/README.md) in a disposable instance. Start with the [pinned dependencies](compatibility.md) and read the [validation report](validation.md). The [task catalog](task-index.md) counts labels, including read-only placeholders. Check each integration's registration conditions and tests before promising a goal. Treat any uncited scenario as untested. No 26.1.2 workshop exists for Create, Mekanism or AE2. Their upstream release limitations are independent of test coverage.
 
+With all five checkouts side by side, run `python3 -B tools/check-chapters.py` from the Core root to check workshop IDs, references, labels and contract values across 22 targets. The check reads only the subset of SNBT and JSON5 used by these examples. Test the import with the target FTB version separately.
+
 ## Rebuild the pantry and smelting contract
 
 1. Stop the server. Archive the world, player files, quest definitions, scripts and matching client and server JARs. Record SHA-256 digests. Preview builds share the same version. Use a fresh destination instance for a cross-version port.

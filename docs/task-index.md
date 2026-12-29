@@ -217,6 +217,10 @@ This index lists English task labels from the preview source trees. Optional dep
 | `questweft_refined_storage:internal_craft` | Refined Storage · Internal autocrafts | Yes | Yes | Yes | Yes | Yes |
 | `questweft_refined_storage:item_stock` | Refined Storage · Stored items | Yes | Yes | Yes | Yes | Yes |
 | `questweft_refined_storage:jobs` | Refined Storage · Listed crafting tasks | Yes | Yes | Yes | Yes | Yes |
+| `questweft_refined_storage:network_disk_capacity` | Refined-Storage · Network disk capacity by tier | Yes | — | — | — | — |
+| `questweft_refined_storage:network_disk_percent` | Refined-Storage · Network disk fill by tier (%) | Yes | — | — | — | — |
+| `questweft_refined_storage:network_disk_used` | Refined-Storage · Network disk contents by tier | Yes | — | — | — | — |
+| `questweft_refined_storage:network_disks` | Refined-Storage · Network disks by tier | Yes | — | — | — | — |
 | `questweft_refined_storage:online` | Refined Storage · Storage network online | Yes | Yes | Yes | Yes | Yes |
 | `questweft_refined_storage:patterns` | Refined Storage · Patterns for item | Yes | Yes | Yes | Yes | Yes |
 | `questweft_refined_storage:power` | Refined Storage · Stored energy (FE) | Yes | Yes | Yes | Yes | Yes |
@@ -225,7 +229,7 @@ This index lists English task labels from the preview source trees. Optional dep
 
 ## Catalog totals
 
-- forge-1.12.2 — 146 task labels
+- forge-1.12.2 — 150 task labels
 - forge-1.16.5 — 169 task labels
 - forge-1.20.1 — 185 task labels
 - neoforge-1.21.1 — 186 task labels

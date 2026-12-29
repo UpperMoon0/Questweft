@@ -2,6 +2,11 @@
 
 ## 0.0.1 · Unreleased
 
+- Included the quest book logo and MIT license in each runtime JAR.
+
+- Preserved inactive adapter definitions through [isolated Forge 1.16.5 saves](docs/evidence/1.16.5/provider-matrix/README.md).
+- Added [NeoForge provider methods](docs/api.md#output-only-providers-on-neoforge-1211-and-2612) for item quantities, fluid volumes and completed jobs.
+
 - Added a [workshop chapter](examples/README.md) for each supported quest book format, with migration steps and team checks.
 
 - Added personal hand-ins on all five versions. Players can check their own receipt, contribute after another member finishes and earn a one-time XP payout.
