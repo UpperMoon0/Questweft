@@ -180,7 +180,13 @@ public class QuestweftGameTest {
             test.assertTrue(bindings.bind(other.getTeamId(), alias), "Link rival alias");
             aliases.measure(other, level.getServer());
             test.assertTrue(other.getProgress(aliases) == 0, "Alias exposed another team's inventory");
-            System.out.println("Questweft alias deduplication and rival ownership passed");
+            test.assertTrue(bindings.targetStatus(other.getTeamId(), aliases.selection) == Observation.Status.VALUE,
+                    "The rival owns the proxy itself");
+            test.assertTrue(bindings.backingStatus(other.getTeamId(), barrel) == Observation.Status.DENIED,
+                    "The rival must not inspect the physical inventory");
+            test.assertTrue(bindings.backingStatus(data.getTeamId(), barrel) == Observation.Status.VALUE,
+                    "The physical owner lost access");
+            System.out.println("Questweft alias deduplication, authorized proxy and denied backing passed");
         } finally {
             ALIASES.remove(alias);
             bindings.release(level.dimension(), alias.getBlockPos());

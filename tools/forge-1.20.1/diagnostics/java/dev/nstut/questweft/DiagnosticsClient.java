@@ -94,6 +94,15 @@ public final class DiagnosticsClient {
             return;
         }
         if (++stable < 12) return;
+        if (phase == 4) {
+            var details = new TooltipList();
+            file.getTask(id).addMouseOverText(details, file.selfTeamData);
+            var lines = details.getLines().stream().map(Component::getString).toList();
+            if (!lines.equals(java.util.List.of(
+                    Component.translatable("questweft.observe.remaining", 1200, 1200, 100).getString(),
+                    Component.translatable("questweft.observe.denied").getString())))
+                throw new AssertionError("Denied observation revealed unexpected details: " + lines);
+        }
         if (EXPECT[phase].startsWith("Current ")) {
             if (id == STOCK && !text.contains(EXPECT[phase] + " · Target 33 items"))
                 throw new AssertionError("Stock target mismatch: " + text);

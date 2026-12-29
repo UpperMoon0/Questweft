@@ -9,6 +9,7 @@ import time
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--core", action="store_true", help="skip the Refined Storage and Mekanism transitions")
+parser.add_argument("--proxy", action="store_true", help="change ownership of a linked proxy's backing only")
 args = parser.parse_args()
 if os.environ.get("LOOPBACK_EULA") != "true":
     raise SystemExit("Set LOOPBACK_EULA=true only after accepting the Minecraft EULA.")
@@ -23,7 +24,7 @@ def start(name):
     launch = json.loads((base / (task + ".json")).read_text())
     command = ["java", "-XX:ActiveProcessorCount=2", "-XX:TieredStopAtLevel=1", "-Xmx2800m",
                "-Dquestweft.loopbackDir=" + str(root), "-Dquestweft.diagnosticPack=" + str(not args.core).lower(),
-               *launch["args"]]
+               "-Dquestweft.diagnosticProxy=" + str(args.proxy).lower(), *launch["args"]]
     env = {**os.environ, **launch["env"]}
     if env.get("QUESTWEFT_DRAFT"):
         env["QUESTWEFT_DRAFT"] = str(Path(env["QUESTWEFT_DRAFT"]).resolve(strict=True))

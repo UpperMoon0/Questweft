@@ -13,6 +13,11 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraftforge.gametest.*;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.common.util.LazyOptional;
+import net.minecraftforge.items.IItemHandler;
+import net.minecraftforge.items.wrapper.InvWrapper;
 
 import java.net.InetAddress;
 import java.nio.charset.StandardCharsets;
@@ -23,6 +28,31 @@ import java.util.UUID;
 @GameTestHolder("questweft")
 @PrefixGameTestTemplate(false)
 public final class DiagnosticsGameTest {
+    private static final class ProxyBarrel extends BarrelBlockEntity {
+        final BarrelBlockEntity backing;
+        final LazyOptional<IItemHandler> view;
+        int reads, resolutions;
+
+        ProxyBarrel(BlockPos pos, BarrelBlockEntity backing) {
+            super(pos, Blocks.BARREL.defaultBlockState());
+            this.backing = backing;
+            view = LazyOptional.of(() -> new InvWrapper(backing) {
+                @Override public int getSlots() { reads++; return super.getSlots(); }
+                @Override public ItemStack getStackInSlot(int slot) { reads++; return super.getStackInSlot(slot); }
+            });
+        }
+
+        @Override public <T> LazyOptional<T> getCapability(Capability<T> cap, net.minecraft.core.Direction side) {
+            return cap == ForgeCapabilities.ITEM_HANDLER ? view.cast() : super.getCapability(cap, side);
+        }
+
+        void checkpoint(String stage, boolean allowed) {
+            System.out.println("DIAG_PROXY " + stage + " resolutions=" + resolutions + " inventoryCalls=" + reads);
+            if (resolutions == 0 || allowed != (reads > 0)) throw new AssertionError("Unexpected inventory access");
+            resolutions = reads = 0;
+        }
+    }
+
     static final long STOCK = 0x201601, GRID = STOCK + 1, MATRIX = STOCK + 2;
     static final String[] EXPECT = {
             "Complete the earlier", "Missing target", "Current 0 items", "Current 5 items",
@@ -105,7 +135,11 @@ public final class DiagnosticsGameTest {
             TeamData team, rival;
             long beforeMiss;
             BlockPos pos, remote;
-            BarrelBlockEntity barrel;
+            BarrelBlockEntity barrel, backing;
+
+            private void setBread(int count) {
+                (backing == null ? barrel : backing).setItem(0, new ItemStack(Items.BREAD, count));
+            }
 
             @Override public void run() {
                 java.util.concurrent.locks.LockSupport.parkNanos(45_000_000L);
@@ -133,14 +167,44 @@ public final class DiagnosticsGameTest {
                         pos = player.blockPosition().above(8);
                         level.setBlockAndUpdate(pos, Blocks.BARREL.defaultBlockState());
                         barrel = (BarrelBlockEntity) level.getBlockEntity(pos);
+                        if (Boolean.getBoolean("questweft.diagnosticProxy")) {
+                            level.setBlockAndUpdate(pos.west(), Blocks.BARREL.defaultBlockState());
+                            backing = (BarrelBlockEntity) level.getBlockEntity(pos.west());
+                            bindings.placements.transfer(backing, team.getTeamId());
+                            level.removeBlockEntity(pos);
+                            barrel = new ProxyBarrel(pos, backing);
+                            level.setBlockEntity(barrel);
+                            dev.nstut.questweft.api.StockIdentity.register(ProxyBarrel.class, (endpoint, view) -> {
+                                endpoint.resolutions++;
+                                return endpoint.backing;
+                            });
+                        }
                         System.out.println("DIAG_LOGIN uuid=" + player.getUUID() + " team=" + team.getTeamId() + " rival=" + rival.getTeamId());
                     }
                     case 1 -> team.setProgress(prerequisite, prerequisite.getMaxProgress());
                     case 2 -> test.assertTrue(bindings.bind(team.getTeamId(), barrel), "Bind");
-                    case 3 -> barrel.setItem(0, new ItemStack(Items.BREAD, 5));
-                    case 4 -> bindings.placements.transfer(barrel, rival.getTeamId());
-                    case 5 -> bindings.placements.transfer(barrel, team.getTeamId());
+                    case 3 -> setBread(5);
+                    case 4 -> {
+                        if (backing != null) {
+                            ((ProxyBarrel) barrel).checkpoint("allowed", true);
+                            bindings.placements.transfer(backing, rival.getTeamId());
+                            setBread(47);
+                            test.assertTrue(bindings.targetStatus(team.getTeamId(), ((MeasurementTask) stock).selection)
+                                    == Observation.Status.VALUE, "Proxy itself must stay authorized");
+                            System.out.println("DIAG_PROXY authorized endpoint, rival backing above threshold");
+                        } else bindings.placements.transfer(barrel, rival.getTeamId());
+                    }
+                    case 5 -> {
+                        test.assertTrue(team.getProgress(stock) == 0, "Foreign stock advanced the task");
+                        if (backing != null) {
+                            ((ProxyBarrel) barrel).checkpoint("denied", false);
+                            bindings.placements.transfer(backing, team.getTeamId());
+                            setBread(5);
+                            System.out.println("DIAG_PROXY no credit, restored backing ownership");
+                        } else bindings.placements.transfer(barrel, team.getTeamId());
+                    }
                     case 6 -> {
+                        if (backing != null) ((ProxyBarrel) barrel).checkpoint("repaired", true);
                         remote = pos.east(8192);
                         level.getChunkAt(remote);
                         level.setBlockAndUpdate(remote, Blocks.BARREL.defaultBlockState());
@@ -149,14 +213,14 @@ public final class DiagnosticsGameTest {
                     case 7 -> {
                         test.assertTrue(level.getChunkSource().getChunkNow(remote.getX() >> 4, remote.getZ() >> 4) == null, "Reloaded chunk");
                         test.assertTrue(bindings.bind(team.getTeamId(), barrel), "Repair");
-                        barrel.setItem(0, new ItemStack(Items.BREAD, 36));
+                        setBread(36);
                     }
                     case 8 -> {
                         beforeMiss = team.getProgress(stock);
                         test.assertTrue(beforeMiss > 0, "No earned stock streak before miss");
-                        barrel.setItem(0, new ItemStack(Items.BREAD, 2));
+                        setBread(2);
                     }
-                    case 9 -> barrel.setItem(0, new ItemStack(Items.BREAD, 36));
+                    case 9 -> setBread(36);
                     case 10 -> {
                         block(level, pos.east(2), "refinedstorage:crafter");
                         test.assertTrue(bindings.bind(team.getTeamId(), level.getBlockEntity(pos.east(2))), "Crafter");

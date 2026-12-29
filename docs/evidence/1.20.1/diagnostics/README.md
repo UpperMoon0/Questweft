@@ -13,3 +13,5 @@ Follow the [editor and diagnostics steps](../clients.md). The full pack used cor
 | Replace the missing induction casing | [Broken structure](diagnostic-12.png) | [Formed](diagnostic-13.png) |
 
 The grace sequence reported 1,192 then 1,184 then 1,178 ticks left. The remaining grace dropped from 100 to 97 and returned to 100. The client rejected stale failure text alongside repaired readings. The server checked the distant chunk stayed unloaded, the rival had no progress and the brief shortage preserved the streak.
+
+The [authorized proxy regression](proxy/README.md) separately checks a foreign physical inventory behind an authorized endpoint.
