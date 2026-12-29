@@ -96,7 +96,7 @@ final class Selection {
                         .name(v -> Component.translatable("questweft.aggregate." + v)).create()).setNameKey("questweft.editor.aggregation");
         group.addString("dimension", dimension, v -> dimension = v, "", null).setNameKey("questweft.editor.dimension");
         if (exclusive) return;
-        group.addInt("radius", radius, v -> radius = v, 16, 0, 256).setNameKey("questweft.editor.radius");
+        group.add("radius", Picker.integer(0, 256), radius, v -> radius = v, 16).setNameKey("questweft.editor.radius");
         group.addString("corners", corners, v -> corners = v, "", null).setNameKey("questweft.editor.corners");
     }
 

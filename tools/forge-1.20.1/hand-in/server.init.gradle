@@ -1,0 +1,23 @@
+// Keep ForgeGradle's class path, mappings and mod discovery. Only the disposable server changes.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    if (!p.hasProperty('handInTest')) throw new GradleException('Missing -PhandInTest')
+    def dir = p.file(p.property('handInDir'))
+    def step = p.property('handInStep')
+    def phase = p.property('handInPhase')
+    if (!new File(dir, 'disposable-hand-in-world').isFile()) throw new GradleException('Missing test marker')
+    p.tasks.named('runServer').configure { server ->
+        server.runConfig.get().workingDirectory(dir)
+        server.jvmArgs('-XX:ActiveProcessorCount=2', '-XX:TieredStopAtLevel=1')
+        server.maxHeapSize = '1900m'
+        server.systemProperty('handIn.step', step)
+        server.systemProperty('handIn.phase', phase)
+        server.args('--world', "world-$step")
+        server.ignoreExitValue = true
+        server.doLast {
+            int expected = phase in ['crash', 'move'] ? 71 : 0
+            int actual = server.executionResult.get().exitValue
+            if (actual != expected) throw new GradleException("Server exit $actual, expected $expected")
+        }
+    }
+}

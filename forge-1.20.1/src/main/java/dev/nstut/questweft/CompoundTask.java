@@ -52,7 +52,7 @@ public final class CompoundTask extends Task {
     @Override public void fillConfigGroup(ConfigGroup group) {
         super.fillConfigGroup(group);
         group.addString("members", members, v -> configure(v, required), "", null);
-        group.addInt("required", required, v -> configure(members, v), 0, 0, 64);
+        group.add("required", Picker.integer(0, 64), required, v -> configure(members, v), 0);
     }
 
     @Override public void writeData(CompoundTag tag) {

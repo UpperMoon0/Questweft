@@ -2,6 +2,8 @@ package dev.nstut.questweft;
 
 import dev.ftb.mods.ftblibrary.config.ConfigGroup;
 import dev.ftb.mods.ftblibrary.config.NameMap;
+import dev.ftb.mods.ftblibrary.config.ConfigValue;
+import dev.ftb.mods.ftblibrary.util.TooltipList;
 import dev.ftb.mods.ftbquests.quest.Quest;
 import dev.ftb.mods.ftbquests.quest.TeamData;
 import dev.ftb.mods.ftbquests.quest.task.*;
@@ -38,8 +40,7 @@ public final class MeasurementTask extends Task {
 
     @Override
     public void submitTask(TeamData data, ServerPlayer player, ItemStack stack) {
-        if (data.isLocked() || data.isCompleted(this) || !data.canStartTasks(getQuest())
-                || !checkTaskSequence(data)) return;
+        if (!active(data)) return;
         measure(data, player.serverLevel().getServer());
     }
 
@@ -47,30 +48,134 @@ public final class MeasurementTask extends Task {
         Bindings.of(server).sample(data, this, key, probe, filter, condition());
     }
 
+    boolean active(TeamData data) {
+        return !data.isLocked() && !data.isCompleted(this) && data.canStartTasks(getQuest()) && checkTaskSequence(data);
+    }
+
+    boolean observable(TeamData data) {
+        return !selection.inventory() && active(data) && getQuest().isSearchable(data);
+    }
+
+    private final Observation.Hover hover = new Observation.Hover();
+
+    void receive(Observation.Reply reply) {
+        hover.receive(reply);
+    }
+
+    @Override public void addMouseOverText(TooltipList list, TeamData data) {
+        if (data == null || data.isCompleted(this)) { hover.clear(); return; }
+        if (!active(data)) {
+            hover.clear();
+            list.add(Observation.blocked(data, getQuest()));
+            return;
+        }
+        if (selection.inventory() || !getQuest().isSearchable(data)) { hover.clear(); return; }
+        var latest = hover.request(id, data.getTeamId());
+        if (latest == null) {
+            list.add(Component.translatable("questweft.observe.waiting"));
+            return;
+        }
+        appendReading(list, latest);
+    }
+
+    boolean showLowHint(long value) {
+        return comparison == Comparison.MINIMUM && value >= 0 && value < threshold;
+    }
+
+    void appendReading(TooltipList list, Observation.Reply latest) {
+        if (duration > 0) list.add(Component.translatable("questweft.observe.remaining",
+                latest.remaining(duration), duration, latest.graceLeft(grace)));
+        if (latest.status() == Observation.Status.VALUE) {
+            list.add(Component.translatable("questweft.observe.value", quantity(latest.value()), quantity(threshold)));
+            if (showLowHint(latest.value())) {
+                var tip = Component.translatableWithFallback(label("low"), "");
+                if (!tip.getString().isBlank()) list.add(tip);
+            }
+        } else {
+            list.add(Component.translatable("questweft.observe." + latest.status().name().toLowerCase(java.util.Locale.ROOT)));
+        }
+    }
+
     @Override public String formatProgress(TeamData team, long progress) {
         return duration > 0 ? Picker.clock(progress) : super.formatProgress(team, progress);
     }
 
     @Override public Component getAltTitle() {
+        return objective(comparison, threshold, filter, duration);
+    }
+
+    private Component objective(Comparison comparison, long threshold, String filter, int duration) {
         return Component.translatable("questweft.goal", getType().getDisplayName(),
+                terms(comparison, threshold, filter, duration));
+    }
+
+    private Component terms(Comparison comparison, long threshold, String filter, int duration) {
+        return Component.translatable("questweft.terms",
                 switch (comparison) { case MINIMUM -> "≥"; case MAXIMUM -> "≤"; case EXACT -> "="; case INVALID -> "⚠"; },
-                threshold, filter.startsWith("minecraft:") ? filter.substring(10) : filter, duration == 0 ? "" : Component.translatable("questweft.duration", duration));
+                quantity(threshold), filter.startsWith("minecraft:") ? filter.substring(10) : filter,
+                duration == 0 ? Component.translatable("questweft.once") : Component.translatable("questweft.duration", duration));
+    }
+
+    private String label(String suffix) {
+        return "questweft.metric." + key.getNamespace() + "." + key.getPath() + "." + suffix;
+    }
+
+    private Component quantity(long amount) {
+        return Component.literal(Long.toString(amount)).append(Component.translatableWithFallback(label("unit"), ""));
     }
 
     @Override public void fillConfigGroup(ConfigGroup group) {
         super.fillConfigGroup(group);
         selection.edit(group, key.toString().equals("questweft:items"), true);
-        group.addString("filter", filter, v -> filter = v, "", null);
-        if (key.toString().equals("questweft:items")) Picker.item(group, "choose_item", false, id -> filter = Picker.withSide(filter, id));
-        if (key.toString().equals("questweft:infrastructure")) Picker.item(group, "choose_block", true, id -> filter = id);
-        if (key.toString().equals("questweft:fluid")) Picker.fluid(group, id -> filter = Picker.withSide(filter, id));
-        group.addLong("threshold", threshold, v -> threshold = v, 1, 0, Long.MAX_VALUE);
-        group.addInt("duration", duration, v -> duration = v, 0, 0, Integer.MAX_VALUE);
-        group.addInt("grace", grace, v -> grace = v, 0, 0, Window.LIMIT).setNameKey("questweft.editor.grace");
-        group.addEnum("comparison", comparison, v -> comparison = v,
+        var rule = dev.nstut.questweft.api.EditorRules.forMetric(key);
+        var target = group.addString("filter", filter, v -> filter = v, "", null);
+        ConfigValue<ItemStack> picked = switch (rule.kind()) {
+            case ITEM -> Picker.item(group, "choose_item", false, id -> filter = Picker.withSide(filter, id));
+            case BLOCK -> Picker.item(group, "choose_block", true, id -> filter = Picker.withSide(filter, id));
+            default -> null;
+        };
+        var fluid = rule.kind() == dev.nstut.questweft.api.EditorRules.Kind.FLUID
+                ? Picker.fluid(group, id -> filter = Picker.withSide(filter, id)) : null;
+        var amount = group.add("threshold", Picker.amount(0, Long.MAX_VALUE), threshold, v -> threshold = v, 1L);
+        var ticks = group.add("duration", Picker.integer(0, Integer.MAX_VALUE), duration, v -> duration = v, 0);
+        ticks.setNameKey("questweft.editor.ticks");
+        group.add("grace", Picker.integer(0, Window.LIMIT), grace, v -> grace = v, 0).setNameKey("questweft.editor.grace");
+        var mode = group.addEnum("comparison", comparison, v -> comparison = v,
                 NameMap.of(Comparison.MINIMUM, comparison == Comparison.INVALID ? Comparison.values()
                                 : new Comparison[]{Comparison.MINIMUM, Comparison.MAXIMUM, Comparison.EXACT})
                         .name(v -> Component.translatable("questweft." + v.name())).create());
+        // Read the editor's private draft. Saving applies the fields in insertion order.
+        group.add("preview", new Picker.Preview() {
+            private String resource() {
+                String resource = target.getValue();
+                if (picked != null && !picked.getValue().isEmpty()) {
+                    var item = picked.getValue().getItem();
+                    if (rule.kind() == dev.nstut.questweft.api.EditorRules.Kind.BLOCK) {
+                        if (!(item instanceof net.minecraft.world.item.BlockItem block)) return null;
+                        return Picker.withSide(resource, net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block.getBlock()).toString());
+                    }
+                    return Picker.withSide(resource, net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item).toString());
+                }
+                if (fluid != null && fluid.getValue() != null && !fluid.getValue().isEmpty())
+                    return Picker.withSide(resource, net.minecraft.core.registries.BuiltInRegistries.FLUID.getKey(fluid.getValue().getFluid()).toString());
+                return resource;
+            }
+
+            @Override String problem() {
+                var resource = resource();
+                return resource == null ? "questweft.editor.block" : rule.problem(resource);
+            }
+
+            @Override public Component getStringForGUI(String ignored) {
+                var problem = problem();
+                if (!problem.isEmpty()) return Component.translatable(problem).withStyle(net.minecraft.ChatFormatting.RED);
+                return terms(mode.getValue(), amount.getValue(), resource(), ticks.getValue());
+            }
+
+            @Override public void addInfo(TooltipList list) {
+                list.add(Component.translatable("questweft.goal", getType().getDisplayName(), getStringForGUI("")));
+            }
+        }, "", ignored -> {}, "").setNameKey("questweft.editor.preview").setCanEdit(false);
     }
 
     @Override public void writeData(CompoundTag tag) {
@@ -85,6 +190,7 @@ public final class MeasurementTask extends Task {
 
     @Override public void readData(CompoundTag tag) {
         super.readData(tag);
+        hover.clear();
         selection.read(tag);
         filter = tag.getString("filter");
         threshold = tag.contains("threshold") ? Math.max(0, tag.getLong("threshold")) : 1;
@@ -105,6 +211,7 @@ public final class MeasurementTask extends Task {
 
     @Override public void readNetData(FriendlyByteBuf buf) {
         super.readNetData(buf);
+        hover.clear();
         selection.read(buf);
         filter = buf.readUtf();
         threshold = Math.max(0, buf.readLong());

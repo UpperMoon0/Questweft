@@ -29,6 +29,8 @@ final class Bindings extends SavedData {
     final Placements placements = new Placements();
     private static final boolean CHUNKS = net.minecraftforge.fml.ModList.get().isLoaded("ftbchunks");
     private final MinecraftServer server;
+    private record StockQuery(Search search, ResourceLocation metric, String filter, Selection.Aggregate aggregate) {}
+    private final Map<StockQuery, Long> totals = new HashMap<>();
     private record Search(UUID team, Selection.Region region) {}
     private final Map<Search, Set<BlockEntity>> searches = new HashMap<>();
     private final Map<ResourceLocation, Integer> lastFailure = new HashMap<>();
@@ -36,10 +38,12 @@ final class Bindings extends SavedData {
     private static final class Snapshot {
         final Object backing;
         final long amount;
+        final Metrics.Failure failure;
 
-        Snapshot(Object backing, long amount) {
+        Snapshot(Object backing, long amount, Metrics.Failure failure) {
             this.backing = backing;
             this.amount = amount;
+            this.failure = failure;
         }
     }
 
@@ -74,10 +78,20 @@ final class Bindings extends SavedData {
     }
 
 
+    final Observation observations = new Observation();
+
     void releaseSamples() {
+        observations.expire(server.getTickCount());
+        // With no sample, the next observation cannot continue a streak. Drop task
+        // references even if the last team disconnected and sample() never runs again.
+        if (tick != server.getTickCount() && (!current.isEmpty() || !previous.isEmpty())) {
+            previous = Collections.emptyMap();
+            current = new HashMap<>();
+        }
         if (server.getTickCount() % 20 == 0) windows.prune(server.overworld().getGameTime());
         readings.clear();
         searches.clear();
+        totals.clear();
         if (operations.advance(server.getTickCount())) lockedAtCommit.clear();
     }
 
@@ -215,6 +229,7 @@ final class Bindings extends SavedData {
 
     private void changed(UUID team) {
         searches.clear();
+        totals.clear();
         current.keySet().removeIf(s -> s.team.equals(team));
         if (!previous.isEmpty()) previous.keySet().removeIf(s -> s.team.equals(team));
         setDirty();
@@ -319,6 +334,34 @@ final class Bindings extends SavedData {
         return candidates;
     }
 
+    boolean hasSamples(UUID team) {
+        return current.keySet().stream().anyMatch(s -> s.team.equals(team))
+                || previous.keySet().stream().anyMatch(s -> s.team.equals(team));
+    }
+
+    Observation.Status unavailable(UUID team, Selection sel, Metrics.Failure reason) {
+        if (sel.scope == Selection.Scope.SINGLE || sel.scope == Selection.Scope.LINKED || sel.scope == Selection.Scope.RADIUS) {
+            var links = bindings.get(team);
+            if (links == null || links.isEmpty()) return Observation.Status.LINK;
+            for (var link : links.values()) {
+                if (!sel.dimensionMatches(link.dimension.location())) continue;
+                var level = server.getLevel(link.dimension);
+                if (level == null || level.getChunkSource().getChunkNow(link.pos.getX() >> 4, link.pos.getZ() >> 4) == null)
+                    return Observation.Status.UNLOADED;
+                var entity = resolve(link);
+                if (entity == null) return Observation.Status.LINK;
+                if (!team.equals(attributed(entity))) return Observation.Status.DENIED;
+                if (sel.scope != Selection.Scope.LINKED) break;
+            }
+        }
+        return switch (reason) {
+            case NETWORK -> Observation.Status.NETWORK;
+            case STRUCTURE -> Observation.Status.STRUCTURE;
+            case FILTER -> Observation.Status.FILTER;
+            default -> Observation.Status.UNKNOWN;
+        };
+    }
+
     void sample(TeamData data, MeasurementTask task, ResourceLocation key, Metrics.Probe probe,
                 String filter, Condition condition) {
         int now = server.getTickCount();
@@ -326,6 +369,7 @@ final class Bindings extends SavedData {
             previous = now == tick + 1 ? current : Map.of();
             current = new HashMap<>();
             searches.clear();
+            totals.clear();
             readings.clear();
             tick = now;
         }
@@ -334,6 +378,8 @@ final class Bindings extends SavedData {
         if (current.containsKey(sub)) return;
         Set<Object> seen = Collections.newSetFromMap(new IdentityHashMap<>());
         long reading = -1;
+        boolean diagnose = observations.requested();
+        Metrics.Failure failureReason = Metrics.Failure.UNKNOWN;
         if (sel.inventory() && key.toString().equals("questweft:items")) {
             var item = ResourceLocation.tryParse(filter);
             if (filter.isEmpty() || (item != null && BuiltInRegistries.ITEM.containsKey(item)
@@ -364,63 +410,93 @@ final class Bindings extends SavedData {
                 }
             }
         } else if (!sel.inventory()) {
-            var candidates = searches.computeIfAbsent(new Search(sub.team, sel.region()), k -> candidates(sub.team, sel));
-            StockViews views = new StockViews();
-            for (var entity : candidates) {
-                if (entity.isRemoved()) {
-                    // A cached search may outlive a link within this tick. Never use a partial linked total.
-                    if (sel.scope == Selection.Scope.LINKED) {
-                        reading = -1;
-                        break;
-                    }
-                    continue;
-                }
-                Object identity;
-                Snapshot snapshot;
-                try {
-                    identity = Metrics.identity(key, entity);
-                    if (identity == null || (!(probe instanceof StockProbe) && seen.contains(identity))) continue;
-                    Reading request = new Reading(entity, key, filter);
-                    snapshot = readings.get(request);
-                    Object backing;
-                    Object view = null;
-                    if (snapshot != null) {
-                        backing = snapshot.backing;
-                    } else {
-                        view = handler(key, entity, filter);
-                        if (view == null) continue;
-                        backing = probe instanceof StockProbe
-                                ? dev.nstut.questweft.api.StockIdentity.resolve(entity, view) : view;
-                        if (backing == null) { reading = -1; break; }
-                    }
-                    if (backing instanceof BlockEntity && backing != entity) {
-                        BlockEntity target = (BlockEntity) backing;
-                        if (!sub.team.equals(attributed(target)) || resolve(location(target)) != target) {
+            var search = new Search(sub.team, sel.region());
+            var candidates = searches.computeIfAbsent(search, k -> candidates(sub.team, sel));
+            // Instantaneous stock uses a single tick snapshot. Streaks and adapter metrics
+            // must still check their source identities on every subscription.
+            var query = condition.duration() == 0 && key.getNamespace().equals("questweft")
+                    && (key.getPath().equals("items") || key.getPath().equals("fluid") || key.getPath().equals("energy"))
+                    ? new StockQuery(search, key, filter, sel.aggregation) : null;
+            Long cached = query == null ? null : totals.get(query);
+            if (cached != null && candidates.stream().noneMatch(BlockEntity::isRemoved)) {
+                reading = cached;
+            } else {
+                boolean cacheable = true;
+                StockViews views = new StockViews();
+                for (var entity : candidates) {
+                    if (entity.isRemoved()) {
+                        // A cached search may outlive a link within this tick. Never use a partial linked total.
+                        if (sel.scope == Selection.Scope.LINKED) {
                             reading = -1;
                             break;
                         }
+                        continue;
                     }
-                    if (snapshot == null) {
-                        snapshot = new Snapshot(backing, read(request, probe, view));
-                        readings.put(request, snapshot);
+                    Object identity;
+                    Snapshot snapshot;
+                    try {
+                        var source = Metrics.inspect(() -> Metrics.identity(key, entity));
+                        identity = source.value();
+                        if (identity == null && source.reason() != Metrics.Failure.UNKNOWN) failureReason = source.reason();
+                        if (identity == null || (!(probe instanceof StockProbe) && seen.contains(identity))) continue;
+                        Reading request = new Reading(entity, key, filter);
+                        snapshot = readings.get(request);
+                        Object backing;
+                        Object view = null;
+                        if (snapshot != null) {
+                            backing = snapshot.backing;
+                        } else {
+                            view = handler(key, entity, filter);
+                            if (view == null) continue;
+                            backing = probe instanceof StockProbe
+                                    ? dev.nstut.questweft.api.StockIdentity.resolve(entity, view) : view;
+                            if (backing == null) { reading = -1; break; }
+                        }
+                        if (backing instanceof BlockEntity && backing != entity) {
+                            cacheable = false; // A remote backing can disappear independently.
+                            BlockEntity target = (BlockEntity) backing;
+                            if (!sub.team.equals(attributed(target)) || resolve(location(target)) != target) {
+                                reading = -1;
+                                break;
+                            }
+                        }
+                        if (snapshot == null) {
+                            // A watch may arrive between two tasks sharing a cached read in the same tick.
+                            var sampleView = view;
+                            var result = Metrics.inspect(() -> read(request, probe, sampleView));
+                            snapshot = new Snapshot(backing, result.value(), result.reason());
+                            readings.put(request, snapshot);
+                        }
+                        if (probe instanceof StockProbe && dev.nstut.questweft.api.StockIdentity.registered(entity))
+                            identity = snapshot.backing;
+                    } catch (RuntimeException failure) {
+                        reading = -1;
+                        break;
                     }
-                    if (probe instanceof StockProbe && dev.nstut.questweft.api.StockIdentity.registered(entity))
-                        identity = snapshot.backing;
-                } catch (RuntimeException failure) {
-                    reading = -1;
-                    break;
+                    long value = snapshot.amount;
+                    Object backing = snapshot.backing;
+                    if (value < 0) {
+                        if (snapshot.failure != Metrics.Failure.UNKNOWN) failureReason = snapshot.failure;
+                        continue;
+                    }
+                    StockViews.Result result = views.observe(backing, value);
+                    if (result == StockViews.Result.CONFLICT) { reading = -1; break; }
+                    if (result == StockViews.Result.DUPLICATE) continue;
+                    seen.add(identity);
+                    reading = sel.combine(reading, value);
                 }
-                long value = snapshot.amount;
-                Object backing = snapshot.backing;
-                if (value < 0) continue;
-                StockViews.Result result = views.observe(backing, value);
-                if (result == StockViews.Result.CONFLICT) { reading = -1; break; }
-                if (result == StockViews.Result.DUPLICATE) continue;
-                seen.add(identity);
-                reading = sel.combine(reading, value);
+                if (query != null && cacheable) totals.put(query, reading);
             }
         }
         if (sel.aggregation == Selection.Aggregate.INVALID) reading = -1;
+        var reason = failureReason;
+        if (condition.duration() == 0 && !sel.inventory()) {
+            long next = condition.progress(reading, 0, false);
+            if (diagnose) observations.report(data, task, reading, next, 0, () -> unavailable(sub.team, sel, reason));
+            current.put(sub, new Streak(List.of(), next, next, 0));
+            if (data.getProgress(task) != next) data.setProgress(task, next);
+            return;
+        }
         var before = previous.get(sub);
         long old = data.getProgress(task);
         boolean consecutive = before != null && before.sources.size() == seen.size() && before.sources.stream().allMatch(ref -> seen.contains(ref.get())) && before.published == old;
@@ -428,6 +504,7 @@ final class Bindings extends SavedData {
         int misses = Grace.pause(condition.duration(), task.grace, consecutive, reading,
                 consecutive ? before.progress : 0, next, consecutive ? before.misses : 0);
         if (misses > 0) next = before.progress;
+        if (diagnose && !sel.inventory()) observations.report(data, task, reading, next, misses, () -> unavailable(sub.team, sel, reason));
         boolean publish = condition.duration() == 0 || next <= 1 || next % 20 == 0 || next == condition.maximum();
         current.put(sub, new Streak(seen.stream().map(WeakReference::new).toList(), next, publish ? next : old, misses));
         if (publish && old != next) data.setProgress(task, next);

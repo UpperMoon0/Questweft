@@ -3,6 +3,7 @@ package dev.nstut.questweft;
 import dev.ftb.mods.ftbquests.quest.*;
 import dev.nstut.questweft.api.ResourceEvents;
 import dev.nstut.questweft.api.Processing;
+import dev.nstut.questweft.api.EditorRules;
 import dev.ftb.mods.ftbquests.quest.task.TaskTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.*;
@@ -25,6 +26,33 @@ public class QuestweftGameTest {
                 (endpoint, view) -> ALIASES.getOrDefault(endpoint, endpoint));
     }
 
+    private static void checkHostSave(GameTestHelper test) {
+        try {
+            var root = java.nio.file.Files.createTempDirectory("weft-host-save");
+            var id = UUID.randomUUID();
+            var player = new CompoundTag();
+            player.putInt("XpTotal", 7);
+            var data = new CompoundTag();
+            data.put("Player", player);
+            var level = new CompoundTag();
+            level.put("Data", data);
+            var local = root.resolve("level.dat");
+            net.minecraft.nbt.NbtIo.writeCompressed(level, local.toFile());
+            var remote = java.nio.file.Files.createDirectory(root.resolve("playerdata")).resolve(id + ".dat");
+            player.putInt("XpTotal", 14);
+            net.minecraft.nbt.NbtIo.writeCompressed(player, remote.toFile());
+            test.assertTrue(HandIns.readPlayer(root, id, true).getInt("XpTotal") == 7, "Host used playerdata");
+            test.assertTrue(HandIns.readPlayer(root, id, false).getInt("XpTotal") == 14, "Guest used level.dat");
+            data.remove("Player");
+            net.minecraft.nbt.NbtIo.writeCompressed(level, local.toFile());
+            test.assertTrue(HandIns.readPlayer(root, id, true).isEmpty(), "Missing host proof fell back to guest");
+            for (var path : java.util.List.of(remote, remote.getParent(), local, root)) java.nio.file.Files.delete(path);
+            System.out.println("Questweft host 7 XP, guest 14 XP, missing host proof rejected");
+        } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException(e);
+        }
+    }
+
     @GameTest(template = "empty")
     public static void monitorBarrel(GameTestHelper test) {
         var level = test.getLevel();
@@ -42,7 +70,51 @@ public class QuestweftGameTest {
         var data = new TeamData(UUID.randomUUID(), file);
         var other = new TeamData(UUID.randomUUID(), file);
         var bindings = Bindings.of(level.getServer());
+        var stockKey = ResourceLocation.parse("questweft:items");
+        var stockRule = EditorRules.forMetric(stockKey);
+        test.assertTrue(stockRule.problem("minecraft:bread@north").isEmpty()
+                && stockRule.problem("minecraft:bread@sideways").equals("questweft.editor.face")
+                && stockRule.problem("minecraft:air").equals("questweft.editor.item")
+                && stockRule.problem("absent_mod:no_item").equals("questweft.editor.item"),
+                "Invalid stock editor targets accepted or valid target rejected");
+        test.assertTrue(EditorRules.forMetric(ResourceLocation.parse("questweft:energy"))
+                .problem("minecraft:bread").equals("questweft.editor.empty"), "Energy accepted an item");
+        test.assertTrue(EditorRules.forMetric(ResourceLocation.parse("questweft:fluid"))
+                .problem("minecraft:water@up").isEmpty(), "Valid fluid rejected");
+        checkHostSave(test);
+        var paused = new Observation.Reply(task.id, data.getTeamId(), Observation.Status.VALUE, 0, 39,
+                Grace.pause(100, 60, true, 0, 39, 0, 0));
+        test.assertTrue(paused.remaining(100) == 61 && paused.graceLeft(60) == 59, "Stale grace timer");
+        if (Boolean.getBoolean("questweft.packTest")) {
+            var disk = (MeasurementTask) TaskTypes.TYPES.get(ResourceLocation.parse("questweft_refined_storage:disk_percent"))
+                    .createTask(10010, quest);
+            var limits = new CompoundTag();
+            limits.putString("comparison", "MAXIMUM");
+            limits.putLong("threshold", 75);
+            disk.readData(limits);
+            test.assertTrue(!disk.showLowHint(90) && !disk.showLowHint(0), "Low stock hint for disk maximum");
+            test.assertTrue(task.showLowHint(0) && !task.showLowHint(-1), "Zero and unknown mixed");
+            System.out.println("Questweft maximum disk 90/75 no low hint, zero vs unknown, grace 61/59 passed");
+        }
+        test.assertTrue(bindings.unavailable(data.getTeamId(), task.selection, dev.nstut.questweft.api.Metrics.Failure.UNKNOWN) == Observation.Status.LINK,
+                "Missing target diagnostic");
+        var far = barrel.getBlockPos().offset(65536, 0, 65536);
+        var chunks = level.getChunkSource();
+        test.assertTrue(chunks.getChunkNow(far.getX() >> 4, far.getZ() >> 4) == null, "Expected distant chunk absent");
+        var unloaded = new BarrelBlockEntity(far, Blocks.BARREL.defaultBlockState());
+        unloaded.setLevel(level);
+        test.assertTrue(bindings.bind(data.getTeamId(), unloaded), "Unable to prepare distant link");
+        test.assertTrue(bindings.unavailable(data.getTeamId(), task.selection, dev.nstut.questweft.api.Metrics.Failure.UNKNOWN)
+                == Observation.Status.UNLOADED, "Missing unloaded diagnostic");
+        test.assertTrue(chunks.getChunkNow(far.getX() >> 4, far.getZ() >> 4) == null, "Diagnostic loaded distant chunk");
         test.assertTrue(bindings.bind(data.getTeamId(), barrel), "Initial binding failed");
+        barrel.getPersistentData().putUUID("questweft:team", other.getTeamId());
+        test.assertTrue(bindings.unavailable(data.getTeamId(), task.selection, dev.nstut.questweft.api.Metrics.Failure.UNKNOWN)
+                == Observation.Status.DENIED, "Placement conflict was not denied");
+        barrel.getPersistentData().remove("questweft:team");
+        System.out.println("Questweft absent chunk stayed unloaded and conflicting ownership denied");
+        test.assertTrue(bindings.unavailable(data.getTeamId(), task.selection, dev.nstut.questweft.api.Metrics.Failure.UNKNOWN) == Observation.Status.UNKNOWN,
+                "Stale link diagnostic");
         test.assertTrue(!bindings.bind(other.getTeamId(), barrel), "Duplicate binding accepted");
         barrel.setItem(0, new ItemStack(Items.BREAD, 32));
         barrel.setItem(1, new ItemStack(Items.STONE, 64));
@@ -105,18 +177,43 @@ public class QuestweftGameTest {
             bindings.release(level.dimension(), alias.getBlockPos());
             level.removeBlock(alias.getBlockPos(), false);
         }
-        test.runAfterDelay(2, () -> {
+        // Unlinking the alias invalidates subscriptions. Start one and leave its binding untouched.
+        task.measure(data, level.getServer());
+        test.assertTrue(bindings.hasSamples(data.getTeamId()), "No active subscription before idle test");
+        test.runAfterDelay(3, () -> {
+            test.assertTrue(!bindings.hasSamples(data.getTeamId()), "Idle task retained after polling stopped");
             barrel.clearContent();
             task.measure(data, level.getServer());
             test.assertTrue(data.getProgress(task) == 0, "Stale inventory");
-            barrel.setLootTable(ResourceLocation.parse("minecraft:chests/simple_dungeon"), 42L);
-            test.runAfterDelay(2, () -> {
-                task.measure(data, level.getServer());
-                test.assertTrue(barrel.lootTable != null, "Inventory probe generated loot");
-                test.assertTrue(data.getProgress(task) == 0, "Pending loot credited");
-                bindings.bind(data.getTeamId(), null);
-                test.succeed();
+        });
+        // Register the entire timeline up front. GameTest iterates its scheduled callbacks in place.
+        var streak = (MeasurementTask) type.createTask(10009, quest);
+        var goal = new CompoundTag();
+        goal.putLong("threshold", 1);
+        goal.putInt("duration", 100);
+        goal.putInt("grace", 60);
+        streak.readData(goal);
+        for (int i = 1; i <= 41; i++) {
+            int step = i;
+            test.runAfterDelay(3 + step, () -> {
+                if (step == 1 || step == 41) barrel.setItem(0, new ItemStack(Items.BREAD));
+                if (step == 40) barrel.clearContent();
+                streak.measure(data, level.getServer());
+                if (step == 40) test.assertTrue(data.getProgress(streak) == 20, "Expected throttled FTB value");
+                if (step == 41) {
+                    test.assertTrue(data.getProgress(streak) == 40, "Grace lost or credited a missing tick");
+                    System.out.println("Questweft 39 good samples, one measured miss, resumed at 40");
+                    barrel.clearContent();
+                    barrel.setLootTable(ResourceLocation.parse("minecraft:chests/simple_dungeon"), 42L);
+                }
             });
+        }
+        test.runAfterDelay(46, () -> {
+            task.measure(data, level.getServer());
+            test.assertTrue(barrel.lootTable != null, "Inventory probe generated loot");
+            test.assertTrue(data.getProgress(task) == 0, "Pending loot credited");
+            bindings.bind(data.getTeamId(), null);
+            test.succeed();
         });
     }
 
@@ -355,7 +452,7 @@ public class QuestweftGameTest {
         test.assertTrue(!Processing.surrender(hopper, orderId, new Object(), bread, reject), "Non-primary source");
         // An external provider can fail after taking items. Never retry the same receipt
         // or issue credit for a callback that failed to confirm the debit.
-        var interrupted = new Object();
+        var interrupted = UUID.randomUUID();
         var escrow = new ItemStack(Items.BREAD, 1);
         var fault = new IllegalStateException("Injected interruption after removal");
         try {
@@ -369,6 +466,23 @@ public class QuestweftGameTest {
         }
         test.assertTrue(escrow.isEmpty() && data.getProgress(order) == 0, "Unconfirmed payment credited");
         test.assertTrue(!Processing.surrender(furnace, orderId, interrupted, bread, reject), "Interrupted receipt replayed");
+        // A deserialized UUID has fresh Java identity and bypasses the tick-local token guard.
+        test.assertTrue(!Processing.surrender(furnace, orderId, UUID.fromString(interrupted.toString()),
+                new ItemStack(Items.BREAD), reject), "Reconstructed operation replayed");
+        try {
+            var journal = HandIns.journal(level.getServer());
+            var request = new HandInJournal.Request(interrupted, null, data.getTeamId(), 51001, 51101,
+                    "minecraft:bread", 1, 0);
+            var pending = new HandInJournal.Entry(request, HandInJournal.Stage.PENDING);
+            test.assertTrue(pending.equals(journal.read(interrupted)), "Uncertain external debit lost");
+            test.assertTrue(!journal.resolve(interrupted, false, true), "Unauthorized resolution");
+            escrow.grow(1); // Test operator restores the withheld bread before voiding.
+            test.assertTrue(escrow.getCount() == 1 && journal.resolve(interrupted, true, false)
+                    && !journal.resolve(interrupted, true, true) && data.getProgress(order) == 0,
+                    "Resolution changed quest progress or settled twice");
+        } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException(e);
+        }
         System.out.println("Questweft interrupted debit refused credit and replay");
         var priorDelivery = new Object();
         ResourceEvents.delivered(furnace, priorDelivery, bread);

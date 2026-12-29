@@ -151,3 +151,8 @@ repositories {
 dependencies {
     compileOnly('dev.latvian.mods:kubejs-forge:2001.6.5-build.26@jar') { transitive = false }
 }
+
+if (project.hasProperty('handInTest')) {
+    sourceSets.main.java.srcDir '../tools/forge-1.20.1/hand-in/java'
+    tasks.withType(Jar).configureEach { enabled = false }
+}

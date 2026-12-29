@@ -28,8 +28,18 @@ public final class StorageNetworkGameTest {
     }
 
     private static TestFunction network(String mod, String supply, String drive) {
-        return new TestFunction("storage", mod + ".active_drive", "questweft:empty", 220, 0, true,
+        return new TestFunction("storage", mod + ".active_drive", "questweft:empty", 340, 0, true,
                 test -> checkDrive(test, mod, supply, drive));
+    }
+
+    private static Metrics.Probe probe(MeasurementTask task) {
+        try {
+            var field = MeasurementTask.class.getDeclaredField("probe");
+            field.setAccessible(true);
+            return (Metrics.Probe) field.get(task);
+        } catch (ReflectiveOperationException failure) {
+            throw new AssertionError(failure);
+        }
     }
 
     private static void checkDrive(GameTestHelper test, String mod, String supply, String drive) {
@@ -76,6 +86,23 @@ public final class StorageNetworkGameTest {
             task.measure(team, level.getServer());
             test.assertTrue(team.getProgress(task) >= (mod.equals("questweft_ae2") ? 2 : 1), "Expected active devices for " + mod
                     + ", got " + team.getProgress(task));
+            var bad = Metrics.inspect(() -> probe(task).read(target, "minecraft:bread"));
+            test.assertTrue(bad.value() == -1 && bad.reason() == Metrics.Failure.FILTER,
+                    "Unsupported devices filter mislabeled for " + mod);
+            test.setBlock(otherPos.west(), Blocks.AIR);
+        });
+        test.runAfterDelay(180, () -> {
+            var key = ResourceLocation.parse(mod + ":devices");
+            var offline = Metrics.inspect(() -> Metrics.identity(key, separateDrive));
+            test.assertTrue(offline.value() == null && offline.reason() == Metrics.Failure.NETWORK,
+                    "Unpowered drive was not identified as offline for " + mod);
+            test.setBlock(otherPos.west(), BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(supply)).orElseThrow());
+        });
+        test.runAfterDelay(280, () -> {
+            var repaired = Metrics.inspect(() -> probe(task).read(separateDrive, ""));
+            test.assertTrue(repaired.value() >= (mod.equals("questweft_ae2") ? 2 : 1) && repaired.reason() == Metrics.Failure.UNKNOWN,
+                    "Drive did not recover after power restoration for " + mod);
+            System.out.println("Questweft filter, offline drive and repair passed for " + mod);
             test.setBlock(pos, Blocks.AIR);
             test.runAfterDelay(3, () -> {
                 task.measure(team, level.getServer());
