@@ -1,0 +1,20 @@
+
+// Temporary project only. Capture runnable commands without launching or packaging.
+tasks.withType(Jar).configureEach { enabled = false }
+neoForge.runs {
+    gameTestServer {
+        type = 'gameTestServer'
+        gameDirectory = project.file('build/game-test')
+    }
+}
+tasks.withType(JavaExec).configureEach {
+    if (name in ['runGameTestServer', 'runClient']) {
+        doFirst {
+            def command = [javaLauncher.get().executablePath.asFile.absolutePath] + allJvmArgs +
+                    ['-cp', classpathProvider.asPath, mainClass.get()] + args +
+                    argumentProviders.collectMany { it.asArguments().toList() }
+            project.file(name + '.json').text = groovy.json.JsonOutput.toJson(command)
+            throw new org.gradle.api.tasks.StopExecutionException()
+        }
+    }
+}
