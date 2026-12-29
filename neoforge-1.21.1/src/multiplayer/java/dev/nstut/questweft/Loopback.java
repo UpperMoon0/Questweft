@@ -106,7 +106,8 @@ public final class Loopback {
         test.onEachTick(new Runnable() {
             final UUID firstId = UUID.nameUUIDFromBytes("OfflinePlayer:WeftA".getBytes(java.nio.charset.StandardCharsets.UTF_8));
             final UUID secondId = UUID.nameUUIDFromBytes("OfflinePlayer:WeftB".getBytes(java.nio.charset.StandardCharsets.UTF_8));
-            int phase;
+            int phase, repair;
+            final boolean hover = "1".equals(System.getenv("QUESTWEFT_CAPTURE_HOVER"));
             boolean edited;
             TeamData owner, other, shared, departed;
             dev.ftb.mods.ftbteams.data.PartyTeam party;
@@ -238,7 +239,7 @@ public final class Loopback {
                     test.assertTrue(!owner.getTeamId().equals(other.getTeamId()), "Distinct player teams required");
                     test.assertTrue(bindings.bind(owner.getTeamId(), barrel), "First binding");
                     test.assertTrue(!bindings.bind(other.getTeamId(), barrel), "Duplicate binding accepted");
-                    test.assertTrue(bindings.bind(other.getTeamId(), otherBarrel), "Second binding");
+                    if (!hover) test.assertTrue(bindings.bind(other.getTeamId(), otherBarrel), "Second binding");
                     a.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
                     a.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.BREAD, 5));
                     server.getCommands().performPrefixedCommand(a.createCommandSourceStack(), personalOffer);
@@ -255,6 +256,25 @@ public final class Loopback {
                     owner.setPlayerEditMode(a, true);
                     test.assertTrue(dev.ftb.mods.ftbquests.integration.PermissionsHelper.canPlayerEdit(a), "No editor permission");
                     phase = 1;
+                }
+                if (phase == 1 && hover && repair < 3) {
+                    test.assertTrue(!b.hasPermissions(2), "Expected non-operator");
+                    if (repair == 0 && seen("link")) {
+                        test.assertTrue(bindings.bind(other.getTeamId(), otherBarrel), "Second binding");
+                        otherBarrel.getPersistentData().putUUID("questweft:team", owner.getTeamId());
+                        repair++;
+                    } else if (repair == 1 && seen("denied")) {
+                        otherBarrel.getPersistentData().remove("questweft:team");
+                        otherBarrel.clearContent();
+                        repair++;
+                    } else if (repair == 2 && seen("zero")) {
+                        otherBarrel.setItem(0, new ItemStack(Items.BREAD, 5));
+                        repair++;
+                    }
+                    stock.measure(owner, server);
+                    stock.measure(other, server);
+                    if (repair < 3) test.assertTrue(other.getProgress(stock) == 0, "Unavailable stock disclosed");
+                    return;
                 }
                 if (phase == 1 && !edited && seen("WeftB-edit")) {
                     test.assertTrue(stock.getMaxProgress() == 96, "Server did not apply the editor packet");

@@ -18,6 +18,8 @@ public final class EditorRules {
     public record Rule(Kind kind, boolean optional, boolean sided, String error, Predicate<ResourceLocation> accepts) {
         /** Returns a translation key or the empty string when the complete draft is valid. */
         public String problem(String filter) {
+            // Third-party probes own their text syntax, including literal @ characters.
+            if (kind == Kind.TEXT) return filter.isEmpty() && !optional ? error : "";
             int split = filter.indexOf('@');
             if (split >= 0) {
                 if (!sided) return "questweft.editor.unsided";
@@ -27,9 +29,9 @@ public final class EditorRules {
             }
             if (filter.isEmpty()) return optional ? "" : error;
             if (kind == Kind.NONE) return error;
-            if (kind == Kind.TEXT) return "";
             ResourceLocation id = ResourceLocation.tryParse(filter);
-            if (id == null || !id.toString().equals(filter)) return error;
+            // Block probes compare full ID strings. Item and fluid probes parse vanilla shorthand.
+            if (id == null || (kind == Kind.BLOCK && !id.toString().equals(filter))) return error;
             boolean present = switch (kind) {
                 case ITEM -> BuiltInRegistries.ITEM.getOptional(id).filter(item -> item != Items.AIR).isPresent();
                 case BLOCK -> BuiltInRegistries.BLOCK.getOptional(id).filter(block -> block != Blocks.AIR).isPresent();

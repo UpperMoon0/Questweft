@@ -183,6 +183,45 @@ public final class ProcessingTask extends Task {
         else line.accept("personal", new Object[]{units, getMaxProgress(), personalXp});
     }
 
+    private final Observation.Hover hover = new Observation.Hover();
+
+    boolean observable(TeamData team) {
+        return window > 0 && window <= Window.LIMIT && !consecutive && !exclusive && !invalidSustain()
+                && !team.isLocked() && !team.isCompleted(this) && team.canStartTasks(getQuest())
+                && checkTaskSequence(team) && getQuest().isSearchable(team);
+    }
+
+    Observation.Reply observation(TeamData team, net.minecraft.server.MinecraftServer server, long generation) {
+        long progress = team.getProgress(this);
+        long rate = Bindings.of(server).windows.current(orderKey(team.getTeamId()), server.overworld().getGameTime(),
+                window, Window.target(count, batches), progress, sustain, best);
+        return new Observation.Reply(id, team.getTeamId(), Observation.Status.VALUE, rate, progress, 0, generation);
+    }
+
+    void receive(Observation.Reply reply) {
+        hover.receive(reply);
+    }
+
+    @Override public void addMouseOverText(dev.ftb.mods.ftblibrary.util.TooltipList list, TeamData team) {
+        if (team == null || team.isCompleted(this) || window <= 0 || consecutive || exclusive) { hover.clear(); return; }
+        if (!observable(team)) {
+            hover.clear();
+            if (team.isLocked() || !team.canStartTasks(getQuest()) || !checkTaskSequence(team))
+                list.add(Observation.blocked(team, getQuest()));
+            return;
+        }
+        var latest = hover.request(id, team.getTeamId());
+        if (latest == null) {
+            list.add(net.minecraft.network.chat.Component.translatable("questweft.observe.waiting"));
+            return;
+        }
+        list.add(net.minecraft.network.chat.Component.translatable("questweft.status.rolling",
+                window, latest.value(), Window.target(count, batches)));
+        if (sustain > 0) list.add(net.minecraft.network.chat.Component.translatable("questweft.observe.rate_remaining",
+                Math.max(0L, sustain - Math.max(0L, latest.progress() - 1L))));
+        if (latest.value() == 0) list.add(net.minecraft.network.chat.Component.translatable("questweft.status.hint"));
+    }
+
     void status(TeamData data, net.minecraft.server.MinecraftServer server,
                 java.util.function.BiConsumer<String, Object[]> line) {
         long progress = data.getProgress(this);
@@ -325,13 +364,13 @@ public final class ProcessingTask extends Task {
             Picker.item(group, "choose_output", false, id -> output = id);
         if (kind().equals("questweft:fluid_production")) Picker.fluid(group, id -> output = id);
         WindowEditor edit = new WindowEditor(window, sustain, consecutive);
-        if (!peak() && !exclusive) group.addInt("window", window, v -> { edit.window = v; applyEditor(edit); }, 0, 0, Window.LIMIT).setNameKey("questweft.editor.window");
-        if (!peak() && !exclusive) group.addInt("sustain", sustain, v -> { edit.sustain = v; applyEditor(edit); }, 0, 0, Integer.MAX_VALUE).setNameKey("questweft.editor.sustain");
+        if (!peak() && !exclusive) group.add("window", Picker.integer(0, Window.LIMIT), window, v -> { edit.window = v; applyEditor(edit); }, 0).setNameKey("questweft.editor.window");
+        if (!peak() && !exclusive) group.add("sustain", Picker.integer(0, Integer.MAX_VALUE), sustain, v -> { edit.sustain = v; applyEditor(edit); }, 0).setNameKey("questweft.editor.sustain");
         if (!exclusive && !peak()) group.addBool("best", best, v -> best = v, false).setNameKey("questweft.editor.best");
         if (!peak() && !exclusive) group.addBool("consecutive", consecutive, v -> { edit.consecutive = v; applyEditor(edit); }, false).setNameKey("questweft.editor.consecutive");
-        if (personal()) group.addInt("personal_xp", personalXp, v -> personalXp = v, 0, 0, 1000000).setNameKey("questweft.editor.personal_xp");
-        if (!peak()) group.addInt("batches", batches, v -> batches = v, 1, 1, Integer.MAX_VALUE).setNameKey("questweft.editor.batches");
-        group.addLong("count", count, v -> count = v, 1, 1, peak() ? 10000L : Long.MAX_VALUE).setNameKey(countLabel());
+        if (personal()) group.add("personal_xp", Picker.integer(0, 1000000), personalXp, v -> personalXp = v, 0).setNameKey("questweft.editor.personal_xp");
+        if (!peak()) group.add("batches", Picker.integer(1, Integer.MAX_VALUE), batches, v -> batches = v, 1).setNameKey("questweft.editor.batches");
+        group.add("count", Picker.amount(1, peak() ? 10000L : Long.MAX_VALUE), count, v -> count = v, 1L).setNameKey(countLabel());
     }
 
     @Override public void writeData(CompoundTag tag, HolderLookup.Provider provider) {
@@ -351,6 +390,7 @@ public final class ProcessingTask extends Task {
 
     @Override public void readData(CompoundTag tag, HolderLookup.Provider provider) {
         super.readData(tag, provider);
+        hover.clear();
         selection.read(tag);
         window = tag.getInt("window");
         sustain = tag.getInt("sustain");
@@ -381,6 +421,7 @@ public final class ProcessingTask extends Task {
 
     @Override public void readNetData(RegistryFriendlyByteBuf buf) {
         super.readNetData(buf);
+        hover.clear();
         selection.read(buf);
         recipe = buf.readUtf();
         input = buf.readUtf();

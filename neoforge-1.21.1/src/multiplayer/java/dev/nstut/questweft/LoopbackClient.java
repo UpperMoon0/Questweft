@@ -12,6 +12,45 @@ import java.nio.file.*;
 public final class LoopbackClient {
     private static boolean paid, claimed;
     private static long sent = -1, waitingSince;
+    private static dev.ftb.mods.ftbquests.client.gui.quests.QuestScreen book;
+    private static int hoverTicks, repair;
+    private static long hoverNanos, hoverCalls;
+    private static dev.ftb.mods.ftbquests.client.gui.quests.TaskButton findStock(
+            dev.ftb.mods.ftblibrary.ui.Panel panel) throws ReflectiveOperationException {
+        for (var widget : panel.getWidgets()) {
+            if (widget instanceof dev.ftb.mods.ftbquests.client.gui.quests.TaskButton button) {
+                var field = dev.ftb.mods.ftbquests.client.gui.quests.TaskButton.class.getDeclaredField("task");
+                field.setAccessible(true);
+                if (((dev.ftb.mods.ftbquests.quest.task.Task) field.get(button)).id == Loopback.STOCK) return button;
+            } else if (widget instanceof dev.ftb.mods.ftblibrary.ui.Panel child) {
+                var found = findStock(child);
+                if (found != null) return found;
+            }
+        }
+        return null;
+    }
+
+    private static boolean capture(Minecraft mc, dev.ftb.mods.ftbquests.quest.task.Task stock, String label)
+            throws ReflectiveOperationException {
+        if (book == null) {
+            book = ClientQuestFile.openGui(stock.getQuest(), true);
+            return false;
+        }
+        var button = findStock(book.viewQuestPanel);
+        if (button == null) return false;
+        var window = mc.getWindow();
+        double x = (button.getX() + button.getWidth() * 0.5) * window.getScreenWidth() / window.getGuiScaledWidth();
+        double y = (button.getY() + button.getHeight() * 0.5) * window.getScreenHeight() / window.getGuiScaledHeight();
+        var move = net.minecraft.client.MouseHandler.class.getDeclaredMethod("onMove", long.class, double.class, double.class);
+        move.setAccessible(true);
+        move.invoke(mc.mouseHandler, window.getWindow(), x, y);
+        if (!button.isMouseOver() || ++hoverTicks < 24) return false;
+        net.minecraft.client.Screenshot.grab(mc.gameDirectory, "stock-" + label + ".png", mc.getMainRenderTarget(),
+                text -> System.out.println("QUESTWEFT_HOVER " + text.getString()));
+        hoverTicks = 0;
+        return true;
+    }
+
     @SubscribeEvent public static void tick(ClientTickEvent.Post event) throws Exception {
         var mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null) return;
@@ -64,6 +103,28 @@ public final class LoopbackClient {
             return;
         }
         if (!firstTeam && (items > 5 || made != 0)) throw new AssertionError("Other team's progress arrived");
+        if (!firstTeam && "1".equals(System.getenv("QUESTWEFT_CAPTURE_HOVER")) && repair < 3) {
+            var tooltip = new dev.ftb.mods.ftblibrary.util.TooltipList();
+            long started = System.nanoTime();
+            stock.addMouseOverText(tooltip, file.selfTeamData);
+            hoverNanos += System.nanoTime() - started;
+            hoverCalls++;
+            String step = new String[]{"link", "denied", "zero"}[repair];
+            String expected = repair == 2 ? "Current 0 items · Target 64 items"
+                    : net.minecraft.network.chat.Component.translatable("questweft.observe." + step).getString();
+            var lines = tooltip.getLines().stream().map(net.minecraft.network.chat.Component::getString).toList();
+            if (waitingSince == 0) waitingSince = System.nanoTime();
+            if (System.nanoTime() - waitingSince > 75_000_000_000L)
+                throw new AssertionError("Expected " + expected + " in " + lines);
+            if (!lines.contains(expected) || !capture(mc, stock, step)) return;
+            if (repair < 2 && lines.size() != 1) throw new AssertionError("Unexpected details " + lines);
+            System.out.println("QUESTWEFT_REPAIR " + step + " " + lines);
+            Files.createFile(root.resolve(step));
+            repair++;
+            waitingSince = 0;
+            if (repair == 3) System.out.println("QUESTWEFT_HOVER_COST client callbacks=" + hoverCalls + " totalNs=" + hoverNanos);
+            return;
+        }
         if (firstTeam ? items != (rejoin ? 19 : 37) || made != (rejoin ? 21 : 13) : items != 5 && items != 3) return;
         if (sent != items) {
             // Ask through the ordinary FTB tooltip, including on the non-operator client.
@@ -77,6 +138,24 @@ public final class LoopbackClient {
                     throw new AssertionError("Missing team observation " + expected + " in " + lines);
                 return;
             }
+            var rolling = new dev.ftb.mods.ftblibrary.util.TooltipList();
+            file.getTask(0x71A014L).addMouseOverText(rolling, file.selfTeamData);
+            var rates = rolling.getLines().stream().map(net.minecraft.network.chat.Component::getString).toList();
+            if (rates.stream().noneMatch(line -> line.startsWith("Last 20 ticks: ") && line.endsWith(" / 50 credited."))) {
+                if (waitingSince == 0) waitingSince = System.nanoTime();
+                if (System.nanoTime() - waitingSince > 45_000_000_000L)
+                    throw new AssertionError("Missing rolling objective " + rates);
+                return;
+            }
+            if (!firstTeam && !rates.contains("Last 20 ticks: 0 / 50 credited."))
+                throw new AssertionError("Another team's rate leaked " + rates);
+            if (!firstTeam && "1".equals(System.getenv("QUESTWEFT_CAPTURE_HOVER")) && !capture(mc, stock, Long.toString(items))) {
+                if (waitingSince == 0) waitingSince = System.nanoTime();
+                if (System.nanoTime() - waitingSince > 45_000_000_000L)
+                    throw new AssertionError("Could not hover native task");
+                return;
+            }
+            System.out.println("QUESTWEFT_RATE " + name + " " + rates);
             waitingSince = 0;
             System.out.println("QUESTWEFT_TOOLTIP " + name + " " + lines);
             sent = items;

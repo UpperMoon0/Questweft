@@ -34,7 +34,12 @@ public final class EditorFixture {
         }
         if (!(mc.screen instanceof TitleScreen) || mc.getOverlay() != null || ++ticks != 30) return;
         var file = new ClientQuestFile();
-        var quest = new Quest(10001, new Chapter(10002, file, new ChapterGroup(10003, file)));
+        var chapter = new Chapter(10002, file, file.getDefaultChapterGroup());
+        chapter.onCreated();
+        if (!chapter.getQuests().isEmpty()) throw new AssertionError("Expected blank chapter");
+        EditorInteraction.run(chapter);
+        var quest = new Quest(10001, chapter);
+        quest.onCreated();
         checkSustained(quest);
         var type = TaskTypes.TYPES.get(ResourceLocation.parse("questweft:items"));
         var task = type.createTask(10004, quest);
@@ -67,6 +72,14 @@ public final class EditorFixture {
         if (duration.parse(null, "") || duration.parse(null, "-") || duration.parse(null, "-1") || duration.parse(null, "2147483648")
                 || value.parse(null, "128 RPM") || duration.getValue() != 1200 || value.getValue() != 128L)
             throw new AssertionError("Invalid fields accepted or draft lost");
+        for (var text : java.util.List.of("", "+", "-", "-1", " 1", "9223372036854775808"))
+            if (duration.parse(null, text) || value.parse(null, text)) throw new AssertionError("Accepted " + text);
+        if (!duration.parse(duration::setCurrentValue, "010") || duration.getValue() != 10
+                || !value.parse(value::setCurrentValue, "010") || value.getValue() != 10L
+                || duration.scrollValue(Integer.MAX_VALUE, true).isPresent()
+                || value.scrollValue(Long.MAX_VALUE, true).isPresent())
+            throw new AssertionError("Decimal parsing or scroll bounds");
+        value.setCurrentValue(128L);
         duration.setCurrentValue(0);
         String instant = preview.getStringForGUI("").getString();
         if (!instant.contains("once") || !instant.contains("bread@north") || !instant.contains("128 items"))

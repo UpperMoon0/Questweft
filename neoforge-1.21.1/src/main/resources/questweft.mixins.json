@@ -4,5 +4,6 @@
   "package": "dev.nstut.questweft.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": ["FurnaceCommit", "HopperPush", "PlayerSave", "SharedClaim", "ApprovedReward"],
+  "client": ["ValidateEditor"],
   "injectors": { "defaultRequire": 1 }
 }

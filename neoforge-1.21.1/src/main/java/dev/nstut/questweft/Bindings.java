@@ -38,10 +38,12 @@ final class Bindings extends SavedData {
     private static final class Snapshot {
         final Object backing;
         final long amount;
+        final Metrics.Failure failure;
 
-        Snapshot(Object backing, long amount) {
+        Snapshot(Object backing, long amount, Metrics.Failure failure) {
             this.backing = backing;
             this.amount = amount;
+            this.failure = failure;
         }
     }
 
@@ -340,7 +342,7 @@ final class Bindings extends SavedData {
                 || previous.keySet().stream().anyMatch(s -> s.team.equals(team));
     }
 
-    Observation.Status unavailable(UUID team, Selection sel, ResourceLocation key) {
+    Observation.Status unavailable(UUID team, Selection sel, Metrics.Failure reason) {
         if (sel.scope == Selection.Scope.SINGLE || sel.scope == Selection.Scope.LINKED || sel.scope == Selection.Scope.RADIUS) {
             var links = bindings.get(team);
             if (links == null || links.isEmpty()) return Observation.Status.LINK;
@@ -355,11 +357,12 @@ final class Bindings extends SavedData {
                 if (sel.scope != Selection.Scope.LINKED) break;
             }
         }
-        if (key.getNamespace().equals("questweft_mekanism") && key.getPath().endsWith("_formed"))
-            return Observation.Status.STRUCTURE;
-        if (key.getPath().equals("online") && (key.getNamespace().equals("questweft_ae2")
-                || key.getNamespace().equals("questweft_refined_storage"))) return Observation.Status.NETWORK;
-        return Observation.Status.UNKNOWN;
+        return switch (reason) {
+            case NETWORK -> Observation.Status.NETWORK;
+            case STRUCTURE -> Observation.Status.STRUCTURE;
+            case FILTER -> Observation.Status.FILTER;
+            default -> Observation.Status.UNKNOWN;
+        };
     }
 
     void sample(TeamData data, MeasurementTask task, ResourceLocation key, Metrics.Probe probe,
@@ -378,6 +381,8 @@ final class Bindings extends SavedData {
         if (current.containsKey(sub)) return;
         Set<Object> seen = Collections.newSetFromMap(new IdentityHashMap<>());
         long reading = -1;
+        boolean diagnose = observations.requested();
+        Metrics.Failure failureReason = Metrics.Failure.UNKNOWN;
         if (sel.inventory() && key.toString().equals("questweft:items")) {
             var item = ResourceLocation.tryParse(filter);
             if (filter.isEmpty() || (item != null && BuiltInRegistries.ITEM.containsKey(item)
@@ -433,7 +438,9 @@ final class Bindings extends SavedData {
                     Object identity;
                     Snapshot snapshot;
                     try {
-                        identity = Metrics.identity(key, entity);
+                        var source = Metrics.inspect(() -> Metrics.identity(key, entity));
+                        identity = source.value();
+                        if (identity == null && source.reason() != Metrics.Failure.UNKNOWN) failureReason = source.reason();
                         if (identity == null || (!(probe instanceof StockProbe) && seen.contains(identity))) continue;
                         Reading request = new Reading(entity, key, filter);
                         snapshot = readings.get(request);
@@ -457,7 +464,10 @@ final class Bindings extends SavedData {
                             }
                         }
                         if (snapshot == null) {
-                            snapshot = new Snapshot(backing, read(request, probe, view));
+                            // A watch may arrive between two tasks sharing a cached read in the same tick.
+                            var sampleView = view;
+                            var result = Metrics.inspect(() -> read(request, probe, sampleView));
+                            snapshot = new Snapshot(backing, result.value(), result.reason());
                             readings.put(request, snapshot);
                         }
                         if (probe instanceof StockProbe && dev.nstut.questweft.api.StockIdentity.registered(entity))
@@ -468,7 +478,10 @@ final class Bindings extends SavedData {
                     }
                     long value = snapshot.amount;
                     Object backing = snapshot.backing;
-                    if (value < 0) continue;
+                    if (value < 0) {
+                        if (snapshot.failure != Metrics.Failure.UNKNOWN) failureReason = snapshot.failure;
+                        continue;
+                    }
                     StockViews.Result result = views.observe(backing, value);
                     if (result == StockViews.Result.CONFLICT) { reading = -1; break; }
                     if (result == StockViews.Result.DUPLICATE) continue;
@@ -479,9 +492,10 @@ final class Bindings extends SavedData {
             }
         }
         if (sel.aggregation == Selection.Aggregate.INVALID) reading = -1;
-        observations.report(data, task, sel.inventory() ? -1 : reading, () -> unavailable(sub.team, sel, key));
+        var reason = failureReason;
         if (condition.duration() == 0 && !sel.inventory()) {
             long next = condition.progress(reading, 0, false);
+            if (diagnose) observations.report(data, task, reading, next, 0, () -> unavailable(sub.team, sel, reason));
             current.put(sub, new Streak(List.of(), next, next, 0));
             if (data.getProgress(task) != next) data.setProgress(task, next);
             return;
@@ -493,6 +507,7 @@ final class Bindings extends SavedData {
         int misses = Grace.pause(condition.duration(), task.grace, consecutive, reading,
                 consecutive ? before.progress : 0, next, consecutive ? before.misses : 0);
         if (misses > 0) next = before.progress;
+        if (diagnose && !sel.inventory()) observations.report(data, task, reading, next, misses, () -> unavailable(sub.team, sel, reason));
         boolean publish = condition.duration() == 0 || next <= 1 || next % 20 == 0 || next == condition.maximum();
         current.put(sub, new Streak(seen.stream().map(WeakReference::new).toList(), next, publish ? next : old, misses));
         if (publish && old != next) data.setProgress(task, next);

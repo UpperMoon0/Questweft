@@ -25,6 +25,33 @@ public class QuestweftGameTest {
                 (endpoint, view) -> ALIASES.getOrDefault(endpoint, endpoint));
     }
 
+    private static void checkHostSave(GameTestHelper test) {
+        try {
+            var root = java.nio.file.Files.createTempDirectory("weft-host-save");
+            var id = UUID.randomUUID();
+            var player = new CompoundTag();
+            player.putInt("XpTotal", 7);
+            var data = new CompoundTag();
+            data.put("Player", player);
+            var level = new CompoundTag();
+            level.put("Data", data);
+            var local = root.resolve("level.dat");
+            net.minecraft.nbt.NbtIo.writeCompressed(level, local);
+            var remote = java.nio.file.Files.createDirectory(root.resolve("playerdata")).resolve(id + ".dat");
+            player.putInt("XpTotal", 14);
+            net.minecraft.nbt.NbtIo.writeCompressed(player, remote);
+            test.assertTrue(HandIns.readPlayer(root, id, true).getInt("XpTotal") == 7, "Host used playerdata");
+            test.assertTrue(HandIns.readPlayer(root, id, false).getInt("XpTotal") == 14, "Guest used level.dat");
+            data.remove("Player");
+            net.minecraft.nbt.NbtIo.writeCompressed(level, local);
+            test.assertTrue(HandIns.readPlayer(root, id, true).isEmpty(), "Missing host proof fell back to guest");
+            for (var path : java.util.List.of(remote, remote.getParent(), local, root)) java.nio.file.Files.delete(path);
+            System.out.println("Questweft host 7 XP, guest 14 XP, missing host proof rejected");
+        } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException(e);
+        }
+    }
+
     @GameTest(template = "empty")
     public static void monitorBarrel(GameTestHelper test) {
         var level = test.getLevel();
@@ -52,11 +79,39 @@ public class QuestweftGameTest {
         var data = new TeamData(UUID.randomUUID(), file);
         var other = new TeamData(UUID.randomUUID(), file);
         var bindings = Bindings.of(level.getServer());
-        var stockKey = ResourceLocation.parse("questweft:items");
-        test.assertTrue(bindings.unavailable(data.getTeamId(), task.selection, stockKey) == Observation.Status.LINK,
+        checkHostSave(test);
+        var paused = new Observation.Reply(task.id, data.getTeamId(), Observation.Status.VALUE, 0, 39,
+                Grace.pause(100, 60, true, 0, 39, 0, 0));
+        test.assertTrue(paused.remaining(100) == 61 && paused.graceLeft(60) == 59, "Stale grace timer");
+        if (Boolean.getBoolean("questweft.packTest")) {
+            var disk = (MeasurementTask) TaskTypes.TYPES.get(ResourceLocation.parse("questweft_refined_storage:disk_percent"))
+                    .createTask(10006, quest);
+            var limits = new CompoundTag();
+            limits.putString("comparison", "MAXIMUM");
+            limits.putLong("threshold", 75);
+            disk.readData(limits, level.registryAccess());
+            test.assertTrue(!disk.showLowHint(90) && !disk.showLowHint(0), "Low stock hint for disk maximum");
+            test.assertTrue(task.showLowHint(0) && !task.showLowHint(-1), "Zero and unknown mixed");
+            System.out.println("Questweft maximum disk 90/75 no low hint, zero vs unknown, grace 61/59 passed");
+        }
+        test.assertTrue(bindings.unavailable(data.getTeamId(), task.selection, dev.nstut.questweft.api.Metrics.Failure.UNKNOWN) == Observation.Status.LINK,
                 "Missing target diagnostic");
+        var far = barrel.getBlockPos().offset(65536, 0, 65536);
+        var chunks = level.getChunkSource();
+        test.assertTrue(chunks.getChunkNow(far.getX() >> 4, far.getZ() >> 4) == null, "Expected distant chunk absent");
+        var unloaded = new BarrelBlockEntity(far, Blocks.BARREL.defaultBlockState());
+        unloaded.setLevel(level);
+        test.assertTrue(bindings.bind(data.getTeamId(), unloaded), "Unable to prepare distant link");
+        test.assertTrue(bindings.unavailable(data.getTeamId(), task.selection, dev.nstut.questweft.api.Metrics.Failure.UNKNOWN)
+                == Observation.Status.UNLOADED, "Missing unloaded diagnostic");
+        test.assertTrue(chunks.getChunkNow(far.getX() >> 4, far.getZ() >> 4) == null, "Diagnostic loaded distant chunk");
         test.assertTrue(bindings.bind(data.getTeamId(), barrel), "Initial binding failed");
-        test.assertTrue(bindings.unavailable(data.getTeamId(), task.selection, stockKey) == Observation.Status.UNKNOWN,
+        barrel.getPersistentData().putUUID("questweft:team", other.getTeamId());
+        test.assertTrue(bindings.unavailable(data.getTeamId(), task.selection, dev.nstut.questweft.api.Metrics.Failure.UNKNOWN)
+                == Observation.Status.DENIED, "Placement conflict was not denied");
+        barrel.getPersistentData().remove("questweft:team");
+        System.out.println("Questweft absent chunk stayed unloaded and conflicting ownership denied");
+        test.assertTrue(bindings.unavailable(data.getTeamId(), task.selection, dev.nstut.questweft.api.Metrics.Failure.UNKNOWN) == Observation.Status.UNKNOWN,
                 "Stale link diagnostic");
         test.assertTrue(!bindings.bind(other.getTeamId(), barrel), "Duplicate binding accepted");
         barrel.setItem(0, new ItemStack(Items.BREAD, 32));
@@ -93,9 +148,29 @@ public class QuestweftGameTest {
             barrel.clearContent();
             task.measure(data, level.getServer());
             test.assertTrue(data.getProgress(task) == 0, "Stale inventory");
-            bindings.bind(data.getTeamId(), null);
-            test.succeed();
         });
+        // Register the entire timeline up front. GameTest iterates its scheduled callbacks in place.
+        var streak = (MeasurementTask) type.createTask(10009, quest);
+        var goal = new CompoundTag();
+        goal.putLong("threshold", 1);
+        goal.putInt("duration", 100);
+        goal.putInt("grace", 60);
+        streak.readData(goal, level.registryAccess());
+        for (int i = 1; i <= 41; i++) {
+            int step = i;
+            test.runAfterDelay(3 + step, () -> {
+                if (step == 1 || step == 41) barrel.setItem(0, new ItemStack(Items.BREAD));
+                if (step == 40) barrel.clearContent();
+                streak.measure(data, level.getServer());
+                if (step == 40) test.assertTrue(data.getProgress(streak) == 20, "Expected throttled FTB value");
+                if (step == 41) {
+                    test.assertTrue(data.getProgress(streak) == 40, "Grace lost or credited a missing tick");
+                    System.out.println("Questweft 39 good samples, one measured miss, resumed at 40");
+                    bindings.bind(data.getTeamId(), null);
+                    test.succeed();
+                }
+            });
+        }
     }
 
     @GameTest(template = "empty")
