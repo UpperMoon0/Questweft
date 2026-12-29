@@ -6,11 +6,19 @@ from pathlib import Path
 import subprocess
 import tempfile
 import time
+import sys
+import shutil
 import uuid
 
 base = Path(__file__).resolve().parents[1] / 'neoforge-1.21.1/build/loopback'
 root = Path(tempfile.mkdtemp(dir=base))
 print(root, flush=True)
+restart = len(sys.argv) == 3 and sys.argv[1] == "--restart"
+if restart:
+    previous = Path(sys.argv[2]).resolve()
+    if previous.parent != base or not (previous / "WeftB-split").is_file():
+        raise RuntimeError("Expected completed disposable loopback run")
+    shutil.copytree(previous / "server", root / "server")
 children = {}
 deadline = time.monotonic() + 1200
 
@@ -37,7 +45,9 @@ def start(name, client='', rejoin=False):
     if vm not in command:
         command.insert(1, vm)
     directory = root / name
-    directory.mkdir()
+    directory.mkdir(exist_ok=restart)
+    if restart:
+        command.insert(1, "-Dquestweft.restart=true")
     command[1:1] = ['-Dquestweft.loopbackDir=' + str(root), '-XX:ActiveProcessorCount=2',
                     '-XX:TieredStopAtLevel=1', '-Xmx2400m', '-Dquestweft.rejoin=' + str(rejoin).lower()]
     if client:
@@ -67,6 +77,15 @@ def wait_for(marker):
 
 try:
     start('server')
+    if restart:
+        wait_for('QUESTWEFT_RESTART_READY')
+        start('observer', 'WeftB')
+        wait_for('QUESTWEFT_RESTART_PASS')
+        if children['server'].wait(timeout=300) != 0:
+            raise RuntimeError("Restart check failed")
+        for key in ['below', 'above']:
+            print((root / key).read_text())
+        sys.exit(0)
     wait_for('QUESTWEFT_LOCAL_READY')
     start('first', 'WeftA')
     start('second', 'WeftB')

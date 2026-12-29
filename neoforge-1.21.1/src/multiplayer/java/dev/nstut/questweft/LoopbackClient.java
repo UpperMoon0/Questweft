@@ -64,6 +64,15 @@ public final class LoopbackClient {
         boolean rejoin = Boolean.getBoolean("questweft.rejoin");
         var root = Path.of(System.getProperty("questweft.loopbackDir"));
         long items = file.selfTeamData.getProgress(stock);
+        if (Boolean.getBoolean("questweft.restart")) {
+            if (!name.equals("WeftB") || stock.getMaxProgress() != 96) throw new AssertionError("Restart objective");
+            if (items == 95 && !file.selfTeamData.isCompleted(stock) && !Files.exists(root.resolve("below")))
+                Files.writeString(root.resolve("below"), "WeftB 95/96 incomplete");
+            if (items == 96 && file.selfTeamData.isCompleted(stock) && Files.exists(root.resolve("below"))
+                    && !Files.exists(root.resolve("above")))
+                Files.writeString(root.resolve("above"), "WeftB 96/96 complete");
+            return;
+        }
         long made = file.selfTeamData.getProgress(output);
         if (Files.exists(root.resolve("leaving"))) {
             if (!Files.exists(root.resolve("split"))) return;
@@ -103,26 +112,32 @@ public final class LoopbackClient {
             return;
         }
         if (!firstTeam && (items > 5 || made != 0)) throw new AssertionError("Other team's progress arrived");
-        if (!firstTeam && "1".equals(System.getenv("QUESTWEFT_CAPTURE_HOVER")) && repair < 3) {
+        if (!firstTeam && "1".equals(System.getenv("QUESTWEFT_CAPTURE_HOVER")) && repair < 5) {
             var tooltip = new dev.ftb.mods.ftblibrary.util.TooltipList();
             long started = System.nanoTime();
             stock.addMouseOverText(tooltip, file.selfTeamData);
             hoverNanos += System.nanoTime() - started;
             hoverCalls++;
-            String step = new String[]{"link", "denied", "zero"}[repair];
-            String expected = repair == 2 ? "Current 0 items · Target 64 items"
+            String step = new String[]{"blocked", "link", "unloaded", "denied", "zero"}[repair];
+            String expected = repair == 4 ? "Current 0 items · Target 64 items"
                     : net.minecraft.network.chat.Component.translatable("questweft.observe." + step).getString();
             var lines = tooltip.getLines().stream().map(net.minecraft.network.chat.Component::getString).toList();
             if (waitingSince == 0) waitingSince = System.nanoTime();
             if (System.nanoTime() - waitingSince > 75_000_000_000L)
                 throw new AssertionError("Expected " + expected + " in " + lines);
-            if (!lines.contains(expected) || !capture(mc, stock, step)) return;
-            if (repair < 2 && lines.size() != 1) throw new AssertionError("Unexpected details " + lines);
+            var rolling = new dev.ftb.mods.ftblibrary.util.TooltipList();
+            file.getTask(0x71A014L).addMouseOverText(rolling, file.selfTeamData);
+            var rates = rolling.getLines().stream().map(net.minecraft.network.chat.Component::getString).toList();
+            String rateExpected = repair == 4 ? "Last 20 ticks: 0 / 50 items credited." : expected;
+            if (!lines.contains(expected) || !rates.contains(rateExpected) || !capture(mc, stock, step)) return;
+            if (repair < 4 && rates.size() != 1) throw new AssertionError("Unexpected rate details " + rates);
+            System.out.println("QUESTWEFT_RATE_REPAIR " + step + " " + rates);
+            if (repair < 4 && lines.size() != 1) throw new AssertionError("Unexpected details " + lines);
             System.out.println("QUESTWEFT_REPAIR " + step + " " + lines);
             Files.createFile(root.resolve(step));
             repair++;
             waitingSince = 0;
-            if (repair == 3) System.out.println("QUESTWEFT_HOVER_COST client callbacks=" + hoverCalls + " totalNs=" + hoverNanos);
+            if (repair == 5) System.out.println("QUESTWEFT_HOVER_COST client callbacks=" + hoverCalls + " totalNs=" + hoverNanos);
             return;
         }
         if (firstTeam ? items != (rejoin ? 19 : 37) || made != (rejoin ? 21 : 13) : items != 5 && items != 3) return;
@@ -141,13 +156,13 @@ public final class LoopbackClient {
             var rolling = new dev.ftb.mods.ftblibrary.util.TooltipList();
             file.getTask(0x71A014L).addMouseOverText(rolling, file.selfTeamData);
             var rates = rolling.getLines().stream().map(net.minecraft.network.chat.Component::getString).toList();
-            if (rates.stream().noneMatch(line -> line.startsWith("Last 20 ticks: ") && line.endsWith(" / 50 credited."))) {
+            if (rates.stream().noneMatch(line -> line.startsWith("Last 20 ticks: ") && line.endsWith(" / 50 items credited."))) {
                 if (waitingSince == 0) waitingSince = System.nanoTime();
                 if (System.nanoTime() - waitingSince > 45_000_000_000L)
                     throw new AssertionError("Missing rolling objective " + rates);
                 return;
             }
-            if (!firstTeam && !rates.contains("Last 20 ticks: 0 / 50 credited."))
+            if (!firstTeam && !rates.contains("Last 20 ticks: 0 / 50 items credited."))
                 throw new AssertionError("Another team's rate leaked " + rates);
             if (!firstTeam && "1".equals(System.getenv("QUESTWEFT_CAPTURE_HOVER")) && !capture(mc, stock, Long.toString(items))) {
                 if (waitingSince == 0) waitingSince = System.nanoTime();

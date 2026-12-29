@@ -142,13 +142,13 @@ Use Java 21 for Minecraft 1.21.1 and NeoForge 21.1.240. Keep 0.0.1 and the [fact
 
 | 1.21.1 module | Source checkpoint | Unit tests passed |
 | --- | --- | ---: |
-| Core | cf1f1ff | 49 |
-| Create | [009ecbd](https://github.com/UpperMoon0/Questweft-Create/commit/009ecbd5d068d34a1f665bfe15b6474f09ed0cf6) | 28 |
-| Mekanism | [aca5514](https://github.com/UpperMoon0/Questweft-Mekanism/commit/aca5514c6597e31ddd25d33929d429e748f73e43) | 18 |
-| AE2 | [b0b345b](https://github.com/UpperMoon0/Questweft-AE2/commit/b0b345be92ba95a4be0a99274f15c107d0ca828f) | 15 |
-| Refined Storage | [7ebeef9](https://github.com/UpperMoon0/Questweft-Refined-Storage/commit/7ebeef9d9b43d00b3060d973a331e75a6552a15d) | 21 |
+| Core | b435d07 | 51 |
+| Create | [c007b2f](https://github.com/UpperMoon0/Questweft-Create/commit/c007b2f6e8f1f9388b65303fd79d39a81bcd3676) | 28 |
+| Mekanism | [830c6fb](https://github.com/UpperMoon0/Questweft-Mekanism/commit/830c6fb3279f27da7498d10e603fde8e0b4934ab) | 18 |
+| AE2 | [6e693b4](https://github.com/UpperMoon0/Questweft-AE2/commit/6e693b4209b6bb387c1eb5d2727fdbaa82ae59f9) | 15 |
+| Refined Storage | [d9247da](https://github.com/UpperMoon0/Questweft-Refined-Storage/commit/d9247daafd239594a368efd8335d38eeff01fbea) | 21 |
 
-All 131 tests ran without skips. Build each checkout separately. For adapter builds append `-PquestweftMaven=file:///absolute/path/to/local/maven`. Run the isolated Mekanism check in its checkout with the same property and `-Pacceptance :neoforge-1.21.1:runGameTestServer`. For the core combined run supply the directory containing all four adapter binaries and their pinned upstream dependencies, excluding FTB, Architectury and core.
+All 133 tests ran without skips. Build each checkout separately. For adapter builds append `-PquestweftMaven=file:///absolute/path/to/local/maven`. Run the isolated Mekanism check in its checkout with the same property and `-Pacceptance :neoforge-1.21.1:runGameTestServer`. For the core combined run supply the directory containing all four adapter binaries and their pinned upstream dependencies, excluding FTB, Architectury and core.
 
 ```sh
 ./gradlew --max-workers=2 :neoforge-1.21.1:build
@@ -161,7 +161,7 @@ python3 -B -m unittest discover -s tools -p 'test_factory*.py'
 * **#12** — [Packaged Create and Mekanism restarts](factory-restart.md) and [active network orders](storage-restart.md). Compare each run with its own hashes. The binaries predate later UI and receipt refinements.
 * **#13** — [Editor procedure and coverage limits](editor-validation.md). Target type rules are supplied by the individual adapters.
 * **#14** — All seven combined tests and sixteen isolated Mekanism tests passed. AE2 and Refined Storage rejected an unsupported filter, lost power and recovered when power returned. Dismantling a Mekanism matrix returned a structure failure. Repair restored its identity. A missing chemical ID returned a filter failure. These are original probe results. A separate check used a measured zero, an unknown value and a 90% full disk against a 75% maximum. Only a measured value below a minimum can trigger the low-stock hint. For a paused streak of 39/100, the reply reports 61 ticks remaining and 59/60 grace after the first miss. The reply arithmetic uses a constructed reply. A separate live streak reached 39, paused for one miss and resumed at 40. Client and server must both use the revised observation protocol.
-* **#15** — The [six live factory runs](../tools/factory-load-live/README.md) include the workload, counts, timing distributions, sampled outliers and raw data. Core 3a78cb4 also passed 46 unit tests on NeoForge 26.1.2 with JDK 25. That run covers the idle cleanup change. The 1.21.1 live scenarios above are untested on the other supported versions unless separately recorded.
+* **#15** — The [six live factory runs](../tools/factory-load-live/README.md) include the workload, counts, timing distributions, sampled outliers and raw data. Core 3a78cb4 also passed 46 unit tests on NeoForge 26.1.2 with JDK 25. That run covers the idle cleanup change. The newer [26.1.2 server run](evidence/26.1.2/server.txt) includes 50 core tests and 21 adapter tests across the two Gradle builds. See the [editor captures](../neoforge-26.1.2/README.md#scripted-editor-check).
 
 ### Live tooltip evidence
 
@@ -174,13 +174,23 @@ QUESTWEFT_CAPTURE_HOVER=1 python3 tools/loopback.py
 
 On cf1f1ff, WeftB kept the quest open through [missing link](evidence/1.21.1/stock-link.png), [denied](evidence/1.21.1/stock-denied.png), [measured zero](evidence/1.21.1/stock-zero.png), [5 of 64](evidence/1.21.1/stock-5.png) and [3 of 96](evidence/1.21.1/stock-3.png). WeftA saw 37 and 19 instead, edited the target and saw 96 again after reconnect. The first three states took 111 client tooltip callbacks and 63,573,899 ns in aggregate. This includes warmup. It excludes rendering, server processing, network latency and the later hover phases.
 
+A later run with core b435d07 and the revised harness also captured the [prerequisite](evidence/1.21.1/stock-blocked.png) and [absent chunk](evidence/1.21.1/stock-unloaded.png). The quest stayed open during repairs. The server verified that viewing the task left the distant chunk absent. The processing tooltip showed the same four failures as stock. Only the repaired target showed a rate of zero items in 20 ticks. Separate server assertions preserved two recent outputs while a link was missing. The 193 timed stock callbacks took 104,644,999 ns in total, separate from the processing callbacks. Both the blocked objective and spectator cases failed the status visibility check.
+
+After the multiplayer run exits, pass its first printed directory to the second invocation. The restart mode copies the saved server directory without editing the quest files and uses the same offline observer on a new connection.
+
+```sh
+python3 tools/loopback.py --restart /absolute/path/to/completed/loopback/run
+```
+
+The first server accepted the author's real FTB edit from 64 to 96 and synchronized it to WeftB. The restarted server loaded 96 from the saved chapter before opening the listener. With 95 bread WeftB reported 95/96 incomplete. With 97 it reported 96/96 complete. This covers the one-time stock task. The [creation fixture](editor-validation.md) covers the separate sustained drafts.
+
 ### Known outstanding checks
 
 | Issue | Scope still to verify on 1.21.1 |
 | --- | --- |
 | #11 | [Native claim and split replay](../tools/hand-in-server/events-replay.txt) covers separate dedicated server restarts. A real integrated host interruption and external providers with their own transaction evidence remain untested. Unknown grants and providers without debit proof require operator reconciliation. |
 | #12 | The forced exit follows a completed save. An interrupted write and independent rollback of upstream storage are untested. See [network runs](storage-restart.md) for the exact physical destinations and [machine runs](factory-restart.md) for output and rival totals. |
-| #13 | Actual quest-tree placement by mouse, unavailable-provider interaction, remote save across a server restart and a second client's below/above-threshold progression for every adapter remain unverified. Local callbacks and file round trips are narrower. |
+| #13 | The missing-resource case uses an absent registry key. Removing a provider from a live pack, actual quest-tree placement by mouse and second-client persistence and below/above-threshold checks for every adapter remain unverified. Local callbacks and file round trips are narrower. |
 | #14 | Real grid power and multiblock failure and repair were tested on the server. In-screen captures of those two repairs and rejoining for each condition remain outstanding. A narrow 1.21.1 window cannot establish legacy layout fit. |
 | #15 | No connected-client packet comparison across the six matched workloads. The live hover timing is separate. No isolated hardware attribution, active storage jobs under load, long soak or capacity extrapolation. |
 

@@ -28,10 +28,57 @@ public final class Loopback {
         var server = level.getServer();
         if (!(server instanceof GameTestServer)) throw new IllegalStateException("Only use a disposable GameTest world");
         var file = ServerQuestFile.INSTANCE;
+        if (Boolean.getBoolean("questweft.restart")) {
+            var restored = (MeasurementTask) file.getTask(STOCK);
+            test.assertTrue(restored != null && restored.getMaxProgress() == 96, "Lost edited task after restart");
+            test.setBlock(BlockPos.ZERO, Blocks.BARREL);
+            var target = (BarrelBlockEntity) level.getBlockEntity(test.absolutePos(BlockPos.ZERO));
+            var root = java.nio.file.Path.of(System.getProperty("questweft.loopbackDir"));
+            server.getPlayerList().setViewDistance(3);
+            server.getPlayerList().setSimulationDistance(3);
+            server.getConnection().startTcpServerListener(InetAddress.getByName("127.0.0.1"), 25674);
+            System.out.println("QUESTWEFT_RESTART_READY");
+            test.onEachTick(new Runnable() {
+                int step;
+                public void run() {
+                    java.util.concurrent.locks.LockSupport.parkNanos(45000000L);
+                    var player = server.getPlayerList().getPlayerByName("WeftB");
+                    if (player == null) return;
+                    var data = file.getTeamData(player).orElseThrow();
+                    if (step == 0) {
+                        var links = Bindings.of(server);
+                        links.release(level.dimension(), target.getBlockPos());
+                        test.assertTrue(links.bind(data.getTeamId(), target), "Restart link failed");
+                        target.setItem(0, new ItemStack(Items.BREAD, 64));
+                        target.setItem(1, new ItemStack(Items.BREAD, 31));
+                        step++;
+                    } else if (step == 1 && java.nio.file.Files.exists(root.resolve("below"))) {
+                        test.assertTrue(data.getProgress(restored) == 95 && !data.isCompleted(restored), "Early completion");
+                        target.setItem(1, new ItemStack(Items.BREAD, 33));
+                        step++;
+                    } else if (step == 2 && java.nio.file.Files.exists(root.resolve("above"))) {
+                        test.assertTrue(data.isCompleted(restored), "Uncredited threshold");
+                        System.out.println("QUESTWEFT_RESTART_PASS stock=95 then 97, saved target=96");
+                        test.succeed();
+                        return;
+                    }
+                    restored.measure(data, server);
+                }
+            });
+            return;
+        }
         var chapter = new Chapter(0x71A001, file, file.getDefaultChapterGroup());
         chapter.onCreated();
         var quest = new Quest(0x71A002, chapter);
         quest.onCreated();
+        boolean hover = "1".equals(System.getenv("QUESTWEFT_CAPTURE_HOVER"));
+        var gate = TaskTypes.CHECKMARK
+                .createTask(0x71A021, new Quest(0x71A020, chapter));
+        if (hover) {
+            gate.getQuest().onCreated();
+            gate.onCreated();
+            quest.addDependency(gate.getQuest());
+        }
         var stock = (MeasurementTask) TaskTypes.TYPES.get(ResourceLocation.parse("questweft:items")).createTask(STOCK, quest);
         var config = new CompoundTag();
         config.putLong("threshold", 64);
@@ -107,7 +154,7 @@ public final class Loopback {
             final UUID firstId = UUID.nameUUIDFromBytes("OfflinePlayer:WeftA".getBytes(java.nio.charset.StandardCharsets.UTF_8));
             final UUID secondId = UUID.nameUUIDFromBytes("OfflinePlayer:WeftB".getBytes(java.nio.charset.StandardCharsets.UTF_8));
             int phase, repair;
-            final boolean hover = "1".equals(System.getenv("QUESTWEFT_CAPTURE_HOVER"));
+
             boolean edited;
             TeamData owner, other, shared, departed;
             dev.ftb.mods.ftbteams.data.PartyTeam party;
@@ -240,6 +287,7 @@ public final class Loopback {
                     test.assertTrue(bindings.bind(owner.getTeamId(), barrel), "First binding");
                     test.assertTrue(!bindings.bind(other.getTeamId(), barrel), "Duplicate binding accepted");
                     if (!hover) test.assertTrue(bindings.bind(other.getTeamId(), otherBarrel), "Second binding");
+                    if (hover) owner.markTaskCompleted(gate);
                     a.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
                     a.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.BREAD, 5));
                     server.getCommands().performPrefixedCommand(a.createCommandSourceStack(), personalOffer);
@@ -257,23 +305,45 @@ public final class Loopback {
                     test.assertTrue(dev.ftb.mods.ftbquests.integration.PermissionsHelper.canPlayerEdit(a), "No editor permission");
                     phase = 1;
                 }
-                if (phase == 1 && hover && repair < 3) {
+                if (phase == 1 && hover && repair < 5) {
                     test.assertTrue(!b.hasPermissions(2), "Expected non-operator");
-                    if (repair == 0 && seen("link")) {
+                    if (repair == 0 && seen("blocked")) {
+                        test.assertTrue(!other.canStartTasks(quest), "Missing quest dependency");
+                        test.assertTrue(!personal.canDescribe(other, b) && !rate.canDescribe(other, b),
+                                "Blocked objectives disclosed status");
+                        other.markTaskCompleted(gate);
+                        test.assertTrue(personal.canDescribe(other, b) && rate.canDescribe(other, b),
+                                "Available status hidden");
+                        b.setGameMode(net.minecraft.world.level.GameType.SPECTATOR);
+                        test.assertTrue(!personal.canDescribe(other, b) && !rate.canDescribe(other, b),
+                                "Spectator could read status");
+                        b.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+                        System.out.println("QUESTWEFT_STATUS blocked and spectator hidden, allowed team restored");
+                        repair++;
+                    } else if (repair == 1 && seen("link")) {
+                        var far = otherBarrel.getBlockPos().offset(65536, 0, 65536);
+                        var unloaded = new BarrelBlockEntity(far, Blocks.BARREL.defaultBlockState());
+                        unloaded.setLevel(level);
+                        test.assertTrue(bindings.bind(other.getTeamId(), unloaded), "Distant binding");
+                        repair++;
+                    } else if (repair == 2 && seen("unloaded")) {
+                        var far = otherBarrel.getBlockPos().offset(65536, 0, 65536);
+                        test.assertTrue(level.getChunkSource().getChunkNow(far.getX() >> 4, far.getZ() >> 4) == null,
+                                "Hover loaded a distant chunk");
                         test.assertTrue(bindings.bind(other.getTeamId(), otherBarrel), "Second binding");
                         otherBarrel.getPersistentData().putUUID("questweft:team", owner.getTeamId());
                         repair++;
-                    } else if (repair == 1 && seen("denied")) {
+                    } else if (repair == 3 && seen("denied")) {
                         otherBarrel.getPersistentData().remove("questweft:team");
                         otherBarrel.clearContent();
                         repair++;
-                    } else if (repair == 2 && seen("zero")) {
+                    } else if (repair == 4 && seen("zero")) {
                         otherBarrel.setItem(0, new ItemStack(Items.BREAD, 5));
                         repair++;
                     }
                     stock.measure(owner, server);
                     stock.measure(other, server);
-                    if (repair < 3) test.assertTrue(other.getProgress(stock) == 0, "Unavailable stock disclosed");
+                    if (repair < 5) test.assertTrue(other.getProgress(stock) == 0, "Unavailable stock disclosed");
                     return;
                 }
                 if (phase == 1 && !edited && seen("WeftB-edit")) {
