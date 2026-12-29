@@ -1,0 +1,22 @@
+PROXY_READY
+PROXY_LOGIN non-op uuid=ee149af8-7257-37a6-b924-f37a34de62df team=ee149af8-7257-37a6-b924-f37a34de62df
+PROXY_CHANGE permitted owner=ee149af8-7257-37a6-b924-f37a34de62df stock=8
+PROXY_PROGRESS permitted 160
+PROXY_CHANGE denied owner=825aeb94-1e3d-361c-9365-6e51a5ac3ebb stock=59
+PROXY_PROGRESS denied 0
+PROXY_CHANGE restored owner=ee149af8-7257-37a6-b924-f37a34de62df stock=12
+PROXY_PROGRESS restored 20
+PROXY_PASS
+PROXY_WAIT 0 [Items in stock ≥ 4 items bread for 6000 ticks, 0:08 / 5:00 [2%], 5836 of 6000 ticks left · Grace remaining 80 ticks, Current 8 items · Target 4 items]
+PROXY_HOVER permitted [Items in stock ≥ 4 items bread for 6000 ticks, 0:08 / 5:00 [2%], 5836 of 6000 ticks left · Grace remaining 80 ticks, Current 8 items · Target 4 items]
+PROXY_CAPTURE Saved screenshot as permitted.png
+PROXY_WAIT 1 [Items in stock ≥ 4 items bread for 6000 ticks, 0:00 / 5:00 [0%], 6000 of 6000 ticks left · Grace remaining 80 ticks, Access blocked. Ask the team owner to check permissions.]
+PROXY_HOVER denied [Items in stock ≥ 4 items bread for 6000 ticks, 0:00 / 5:00 [0%], 6000 of 6000 ticks left · Grace remaining 80 ticks, Access blocked. Ask the team owner to check permissions.]
+PROXY_CAPTURE Saved screenshot as denied.png
+PROXY_WAIT 2 [Items in stock ≥ 4 items bread for 6000 ticks, 0:01 / 5:00 [1%], 5996 of 6000 ticks left · Grace remaining 80 ticks, Current 12 items · Target 4 items]
+PROXY_HOVER restored [Items in stock ≥ 4 items bread for 6000 ticks, 0:01 / 5:00 [1%], 5978 of 6000 ticks left · Grace remaining 80 ticks, Current 12 items · Target 4 items]
+PROXY_CAPTURE Saved screenshot as restored.png
+[15:50:00] [Server thread/INFO] [minecraft/GameTestServer]: All 1 required tests passed :)
+5292034a466c3398d3d8b662b230aa13c6389e845f7d7dd75661c8ea9f8fdcb3  denied.png
+4324d27d91683de49b0ab2efc50da0bbd9c7b78bae8a7d978a639a2c3579ef0e  permitted.png
+dd208849b4fb307f8f2d09f55835d312530e1ec66e6e26b06280be05ba728d0b  restored.png

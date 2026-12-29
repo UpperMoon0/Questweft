@@ -184,6 +184,8 @@ python3 tools/loopback.py --restart /absolute/path/to/completed/loopback/run
 
 The first server accepted the author's real FTB edit from 64 to 96 and synchronized it to WeftB. The restarted server loaded 96 from the saved chapter before opening the listener. With 95 bread WeftB reported 95/96 incomplete. With 97 it reported 96/96 complete. This covers the one-time stock task. The [creation fixture](editor-validation.md) covers the separate sustained drafts.
 
+A [1.21.1 proxy check](../tools/proxy-1.21.1/README.md) kept an authorized endpoint linked and changed the owner of the underlying barrel. WeftDiag saw 8 items, a permission message without the rival count, then 12 items. A corresponding [26.1.2 capture](../tools/client-26.1.2/evidence/private.png) also concealed the foreign stock. Both use test identity resolvers.
+
 ### Known outstanding checks
 
 | Issue | Scope still to verify on 1.21.1 |
@@ -194,4 +196,4 @@ The first server accepted the author's real FTB edit from 64 to 96 and synchroni
 | #14 | The [non-operator screen captures](../tools/diagnostics-1.21.1/README.md) cover supply loss and repair on both networks and casing loss and repair on a Mekanism matrix. Rejoining during every failure and running down a battery without disconnecting the supply remain untested. A narrow 1.21.1 window cannot establish legacy layout fit. |
 | #15 | The [two-client packet comparison](../tools/packet-load-1.21.1/README.md) measures new connected trials. Packet and timing results come from separate processes. No isolated hardware attribution, active storage jobs under load, long soak or capacity extrapolation. |
 
-NeoForge 26.1.2 supports core and Refined Storage only. The four-integration comparison cannot run there. See [26.1.2 results by issue](acceptance-26.1.2.md) for the smaller workload and open dedicated recovery, active RS restart, remote editing and tooltip repair checks. Forge 1.12.2, 1.16.5 and 1.20.1 are being verified separately. These results make no claims for those builds.
+NeoForge 26.1.2 supports core and Refined Storage only. The four-integration comparison cannot run there. See [26.1.2 results by issue](acceptance-26.1.2.md) for the dedicated factory comparison, recovery, active RS restart, remote editing and tooltip repair checks. Forge 1.12.2, 1.16.5 and 1.20.1 are being verified separately. These results make no claims for those builds.
