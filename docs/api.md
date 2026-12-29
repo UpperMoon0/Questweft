@@ -26,6 +26,18 @@ Use `Processing.register("example:pressed", "minecraft:item/iron_ingot")` for an
 
 This preview API may change before release. Test both a dedicated server and a client with your integration, then test the core without it.
 
+## Typed quantities on Forge 1.20.1
+
+Use `Processing.registerUnits(id, icon)` for items and `Processing.registerFluid(id, icon)` for mB. Keep separate IDs for operations, production and transport. Report only completed changes with `Processing.recordUnits(source, id, token, recipe, input, output)` or `Processing.recordFluid(source, id, token, recipe, fluidId, millibuckets)`. The output stack count supplies the item amount. See the [bakery and provider checks](evidence/1.20.1/examples/README.md).
+
+## Conditions and secondary products on NeoForge
+
+On 1.21.1 and 26.1.2 use `Metrics.registerCondition(id, icon, identity, detector, filterRule)` during common setup. Return the same live identity for shared endpoints and null for unsupported blocks. A false detector returns a measured zero. Register `Metrics.present(id, new Metrics.Presentation(5, n -> Component.translatable("example.running", n)))` once after registration and ship the translation. Snapshot intervals accept 1–20 ticks. Positive duration still samples every tick.
+
+The built-in `questweft:furnace_lit` example accepts furnace block entities with the lit property. Leave the filter empty. Link two furnaces, use SUM and minimum two, then keep both burning. Fuel can burn while output is blocked. Require a production task if the output matters.
+
+For several real results from one operation call `ResourceEvents.producedBatch(source, token, recipe, input, accepted)` once with a list of committed stacks. Repeated item IDs add together. An unfiltered goal sees the total. Skip failed rolls and never submit the same operation separately per slot.
+
 ## Output-only providers on NeoForge 1.21.1 and 26.1.2
 
 Register a distinct ID in common setup for each kind of evidence. For example, `Processing.registerOutput("example:water_jobs", "minecraft:item/water_bucket", true, true)` uses a fluid output filter and counts jobs. Call `Processing.recordFluid(machine, "example:water_jobs", token, "minecraft:water", 1L)` once when a root order finishes. A 4,000 mB delivery completes one job. A separate volume objective registered with the last flag set to false takes the actual committed mB.

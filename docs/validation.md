@@ -201,3 +201,9 @@ A [1.21.1 proxy check](../tools/proxy-1.21.1/README.md) kept an authorized endpo
 | #15 | The [two-client packet comparison](../tools/packet-load-1.21.1/README.md) measures new connected trials. Packet and timing results come from separate processes. No isolated hardware attribution, active storage jobs under load, long soak or capacity extrapolation. |
 
 NeoForge 26.1.2 supports core and Refined Storage only. The four-integration comparison cannot run there. See [26.1.2 results by issue](acceptance-26.1.2.md) for the dedicated factory comparison, recovery, active RS restart, remote editing and tooltip repair checks. Forge 1.12.2, 1.16.5 and 1.20.1 are being verified separately. These results make no claims for those builds.
+
+## Additional preview fixtures
+
+The [Forge 1.20.1 bakery](evidence/1.20.1/examples/README.md) loaded a separate chapter from disk and exercised two barrels, a compound and an API debit. The typed provider test observed seven items and 125 mB. These results do not establish import of the workshop fixtures.
+
+The [Forge 1.12.2 relay](evidence/1.12.2/traffic/README.md) recorded 33 request and reply pairs, 2,475 framed bytes, with one client. The separate accounting simulation exceeded 50 ms on four ticks in its first run and none in its repeat. Neither test establishes a live multiplayer capacity limit.

@@ -2,6 +2,8 @@
 
 ## 0.0.1 · Unreleased
 
+- Added NeoForge lit furnace conditions, localized metric displays and committed output batches. Added typed item and fluid quantities on Forge 1.20.1. See the [provider guide](docs/api.md).
+
 - Included the quest book logo and MIT license in each runtime JAR.
 
 - Preserved inactive adapter definitions through [isolated Forge 1.16.5 saves](docs/evidence/1.16.5/provider-matrix/README.md).

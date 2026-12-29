@@ -29,3 +29,7 @@ Before completion, unload one linked chunk and check that the timed streak break
 ## Move between versions
 
 The first task uses legacy `uid` **61100011** and modern `id` **6110000000000011**. Recreate the objective in the destination editor and map references to the saved task IDs. See [fields and migration](../docs/migration.md) for conversion examples and [ownership](../docs/scopes.md) for link failures.
+
+## More on Forge 1.20.1
+
+The [village bakery](../docs/evidence/1.20.1/examples/README.md) is a separate import tested with the FTB disk loader. It combines two linked barrels, a compound milestone and a four-apple hand-in. The server trial used the surrender API for payment.

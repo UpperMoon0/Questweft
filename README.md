@@ -56,11 +56,12 @@ See the [player and pack author guide](docs/scopes.md) for multiple links, netwo
 | `questweft:fluid` | Fluid ID | Matching stored millibuckets |
 | `questweft:energy` | Leave empty | Stored FE |
 | `questweft:infrastructure` | Block ID | 1 for a matching loaded block entity |
+| `questweft:furnace_lit` | Leave empty | NeoForge only. Each eligible furnace contributes one while lit, even without a completed smelt |
 | `questweft:compound` | Task IDs from other quests | Count of completed milestones toward all, any or a specified threshold |
 
 For core item and fluid stock an empty filter accepts all resources. Item and fluid filters compare registry identity only. The first three tasks use unsided capabilities by default. Append a face such as `@north` to the filter for sided storage. Each face is a separate view. They measure stock. Inserting or extracting resources never accrues manufacturing credit.
 
-Minimum, maximum and exact comparisons include equality. Zero duration uses a snapshot every 20 ticks. Positive duration samples every server tick while a member is online. Optional grace pauses a streak on a brief threshold miss for up to the configured number of ticks. The default is zero. Interrupted observation, a restart or a missing reading breaks an unfinished streak. FTB persists completed tasks and cumulative processing progress. An unavailable target cannot satisfy even a zero threshold.
+Minimum, maximum and exact comparisons include equality. Zero duration normally checks every 20 ticks. Lit furnaces check every five ticks. Positive duration samples every server tick while a member is online. Optional grace pauses a streak on a brief threshold miss for up to the configured number of ticks. The default is zero. Interrupted observation, a restart or a missing reading breaks an unfinished streak. FTB persists completed tasks and cumulative processing progress. An unavailable target cannot satisfy even a zero threshold.
 
 ## Troubleshooting
 

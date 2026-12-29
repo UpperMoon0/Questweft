@@ -7,6 +7,9 @@ Each row describes implementation availability. [Validation](validation.md) reco
 | Item stock, inventory scopes | Yes | Yes | Yes | Yes | Yes |
 | Fluid stock | Forge fluid name | Registry ID | Registry ID | Registry ID | Registry ID |
 | Stored FE, loaded infrastructure | Yes | Yes | Yes | Yes | Yes |
+| Lit furnace condition and custom presentation | — | — | — | Yes | Yes |
+| Typed output API | — | — | Units and fluids | Output quantities and jobs | Output quantities and jobs |
+| Committed production batch API | — | — | — | Yes | Yes |
 | Native item and block pickers | Yes | Yes | Yes | Yes | Yes |
 | Fluid stock picker | Text ID | Text ID | Yes | Yes | Yes |
 | Duration display | Legacy ticks | Minutes and seconds | Minutes and seconds | Minutes and seconds | Minutes and seconds |
@@ -33,7 +36,7 @@ Each row describes implementation availability. [Validation](validation.md) reco
 ## Remaining boundaries
 
 - The core can read exposed stock, verify furnace production, measure hopper pushes and accept processing callbacks. It cannot infer generation, consumption, net delivery, efficiency or verified manufacturing from inventory deltas.
-- Choose sustained rolling rates for a sliding minimum, or consecutive periods for separate quotas. Historical peak-rate charts are unavailable.
+- Choose sustained rolling rates for a sliding minimum, or consecutive periods for separate quotas. On NeoForge, hover over a measurement to compare up to four recent readings. The client clears stale or unavailable samples. Historical peak-rate charts are unavailable.
 - Personal hand-ins support independent XP and progress on all five ports. General individual quest rewards, universal ownership of arbitrary storage proxies and custom live diagnostic panels are pending.
 - The 26.1.2 integrations currently include Refined Storage only. Review new upstream releases before changing support.
 
