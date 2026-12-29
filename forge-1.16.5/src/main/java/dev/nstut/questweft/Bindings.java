@@ -459,12 +459,17 @@ final class Bindings extends WorldSavedData {
                 || previous.keySet().stream().anyMatch(s -> s.team.equals(team));
     }
 
-    Observation.Status unavailable(UUID team, Selection sel, Metrics.Failure reason) {
+    Observation.Status targetStatus(UUID team, Selection sel) {
         if (sel.scope == Selection.Scope.SINGLE || sel.scope == Selection.Scope.LINKED || sel.scope == Selection.Scope.RADIUS) {
             Map<Position, Binding> links = bindings.get(team);
             if (links == null || links.isEmpty()) return Observation.Status.LINK;
+            boolean matched = false;
             for (Binding link : links.values()) {
-                if (!sel.dimensionMatches(link.dimension.location())) continue;
+                if (!sel.dimensionMatches(link.dimension.location())) {
+                    if (sel.scope != Selection.Scope.LINKED) return Observation.Status.DIMENSION;
+                    continue;
+                }
+                matched = true;
                 net.minecraft.world.server.ServerWorld level = server.getLevel(link.dimension);
                 if (level == null || level.getChunkSource().getChunkNow(link.pos.getX() >> 4, link.pos.getZ() >> 4) == null)
                     return Observation.Status.UNLOADED;
@@ -473,7 +478,14 @@ final class Bindings extends WorldSavedData {
                 if (!team.equals(attributed(entity))) return Observation.Status.DENIED;
                 if (sel.scope != Selection.Scope.LINKED) break;
             }
+            if (!matched) return Observation.Status.DIMENSION;
         }
+        return Observation.Status.VALUE;
+    }
+
+    Observation.Status unavailable(UUID team, Selection sel, Metrics.Failure reason) {
+        Observation.Status status = targetStatus(team, sel);
+        if (status != Observation.Status.VALUE) return status;
         switch (reason) {
             case FILTER: return Observation.Status.FILTER;
             case NETWORK: return Observation.Status.NETWORK;
@@ -592,10 +604,10 @@ final class Bindings extends WorldSavedData {
         }
         if (sel.aggregation == Selection.Aggregate.INVALID) reading = -1;
         Metrics.Failure failure = reason;
-        boolean diagnose = observations.requested() && !sel.inventory();
+        boolean diagnose = observations.requested(sub.team, task.id) && !sel.inventory();
         if (condition.duration() == 0 && !sel.inventory()) {
             long next = condition.progress(reading, 0, false);
-            if (diagnose) observations.report(data, task, reading, next, 0, () -> unavailable(sub.team, sel, failure));
+            if (diagnose) observations.report(server, data, task, reading, next, 0, () -> unavailable(sub.team, sel, failure));
             current.put(sub, new Streak(Collections.emptyList(), next, next, 0));
             if (data.getProgress(task) != next) data.setProgress(task, next);
             return;
@@ -607,7 +619,7 @@ final class Bindings extends WorldSavedData {
         int misses = Grace.pause(condition.duration(), task.grace, consecutive, reading,
                 consecutive ? before.progress : 0, next, consecutive ? before.misses : 0);
         if (misses > 0) next = before.progress;
-        if (diagnose) observations.report(data, task, reading, next, misses, () -> unavailable(sub.team, sel, failure));
+        if (diagnose) observations.report(server, data, task, reading, next, misses, () -> unavailable(sub.team, sel, failure));
         boolean publish = condition.duration() == 0 || next <= 1 || next % 20 == 0 || next == condition.maximum();
         current.put(sub, new Streak(seen.stream().map(WeakReference::new).collect(java.util.stream.Collectors.toList()), next, publish ? next : old, misses));
         if (publish && old != next) data.setProgress(task, next);

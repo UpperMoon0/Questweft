@@ -97,11 +97,11 @@ public final class MeasurementTask extends Task {
     }
 
     @Override public String formatMaxProgress() {
-        return duration > 0 ? Picker.clock(duration) : super.formatMaxProgress();
+        return duration > 0 ? Picker.clock(duration, duration) : super.formatMaxProgress();
     }
 
     @Override public String formatProgress(TeamData team, long progress) {
-        return duration > 0 ? Picker.clock(progress) : super.formatProgress(team, progress);
+        return duration > 0 ? Picker.clock(progress, duration) : super.formatProgress(team, progress);
     }
 
     @Override public ITextComponent getAltTitle() {
@@ -117,7 +117,7 @@ public final class MeasurementTask extends Task {
         return new TranslationTextComponent(filter.isEmpty() ? "questweft.unfiltered" : "questweft.terms",
                 new String[]{">=", "<=", "=", "!"}[comparison.ordinal()],
                 quantity(threshold), filter.startsWith("minecraft:") ? filter.substring(10) : filter,
-                duration == 0 ? new TranslationTextComponent("questweft.once") : new TranslationTextComponent("questweft.duration", duration));
+                duration == 0 ? new TranslationTextComponent("questweft.once") : new TranslationTextComponent(duration == 1 ? "questweft.duration.one" : "questweft.duration", duration));
     }
 
     private String label(String suffix) {
@@ -134,8 +134,8 @@ public final class MeasurementTask extends Task {
 
     @Override public void getConfig(ConfigGroup group) {
         super.getConfig(group);
-        selection.edit(group, key.toString().equals("questweft:items"), true);
-        EditorDraft draft = new EditorDraft(this, group, key, filter, threshold, duration, comparison);
+        Selection.Draft scope = selection.edit(group, key.toString().equals("questweft:items"), true);
+        EditorDraft draft = new EditorDraft(this, group, scope, key, filter, threshold, duration, comparison);
         group.add("preview", draft, "", ignored -> {
             filter = draft.resource();
             threshold = draft.amount.value;

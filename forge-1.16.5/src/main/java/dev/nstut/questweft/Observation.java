@@ -12,6 +12,8 @@ import net.minecraftforge.fml.network.PacketDistributor;
 import net.minecraftforge.fml.network.simple.SimpleChannel;
 
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
@@ -19,7 +21,7 @@ import java.util.function.Supplier;
 
 /** Answer only from a normal sample. No additional probing, loading, or client-selected team. */
 final class Observation {
-    enum Status { VALUE, LINK, UNLOADED, DENIED, NETWORK, STRUCTURE, FILTER, UNKNOWN }
+    enum Status { VALUE, LINK, UNLOADED, DENIED, NETWORK, STRUCTURE, FILTER, UNKNOWN, DIMENSION }
 
     private static SimpleChannel channel;
 
@@ -72,7 +74,7 @@ final class Observation {
 
     static void register() {
         channel = NetworkRegistry.newSimpleChannel(
-                new ResourceLocation("questweft", "observe"), () -> "3", "3"::equals, "3"::equals);
+                new ResourceLocation("questweft", "observe"), () -> "4", "4"::equals, "4"::equals);
         channel.registerMessage(0, Ask.class, (msg, buf) -> buf.writeLong(msg.task).writeLong(msg.generation),
                 buf -> new Ask(buf.readLong(), buf.readLong()), (msg, ctx) -> {
                     ServerPlayerEntity sender = ctx.get().getSender();
@@ -94,6 +96,7 @@ final class Observation {
         if (data == null) return;
         MinecraftServer server = player.getLevel().getServer();
         if (target instanceof ProcessingTask) {
+            if (!Bindings.of(server).observations.allowRate(player.getUUID(), server.getTickCount())) return;
             ProcessingTask order = (ProcessingTask) target;
             if (order.observable(data))
                 channel.send(PacketDistributor.PLAYER.with(() -> player), order.observation(data, server, generation));
@@ -167,33 +170,80 @@ final class Observation {
         }
     }
 
+    private static final class Target {
+        final UUID team;
+        final long task;
+
+        Target(UUID team, long task) { this.team = team; this.task = task; }
+
+        @Override public int hashCode() { return 31 * team.hashCode() + Long.hashCode(task); }
+        @Override public boolean equals(Object value) {
+            if (!(value instanceof Target)) return false;
+            Target other = (Target) value;
+            return task == other.task && team.equals(other.team);
+        }
+    }
+
     private final Map<UUID, Watch> waiting = new HashMap<>();
+    private final Map<Target, Set<UUID>> viewers = new HashMap<>();
+    private final Set<UUID> rateViewers = new HashSet<>();
+    private int rateTick;
+
+    boolean allowRate(UUID viewer, int tick) {
+        if (tick != rateTick) {
+            rateViewers.clear();
+            rateTick = tick;
+        }
+        return rateViewers.add(viewer);
+    }
 
     void watch(UUID player, UUID team, long task, int tick, long generation) {
-        waiting.put(player, new Watch(team, task, tick, generation));
+        Watch old = waiting.put(player, new Watch(team, task, tick, generation));
+        if (old != null) unlink(player, old);
+        viewers.computeIfAbsent(new Target(team, task), k -> new HashSet<>()).add(player);
+    }
+
+    private void unlink(UUID player, Watch watch) {
+        Target key = new Target(watch.team, watch.task);
+        Set<UUID> group = viewers.get(key);
+        group.remove(player);
+        if (group.isEmpty()) viewers.remove(key);
     }
 
     Watch consume(UUID player, UUID team, long task) {
         Watch watch = waiting.get(player);
         if (watch == null || watch.task != task || !watch.team.equals(team)) return null;
+        unlink(player, watch);
         return waiting.remove(player);
     }
 
-    boolean requested() { return !waiting.isEmpty(); }
-
-    void expire(int now) {
-        if (!waiting.isEmpty()) waiting.values().removeIf(w -> now - w.tick > 25);
+    boolean requested(UUID team, long task) {
+        return !viewers.isEmpty() && viewers.containsKey(new Target(team, task));
     }
 
-    void report(TeamData data, MeasurementTask task, long value, long progress, int misses, Supplier<Status> unavailable) {
+    void expire(int now) {
+        if (!rateViewers.isEmpty() && now != rateTick) rateViewers.clear();
         if (waiting.isEmpty()) return;
-        for (ServerPlayerEntity player : data.getOnlineMembers()) {
-            Watch watch = consume(player.getUUID(), data.uuid, task.id);
-            if (watch == null) continue;
-            if (player.isSpectator() || !task.observable(data) || ServerQuestFile.INSTANCE == null
-                    || ServerQuestFile.INSTANCE.getData(player) != data) continue;
+        waiting.entrySet().removeIf(entry -> {
+            if (now - entry.getValue().tick <= 25) return false;
+            unlink(entry.getKey(), entry.getValue());
+            return true;
+        });
+    }
+
+    void report(MinecraftServer server, TeamData data, MeasurementTask task,
+                long value, long progress, int misses, Supplier<Status> unavailable) {
+        Set<UUID> group = viewers.remove(new Target(data.uuid, task.id));
+        if (group == null) return;
+        ServerQuestFile file = ServerQuestFile.INSTANCE;
+        for (UUID id : group) {
+            Watch watch = waiting.remove(id);
+            ServerPlayerEntity player = server.getPlayerList().getPlayer(id);
+            if (player == null || player.isSpectator() || file == null || file.getData(player) != data
+                    || !task.observable(data)) continue;
             channel.send(PacketDistributor.PLAYER.with(() -> player),
-                    new Reply(task.id, data.uuid, value < 0 ? unavailable.get() : Status.VALUE, value, progress, misses, watch.generation));
+                    new Reply(task.id, data.uuid, value < 0 ? unavailable.get() : Status.VALUE,
+                            value, progress, misses, watch.generation));
         }
     }
 }

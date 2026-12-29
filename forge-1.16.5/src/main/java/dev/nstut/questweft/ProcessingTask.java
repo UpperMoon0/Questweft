@@ -1,6 +1,8 @@
 package dev.nstut.questweft;
 
 import dev.ftb.mods.ftblibrary.config.ConfigGroup;
+import dev.ftb.mods.ftblibrary.config.ConfigValue;
+import net.minecraft.util.text.TranslationTextComponent;
 import dev.ftb.mods.ftbquests.quest.Quest;
 import dev.ftb.mods.ftbquests.quest.TeamData;
 import net.minecraft.entity.player.ServerPlayerEntity;
@@ -69,11 +71,11 @@ public final class ProcessingTask extends Task {
 
     @Override public TaskType getType() { return TaskTypes.TYPES.get(key); }
     @Override public String formatMaxProgress() {
-        return sustain > 0 ? Picker.clock(sustain) : super.formatMaxProgress();
+        return sustain > 0 ? Picker.clock(sustain, sustain) : super.formatMaxProgress();
     }
 
     @Override public String formatProgress(TeamData team, long progress) {
-        return sustain > 0 ? Picker.clock(progress - 1) : super.formatProgress(team, progress);
+        return sustain > 0 ? Picker.clock(progress - 1, sustain) : super.formatProgress(team, progress);
     }
 
     @Override public long getMaxProgress() { return sustain > 0 ? sustain + 1L : Math.max(1, Window.target(count, batches)); }
@@ -215,7 +217,7 @@ public final class ProcessingTask extends Task {
         long progress = team.getProgress(this);
         long rate = Bindings.of(server).windows.current(orderKey(team.uuid), server.overworld().getGameTime(),
                 window, Window.target(count, batches), progress, sustain, best);
-        return new Observation.Reply(id, team.uuid, Observation.Status.VALUE, rate, progress, 0, generation);
+        return new Observation.Reply(id, team.uuid, Bindings.of(server).targetStatus(team.uuid, selection), rate, progress, 0, generation);
     }
 
     void receive(Observation.Reply reply) {
@@ -223,20 +225,34 @@ public final class ProcessingTask extends Task {
     }
 
     @Override public void addMouseOverText(dev.ftb.mods.ftblibrary.util.TooltipList list, TeamData team) {
-        if (team == null || team.isCompleted(this) || window <= 0 || consecutive || exclusive) { hover.clear(); return; }
-        if (!observable(team)) {
+        if (team == null || team.isCompleted(this)) { hover.clear(); return; }
+        if (team.isLocked() || !team.canStartTasks(quest)) {
             hover.clear();
-            if (team.isLocked() || !team.canStartTasks(quest))
-                list.add(new net.minecraft.util.text.TranslationTextComponent(team.isLocked() ? "questweft.observe.denied" : "questweft.observe.blocked"));
+            list.add(new TranslationTextComponent(team.isLocked() ? "questweft.observe.denied" : "questweft.observe.blocked"));
             return;
         }
+        if (!observable(team)) { hover.clear(); return; }
         Observation.Reply latest = hover.request(id, team.uuid);
         if (latest == null) {
             list.add(new net.minecraft.util.text.TranslationTextComponent("questweft.observe.waiting"));
             return;
         }
-        list.add(new net.minecraft.util.text.TranslationTextComponent("questweft.status.rolling",
-                window, latest.value, Window.target(count, batches)));
+        if (latest.status != Observation.Status.VALUE) {
+            list.add(new TranslationTextComponent("questweft.observe." + latest.status.name().toLowerCase(java.util.Locale.ROOT)));
+            if (latest.value == 0) return;
+        }
+        String unit;
+        switch (kind()) {
+            case "questweft:fluid_production": unit = "questweft.metric.questweft.fluid.unit"; break;
+            case "questweft:energy_generation":
+            case "questweft:energy_consumption": unit = "questweft.metric.questweft.energy.unit"; break;
+            case "questweft:item_production":
+            case "questweft:item_delivery":
+            case "questweft:item_throughput": unit = "questweft.metric.questweft.items.unit"; break;
+            default: unit = "questweft.observe.units";
+        }
+        list.add(new TranslationTextComponent("questweft.observe.rolling",
+                window, latest.value, Window.target(count, batches), new TranslationTextComponent(unit)));
         if (sustain > 0) list.add(new net.minecraft.util.text.TranslationTextComponent("questweft.observe.rate_remaining",
                 Math.max(0L, sustain - Math.max(0L, latest.progress - 1L))));
         if (latest.value == 0) list.add(new net.minecraft.util.text.TranslationTextComponent("questweft.status.hint"));
@@ -387,7 +403,7 @@ public final class ProcessingTask extends Task {
 
     @Override public void getConfig(ConfigGroup group) {
         super.getConfig(group);
-        selection.edit(group, false, false, exclusive);
+        Selection.Draft draft = selection.edit(group, false, false, exclusive);
         if (!personal()) group.addBool("renew", renew, v -> renew = v, false).setNameKey("questweft.editor.renew");
         if (allowsRecipe()) group.addString("recipe", recipe, v -> recipe = v, "", null).setNameKey("questweft.editor.recipe");
         if (allowsRecipe() && !kind().equals("questweft:fluid_production")) group.addString("input", input, v -> input = v, "", null).setNameKey("questweft.editor.input");
@@ -402,13 +418,34 @@ public final class ProcessingTask extends Task {
                         output = Registry.FLUID.getKey(fluid).toString();
                 }, net.minecraft.fluid.Fluids.EMPTY).setNameKey("questweft.pick.choose_fluid");
         WindowEditor edit = new WindowEditor(window, sustain, consecutive);
-        if (!exclusive && !peak()) group.add("window", Picker.integer(0, Window.LIMIT), window, v -> { edit.window = v; applyEditor(edit); }, 0).setNameKey("questweft.editor.window");
-        if (!exclusive && !peak()) group.add("sustain", Picker.integer(0, Integer.MAX_VALUE), sustain, v -> { edit.sustain = v; applyEditor(edit); }, 0).setNameKey("questweft.editor.sustain");
-        if (!exclusive && !peak()) group.addBool("best", best, v -> best = v, false).setNameKey("questweft.editor.best");
-        if (!exclusive && !peak()) group.addBool("consecutive", consecutive, v -> { edit.consecutive = v; applyEditor(edit); }, false).setNameKey("questweft.editor.consecutive");
+        ConfigValue<Integer> width = exclusive || peak() ? null : group.add("window", Picker.integer(0, Window.LIMIT), window, v -> { edit.window = v; applyEditor(edit); }, 0).setNameKey("questweft.editor.window");
+        ConfigValue<Integer> duration = exclusive || peak() ? null : group.add("sustain", Picker.integer(0, Integer.MAX_VALUE), sustain, v -> { edit.sustain = v; applyEditor(edit); }, 0).setNameKey("questweft.editor.sustain");
+        ConfigValue<Boolean> keepBest = exclusive || peak() ? null : group.addBool("best", best, v -> best = v, false).setNameKey("questweft.editor.best");
+        ConfigValue<Boolean> fixed = exclusive || peak() ? null : group.addBool("consecutive", consecutive, v -> { edit.consecutive = v; applyEditor(edit); }, false).setNameKey("questweft.editor.consecutive");
         if (personal()) group.add("personal_xp", Picker.integer(0, 1000000), personalXp, v -> personalXp = v, 0).setNameKey("questweft.editor.personal_xp");
-        if (!peak()) group.add("batches", Picker.integer(1, Integer.MAX_VALUE), batches, v -> batches = v, 1).setNameKey("questweft.editor.batches");
-        group.add("count", Picker.amount(1, peak() ? 10000L : Long.MAX_VALUE), count, v -> count = v, 1L).setNameKey(countLabel());
+        ConfigValue<Integer> multiplier = peak() ? null : group.add("batches", Picker.integer(1, Integer.MAX_VALUE), batches, v -> batches = v, 1).setNameKey("questweft.editor.batches");
+        ConfigValue<Long> units = group.add("count", Picker.amount(1, peak() ? 10000L : Long.MAX_VALUE), count, v -> count = v, 1L).setNameKey(countLabel());
+        group.add("validation", new Picker.Preview() {
+            @Override String problem() {
+                String issue = draft.problem();
+                if (!issue.isEmpty()) return issue;
+                if (keepBest != null && keepBest.value && (width.value == 0 || duration.value > 0 || fixed.value))
+                    return "questweft.editor.invalid_interval";
+                if (multiplier != null && Window.target(units.value, multiplier.value) == 0)
+                    return "questweft.editor.bad_total";
+                return "";
+            }
+
+            @Override public net.minecraft.util.text.ITextComponent getStringForGUI(String ignored) {
+                String issue = problem();
+                return issue.isEmpty() ? new TranslationTextComponent("questweft.editor.valid")
+                        : new TranslationTextComponent(issue).withStyle(net.minecraft.util.text.TextFormatting.RED);
+            }
+
+            @Override public void addInfo(dev.ftb.mods.ftblibrary.util.TooltipList list) {
+                list.add(getStringForGUI(""));
+            }
+        }, "", ignored -> {}, "").setNameKey("questweft.editor.validation").setCanEdit(false);
     }
 
     @Override public void writeData(CompoundNBT tag) {

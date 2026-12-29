@@ -33,6 +33,41 @@ class ObservationTest {
         assertNull(observations.consume(viewer, team, 3));
     }
 
+    @Test void viewersAreIndexedByExactTaskAndTeamUntilReplacedConsumedOrExpired() {
+        observations.watch(viewer, team, 1, 10, 25);
+        observations.watch(rival, team, 1, 11, 26);
+        assertTrue(observations.requested(team, 1));
+        assertFalse(observations.requested(team, 2));
+        assertFalse(observations.requested(rival, 1));
+        observations.watch(viewer, rival, 3, 12, 27);
+        assertTrue(observations.requested(team, 1));
+        assertTrue(observations.requested(rival, 3));
+        assertEquals(26, observations.consume(rival, team, 1).generation);
+        assertFalse(observations.requested(team, 1));
+        observations.expire(37);
+        assertTrue(observations.requested(rival, 3));
+        observations.expire(38);
+        assertFalse(observations.requested(rival, 3));
+    }
+
+    @Test void rollingInspectionIsLimitedToOnePerPlayerPerTick() {
+        assertTrue(observations.allowRate(viewer, 40));
+        assertFalse(observations.allowRate(viewer, 40));
+        assertTrue(observations.allowRate(rival, 40));
+        assertTrue(observations.allowRate(viewer, 41));
+    }
+
+    @Test void idleTickReleasesLastRateViewersEvenWithoutAStockWatch() throws Exception {
+        observations.allowRate(viewer, 40);
+        java.lang.reflect.Field field = Observation.class.getDeclaredField("rateViewers");
+        field.setAccessible(true);
+        java.util.Set<?> viewers = (java.util.Set<?>) field.get(observations);
+        observations.expire(40);
+        assertTrue(viewers.contains(viewer));
+        observations.expire(41);
+        assertTrue(viewers.isEmpty());
+    }
+
     @Test void editRejectsDelayedReplyAndTeamChange() {
         Observation.Hover hover = new Observation.Hover();
         UUID team = this.team;

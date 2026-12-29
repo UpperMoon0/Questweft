@@ -15,7 +15,9 @@ import net.minecraft.util.text.TranslationTextComponent;
 import static dev.nstut.questweft.Condition.Comparison;
 
 /** Preview, validation and save must all use the same unsaved values. */
-public final class EditorDraft extends StringConfig {
+public final class EditorDraft extends Picker.Preview {
+    private final Selection.Draft scope;
+    private final ResourceLocation key;
     private final MeasurementTask task;
     private final EditorRules.Rule rule;
     private final StringConfig filter;
@@ -25,9 +27,11 @@ public final class EditorDraft extends StringConfig {
     final IntConfig ticks;
     final EnumConfig<Comparison> mode;
 
-    EditorDraft(MeasurementTask task, ConfigGroup group, ResourceLocation key, String target,
+    EditorDraft(MeasurementTask task, ConfigGroup group, Selection.Draft scope, ResourceLocation key, String target,
                 long threshold, int duration, Comparison comparison) {
         this.task = task;
+        this.scope = scope;
+        this.key = key;
         rule = EditorRules.forMetric(key);
         filter = group.add("filter", new StringConfig() {
             @Override public void addInfo(TooltipList list) {
@@ -70,12 +74,11 @@ public final class EditorDraft extends StringConfig {
     String problem() {
         if (ticks.value < 0) return "questweft.editor.ticks.tooltip";
         if (amount.value < 0) return "questweft.editor.threshold";
-        if (mode.value == Comparison.INVALID) return "questweft.INVALID";
-        for (ConfigValue<?> entry : group.getValues()) {
-            if (entry.value == Selection.Scope.PLAYER || entry.value == Selection.Scope.TEAM) {
-                if (resource().contains("@")) return "questweft.editor.unsided";
-            }
-        }
+        String issue = scope.problem();
+        if (!issue.isEmpty()) return issue;
+        if (mode.value == Comparison.INVALID) return "questweft.editor.bad_comparison";
+        if (amount.value > 1 && !scope.sumsMany() && EditorRules.isFlag(key)) return "questweft.editor.flag";
+        if (scope.inventory() && resource().contains("@")) return "questweft.editor.inventory_side";
         return rule.problem(resource());
     }
 
@@ -98,7 +101,7 @@ public final class EditorDraft extends StringConfig {
 
     public static boolean invalid(ConfigGroup group) {
         for (ConfigValue<?> entry : group.getValues()) {
-            if (entry instanceof EditorDraft && !((EditorDraft) entry).problem().isEmpty()) return true;
+            if (entry instanceof Picker.Preview && !((Picker.Preview) entry).problem().isEmpty()) return true;
         }
         for (ConfigGroup child : group.getGroups()) if (invalid(child)) return true;
         return false;

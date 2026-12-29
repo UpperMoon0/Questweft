@@ -48,14 +48,16 @@ final class Selection {
     private int[] bounds() {
         if (!corners.equals(parsed)) {
             parsed = corners;
-            bounds = null;
-            String[] fields = corners.trim().split("[,\\s]+", 7);
-            if (fields.length == 6) {
-                try { bounds = Arrays.stream(fields).mapToInt(Integer::parseInt).toArray(); }
-                catch (NumberFormatException ignored) { }
-            }
+            bounds = parseBounds(corners);
         }
         return bounds;
+    }
+
+    private static int[] parseBounds(String corners) {
+        String[] fields = corners.trim().split("[,\\s]+", 7);
+        if (fields.length != 6) return null;
+        try { return Arrays.stream(fields).mapToInt(Integer::parseInt).toArray(); }
+        catch (NumberFormatException ignored) { return null; }
     }
 
     boolean overlaps(ResourceLocation dim, int x, int z, BlockPos center) {
@@ -109,22 +111,58 @@ final class Selection {
         }
     }
 
-    void edit(ConfigGroup group, boolean stock, boolean measurement) {
-        edit(group, stock, measurement, false);
+    static boolean validDimension(Scope selected, String dim) {
+        if (dim.isEmpty()) return selected != Scope.AREA && selected != Scope.DIMENSION;
+        ResourceLocation parsed = ResourceLocation.tryParse(dim);
+        return parsed != null && !parsed.getPath().isEmpty() && parsed.toString().equals(dim);
     }
 
-    void edit(ConfigGroup group, boolean stock, boolean measurement, boolean exclusive) {
+    static final class Draft {
+        final ConfigValue<Scope> scope;
+        final ConfigValue<Aggregate> aggregation;
+        final ConfigValue<String> dimension, corners;
+        final boolean stock;
+
+        Draft(ConfigValue<Scope> scope, ConfigValue<Aggregate> aggregation, ConfigValue<String> dimension,
+              ConfigValue<String> corners, boolean stock) {
+            this.scope = scope;
+            this.aggregation = aggregation;
+            this.dimension = dimension;
+            this.corners = corners;
+            this.stock = stock;
+        }
+
+        boolean inventory() { return scope.value == Scope.PLAYER || scope.value == Scope.TEAM; }
+        boolean sumsMany() { return scope.value != Scope.SINGLE && aggregation != null && aggregation.value == Aggregate.SUM; }
+
+        String problem() {
+            Scope selected = scope.value;
+            if (selected == Scope.INVALID || inventory() && !stock
+                    || corners == null && selected != Scope.SINGLE && selected != Scope.LINKED) return "questweft.editor.bad_scope";
+            if (aggregation != null && aggregation.value == Aggregate.INVALID) return "questweft.editor.bad_aggregation";
+            if (!validDimension(selected, dimension.value)) return "questweft.editor.bad_dimension";
+            if (selected == Scope.AREA && parseBounds(corners.value) == null) return "questweft.editor.bad_corners";
+            return "";
+        }
+    }
+
+    Draft edit(ConfigGroup group, boolean stock, boolean measurement) {
+        return edit(group, stock, measurement, false);
+    }
+
+    Draft edit(ConfigGroup group, boolean stock, boolean measurement, boolean exclusive) {
         Scope[] options = exclusive ? new Scope[]{Scope.SINGLE, Scope.LINKED} : Arrays.stream(Scope.values()).filter(s -> s == scope || (s != Scope.INVALID &&
                 (stock || (s != Scope.PLAYER && s != Scope.TEAM)))).toArray(Scope[]::new);
-        group.addEnum("scope", scope, v -> scope = v, NameMap.of(Scope.SINGLE, options)
+        ConfigValue<Scope> selected = group.addEnum("scope", scope, v -> scope = v, NameMap.of(Scope.SINGLE, options)
                 .name(v -> new net.minecraft.util.text.TranslationTextComponent("questweft.scope." + v)).create()).setNameKey("questweft.editor.scope");
-        if (measurement) group.addEnum("aggregation", aggregation, v -> aggregation = v,
+        ConfigValue<Aggregate> aggregate = measurement ? group.addEnum("aggregation", aggregation, v -> aggregation = v,
                 NameMap.of(Aggregate.SUM, aggregation == Aggregate.INVALID ? Aggregate.values() :
                         new Aggregate[]{Aggregate.SUM, Aggregate.HIGHEST, Aggregate.LOWEST})
-                        .name(v -> new net.minecraft.util.text.TranslationTextComponent("questweft.aggregate." + v)).create()).setNameKey("questweft.editor.aggregation");
-        group.addString("dimension", dimension, v -> dimension = v, "", null).setNameKey("questweft.editor.dimension");
+                        .name(v -> new net.minecraft.util.text.TranslationTextComponent("questweft.aggregate." + v)).create()).setNameKey("questweft.editor.aggregation") : null;
+        ConfigValue<String> dim = group.addString("dimension", dimension, v -> dimension = v, "", null).setNameKey("questweft.editor.dimension");
         if (!exclusive) group.add("radius", Picker.integer(0, 256), radius, v -> radius = v, 16).setNameKey("questweft.editor.radius");
-        if (!exclusive) group.addString("corners", corners, v -> corners = v, "", null).setNameKey("questweft.editor.corners");
+        ConfigValue<String> area = exclusive ? null : group.addString("corners", corners, v -> corners = v, "", null).setNameKey("questweft.editor.corners");
+        return new Draft(selected, aggregate, dim, area, stock);
     }
 
     void write(CompoundNBT tag) {

@@ -11,6 +11,15 @@ public class PickerTest {
         assertEquals("minecraft:bread@inside", Picker.withSide("minecraft:stick@inside", "minecraft:bread"));
     }
 
+    @Test public void fractionalGoalsDoNotLookCompleteBeforeTheLastTick() {
+        assertEquals("0:00.00", Picker.clock(-1, 1));
+        assertEquals("0:00.05", Picker.clock(1, 1));
+        assertEquals("0:00.95", Picker.clock(19, 19));
+        assertEquals("0:01.00", Picker.clock(20, 21));
+        assertEquals("0:01.05", Picker.clock(21, 21));
+        assertEquals("0:59", Picker.clock(1199, 1200));
+    }
+
     @Test public void displayCountsCompletedSecondsWithoutHourWrap() {
         assertEquals("0:00", Picker.clock(-1));
         assertEquals("0:59", Picker.clock(1199));

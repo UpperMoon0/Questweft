@@ -96,7 +96,13 @@ public final class EditorFixture {
                         mc.getWindow().getWidth(), mc.getWindow().getHeight(), mc.getMainRenderTarget(),
                         message -> System.out.println("QUESTWEFT_LAYOUT " + message.getString()));
             }
-            if (capture == 170) mc.stop();
+            if (capture == 150) EditorInteraction.showInvalidNumber();
+            if (capture == 175) {
+                net.minecraft.util.ScreenShotHelper.grab(mc.gameDirectory, "invalid-number-" + mc.options.guiScale + ".png",
+                        mc.getWindow().getWidth(), mc.getWindow().getHeight(), mc.getMainRenderTarget(),
+                        message -> System.out.println("QUESTWEFT_LAYOUT " + message.getString()));
+            }
+            if (capture == 205) mc.stop();
             return;
         }
         if (!(mc.screen instanceof MainMenuScreen) || ++ticks != 60) return;
