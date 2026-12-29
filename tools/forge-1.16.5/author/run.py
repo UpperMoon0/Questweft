@@ -1,15 +1,24 @@
 """Run disposable two-client offline Forge acceptance with a fresh results directory."""
+import argparse
 import hashlib
 import json
 import os
 from pathlib import Path
 import shutil
 import subprocess
-import sys
 import time
 import uuid
 
-template, build, root = (Path(p).resolve() for p in sys.argv[1:4])
+parser = argparse.ArgumentParser(description=__doc__)
+for arg in ('template', 'build', 'root'):
+    parser.add_argument(arg, type=Path)
+parser.add_argument('resume', nargs='?', type=Path)
+parser.add_argument('--desktop', action='store_true', help='Use 1440x900 for the author instead of 800x480')
+parser.add_argument('--menu-only', action='store_true', help='Stop after the author and server have saved and exited')
+args = parser.parse_args()
+if args.resume and args.menu_only:
+    parser.error('A reader restart cannot be combined with --menu-only')
+template, build, root = (p.resolve() for p in (args.template, args.build, args.root))
 assert 'eula=true' in (template / 'eula.txt').read_text()
 cfg = json.loads((build / 'client.json').read_text())
 assert cfg['env']['MOD_CLASSES'] and cfg['main']
@@ -38,9 +47,9 @@ difficulty=peaceful
 enable-rcon=false
 enable-query=false
 ''')
-cycles = (1, 2)
-if len(sys.argv) == 5:
-    source = Path(sys.argv[4]).resolve()
+cycles = (1,) if args.menu_only else (1, 2)
+if args.resume:
+    source = args.resume.resolve()
     if not (source / 'saved').exists() or (source / 'reader').exists():
         raise ValueError("Expected stopped author server before second player joined")
     for name in ('world', 'config'):
@@ -49,8 +58,7 @@ if len(sys.argv) == 5:
     for name in ('cancelled.snbt', 'WeftA-first.log', 'server-first.log', 'saved', 'stop-first'):
         shutil.copy(source / name, root / name)
     if (source / 'WeftA/screenshots/placement.png').is_file():
-        (root / 'WeftA/screenshots').mkdir(parents=True)
-        shutil.copy(source / 'WeftA/screenshots/placement.png', root / 'WeftA/screenshots')
+        shutil.copytree(source / 'WeftA/screenshots', root / 'WeftA/screenshots')
     cycles = (2,)
 processes = []
 common = [java, '-XX:ActiveProcessorCount=2', '-XX:TieredStopAtLevel=1',
@@ -85,16 +93,16 @@ def client(name, stage):
     path = root / name
     path.mkdir(exist_ok=True)
     shutil.copytree(build / 'mapped', path / 'mods', dirs_exist_ok=True)
-    # The pinned FTB context menu puts all 166 task types in one column.
-    height, scale = ('2600', 1) if stage == 'first' else ('480', 2)
-    (path / 'options.txt').write_text(f'renderDistance:3\nmaxFps:25\nenableVsync:false\nguiScale:{scale}\n')
+    width, height = ('1440', '900') if args.desktop and stage == 'first' else ('800', '480')
+    scale = 2
+    (path / 'options.txt').write_text(f'tutorialStep:none\nrenderDistance:3\nmaxFps:25\nenableVsync:false\nguiScale:{scale}\n')
     digest = hashlib.md5(('OfflinePlayer:' + name).encode()).digest()
     player = uuid.UUID(bytes=digest, version=3)
     return start(path, name + '-' + stage,
                  ['-Xmx2304m', '-Dweft.client=' + stage] + cfg['vm']
                  + ['-cp', cfg['cp'], cfg['main']] + cfg['args']
                  + ['--username', name, '--uuid', str(player), '--accessToken', '0', '--server', '127.0.0.1',
-                    '--port', '25689', '--width', '800', '--height', height], cfg['env'])
+                    '--port', '25689', '--width', width, '--height', height], cfg['env'])
 
 
 def finish(process):
@@ -116,7 +124,7 @@ try:
         srv.stdin.flush()
         finish(srv)
         shutil.copytree(server / 'config/ftbquests/quests', root / ('quests-' + stage))
-    print('WEFT_AUTHOR_PASS')
+    print('WEFT_MENU_PASS' if args.menu_only else 'WEFT_AUTHOR_PASS')
 finally:
     for proc, _ in processes:
         if proc.poll() is None:

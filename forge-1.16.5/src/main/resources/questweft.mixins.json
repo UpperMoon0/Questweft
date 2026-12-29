@@ -4,6 +4,6 @@
   "package": "dev.nstut.questweft.mixin",
   "compatibilityLevel": "JAVA_8",
   "mixins": ["FurnaceCommit", "HopperPush", "SharedClaim"],
-  "client": ["EditorSave"],
+  "client": ["EditorSave", "PlacementMenu", "ExistingQuestMenu", "TaskMenuRefresh"],
   "injectors": { "defaultRequire": 1 }
 }

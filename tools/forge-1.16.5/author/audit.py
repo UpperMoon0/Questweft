@@ -22,8 +22,8 @@ if len(sys.argv) == 3:
     shutil.copy(root / 'cancelled.snbt', out)
     for ledger in (root / 'server/world/ftbquests').glob('*.snbt'):
         shutil.copy(ledger, out)
-    if (root / 'WeftA/screenshots/placement.png').is_file():
-        shutil.copy(root / 'WeftA/screenshots/placement.png', out)
+    for frame in (root / 'WeftA/screenshots').glob('*.png'):
+        shutil.copy(frame, out)
     for frame in (root / 'WeftB/screenshots').glob('*.png'):
         shutil.copy(frame, out)
     with (out / 'events.txt').open('w') as events:
@@ -124,12 +124,12 @@ if proxy:
             assert title == 'Mekanism machine active'
     assert '>= 1 active machine mekanism:basic_smelting_factory for 1200 ticks' in events.split(
         'AUTHOR_ABOVE questweft_mekanism:machine_active ')[1].splitlines()[0]
-    sx, sy = re.search(r'AUTHOR_TREE_SELECT right-click x=(\S+) y=(\S+) entry=Items in stock ', events).groups()
+    sx, sy = re.search(r'AUTHOR_TREE_SELECT right-click x=(\S+) y=(\S+) (?:entry=Items in stock |cancel=false)', events).groups()
     first_quest = re.findall(r'id: "([A-F0-9]{16})"', rows[0])[-1]
     first_task = re.search(r'id: "([A-F0-9]{16})"', rows[1])[1]
     assert f'AUTHOR_TREE_SYNC quest={first_quest} task={first_task} x={sx} y={sy}' in events
     assert f'x: {sx}d' in rows[0] and f'y: {sy}d' in rows[0]
-    x, y = map(int, re.search(r'AUTHOR_MENU_HIT x=(\d+) y=(\d+) hover=true', events).groups())
+    x, y = map(int, re.findall(r'AUTHOR_MENU_HIT x=(\d+) y=(\d+) hover=true', events)[-1])
     w, h = struct.unpack('>II', (root / 'placement.png').read_bytes()[16:24])
     assert 0 < x < w and 0 < y < h
     print('PASS native menu placement, backing denial and repair, 20 panel bounds')

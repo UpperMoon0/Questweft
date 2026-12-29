@@ -63,10 +63,6 @@ public final class AuthorClient {
     private static final java.util.concurrent.atomic.AtomicInteger captures = new java.util.concurrent.atomic.AtomicInteger();
     private static long showing;
     private static boolean cancelled, probed, done;
-    private static int treeTicks, menuTicks;
-    private static ContextMenu.CButton stockEntry;
-    private static double treeX, treeY;
-
     @SubscribeEvent public static void tick(TickEvent.ClientTickEvent event) throws Exception {
         if (event.phase != TickEvent.Phase.END || STAGE.isEmpty()) return;
         Minecraft mc = Minecraft.getInstance();
@@ -81,11 +77,8 @@ public final class AuthorClient {
         if (STAGE.equals("first")) {
             check(mc.getUser().getName().equals("WeftA"), "Expected author");
             if (!file.self.getCanEdit()) return;
-            if (!cancelled) {
-                check(chapter.quests.isEmpty(), "Author needs blank chapter");
-                create(chapter, 0, true);
-                cancelled = true;
-                mc.player.chat("/weft_cancel");
+            if (treeStep < 14) {
+                exerciseTree(mc, file, chapter);
                 return;
             }
             if (!seen("cancelled") || chapter.quests.size() < sent) return;
@@ -101,7 +94,6 @@ public final class AuthorClient {
                 verify(synced, sent - 1);
             }
             if (sent < METRIC.length) {
-                if (sent == 0 && !openStockMenu(mc, file, chapter)) return;
                 create(chapter, sent, false);
                 sent++;
             } else {
@@ -190,66 +182,220 @@ public final class AuthorClient {
                 + " task=" + task.getCodeString() + " LINKED SUM MINIMUM " + terms);
     }
 
-    // Only the first accepted task uses the quest tree. FTB owns the placement
-    // coordinates, the creation callback and the outbound CreateTaskAtMessage.
-    private static boolean openStockMenu(Minecraft mc, ClientQuestFile file, Chapter chapter) throws Exception {
-        if (treeTicks++ == 0) {
-            file.openQuestGui();
-            file.questScreen.selectChapter(chapter);
-            return false;
-        }
-        dev.ftb.mods.ftbquests.gui.quests.QuestPanel panel = file.questScreen.questPanel;
-        check(chapter.quests.isEmpty() && file.questScreen.selectedChapter == chapter, "Expected blank selected chapter");
+    // Drive the registered screens across render ticks. Panel only applies its
+    // scroll offset temporarily during layout, mouse dispatch and rendering.
+    private static int treeStep, treeTicks, cursorTicks, wheelEvents;
+    private static int cursorX = -1, cursorY = -1;
+    private static final java.util.concurrent.atomic.AtomicInteger treeImages = new java.util.concurrent.atomic.AtomicInteger();
+    private static double treeX, treeY;
+    private static String stockTerms;
+
+    private static void nextTreeStep(int step) {
+        treeStep = step;
+        treeTicks = cursorTicks = 0;
+    }
+
+    private static boolean point(Minecraft mc, int x, int y) throws Exception {
+        check(x >= 0 && x < mc.getWindow().getGuiScaledWidth() && y >= 0 && y < mc.getWindow().getGuiScaledHeight(),
+                "Offscreen pointer " + x + "," + y + " step=" + treeStep);
+        if (x != cursorX || y != cursorY) cursorTicks = 0;
+        cursorX = x;
+        cursorY = y;
         java.lang.reflect.Method move = mc.mouseHandler.getClass().getDeclaredMethod(
                 "onMove", long.class, double.class, double.class);
         move.setAccessible(true);
-        if (stockEntry != null) {
-            int x = stockEntry.getX() + stockEntry.width / 2;
-            int y = stockEntry.getY() + stockEntry.height / 2;
-            check(x > 0 && x < mc.getWindow().getGuiScaledWidth() && y > 0 && y < mc.getWindow().getGuiScaledHeight(),
-                    "Offscreen stock entry " + x + " " + y);
-            double scale = mc.getWindow().getGuiScale();
-            move.invoke(mc.mouseHandler, mc.getWindow().getWindow(), x * scale, y * scale);
-            if (++menuTicks < 12 || !stockEntry.isMouseOver()) {
-                if (menuTicks % 50 == 0) System.out.println("AUTHOR_MENU_WAIT " + x + " " + y);
-                return false;
-            }
-            System.out.println("AUTHOR_MENU_HIT x=" + x + " y=" + y + " hover=true");
-            net.minecraft.util.ScreenShotHelper.grab(mc.gameDirectory, "placement.png",
-                    mc.getWindow().getWidth(), mc.getWindow().getHeight(), mc.getMainRenderTarget(),
-                    message -> System.out.println("AUTHOR_MENU_CAPTURE " + message.getString()));
-            mc.screen.mouseClicked(x, y, 0);
-            check(screen() instanceof EditConfigScreen,
-                    "Task menu click did not open native editor");
-            return true;
+        double scale = mc.getWindow().getGuiScale();
+        move.invoke(mc.mouseHandler, mc.getWindow().getWindow(), x * scale, y * scale);
+        // A slow frame can run several client ticks before FTB draws once.
+        return ++cursorTicks >= 6 && Math.abs(screen().getMouseX() - x) <= 1
+                && Math.abs(screen().getMouseY() - y) <= 1;
+    }
+
+    private static void click(Minecraft mc, int button) {
+        net.minecraft.client.gui.screen.Screen initial = mc.screen;
+        initial.mouseClicked(cursorX, cursorY, button);
+        if (initial == mc.screen) initial.mouseReleased(cursorX, cursorY, button);
+    }
+
+    private static void photo(Minecraft mc, String name) {
+        net.minecraft.util.ScreenShotHelper.grab(mc.gameDirectory, name,
+                mc.getWindow().getWidth(), mc.getWindow().getHeight(), mc.getMainRenderTarget(),
+                message -> {
+                    check(message.getString().contains(name), "Screenshot failed " + message.getString());
+                    System.out.println("AUTHOR_MENU_CAPTURE " + message.getString());
+                    treeImages.incrementAndGet();
+                });
+    }
+
+    private static void checkMenu(ContextMenu menu, boolean tree) {
+        List<String> rows = new ArrayList<>();
+        for (Widget w : menu.widgets) if (w instanceof ContextMenu.CButton) rows.add(w.getTitle().getString());
+        int other = 0;
+        for (TaskType type : TaskTypes.TYPES.values()) {
+            String name = type.getDisplayName().getString();
+            check(rows.remove(name), "Missing task row " + name);
+            if (!type.id.getNamespace().startsWith("questweft")) other++;
         }
-        move.invoke(mc.mouseHandler, mc.getWindow().getWindow(), mc.getWindow().getWidth() / 2.0,
-                mc.getWindow().getHeight() / 2.0);
-        if (treeTicks < 6 || !panel.isMouseOver()) {
-            if (treeTicks % 100 == 0) System.out.println("AUTHOR_TREE_WAIT hovered=" + panel.isMouseOver());
+        check(other > 0 && rows.size() == (tree ? 1 : 0), "Native task rows changed " + rows);
+        check(menu.height < menu.getContentHeight(), "Expected overflowing task menu");
+        System.out.println("AUTHOR_MENU_ROWS tree=" + tree + " rows=" + menu.widgets.size()
+                + " other=" + other + " height=" + menu.height + " content=" + menu.getContentHeight());
+    }
+
+    private static boolean wheelTo(Minecraft mc, ContextMenu menu, Widget row) throws Exception {
+        int top = row.getY() - (int) menu.getScrollY();
+        int bottom = top + row.height;
+        if (top >= menu.getY() && bottom <= menu.getY() + menu.height) {
+            return point(mc, row.getX() + row.width / 2, top + row.height / 2) && row.isMouseOver();
+        }
+        if (!point(mc, menu.getX() + menu.width / 2, menu.getY() + menu.height / 2) || !menu.isMouseOver())
             return false;
+        for (int n = 0; n < 6; n++) {
+            top = row.getY() - (int) menu.getScrollY();
+            int direction = top < menu.getY() ? 1 : -1;
+            if (top >= menu.getY() && top + row.height <= menu.getY() + menu.height) break;
+            double before = menu.getScrollY();
+            mc.screen.mouseScrolled(cursorX, cursorY, direction);
+            check(menu.getScrollY() != before, "Wheel stuck at " + before + " rowY=" + top + " menuY=" + menu.getY());
+            wheelEvents++;
         }
-        treeX = panel.questX;
-        treeY = panel.questY;
-        check(panel.mouseOverQuest == null, "Expected blank space");
-        // ScreenWrapper returns vanilla's result after dispatching to FTB. Check the resulting UI.
-        mc.screen.mouseClicked(mc.getWindow().getGuiScaledWidth() / 2.0, mc.getWindow().getGuiScaledHeight() / 2.0, 1);
-        check(file.questScreen.contextMenu instanceof ContextMenu, "No native blank-space context menu");
-        String title = TaskTypes.TYPES.get(new ResourceLocation(METRIC[0])).getDisplayName().getString();
-        ContextMenu menu = (ContextMenu) file.questScreen.contextMenu;
-        ContextMenu.CButton entry = menu.widgets.stream().filter(ContextMenu.CButton.class::isInstance)
-                .map(ContextMenu.CButton.class::cast).filter(b -> title.equals(b.getTitle().getString()))
-                .findFirst().orElseThrow(() -> new AssertionError("No menu entry " + title));
-        System.out.println("AUTHOR_TREE_SELECT right-click x=" + treeX + " y=" + treeY
-                + " entry=" + title + " menuRows=" + menu.widgets.size() + " entryY=" + entry.getY());
-        stockEntry = entry;
         return false;
+    }
+
+    private static void exerciseTree(Minecraft mc, ClientQuestFile file, Chapter chapter) throws Exception {
+        if (++treeTicks % 60 == 0) System.out.println("AUTHOR_TREE_WAIT step=" + treeStep + " cursor=" + cursorX
+                + "," + cursorY + " wheel=" + wheelEvents + " captures=" + treeImages);
+        if (treeStep == 0) {
+            if (ticks < 200) return; // Let the multiplayer tutorial toast expire before capturing controls.
+            file.openQuestGui();
+            file.questScreen.selectChapter(chapter);
+            nextTreeStep(1);
+            return;
+        }
+        dev.ftb.mods.ftbquests.gui.quests.QuestScreen book = file.questScreen;
+        if (treeStep == 1) {
+            check(chapter.quests.isEmpty() && book.selectedChapter == chapter, "Expected blank selected chapter");
+            if (!point(mc, mc.getWindow().getGuiScaledWidth() / 2 + 55,
+                    mc.getWindow().getGuiScaledHeight() / 2 + 35) || !book.questPanel.isMouseOver()) return;
+            treeX = book.questPanel.questX;
+            treeY = book.questPanel.questY;
+            if (treeX == 0 && treeY == 0) {
+                if (treeTicks % 20 == 0) System.out.println("AUTHOR_WAIT_GRID mouse=" + book.getMouseX() + "," + book.getMouseY());
+                return;
+            }
+            check(book.questPanel.mouseOverQuest == null, "Expected blank space");
+            click(mc, 1);
+            check(book.contextMenu instanceof ContextMenu, "Missing blank-space menu");
+            checkMenu((ContextMenu) book.contextMenu, true);
+            System.out.println("AUTHOR_TREE_SELECT right-click x=" + treeX + " y=" + treeY + " cancel=" + !cancelled);
+            nextTreeStep(cancelled ? 4 : 2);
+            return;
+        }
+        if (treeStep == 2 || treeStep == 3 || treeStep == 10) {
+            ContextMenu menu = (ContextMenu) book.contextMenu;
+            Widget row = menu.widgets.get(treeStep == 3 ? 0 : menu.widgets.size() - 1);
+            if (!wheelTo(mc, menu, row)) return;
+            check(wheelEvents > 0, "Expected wheel input");
+            System.out.println("AUTHOR_MENU_EDGE step=" + treeStep + " title=" + row.getTitle().getString()
+                    + " scroll=" + menu.getScrollY() + " wheel=" + wheelEvents);
+            photo(mc, treeStep == 2 ? "menu-last.png" : treeStep == 3 ? "menu-first.png" : "add-task.png");
+            nextTreeStep(treeStep + 1);
+            return;
+        }
+        if (treeStep == 4) {
+            ContextMenu menu = (ContextMenu) book.contextMenu;
+            String title = TaskTypes.TYPES.get(new ResourceLocation(METRIC[0])).getDisplayName().getString();
+            ContextMenu.CButton stock = menu.widgets.stream().filter(ContextMenu.CButton.class::isInstance)
+                    .map(ContextMenu.CButton.class::cast).filter(b -> title.equals(b.getTitle().getString()))
+                    .findFirst().orElseThrow(() -> new AssertionError("No menu entry " + title));
+            if (!wheelTo(mc, menu, stock)) return;
+            if (cancelled) photo(mc, "placement.png");
+            System.out.println("AUTHOR_MENU_HIT x=" + cursorX + " y=" + cursorY + " hover=true scroll=" + menu.getScrollY());
+            click(mc, 0);
+            check(screen() instanceof EditConfigScreen && book.contextMenu == null, "Stock menu did not dismiss into editor");
+            create(chapter, 0, !cancelled);
+            nextTreeStep(5);
+            return;
+        }
+        if (treeStep == 5) {
+            Button action = field(screen(), cancelled ? "buttonAccept" : "buttonCancel", Button.class);
+            if (!point(mc, action.getX() + action.width / 2, action.getY() + action.height / 2) || !action.isMouseOver()) return;
+            photo(mc, cancelled ? "draft.png" : "cancel-action.png");
+            System.out.println("AUTHOR_MENU_ACTION " + (cancelled ? "accept" : "cancel") + " x=" + cursorX + " y=" + cursorY);
+            click(mc, 0);
+            check(screen() == file.questScreen, "Native action did not return to tree");
+            System.out.println((cancelled ? "AUTHOR_SEND " : "AUTHOR_CANCEL ") + METRIC[0] + " " + stockTerms);
+            if (cancelled) {
+                sent = 1;
+                nextTreeStep(8);
+            } else {
+                mc.player.chat("/weft_cancel");
+                nextTreeStep(6);
+            }
+            return;
+        }
+        if (treeStep == 6) {
+            if (!seen("cancelled") || treeTicks < 8) return;
+            check(chapter.quests.isEmpty() && book.contextMenu == null, "Cancel left a quest or menu");
+            photo(mc, "cancelled.png");
+            cancelled = true;
+            nextTreeStep(1);
+            return;
+        }
+        if (treeStep == 8) {
+            Task stock = find(chapter, 0);
+            if (stock == null) return;
+            if (!point(mc, mc.getWindow().getGuiScaledWidth() / 2 + 55, mc.getWindow().getGuiScaledHeight() / 2 + 35)
+                    || treeTicks < 12) return;
+            check(chapter.quests.size() == 1 && book.contextMenu == null, "Unexpected placement");
+            photo(mc, "saved.png");
+            book.open(stock.quest, true);
+            nextTreeStep(9);
+            return;
+        }
+        if (treeStep == 9) {
+            for (Widget widget : book.viewQuestPanel.panelTasks.widgets) {
+                if (!(widget instanceof dev.ftb.mods.ftbquests.gui.quests.AddTaskButton)) continue;
+                if (!point(mc, widget.getX() + widget.width / 2, widget.getY() + widget.height / 2)
+                        || !widget.isMouseOver()) return;
+                click(mc, 0);
+                check(book.contextMenu instanceof ContextMenu, "Missing add-task menu");
+                checkMenu((ContextMenu) book.contextMenu, false);
+                nextTreeStep(10);
+                return;
+            }
+            return;
+        }
+        if (treeStep == 11) {
+            ContextMenu menu = (ContextMenu) book.contextMenu;
+            if (!point(mc, menu.getX() + menu.width - 4, menu.getY() + 2)) return;
+            click(mc, 0);
+            check(book.contextMenu == menu && menu.getScrollY() == 0, "Track click did not return to top");
+            System.out.println("AUTHOR_MENU_TRACK top");
+            nextTreeStep(12);
+            return;
+        }
+        if (treeStep == 12) {
+            ContextMenu menu = (ContextMenu) book.contextMenu;
+            int outside = menu.getX() > 1 ? 1 : mc.getWindow().getGuiScaledWidth() - 1;
+            if (!point(mc, outside, 5)) return;
+            check(!menu.isMouseOver(), "Expected cursor outside menu");
+            click(mc, 0);
+            check(book.contextMenu == null, "Add-task menu stayed open");
+            book.closeQuest();
+            nextTreeStep(13);
+            return;
+        }
+        if (treeImages.get() == 8) {
+            System.out.println("AUTHOR_TREE_PASS captures=8 wheel=" + wheelEvents);
+            nextTreeStep(14);
+        }
     }
 
     private static void create(Chapter chapter, int i, boolean cancel) throws Exception {
         TaskType type = TaskTypes.TYPES.get(new ResourceLocation(METRIC[i]));
         int[] callbacks = {0};
-        boolean fromTree = i == 0 && !cancel;
+        boolean fromTree = i == 0;
         if (!fromTree) type.getGuiProvider().openCreationGui(() -> {}, new Quest(chapter), task -> {
             check(!cancel && ++callbacks[0] == 1, "Unexpected create callback");
             new CreateTaskAtMessage(chapter, i * 2, 0, task).sendToServer();
@@ -300,11 +446,13 @@ public final class AuthorClient {
         }
         check(preview.problem().isEmpty() && expected.equals(preview.resource()), "Selection " + METRIC[i]);
         String terms = preview.fullPreview().getString();
-        if (cancel) field(editor, "buttonCancel", Button.class).onClicked(MouseButton.LEFT);
-        else save.onClicked(MouseButton.LEFT);
-        if (fromTree) check(ClientQuestFile.INSTANCE.questScreen.selectedChapter == chapter, "Lost placement chapter");
-        else check(callbacks[0] == (cancel ? 0 : 1), "Callback count " + METRIC[i]);
-        System.out.println((cancel ? "AUTHOR_CANCEL " : "AUTHOR_SEND ") + METRIC[i] + " " + terms);
+        if (fromTree) {
+            stockTerms = terms;
+            return;
+        }
+        save.onClicked(MouseButton.LEFT);
+        check(callbacks[0] == 1, "Callback count " + METRIC[i]);
+        System.out.println("AUTHOR_SEND " + METRIC[i] + " " + terms);
     }
 
     private static boolean hover(Minecraft mc, ClientQuestFile file, Task task, int i, boolean above) throws Exception {
