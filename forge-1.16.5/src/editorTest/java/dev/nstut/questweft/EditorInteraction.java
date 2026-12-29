@@ -114,6 +114,11 @@ final class EditorInteraction {
         if (!expected.equals(data.getString("filter")) || data.getLong("threshold") != 33 || data.getInt("duration") != 1200
                 || !copy.getAltTitle().getString().endsWith(terms))
             throw new AssertionError(metric + " " + terms + " " + data);
+        if (!"1:00".equals(copy.formatMaxProgress()) || !"0:30".equals(copy.formatProgress(null, 600)))
+            throw new AssertionError("Mixed clock and tick units");
+        if (metric.endsWith(":online") && !((MeasurementTask) copy).terms(
+                Condition.Comparison.MINIMUM, 1, "", 1200).getString().equals(">= 1 network for 1200 ticks"))
+            throw new AssertionError("Single network units");
         System.out.println("QUESTWEFT_NATIVE_EDITOR_OK " + metric + " " + terms);
     }
 

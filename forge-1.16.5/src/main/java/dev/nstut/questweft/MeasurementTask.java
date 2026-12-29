@@ -96,6 +96,10 @@ public final class MeasurementTask extends Task {
         }
     }
 
+    @Override public String formatMaxProgress() {
+        return duration > 0 ? Picker.clock(duration) : super.formatMaxProgress();
+    }
+
     @Override public String formatProgress(TeamData team, long progress) {
         return duration > 0 ? Picker.clock(progress) : super.formatProgress(team, progress);
     }
@@ -110,7 +114,7 @@ public final class MeasurementTask extends Task {
     }
 
     ITextComponent terms(Comparison comparison, long threshold, String filter, int duration) {
-        return new TranslationTextComponent("questweft.terms",
+        return new TranslationTextComponent(filter.isEmpty() ? "questweft.unfiltered" : "questweft.terms",
                 new String[]{">=", "<=", "=", "!"}[comparison.ordinal()],
                 quantity(threshold), filter.startsWith("minecraft:") ? filter.substring(10) : filter,
                 duration == 0 ? new TranslationTextComponent("questweft.once") : new TranslationTextComponent("questweft.duration", duration));
@@ -122,7 +126,9 @@ public final class MeasurementTask extends Task {
 
     private ITextComponent quantity(long amount) {
         StringTextComponent result = new StringTextComponent(Long.toString(amount));
-        if (LanguageMap.getInstance().has(label("unit"))) result.append(new TranslationTextComponent(label("unit")));
+        String unit = label("unit");
+        if (amount == 1 && LanguageMap.getInstance().has(unit + ".one")) unit += ".one";
+        if (LanguageMap.getInstance().has(unit)) result.append(new TranslationTextComponent(unit));
         return result;
     }
 

@@ -1,0 +1,8 @@
+[14:23:27] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.EditorInteraction:checkAdvice:63]: QUESTWEFT_LOW_ADVICE_OK
+[14:23:27] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.EditorInteraction:check:86]: QUESTWEFT_MISSING_RESOURCE_PROVIDER_OK
+[14:23:27] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.EditorInteraction:check:122]: QUESTWEFT_NATIVE_EDITOR_OK questweft:items >= 33 items bread for 1200 ticks
+[14:23:27] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.EditorInteraction:check:122]: QUESTWEFT_NATIVE_EDITOR_OK questweft:infrastructure >= 33 stone for 1200 ticks
+[14:23:27] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.EditorInteraction:check:122]: QUESTWEFT_NATIVE_EDITOR_OK questweft_ae2:online >= 33 networks for 1200 ticks
+[14:23:27] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.EditorInteraction:check:122]: QUESTWEFT_NATIVE_EDITOR_OK questweft_refined_storage:disk_percent >= 33% refinedstorage:1k_storage_disk for 1200 ticks
+[14:23:27] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.EditorInteraction:check:122]: QUESTWEFT_NATIVE_EDITOR_OK questweft_create:rpm >= 33 RPM create:millstone for 1200 ticks
+[14:23:27] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.EditorInteraction:check:122]: QUESTWEFT_NATIVE_EDITOR_OK questweft_mekanism:machine_active >= 33 active machines mekanism:basic_smelting_factory for 1200 ticks

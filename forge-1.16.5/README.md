@@ -23,3 +23,12 @@ The pinned FTB version has no standard repeat flag. To renew a paid order, put o
 See the [pack guide](../docs/pack-guide.md) for sided storage, grace periods and migration. See [contracts](../docs/contracts.md) for processing windows, repeatable orders and compound milestones.
 
 See [resource contracts](../docs/resources.md) for furnace credit and provider-dependent tasks.
+
+## Hand-in recovery on Forge 1.16.5
+
+Use `/questweft deliver <amount> [operation-uuid]` for a team hand-in or `/questweft personal <hex-task> <amount> [operation-uuid]` for personal progress. Persist a fresh UUID for each intentional payment. A replay uses the same UUID. If the server requests review, stop submissions and record the UUID. Changing IDs cannot prove what happened.
+
+1. Have a level 2 operator list open operations with `/questweft receipts`. Back up the world including player data, FTB team data and `questweft/hand-ins` together. Preserve the provider ledger and the original operation, team, quest, task, amount and time.
+2. Check the original player's saved debit marker, terms and inventory against the independent pre-payment ledger. Compare personal and team progress, quest completion, claim flags and actual reward balances. For external inventory require a durable provider record keyed by the operation. An offer, a changed team or an XP balance alone proves nothing.
+3. A confirmed player debit before credit starts can resume with the original operation and unchanged terms. If a provider cannot confirm payment or credit may have invoked hooks, leave the receipt open. Do not repeat the callback. For a split payout verify the exact XP grant and restore the original FTB claim before settlement. Investigate partial grants separately and keep renewal blocked.
+4. After independently reconciling any missing credit or reward exactly once, record `/questweft receipts <uuid> settled`. Use `/questweft receipts <uuid> void` only after verifying no net debit, credit or payout remains. Both commands change the journal alone. Save the evidence and operator decision, then recheck after restart before permitting a fresh payment.

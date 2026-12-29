@@ -27,3 +27,5 @@ The fixture starts from a local chapter and uses FTB callbacks with synthetic te
 ## Missing resource follow-up
 
 The [repeat run](missing-target.txt) entered absent_provider:bread while editing stock. Saving was blocked, the missing mod or target message appeared in the draft, and 33 items and 1,200 ticks survived correction. All six creation callbacks passed again. This checks a missing resource namespace in an installed stock task. A removed adapter that no longer registers a task with FTB cannot open that task's creation editor.
+
+The [follow-up client run](units.txt) rebuilt all five projects and checked matching clock units for sustained progress and its maximum, plus singular units. The diagnostic screenshots predate these formatting fixes. The adapter language revisions are dfc81eb (AE2), 62f6c4b (Refined Storage) and 09560ad (Mekanism).

@@ -68,6 +68,10 @@ public final class ProcessingTask extends Task {
     }
 
     @Override public TaskType getType() { return TaskTypes.TYPES.get(key); }
+    @Override public String formatMaxProgress() {
+        return sustain > 0 ? Picker.clock(sustain) : super.formatMaxProgress();
+    }
+
     @Override public String formatProgress(TeamData team, long progress) {
         return sustain > 0 ? Picker.clock(progress - 1) : super.formatProgress(team, progress);
     }
