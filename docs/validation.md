@@ -135,3 +135,53 @@ The editor uses temporary tasks. The 1.12.2 and 1.16.5 hand-in and best-window c
 * Live Jenkins reconciliation, verified downstream CI and central publication and promotion. See [NsTut-CICD #1608](https://github.com/UpperMoon0/NsTut-CICD/pull/1608).
 
 Use a disposable world. This preview has no stable release approval.
+
+## Follow-up evidence for #11 through #15
+
+Use Java 21 for Minecraft 1.21.1 and NeoForge 21.1.240. Keep 0.0.1 and the [factory dependency versions](factory-restart.md). The [first combined and two-client excerpts](evidence/1.21.1/live-checks.txt) cover the work leading to 7bd6c90. [Follow-up results and binary hashes](evidence/1.21.1/review-checks.txt) cover the new filter rules, diagnostic reasons and receipt checks. Packaging and development GameTests use separate Gradle invocations. The integration builds used a local Maven directory containing the 0.0.1 core candidate and no remote publication.
+
+| 1.21.1 module | Source checkpoint | Unit tests passed |
+| --- | --- | ---: |
+| Core | cf1f1ff | 49 |
+| Create | [009ecbd](https://github.com/UpperMoon0/Questweft-Create/commit/009ecbd5d068d34a1f665bfe15b6474f09ed0cf6) | 28 |
+| Mekanism | [aca5514](https://github.com/UpperMoon0/Questweft-Mekanism/commit/aca5514c6597e31ddd25d33929d429e748f73e43) | 18 |
+| AE2 | [b0b345b](https://github.com/UpperMoon0/Questweft-AE2/commit/b0b345be92ba95a4be0a99274f15c107d0ca828f) | 15 |
+| Refined Storage | [7ebeef9](https://github.com/UpperMoon0/Questweft-Refined-Storage/commit/7ebeef9d9b43d00b3060d973a331e75a6552a15d) | 21 |
+
+All 131 tests ran without skips. Build each checkout separately. For adapter builds append `-PquestweftMaven=file:///absolute/path/to/local/maven`. Run the isolated Mekanism check in its checkout with the same property and `-Pacceptance :neoforge-1.21.1:runGameTestServer`. For the core combined run supply the directory containing all four adapter binaries and their pinned upstream dependencies, excluding FTB, Architectury and core.
+
+```sh
+./gradlew --max-workers=2 :neoforge-1.21.1:build
+./gradlew --max-workers=2 -Pacceptance -PpackDirectory=/absolute/path/to/pack :neoforge-1.21.1:runGameTestServer
+bash tools/replay-hand-ins.sh neoforge-1.21.1/build/libs/questweft-neoforge-1.21.1-0.0.1.jar
+python3 -B -m unittest discover -s tools -p 'test_factory*.py'
+```
+
+* **#11** — [Recovery and operator procedure](orders.md) and [dedicated server interruptions](../tools/hand-in-server/README.md). The host test wrote conflicting compressed NBT snapshots with seven XP in the host record and fourteen in the guest file. It selected the correct record in each case and refused a missing host record. An integrated client crash has yet to be exercised.
+* **#12** — [Packaged Create and Mekanism restarts](factory-restart.md) and [active network orders](storage-restart.md). Compare each run with its own hashes. The binaries predate later UI and receipt refinements.
+* **#13** — [Editor procedure and coverage limits](editor-validation.md). Target type rules are supplied by the individual adapters.
+* **#14** — All seven combined tests and sixteen isolated Mekanism tests passed. AE2 and Refined Storage rejected an unsupported filter, lost power and recovered when power returned. Dismantling a Mekanism matrix returned a structure failure. Repair restored its identity. A missing chemical ID returned a filter failure. These are original probe results. A separate check used a measured zero, an unknown value and a 90% full disk against a 75% maximum. Only a measured value below a minimum can trigger the low-stock hint. For a paused streak of 39/100, the reply reports 61 ticks remaining and 59/60 grace after the first miss. The reply arithmetic uses a constructed reply. A separate live streak reached 39, paused for one miss and resumed at 40. Client and server must both use the revised observation protocol.
+* **#15** — The [six live factory runs](../tools/factory-load-live/README.md) include the workload, counts, timing distributions, sampled outliers and raw data. Core 3a78cb4 also passed 46 unit tests on NeoForge 26.1.2 with JDK 25. That run covers the idle cleanup change. The 1.21.1 live scenarios above are untested on the other supported versions unless separately recorded.
+
+### Live tooltip evidence
+
+Use JDK 21 and a local display. Generate the development launch files in the core checkout, then run the offline harness. It starts a disposable server and two named clients on loopback. The observer has no operator role.
+
+```sh
+./gradlew --max-workers=2 -PmultiplayerTest :neoforge-1.21.1:runClient :neoforge-1.21.1:runGameTestServer
+QUESTWEFT_CAPTURE_HOVER=1 python3 tools/loopback.py
+```
+
+On cf1f1ff, WeftB kept the quest open through [missing link](evidence/1.21.1/stock-link.png), [denied](evidence/1.21.1/stock-denied.png), [measured zero](evidence/1.21.1/stock-zero.png), [5 of 64](evidence/1.21.1/stock-5.png) and [3 of 96](evidence/1.21.1/stock-3.png). WeftA saw 37 and 19 instead, edited the target and saw 96 again after reconnect. The first three states took 111 client tooltip callbacks and 63,573,899 ns in aggregate. This includes warmup. It excludes rendering, server processing, network latency and the later hover phases.
+
+### Known outstanding checks
+
+| Issue | Scope still to verify on 1.21.1 |
+| --- | --- |
+| #11 | [Native claim and split replay](../tools/hand-in-server/events-replay.txt) covers separate dedicated server restarts. A real integrated host interruption and external providers with their own transaction evidence remain untested. Unknown grants and providers without debit proof require operator reconciliation. |
+| #12 | The forced exit follows a completed save. An interrupted write and independent rollback of upstream storage are untested. See [network runs](storage-restart.md) for the exact physical destinations and [machine runs](factory-restart.md) for output and rival totals. |
+| #13 | Actual quest-tree placement by mouse, unavailable-provider interaction, remote save across a server restart and a second client's below/above-threshold progression for every adapter remain unverified. Local callbacks and file round trips are narrower. |
+| #14 | Real grid power and multiblock failure and repair were tested on the server. In-screen captures of those two repairs and rejoining for each condition remain outstanding. A narrow 1.21.1 window cannot establish legacy layout fit. |
+| #15 | No connected-client packet comparison across the six matched workloads. The live hover timing is separate. No isolated hardware attribution, active storage jobs under load, long soak or capacity extrapolation. |
+
+NeoForge 26.1.2 supports core and Refined Storage only. The four-integration comparison cannot run there. Dedicated recovery, active RS restart, remote two-client editing, tooltip repair and matched load on that version are unverified here. Forge 1.12.2, 1.16.5 and 1.20.1 are being verified separately. These results make no claims for those builds.
