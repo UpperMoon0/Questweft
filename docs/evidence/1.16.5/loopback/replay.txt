@@ -1,0 +1,52 @@
+[server-first.log]
+[14:27:05] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Loopback:mark:48]: WEFT_LOOP boot1
+[14:27:53] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Loopback:tick:128]: WEFT_UUID 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 825aeb94-1e3d-361c-9365-6e51a5ac3ebb
+[14:27:59] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Loopback:tick:142]: WEFT_BALANCE accepted held=4 paid=1 team=1 xp=0 rival=0 threshold=96
+[14:27:59] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Loopback:mark:48]: WEFT_LOOP accepted
+[14:28:00] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Loopback:mark:48]: WEFT_LOOP gone
+[14:28:54] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Loopback:tick:142]: WEFT_BALANCE returned held=4 paid=1 team=1 xp=0 rival=0 threshold=96
+[14:28:54] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Loopback:mark:48]: WEFT_LOOP returned
+[server-restart.log]
+[14:29:17] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Loopback:mark:48]: WEFT_LOOP boot2
+[14:30:17] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Loopback:tick:128]: WEFT_UUID 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 825aeb94-1e3d-361c-9365-6e51a5ac3ebb
+[14:30:21] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Loopback:tick:142]: WEFT_BALANCE restored held=4 paid=1 team=1 xp=0 rival=0 threshold=96
+[14:30:21] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Loopback:mark:48]: WEFT_LOOP restored
+[WeftA-back.log]
+[14:28:54] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.LoopbackClient:tick:48]: WEFT_TOOLTIP WeftA-back [Current 37 items · Target 96 items, Check the selected item and the input side.]
+[14:28:54] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.Loopback:mark:48]: WEFT_LOOP WeftA-back
+[14:28:54] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Hand-in 8caf79ba-7802-45ca-b069-02d7d2281301
+[14:28:54] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Existing operation. No new payment attempted.
+[14:28:54] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Hand-in 8caf79ba-7802-45ca-b069-02d7d2281301
+[14:28:54] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Existing operation. No new payment attempted.
+[WeftA-first.log]
+[14:27:57] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.LoopbackClient:tick:48]: WEFT_TOOLTIP WeftA-first [Current 37 items · Target 64 items, Check the selected item and the input side.]
+[14:27:57] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.Loopback:mark:48]: WEFT_LOOP WeftA-first
+[14:27:57] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.LoopbackClient:tick:48]: WEFT_TOOLTIP WeftA-edited [Current 37 items · Target 96 items, Check the selected item and the input side.]
+[14:27:57] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.Loopback:mark:48]: WEFT_LOOP WeftA-edited
+[14:27:58] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Hand-in 8caf79ba-7802-45ca-b069-02d7d2281301
+[14:27:58] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Your hand-in: 1 / 3. XP on completion: 7.
+[14:27:58] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Hand-in 8caf79ba-7802-45ca-b069-02d7d2281301
+[14:27:58] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Existing operation. No new payment attempted.
+[WeftA-restart.log]
+[14:30:20] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.LoopbackClient:tick:48]: WEFT_TOOLTIP WeftA-restart [Current 37 items · Target 96 items, Check the selected item and the input side.]
+[14:30:20] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.Loopback:mark:48]: WEFT_LOOP WeftA-restart
+[14:30:20] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Hand-in 8caf79ba-7802-45ca-b069-02d7d2281301
+[14:30:20] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Existing operation. No new payment attempted.
+[14:30:20] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Hand-in 8caf79ba-7802-45ca-b069-02d7d2281301
+[14:30:20] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Existing operation. No new payment attempted.
+[WeftB-first.log]
+[14:27:53] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.LoopbackClient:tick:48]: WEFT_TOOLTIP WeftB-first [Current 5 items · Target 64 items, Check the selected item and the input side.]
+[14:27:53] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.Loopback:mark:48]: WEFT_LOOP WeftB-first
+[14:27:57] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.LoopbackClient:tick:48]: WEFT_TOOLTIP WeftB-edited [Current 5 items · Target 96 items, Check the selected item and the input side.]
+[14:27:57] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.Loopback:mark:48]: WEFT_LOOP WeftB-edited
+[WeftB-restart.log]
+[14:30:15] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.LoopbackClient:tick:48]: WEFT_TOOLTIP WeftB-restart [Current 5 items · Target 96 items, Check the selected item and the input side.]
+[14:30:15] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.Loopback:mark:48]: WEFT_LOOP WeftB-restart
+WEFT_LOOP boot1
+WEFT_LOOP accepted
+WEFT_LOOP gone
+WEFT_LOOP returned
+WEFT_LOOP boot2
+WEFT_LOOP restored
+WEFT_TWO_CLIENT_PASS
+WEFT_DISK target=96 ownerStock=37 rivalStock=5 rivalProgress=5 held=4 personal=1 team=1 rivalPaid=0 xp=0 settled=1

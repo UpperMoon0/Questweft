@@ -66,17 +66,75 @@ class HandInJournalTest {
         assertTrue(journal.begin(offer("replacement", PAYER, TEAM)));
     }
 
-    @Test void damagedReceiptsPreventFreshOffersAndPreserveEvidence() throws IOException {
+    @Test void damagedReceiptsFenceOnlyOriginalTeamOrPayerWithoutAuthorizingRecovery() throws IOException {
+        Request request = offer("corrupt", PAYER, TEAM);
+        HandInJournal original = new HandInJournal(world);
+        assertTrue(original.begin(request));
+        UUID op = request.operation();
+        assertTrue(original.advance(op, PENDING, DEBITED));
+        assertTrue(original.advance(op, DEBITED, CREDITED));
+        Path file = world.resolve(op + ".receipt");
+        byte[] damaged = Files.readAllBytes(file);
+        damaged[damaged.length - 1] ^= 1;
+        Request other = offer("other", OTHER, RIVAL);
+        assertTrue(original.begin(other));
+        assertTrue(original.resolve(other.operation(), true, false));
+        byte[] swapped = Files.readAllBytes(world.resolve(other.operation() + ".receipt"));
+        for (byte[] bad : new byte[][] { new byte[0], damaged, swapped }) {
+            Files.write(file, bad);
+            HandInJournal journal = new HandInJournal(world);
+            assertEquals(op, journal.conflict(request.task(), RIVAL, PAYER));
+            assertEquals(op, journal.conflict(request.task(), TEAM, OTHER));
+            assertEquals(op, journal.conflict(request.task(), TEAM, null));
+            assertNull(journal.conflict(request.task(), RIVAL, OTHER));
+            assertNull(journal.conflict(request.task() + 1, TEAM, PAYER));
+            assertFalse(journal.begin(offer("fresh", PAYER, TEAM)));
+            assertThrows(IOException.class, () -> journal.begin(request));
+            assertThrows(IOException.class, () -> journal.advance(op, PENDING, DEBITED));
+            assertThrows(IOException.class, () -> journal.resolve(op, true, true));
+            assertThrows(IOException.class, journal::open);
+            assertArrayEquals(bad, Files.readAllBytes(file));
+        }
+        assertTrue(new HandInJournal(world).begin(offer("independent", OTHER, RIVAL)));
+    }
+
+    @Test void damagedReceiptWithoutTrustworthyGuardRequiresRestoreAndRestart() throws IOException {
         Request request = offer("corrupt", PAYER, TEAM);
         assertTrue(new HandInJournal(world).begin(request));
         Path file = world.resolve(request.operation() + ".receipt");
-        byte[] damaged = Files.readAllBytes(file);
-        damaged[damaged.length - 1] ^= 1;
-        Files.write(file, damaged);
-        HandInJournal journal = new HandInJournal(world);
-        assertThrows(IOException.class, () -> journal.begin(offer("fresh", PAYER, TEAM)));
-        assertThrows(IOException.class, () -> journal.resolve(request.operation(), true, true));
-        assertArrayEquals(damaged, Files.readAllBytes(file));
+        Path guard = world.resolve(request.operation() + ".guard");
+        byte[] good = Files.readAllBytes(guard);
+        Files.write(file, new byte[0]);
+        Files.delete(guard);
+        Request unrelated = offer("unrelated", OTHER, RIVAL);
+        HandInJournal failed = new HandInJournal(world);
+        assertThrows(IOException.class, () -> failed.begin(unrelated));
+        Files.write(guard, new byte[0]);
+        assertThrows(IOException.class, () -> new HandInJournal(world).begin(unrelated));
+        Files.write(guard, good);
+        assertThrows(IOException.class, () -> failed.begin(unrelated));
+        assertTrue(new HandInJournal(world).begin(unrelated));
+    }
+
+    @Test void intactLegacyReceiptsAcquirePendingGuardsEvenAfterSettlement() throws IOException {
+        HandInJournal original = new HandInJournal(world);
+        Request request = offer("legacy", PAYER, TEAM);
+        UUID op = request.operation();
+        assertTrue(original.begin(request));
+        Path guard = world.resolve(op + ".guard");
+        byte[] pending = Files.readAllBytes(guard);
+        assertTrue(original.resolve(op, true, true));
+        Files.delete(guard);
+        HandInJournal migrated = new HandInJournal(world);
+        assertNull(migrated.conflict(request));
+        assertArrayEquals(pending, Files.readAllBytes(guard));
+        assertEquals(new Entry(request, SETTLED), migrated.read(op));
+        Files.delete(world.resolve(op + ".receipt"));
+        HandInJournal missing = new HandInJournal(world);
+        assertEquals(op, missing.conflict(request));
+        assertThrows(IOException.class, () -> missing.begin(offer("legacy", OTHER, RIVAL)));
+        assertThrows(IOException.class, missing::open);
+        assertThrows(IOException.class, () -> missing.resolve(op, true, false));
     }
 
     @Test void creditedExternalInstallmentRemainsAuditableWithoutBlockingNextInstallment() throws IOException {

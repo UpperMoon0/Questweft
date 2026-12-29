@@ -4,6 +4,8 @@ import com.mojang.brigadier.context.CommandContext;
 import dev.ftb.mods.ftblibrary.snbt.SNBT;
 import dev.ftb.mods.ftbquests.quest.ServerQuestFile;
 import dev.ftb.mods.ftbquests.quest.TeamData;
+import dev.ftb.mods.ftbquests.quest.reward.Reward;
+import dev.ftb.mods.ftbquests.quest.reward.RewardAutoClaim;
 import net.minecraft.server.management.PlayerList;
 import net.minecraft.command.CommandSource;
 import net.minecraft.command.arguments.UUIDArgument;
@@ -82,7 +84,7 @@ final class HandIns {
     // its player save or XP delta is uncertain, even if the order otherwise looks paid.
     private static boolean payoutClear(HandInJournal journal, TeamData team, ProcessingTask task,
                                        ServerPlayerEntity player) throws IOException {
-        for (dev.ftb.mods.ftbquests.quest.reward.Reward reward : task.quest.rewards) {
+        for (Reward reward : task.quest.rewards) {
             UUID conflict = journal.conflict(reward.id, team.uuid, player == null ? null : player.getUUID());
             if (conflict != null) {
                 review(player, conflict);
@@ -116,8 +118,11 @@ final class HandIns {
             if (player != null && !checkpoint(server, player, task, operation, expectedXp))
                 throw new IOException("Player save did not confirm debit");
             if (!journal.advance(operation, PENDING, DEBITED)) throw new IOException("Unexpected debit state");
-            boolean automatic = canAutoClaim(team, task);
-            credit.run();
+            Automatic automatic;
+            try (Automatic active = new Automatic(team, task)) {
+                automatic = active;
+                credit.run();
+            }
             credited = true;
             if (!journal.advance(operation, DEBITED, CREDITED)) throw new IOException("Unexpected credit state");
             // Providers cannot prove durable removal via BooleanSupplier. Preserve their receipts.
@@ -136,24 +141,47 @@ final class HandIns {
         }
     }
 
-    static boolean canAutoClaim(TeamData team, ProcessingTask task) {
-        if (!task.renewing(team) && (team.isCompleted(task.quest) || team.getProgress(task) >= task.getMaxProgress()))
-            return false;
-        for (dev.ftb.mods.ftbquests.quest.reward.Reward reward : task.quest.rewards) {
-            if (reward.getAutoClaimType() != dev.ftb.mods.ftbquests.quest.reward.RewardAutoClaim.DISABLED) return true;
+    // Only durable native team XP claims in this payment's completion callback count.
+    private static final ThreadLocal<Automatic> ACTIVE = new ThreadLocal<>();
+
+    private static final class Automatic implements AutoCloseable {
+        private final Automatic parent = ACTIVE.get();
+        private final TeamData team;
+        private final java.util.Set<Reward> outstanding = java.util.Collections.newSetFromMap(
+                new java.util.IdentityHashMap<Reward, Boolean>());
+
+        Automatic(TeamData team, ProcessingTask task) {
+            this.team = team;
+            // A renewal resets previous claims inside credit. Keep every enabled reward
+            // under review unless that exact reward is verified during this callback.
+            if (task.renewing(team) || !team.isCompleted(task.quest) && team.getProgress(task) < task.getMaxProgress()) {
+                for (Reward reward : task.quest.rewards) {
+                    if (reward.getAutoClaimType() != RewardAutoClaim.DISABLED) outstanding.add(reward);
+                }
+            }
+            ACTIVE.set(this);
         }
-        return false;
+
+        @Override public void close() {
+            if (parent == null) ACTIVE.remove();
+            else ACTIVE.set(parent);
+        }
+    }
+
+    static void verifiedReward(TeamData team, Reward reward) {
+        Automatic active = ACTIVE.get();
+        if (active != null && active.team == team) active.outstanding.remove(reward);
     }
 
     private static void settle(MinecraftServer server, ServerPlayerEntity player, TeamData team, ProcessingTask task,
-                               HandInJournal.Request request, boolean automatic) throws IOException {
+                               HandInJournal.Request request, Automatic automatic) throws IOException {
         UUID operation = request.operation();
         ServerQuestFile.INSTANCE.saveNow();
         java.nio.file.Path file = server.getWorldPath(ServerQuestFile.FTBQUESTS_DATA).resolve(team.uuid + ".snbt");
         CompoundNBT saved = SNBT.read(file);
         long expected = task.personal() ? Math.max(request.before(), task.personalProgress(player))
                 : request.before() + request.amount();
-        boolean autoClaim = automatic && request.before() < expected && expected == task.getMaxProgress()
+        boolean autoClaim = !automatic.outstanding.isEmpty() && request.before() < expected && expected == task.getMaxProgress()
                 && team.isCompleted(task.quest);
         if (!autoClaim && saved != null && team.getProgress(task) == expected
                 && saved.getCompound("task_progress").getLong(task.getCodeString()) == expected)
@@ -176,10 +204,13 @@ final class HandIns {
                     && task != null
                     && task.quest.id == r.quest() && (team.getProgress(task) == r.before() || r.before() == 0 && task.renewing(team))
                     && payoutClear(journal, team, task, player) && confirmed(server, player, task, operation)) {
-                boolean automatic = canAutoClaim(team, task);
-                if (!task.restoreMilestone(player, team, journal, r)) {
-                    review(player, operation);
-                    return true;
+                Automatic automatic;
+                try (Automatic active = new Automatic(team, task)) {
+                    automatic = active;
+                    if (!task.restoreMilestone(player, team, journal, r)) {
+                        review(player, operation);
+                        return true;
+                    }
                 }
                 settle(server, player, team, task, r, automatic);
                 player.displayClientMessage(new StringTextComponent("Restored the previous hand-in without another payment."), false);

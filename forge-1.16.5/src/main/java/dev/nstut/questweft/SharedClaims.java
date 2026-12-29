@@ -78,7 +78,8 @@ public final class SharedClaims {
             CompoundNBT data = saved.getCompound("ForgeData");
             if (player.totalExperience == expected && data.hasUUID(MARKER) && operation.equals(data.getUUID(MARKER))
                     && saved.contains("XpTotal") && saved.getInt("XpTotal") == expected && recorded(server, request)) {
-                journal.resolve(operation, true, true);
+                if (journal.resolve(operation, true, true)) HandIns.verifiedReward(team, reward);
+                else HandIns.review(player, operation);
             } else HandIns.review(player, operation);
         } catch (IOException failure) {
             if (!started) team.resetReward(player.getUUID(), reward);
