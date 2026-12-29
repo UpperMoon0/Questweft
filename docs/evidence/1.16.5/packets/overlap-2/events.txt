@@ -1,0 +1,5 @@
+[15:06:38] [Server thread/INFO] [minecraft/DedicatedServer]: WeftA joined the game
+[15:06:39] [Server thread/INFO] [minecraft/DedicatedServer]: WeftB joined the game
+[15:06:44] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:pre:204]: WEFT_CHUNK_READY 31
+WEFT_TOTAL 1 4 1 4 0
+[15:07:21] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:327]: WEFT_LOAD_COMPLETE 2
