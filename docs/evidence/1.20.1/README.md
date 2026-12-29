@@ -58,3 +58,5 @@ The [full-pack client](editor/run.txt) reopened all seven creation callback resu
 The rebuilt adapter revisions were [AE2 b21d2a7](https://github.com/UpperMoon0/Questweft-AE2/commit/b21d2a7), [Create 35e5da6](https://github.com/UpperMoon0/Questweft-Create/commit/35e5da6), [Mekanism f889138](https://github.com/UpperMoon0/Questweft-Mekanism/commit/f889138) and [Refined Storage c39f64e](https://github.com/UpperMoon0/Questweft-Refined-Storage/commit/c39f64e). Their 71 JVM tests and 52 core tests passed with no skips.
 
 The [restart check](multiplayer.txt) used a copy of the completed two-client world. A fresh server found the saved 96-item objective and a new WeftB client showed 95/96 incomplete. Raising physical stock to 97 completed the task at 96/96.
+
+See the [14 non-operator diagnostic captures and recorded transitions](diagnostics/README.md) for #14.
