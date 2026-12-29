@@ -41,12 +41,12 @@ import java.util.stream.Collectors;
 /** Test source only. Run in the separate disposable project created by run.sh. */
 @Mod.EventBusSubscriber(modid = "questweft", value = Dist.CLIENT)
 public final class LiveDiagnostics {
-    private static final long STOCK = 0x161601, GRID = STOCK + 1, MATRIX = STOCK + 2;
+    private static final long STOCK = 0x161601, GRID = STOCK + 1, MATRIX = STOCK + 2, DRIVE = STOCK + 3;
     private static final String[] EXPECT = {
             "Complete the earlier", "Missing target", "Current 0 items", "Current 5 items",
             "Access blocked", "Current 5 items", "Target unloaded", "Current 12 items",
-            "Current 2 items", "Current 12 items", "Network unavailable", "Current 1",
-            "Structure unavailable", "Current 1"
+            "Current 2 items", "Current 12 items", "Network unavailable", "Current 1 network",
+            "Structure unavailable", "Current 1", "Network unavailable", "Current 1 network"
     };
 
     private static volatile int phase, applied = -1, age;
@@ -101,6 +101,7 @@ public final class LiveDiagnostics {
         stock.quest.dependencies.add(prerequisite.quest);
         task(chapter, GRID, "questweft_refined_storage:online", "Storage network", 1);
         task(chapter, MATRIX, "questweft_mekanism:matrix_formed", "Induction matrix", 1);
+        task(chapter, DRIVE, "questweft_ae2:online", "ME drive", 1);
         file.refreshIDMap();
         file.clearCachedData();
         new SyncQuestsMessage(file).sendTo(player);
@@ -161,6 +162,11 @@ public final class LiveDiagnostics {
                 check(bindings.bind(team.uuid, level.getBlockEntity(pos.south(4).above())), "Matrix");
                 break;
             case 13: block(level, pos.south(4).east().above(2), "mekanism:induction_casing"); break;
+            case 14:
+                block(level, pos.west(3), "appliedenergistics2:drive");
+                check(bindings.bind(team.uuid, level.getBlockEntity(pos.west(3))), "ME drive");
+                break;
+            case 15: block(level, pos.west(2), "appliedenergistics2:creative_energy_cell"); break;
         }
         check(rival.getProgress(stock) == 0, "Rival progress");
         System.out.println("DIAG_SERVER step=" + step + " progress=" + team.getProgress(stock));
@@ -209,7 +215,7 @@ public final class LiveDiagnostics {
         if (++ticks > 900) throw new AssertionError("Timed out at " + phase);
         if (applied != phase || age < 12 || mc.player == null) return;
         ClientQuestFile file = ClientQuestFile.INSTANCE;
-        long id = phase < 10 ? STOCK : phase < 12 ? GRID : MATRIX;
+        long id = phase < 10 ? STOCK : phase < 12 ? GRID : phase < 14 ? MATRIX : DRIVE;
         if (file == null || file.self.isLocked() || file.getTask(id) == null) return;
         if (showing != id) {
             if (showing == 0) file.openQuestGui();
@@ -222,6 +228,8 @@ public final class LiveDiagnostics {
             if (!(widget instanceof TaskButton) || ((TaskButton) widget).task.id != id) continue;
             TaskButton button = (TaskButton) widget;
             double scale = mc.getWindow().getGuiScale();
+            if (GLFW.glfwGetWindowAttrib(mc.getWindow().getWindow(), GLFW.GLFW_FOCUSED) == GLFW.GLFW_FALSE)
+                GLFW.glfwFocusWindow(mc.getWindow().getWindow());
             GLFW.glfwSetCursorPos(mc.getWindow().getWindow(), scale * (button.getX() + button.width / 2),
                     scale * (button.getY() + button.height / 2));
             String text = tooltip(button);
