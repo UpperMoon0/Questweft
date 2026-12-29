@@ -1,4 +1,8 @@
 {
+  "questweft.observe.jobs": " jobs",
+  "questweft.editor.jobs": "Completed jobs per batch",
+  "questweft.editor.mb": "Millibuckets per batch",
+  "questweft.editor.items": "Items per batch",
   "questweft.menu.next": "Next page",
   "questweft.menu.previous": "Previous page",
   "questweft.menu.ftbquests": "FTB Quests",

@@ -394,6 +394,29 @@ public class QuestweftGameTest {
             task.onCreated();
             tasks.add(task);
         }
+        // Same filter, different units. Never credit 250 jobs from a 250 mB transfer.
+        for (int mode = 0; mode < 3; mode++) {
+            String id = "questweft:test_output_" + mode;
+            var type = ResourceLocation.parse(id);
+            if (!TaskTypes.TYPES.containsKey(type)) Processing.registerOutput(id, "minecraft:item/bucket", mode != 0, mode == 2);
+            var metric = (ProcessingTask) TaskTypes.TYPES.get(type).createTask(51910 + mode, quest);
+            var filter = new CompoundTag();
+            filter.putString("output", mode == 0 ? "minecraft:bread" : "minecraft:water");
+            filter.putLong("count", 1000L);
+            metric.readData(filter, level.registryAccess());
+            metric.onCreated();
+            tasks.add(metric);
+            var commit = new Object();
+            Processing.recordFluid(furnace, id, new Object(), "minecraft:lava", 1);
+            Processing.recordQuantity(furnace, id, new Object(), new ItemStack(Items.COAL), 1);
+            for (int i = 0; i < 2; i++) {
+                Processing.recordFluid(furnace, id, commit, "minecraft:water", 250);
+                Processing.recordQuantity(furnace, id, commit, new ItemStack(Items.BREAD), 90);
+                if (mode == 2) Processing.recordFluid(furnace, id, commit, "minecraft:water", 1);
+            }
+            test.assertTrue(data.getProgress(metric) == (mode == 0 ? 90 : mode == 1 ? 250 : 1),
+                    "Output registration, filter or deduplication failed for " + id);
+        }
         String orderId = "questweft:test_surrender";
         var orderKey = ResourceLocation.parse(orderId);
         if (!TaskTypes.TYPES.containsKey(orderKey)) Processing.registerSurrender(orderId, "minecraft:item/bread");

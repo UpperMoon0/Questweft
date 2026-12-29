@@ -17,6 +17,48 @@ public final class Processing {
         TaskTypes.register(key, (taskId, quest) -> new ProcessingTask(taskId, quest, key), () -> Icon.getIcon(icon));
     }
 
+    /** Output filters are independent of counting units. One job can deliver many items or mB. */
+    public record Output(boolean fluid, boolean jobs) {
+        public String unit() {
+            return jobs ? "questweft.observe.jobs" : fluid
+                    ? "questweft.metric.questweft.fluid.unit" : "questweft.metric.questweft.items.unit";
+        }
+    }
+
+    private static final java.util.Map<ResourceLocation, Output> OUTPUTS = new java.util.HashMap<>();
+
+    public static Output output(ResourceLocation id) { return OUTPUTS.get(id); }
+
+    public static void registerOutput(String id, String icon, boolean fluid) {
+        registerOutput(id, icon, fluid, false);
+    }
+
+    public static void registerOutput(String id, String icon, boolean fluid, boolean jobs) {
+        register(id, icon);
+        OUTPUTS.put(ResourceLocation.parse(id), new Output(fluid, jobs));
+    }
+
+    /** Publish committed units only. For a job use one per completed root order. */
+    public static void recordFluid(BlockEntity source, String id, Object operation, String fluidId, long amount) {
+        if (source == null || fluidId == null || amount <= 0) return;
+        var key = ResourceLocation.parse(id);
+        var output = output(key);
+        var fluid = ResourceLocation.tryParse(fluidId);
+        if (output == null || !output.fluid || output.jobs && amount != 1 || fluid == null
+                || net.minecraft.core.registries.BuiltInRegistries.FLUID.getOptional(fluid)
+                .filter(f -> f != net.minecraft.world.level.material.Fluids.EMPTY).isEmpty()) return;
+        ProcessingTask.quantity(source, key, operation, null, ItemStack.EMPTY, ItemStack.EMPTY, fluid.toString(), amount);
+    }
+
+    /** The stack identifies the resource. The committed quantity may exceed a stack. */
+    public static void recordQuantity(BlockEntity source, String id, Object operation, ItemStack item, long amount) {
+        if (source == null || item == null || item.isEmpty() || amount <= 0) return;
+        var key = ResourceLocation.parse(id);
+        var output = output(key);
+        if (output == null || output.fluid || output.jobs && amount != 1) return;
+        ProcessingTask.quantity(source, key, operation, null, ItemStack.EMPTY, item, null, amount);
+    }
+
     /** Register an exclusive, cumulative order. Ordinary record calls cannot advance this task. */
     public static void registerSurrender(String id, String icon) {
         ResourceLocation key = ResourceLocation.parse(id);

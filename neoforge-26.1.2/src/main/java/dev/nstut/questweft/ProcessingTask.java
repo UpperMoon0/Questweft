@@ -230,7 +230,7 @@ public final class ProcessingTask extends Task {
                     + latest.status().name().toLowerCase(java.util.Locale.ROOT)));
             if (latest.value() == 0) return;
         }
-        var unit = net.minecraft.network.chat.Component.translatable(switch (kind()) {
+        var unit = net.minecraft.network.chat.Component.translatable(outputRule() != null ? outputRule().unit() : switch (kind()) {
             case "questweft:fluid_production" -> "questweft.metric.questweft.fluid.unit";
             case "questweft:energy_generation", "questweft:energy_consumption" -> "questweft.metric.questweft.energy.unit";
             case "questweft:item_production", "questweft:item_delivery", "questweft:item_throughput" -> "questweft.metric.questweft.items.unit";
@@ -271,11 +271,21 @@ public final class ProcessingTask extends Task {
     private String kind() { return String.valueOf(key); }
     private boolean peak() { return kind().equals("questweft:efficiency"); }
     private boolean power() { return peak() || kind().startsWith("questweft:energy_"); }
+    private dev.nstut.questweft.api.Processing.Output outputRule() {
+        return dev.nstut.questweft.api.Processing.output(key);
+    }
+    private boolean fluidOutput() {
+        return outputRule() != null ? outputRule().fluid() : kind().equals("questweft:fluid_production");
+    }
     private boolean allowsRecipe() {
+        if (outputRule() != null) return false;
         return !exclusive && !power() && !kind().equals("questweft:item_throughput") && !kind().equals("questweft:item_delivery");
     }
     private String countLabel() {
         if (peak()) return "questweft.editor.bp";
+        var rule = outputRule();
+        if (rule != null) return rule.jobs() ? "questweft.editor.jobs"
+                : rule.fluid() ? "questweft.editor.mb" : "questweft.editor.items";
         return exclusive || kind().startsWith("questweft:") ? "questweft.editor.units" : "questweft.editor.count";
     }
 
@@ -377,13 +387,13 @@ public final class ProcessingTask extends Task {
         super.fillConfigGroup(group);
         var draft = selection.edit(group, false, false, exclusive);
         if (allowsRecipe()) group.addString("recipe", recipe, v -> recipe = v, "", null).setNameKey("questweft.editor.recipe");
-        if (allowsRecipe() && !kind().equals("questweft:fluid_production")) group.addString("input", input, v -> input = v, "", null).setNameKey("questweft.editor.input");
-        if (!power()) group.addString("output", output, v -> output = v, "", null).setNameKey(exclusive ? "questweft.editor.payment" : kind().equals("questweft:fluid_production") ? "questweft.editor.fluid" : "questweft.editor.output");
-        if (allowsRecipe() && !kind().equals("questweft:fluid_production"))
+        if (allowsRecipe() && !fluidOutput()) group.addString("input", input, v -> input = v, "", null).setNameKey("questweft.editor.input");
+        if (!power()) group.addString("output", output, v -> output = v, "", null).setNameKey(exclusive ? "questweft.editor.payment" : fluidOutput() ? "questweft.editor.fluid" : "questweft.editor.output");
+        if (allowsRecipe() && !fluidOutput())
             Picker.item(group, "choose_input", false, id -> input = id);
-        if (!power() && !kind().equals("questweft:fluid_production"))
+        if (!power() && !fluidOutput())
             Picker.item(group, "choose_output", false, id -> output = id);
-        if (kind().equals("questweft:fluid_production")) Picker.fluid(group, id -> output = id);
+        if (fluidOutput()) Picker.fluid(group, id -> output = id);
         WindowEditor edit = new WindowEditor(window, sustain, consecutive);
         var width = !peak() && !exclusive ? group.add("window", Picker.integer(0, Window.LIMIT), window, v -> { edit.window = v; applyEditor(edit); }, 0).setNameKey("questweft.editor.window") : null;
         var duration = !peak() && !exclusive ? group.add("sustain", Picker.integer(0, Integer.MAX_VALUE), sustain, v -> { edit.sustain = v; applyEditor(edit); }, 0).setNameKey("questweft.editor.sustain") : null;
