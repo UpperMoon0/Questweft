@@ -31,7 +31,9 @@ final class EditorInteraction {
     private static final Key ACCEPT = new Key(GLFW.GLFW_KEY_ENTER, 0, GLFW.GLFW_MOD_SHIFT);
     private static long nextId = 10100;
 
-    static void run(Chapter chapter) {
+    static void run(Chapter chapter) { run(chapter, task -> {}); }
+
+    static void run(Chapter chapter, java.util.function.Consumer<Task> submit) {
         // No player at the title screen, so FTB cannot populate a creative-tab search index.
         // Feed the real selector registry stacks from the loaded pack for this fixture only.
         SelectItemStackScreen.KNOWN_MODES.prependMode(new ResourceSearchMode<ItemStack>() {
@@ -51,14 +53,14 @@ final class EditorInteraction {
         System.out.println("Questweft editor opaque text and shorthand stock checks passed");
         checkAdvice(new Quest(0L, chapter));
         checkRates(new Quest(0L, chapter));
-        check(chapter, "questweft:items", "minecraft:bread@invalid", "choose_item", "minecraft:bread");
-        check(chapter, "questweft:infrastructure", "minecraft:stone", "choose_block", "minecraft:barrel");
+        check(submit, chapter, "questweft:items", "minecraft:bread@invalid", "choose_item", "minecraft:bread");
+        check(submit, chapter, "questweft:infrastructure", "minecraft:stone", "choose_block", "minecraft:barrel");
         if ("1".equals(System.getenv("QUESTWEFT_EDITOR_PACK"))) {
-            check(chapter, "questweft_ae2:online", "minecraft:bread", "", "");
-            check(chapter, "questweft_refined_storage:online", "minecraft:bread", "", "");
-            check(chapter, "questweft_refined_storage:disk_percent", "minecraft:bread", "choose_item", "refinedstorage:1k_storage_disk");
-            check(chapter, "questweft_create:rpm", "create:millstone@north", "choose_block", "create:millstone");
-            check(chapter, "questweft_mekanism:machine_active", "mekanism:basic_smelting_factory@north", "choose_block", "mekanism:basic_smelting_factory");
+            check(submit, chapter, "questweft_ae2:online", "minecraft:bread", "", "");
+            check(submit, chapter, "questweft_refined_storage:online", "minecraft:bread", "", "");
+            check(submit, chapter, "questweft_refined_storage:disk_percent", "minecraft:bread", "choose_item", "refinedstorage:1k_storage_disk");
+            check(submit, chapter, "questweft_create:rpm", "create:millstone@north", "choose_block", "create:millstone");
+            check(submit, chapter, "questweft_mekanism:machine_active", "mekanism:basic_smelting_factory@north", "choose_block", "mekanism:basic_smelting_factory");
         }
     }
 
@@ -148,14 +150,17 @@ final class EditorInteraction {
         System.out.println("Questweft editor low advice only for MINIMUM");
     }
 
-    private static void check(Chapter chapter, String metric, String invalid, String picker, String expected) {
+    private static void check(java.util.function.Consumer<Task> submit, Chapter chapter, String metric, String invalid, String picker, String expected) {
         if (!chapter.getQuests().isEmpty()) throw new AssertionError("Expected blank chapter");
         var type = TaskTypes.TYPES.get(ResourceLocation.parse(metric));
         var created = new ArrayList<Task>();
         // QuestPanel uses an ID-zero quest and sends the callback's task to the server.
         // Supply an offline return screen and capture the callback before network dispatch.
         var parent = new EditConfigScreen(new ConfigGroup("ftbquests"));
-        type.getGuiProvider().openCreationGui(parent, new Quest(0L, chapter), created::add);
+        type.getGuiProvider().openCreationGui(parent, new Quest(0L, chapter), task -> {
+            created.add(task);
+            submit.accept(task);
+        });
         var editor = (EditConfigScreen) ((ScreenWrapper) Minecraft.getInstance().screen).getGui();
         var fields = draft(editor);
         var amount = (LongConfig) field(fields, "threshold");

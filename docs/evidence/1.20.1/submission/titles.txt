@@ -1,0 +1,7 @@
+19A2EE1584EF094F Items in stock ≥ 33 items bread for 1200 ticks
+435BD76B7D6451AA Loaded infrastructure ≥ 1 barrel for 1200 ticks
+53B104318990F716 AE2 · ME network online ≥ 1 network for 1200 ticks
+59E72AFA5C92125A Refined Storage · Storage network online ≥ 1 network for 1200 ticks
+7BEE388F4621214D Refined Storage · Disk utilization by type (%) ≥ 33% refinedstorage:1k_storage_disk for 1200 ticks
+1FAE7FF5E00499B7 Create • Rotation speed (RPM) ≥ 33 RPM create:millstone for 1200 ticks
+23E72E6200EFCB62 Mekanism machine active ≥ 1 mekanism:basic_smelting_factory for 1200 ticks
