@@ -1,0 +1,41 @@
+{
+  filename: "weft_bakery"
+  id: "5A20010000000000"
+  title: "The village bakery"
+  group: ""
+  order_index: 3
+  quests: [
+    {
+      id: "5A20010000000011"
+      title: "Link two barrels"
+      description: ["Ask an operator to bind a barrel as your team's primary terminal and add a second barrel. Keep both chunks loaded."]
+      tasks: [{id: "5A20010000000021", type: "questweft:infrastructure", scope: "LINKED", aggregation: "SUM", filter: "minecraft:barrel", threshold: 2L}]
+      x: -1.5d
+      y: 0.0d
+    }
+    {
+      id: "5A20010000000012"
+      title: "Stock the bakery"
+      description: ["Keep at least eight loaves across the linked inventories. The stock check leaves the bread in place."]
+      tasks: [{id: "5A20010000000022", type: "questweft:items", scope: "LINKED", aggregation: "SUM", filter: "minecraft:bread", threshold: 8L}]
+      x: 0.0d
+      y: 0.0d
+    }
+    {
+      id: "5A20010000000013"
+      title: "Open for business"
+      description: ["Complete both barrel and stock milestones."]
+      tasks: [{id: "5A20010000000023", type: "questweft:compound", members: "5A20010000000021 5A20010000000022", required: 2}]
+      x: 1.5d
+      y: 0.0d
+    }
+    {
+      id: "5A20010000000014"
+      title: "Supply the village"
+      description: ["In survival, hold four apples in your main hand and run /questweft deliver 4. This consumes four apples at the team's linked terminal."]
+      tasks: [{id: "5A20010000000024", type: "questweft:hand_in", scope: "SINGLE", output: "minecraft:apple", count: 2L, batches: 2}]
+      x: 3.0d
+      y: 0.0d
+    }
+  ]
+}

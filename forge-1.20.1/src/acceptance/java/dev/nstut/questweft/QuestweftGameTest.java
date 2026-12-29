@@ -255,6 +255,82 @@ public class QuestweftGameTest {
         test.succeed();
     }
 
+    private static void bakery(GameTestHelper test, net.minecraft.world.level.block.entity.BlockEntity source) {
+        if (!java.nio.file.Files.exists(java.nio.file.Path.of("config/ftbquests/quests/chapters/weft_bakery.snbt"))) return;
+        var file = ServerQuestFile.INSTANCE;
+        long base = 0x5A20010000000000L;
+        test.assertTrue(file.getChapter(base) != null && file.getChapter(base).getQuests().size() == 4, "Bakery import failed");
+        var buildings = (MeasurementTask) file.getTask(base + 0x21);
+        var stock = (MeasurementTask) file.getTask(base + 0x22);
+        var both = (CompoundTask) file.getTask(base + 0x23);
+        var order = file.getTask(base + 0x24);
+        var server = test.getLevel().getServer();
+        var bindings = Bindings.of(server);
+        var team = file.getOrCreateTeamData(UUID.randomUUID());
+        var pos = new BlockPos(2, 1, 1);
+        test.setBlock(pos, Blocks.BARREL);
+        var second = (BarrelBlockEntity) test.getLevel().getBlockEntity(test.absolutePos(pos));
+        test.assertTrue(bindings.bind(team.getTeamId(), source) && bindings.add(team.getTeamId(), second), "Bakery links");
+        ((BarrelBlockEntity) source).setItem(0, new ItemStack(Items.BREAD, 3));
+        second.setItem(0, new ItemStack(Items.BREAD, 5));
+        buildings.measure(team, server);
+        stock.measure(team, server);
+        both.evaluate(team);
+        test.assertTrue(team.isCompleted(buildings) && team.isCompleted(stock) && team.isCompleted(both), "Bakery milestones");
+        var apples = new ItemStack(Items.APPLE, 4);
+        var token = UUID.randomUUID();
+        for (int i = 0; i < 2; i++) {
+            boolean accepted = Processing.surrender(source, "questweft:hand_in", token, new ItemStack(Items.APPLE, 4), () -> {
+                if (apples.getCount() != 4) throw new AssertionError("Second debit");
+                apples.shrink(4);
+                return true;
+            });
+            test.assertTrue(accepted == (i == 0), "Bakery payment replay");
+        }
+        test.assertTrue(apples.isEmpty() && team.isCompleted(order) && team.getProgress(order) == 4, "Bakery payment");
+        bindings.bind(team.getTeamId(), null);
+        ((BarrelBlockEntity) source).clearContent();
+        second.clearContent();
+        System.out.println("Questweft imported bakery, 2 linked barrels, 3+5 bread, compound, 4 apples paid once");
+    }
+
+    private static void quantityProviders(GameTestHelper test, Chapter chapter, TeamData data,
+                                          net.minecraft.world.level.block.entity.BlockEntity source) {
+        var file = ServerQuestFile.INSTANCE;
+        String item = "fixture:accepted_items", fluid = "fixture:accepted_water";
+        if (!TaskTypes.TYPES.containsKey(ResourceLocation.parse(item))) {
+            Processing.registerUnits(item, "minecraft:item/bread");
+            Processing.registerFluid(fluid, "minecraft:item/water_bucket");
+        }
+        var quest = new Quest(31800, chapter);
+        quest.onCreated();
+        var units = TaskTypes.TYPES.get(ResourceLocation.parse(item)).createTask(31801, quest);
+        var volume = TaskTypes.TYPES.get(ResourceLocation.parse(fluid)).createTask(31802, quest);
+        var tag = new CompoundTag();
+        tag.putLong("count", 1000);
+        tag.putString("output", "minecraft:bread");
+        units.readData(tag);
+        units.onCreated();
+        tag.putString("output", "minecraft:water");
+        volume.readData(tag);
+        volume.onCreated();
+        file.refreshIDMap();
+        var bread = new ItemStack(Items.BREAD, 7);
+        var event = new Object();
+        Processing.record(source, item, new Object(), null, ItemStack.EMPTY, bread);
+        Processing.recordUnits(source, fluid, new Object(), null, ItemStack.EMPTY, bread);
+        Processing.recordFluid(source, fluid, new Object(), null, "minecraft:lava", 250);
+        Processing.recordFluid(source, fluid, new Object(), null, "missing:water", 250);
+        Processing.recordFluid(source, fluid, new Object(), null, "minecraft:water", 0);
+        test.assertTrue(data.getProgress(units) == 0 && data.getProgress(volume) == 0, "Wrong event type or filter");
+        for (int repeat = 0; repeat < 2; repeat++) {
+            Processing.recordUnits(source, item, event, null, ItemStack.EMPTY, bread);
+            Processing.recordFluid(source, fluid, event, null, "minecraft:water", 125);
+        }
+        test.assertTrue(data.getProgress(units) == 7 && data.getProgress(volume) == 125, "Duplicate or lost quantity");
+        System.out.println("Questweft quantity API 7 items, 125 mB, duplicate, wrong type and mismatched filters ignored");
+    }
+
     @GameTest(template = "empty")
     public static void sequentialProcessing(GameTestHelper test) {
         var level = test.getLevel();
@@ -262,6 +338,7 @@ public class QuestweftGameTest {
         test.setBlock(pos, Blocks.BARREL);
         var machine = level.getBlockEntity(test.absolutePos(pos));
         var file = ServerQuestFile.INSTANCE;
+        bakery(test, machine);
         var chapter = new Chapter(31002, file, file.getDefaultChapterGroup());
         chapter.onCreated();
         var quest = new Quest(31001, chapter);
@@ -314,6 +391,7 @@ public class QuestweftGameTest {
         var data = file.getOrCreateTeamData(UUID.randomUUID());
         var state = Bindings.of(level.getServer());
         test.assertTrue(state.bind(data.getTeamId(), machine), "Binding failed");
+        quantityProviders(test, chapter, data, machine);
         try {
             Object operation = new Object();
             var input = new ItemStack(Items.WHEAT);

@@ -232,7 +232,8 @@ public final class ProcessingTask extends Task {
             case "questweft:fluid_production" -> "questweft.metric.questweft.fluid.unit";
             case "questweft:energy_generation", "questweft:energy_consumption" -> "questweft.metric.questweft.energy.unit";
             case "questweft:item_production", "questweft:item_delivery", "questweft:item_throughput" -> "questweft.metric.questweft.items.unit";
-            default -> "questweft.observe.units";
+            default -> fluidTask() ? "questweft.metric.questweft.fluid.unit"
+                    : dev.nstut.questweft.api.Processing.isUnits(key) ? "questweft.metric.questweft.items.unit" : "questweft.observe.units";
         });
         list.add(net.minecraft.network.chat.Component.translatable("questweft.observe.rolling",
                 window, latest.value(), Window.target(count, batches), unit));
@@ -268,13 +269,16 @@ public final class ProcessingTask extends Task {
 
     private String kind() { return String.valueOf(key); }
     private boolean peak() { return kind().equals("questweft:efficiency"); }
+    private boolean fluidTask() {
+        return kind().equals("questweft:fluid_production") || dev.nstut.questweft.api.Processing.isFluid(key);
+    }
     private boolean power() { return peak() || kind().startsWith("questweft:energy_"); }
     private boolean allowsRecipe() {
         return !exclusive && !power() && !kind().equals("questweft:item_throughput") && !kind().equals("questweft:item_delivery");
     }
     private String countLabel() {
         if (peak()) return "questweft.editor.bp";
-        return exclusive || kind().startsWith("questweft:") ? "questweft.editor.units" : "questweft.editor.count";
+        return exclusive || fluidTask() || dev.nstut.questweft.api.Processing.isUnits(key) || kind().startsWith("questweft:") ? "questweft.editor.units" : "questweft.editor.count";
     }
 
     private String orderKey(Object team) {
@@ -375,13 +379,13 @@ public final class ProcessingTask extends Task {
         super.fillConfigGroup(group);
         var draft = selection.edit(group, false, false, exclusive);
         if (allowsRecipe()) group.addString("recipe", recipe, v -> recipe = v, "", null).setNameKey("questweft.editor.recipe");
-        if (allowsRecipe() && !kind().equals("questweft:fluid_production")) group.addString("input", input, v -> input = v, "", null).setNameKey("questweft.editor.input");
-        if (!power()) group.addString("output", output, v -> output = v, "", null).setNameKey(exclusive ? "questweft.editor.payment" : kind().equals("questweft:fluid_production") ? "questweft.editor.fluid" : "questweft.editor.output");
-        if (allowsRecipe() && !kind().equals("questweft:fluid_production"))
+        if (allowsRecipe() && !fluidTask()) group.addString("input", input, v -> input = v, "", null).setNameKey("questweft.editor.input");
+        if (!power()) group.addString("output", output, v -> output = v, "", null).setNameKey(exclusive ? "questweft.editor.payment" : fluidTask() ? "questweft.editor.fluid" : "questweft.editor.output");
+        if (allowsRecipe() && !fluidTask())
             Picker.item(group, "choose_input", false, id -> input = id);
-        if (!power() && !kind().equals("questweft:fluid_production"))
+        if (!power() && !fluidTask())
             Picker.item(group, "choose_output", false, id -> output = id);
-        if (kind().equals("questweft:fluid_production")) Picker.fluid(group, id -> output = id);
+        if (fluidTask()) Picker.fluid(group, id -> output = id);
         WindowEditor edit = new WindowEditor(window, sustain, consecutive);
         var width = !peak() && !exclusive ? group.add("window", Picker.integer(0, Window.LIMIT), window, v -> { edit.window = v; applyEditor(edit); }, 0).setNameKey("questweft.editor.window") : null;
         var duration = !peak() && !exclusive ? group.add("sustain", Picker.integer(0, Integer.MAX_VALUE), sustain, v -> { edit.sustain = v; applyEditor(edit); }, 0).setNameKey("questweft.editor.sustain") : null;
