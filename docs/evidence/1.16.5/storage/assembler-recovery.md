@@ -1,6 +1,6 @@
 # Interrupted molecular assembler on Forge 1.16.5
 
-**All eight logs were present after cancellation.** Seven were in the ME cell and one was still in the assembler. The [failed shared run](assembler.txt) produced zero sticks and zero AE2 credit. RS produced 81 nuggets and received one credit. The rival received zero. This run demonstrates a production stall. Successful recovery and continuity of this dispatched craft remain unverified.
+**All eight logs were present after cancellation.** Seven were in the ME cell and one was still in the assembler. The [failed shared run](assembler.txt) produced zero sticks and zero AE2 credit. RS produced 81 nuggets and received one credit. The rival received zero. This run demonstrates a production stall. A separate copy completed one replacement order after recovering the stranded log. Automatic continuation of the dispatched craft remains unverified.
 
 ## Evidence from the disposable world
 
@@ -29,5 +29,22 @@ The Forge adapter pins `appeng:appliedenergistics2:8.4.7`. The cached release JA
 ## Operator checks before retrying
 
 1. Pause additional requests and exports, preserve a consistent backup and work on a disposable copy first. Record the job ID, network state, inventories, delivered output and both teams’ credit. Verify power, channels, loaded chunks, patterns and output space. Allow the original job to finish if it can. A timeout alone is insufficient reason to submit another.
-2. If the owner elects to cancel a confirmed stall, reconcile all inputs, intermediates and outputs again after cancellation. Inspect the assembler as well as the ME cell. The [sided filter](https://github.com/AppliedEnergistics/Applied-Energistics-2/blob/b45c590639a0ed0e6dd2cd60a3263b4546cd53c5/src/main/java/appeng/tile/crafting/MolecularAssemblerTileEntity.java#L540-L550) allows extraction only from output slot 9. For a stranded input, test normal survival removal on a backed-up copy with room to collect drops. The [assembler drop method](https://github.com/AppliedEnergistics/Applied-Energistics-2/blob/b45c590639a0ed0e6dd2cd60a3263b4546cd53c5/src/main/java/appeng/tile/crafting/MolecularAssemblerTileEntity.java#L317-L327) calls the [base inventory drop method](https://github.com/AppliedEnergistics/Applied-Energistics-2/blob/b45c590639a0ed0e6dd2cd60a3263b4546cd53c5/src/main/java/appeng/tile/AEBaseInvTileEntity.java#L82-L92). This is a source-based recovery option, untested in this run.
+2. If the owner elects to cancel a confirmed stall, reconcile all inputs, intermediates and outputs again after cancellation. Inspect the assembler as well as the ME cell. The [sided filter](https://github.com/AppliedEnergistics/Applied-Energistics-2/blob/b45c590639a0ed0e6dd2cd60a3263b4546cd53c5/src/main/java/appeng/tile/crafting/MolecularAssemblerTileEntity.java#L540-L550) allows extraction only from output slot 9. For a stranded input, test normal survival removal on a backed-up copy with room to collect drops. The [assembler drop method](https://github.com/AppliedEnergistics/Applied-Energistics-2/blob/b45c590639a0ed0e6dd2cd60a3263b4546cd53c5/src/main/java/appeng/tile/crafting/MolecularAssemblerTileEntity.java#L317-L327) calls the [base inventory drop method](https://github.com/AppliedEnergistics/Applied-Energistics-2/blob/b45c590639a0ed0e6dd2cd60a3263b4546cd53c5/src/main/java/appeng/tile/AEBaseInvTileEntity.java#L82-L92). The disposable recovery below verified the block drop path. No player-operated survival break was tested.
 3. For this isolated order, require the old job to be gone, an empty assembler and interface buffers, all eight original logs back in storage, no outstanding planks, no stored or delivered sticks, and zero AE2 credit before considering one new order. Recheck the rebuilt connection and monitor output and credit. Leave the completed RS order alone. If any count is ambiguous, stop and preserve the evidence. Avoid replacing inputs, editing progress or retrying automatically.
+
+## Recovery on a copy
+
+The [event and disk audit](recovery.txt) used the exact post-cancellation region above. The [hashes before startup](recovery.sha256) match the original add-ons and upstream mods. Only the instrumented core changed, using production code from 3a313fe with the [recovery variation](../../../../tools/forge-1.16.5/storage/recovery.diff). No client or other order was active. The original world retained its hash.
+
+* At 100 online ticks the idle network still held seven logs and no planks or sticks. The fixture broke the assembler with block drops enabled. It observed one assembler and one oak log, inserted that actual log into the network, removed its dropped entity and placed a fresh fixture assembler. The block itself was supplied by the fixture.
+* With eight logs now extractable, zero AE2 output and zero AE2 credit, the test submitted exactly one replacement request. No new crafting ingredients were supplied. No RS request was submitted. Both providers were idle with 64 sticks and 81 nuggets after 481 online ticks. The full barrel had received none and each task already had one credit.
+* After clearing the stone and exercising the exporters, all output reached the shared barrel by the final check at 564 online ticks. Rival credit stayed zero throughout. An independent region and SNBT check after shutdown found those exact stacks, an empty assembler input and ME cell, and one credit each. This establishes recovery on this copy only. It cannot identify exactly when the original plan disappeared.
+
+To repeat, start with the [failed shared variation](README.md#interrupted-assembler-dispatch) that ended after cancellation with seven logs available. The attempt depends on the timing of dispatch. Use a disposable stopped fixture with the original logs and launcher files. Set `failed` to its crash directory and `JAVA8` to the Java 8 home. Run at repository root with port 25694 free.
+
+~~~sh
+fixture=tools/forge-1.16.5/storage
+work=$(mktemp -d)
+JAVA8="$JAVA8" bash "$fixture/recover.sh" "$failed" "$work/copy" -Porg.gradle.java.installations.paths="$JAVA8" --no-daemon
+python3 "$fixture/recovery_audit.py" "$failed" "$work/copy/server"
+~~~

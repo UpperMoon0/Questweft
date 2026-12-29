@@ -1,0 +1,21 @@
+[15:06:44] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.StorageOrders:tick:183]: WEFT_TICKET resume
+[15:06:45] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.StorageOrders:tick:246]: WEFT_STORAGE resume {"mode":"both","aeBusy":false,"rsBusy":false,"sticks":0,"nuggets":81,"aeCredit":0,"rsCredit":1,"rival":0,"aeUptime":1,"rsUptime":1,"deliveredAE":0,"deliveredRS":0,"tick":26}
+[15:06:48] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.StorageOrders:tick:273]: WEFT_POLL {"mode":"both","aeBusy":false,"rsBusy":false,"sticks":0,"nuggets":81,"aeCredit":0,"rsCredit":1,"rival":0,"aeUptime":75,"rsUptime":75,"deliveredAE":0,"deliveredRS":0,"tick":100}
+[15:06:49] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.StorageOrders:tick:290]: WEFT_RECOVERY drop=1 molecular_assembler
+[15:06:49] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.StorageOrders:tick:290]: WEFT_RECOVERY drop=1 oak_log
+[15:06:49] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.StorageOrders:tick:299]: WEFT_RECOVERY stored=7 returned=1 {"mode":"both","aeBusy":false,"rsBusy":false,"sticks":0,"nuggets":81,"aeCredit":0,"rsCredit":1,"rival":0,"aeUptime":100,"rsUptime":100,"deliveredAE":0,"deliveredRS":0,"tick":125}
+[15:06:53] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.StorageOrders:tick:273]: WEFT_POLL {"mode":"both","aeBusy":false,"rsBusy":false,"sticks":0,"nuggets":81,"aeCredit":0,"rsCredit":1,"rival":0,"aeUptime":175,"rsUptime":175,"deliveredAE":0,"deliveredRS":0,"tick":200}
+[15:06:54] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.StorageOrders:tick:309]: WEFT_IDLE availableLogs=8
+[15:06:54] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.StorageOrders:tick:312]: WEFT_STORAGE cancelled {"mode":"both","aeBusy":false,"rsBusy":false,"sticks":0,"nuggets":81,"aeCredit":0,"rsCredit":1,"rival":0,"aeUptime":200,"rsUptime":200,"deliveredAE":0,"deliveredRS":0,"tick":225}
+[15:06:55] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.StorageOrders:tick:320]: WEFT_RETRY originalLogs=8 newInputs=0
+[15:06:58] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.StorageOrders:tick:273]: WEFT_POLL {"mode":"both","aeBusy":true,"rsBusy":false,"sticks":16,"nuggets":81,"aeCredit":0,"rsCredit":1,"rival":0,"aeUptime":275,"rsUptime":275,"deliveredAE":0,"deliveredRS":0,"tick":300}
+[15:07:03] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.StorageOrders:tick:273]: WEFT_POLL {"mode":"both","aeBusy":true,"rsBusy":false,"sticks":44,"nuggets":81,"aeCredit":0,"rsCredit":1,"rival":0,"aeUptime":375,"rsUptime":375,"deliveredAE":0,"deliveredRS":0,"tick":400}
+[15:07:08] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.StorageOrders:tick:273]: WEFT_POLL {"mode":"both","aeBusy":false,"rsBusy":false,"sticks":64,"nuggets":81,"aeCredit":1,"rsCredit":1,"rival":0,"aeUptime":475,"rsUptime":475,"deliveredAE":0,"deliveredRS":0,"tick":500}
+[15:07:08] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.StorageOrders:tick:332]: WEFT_STORAGE blocked {"mode":"both","aeBusy":false,"rsBusy":false,"sticks":64,"nuggets":81,"aeCredit":1,"rsCredit":1,"rival":0,"aeUptime":481,"rsUptime":481,"deliveredAE":0,"deliveredRS":0,"tick":506}
+[15:07:13] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.StorageOrders:tick:342]: WEFT_STORAGE finish {"mode":"both","aeBusy":false,"rsBusy":false,"sticks":64,"nuggets":81,"aeCredit":1,"rsCredit":1,"rival":0,"aeUptime":564,"rsUptime":564,"deliveredAE":64,"deliveredRS":81,"tick":589}
+before LastUpdate 1783
+region aabd133f4718da8c6c746394ae21e55ac9f14a90d44adeed7ec96fafa0f86776 chunk d68517d656677c95100be8428a130b4d46e157e887342adf7d5e1a8c67f9f64b
+ME count 7 assembler slot 0 {'id': 'minecraft:oak_log', 'Count': 1} barrel {'minecraft:stone': 1728} owner {'0000000000752006': '1'}
+after LastUpdate 2372
+region c324044a6672ff854b314bb100b37c28e68841d0418c9ee3ab7a3df0a6f4a766 chunk c2a503e3cce24926096d463626dca58997cc7c4a20e00c10001fd48eceafcea8
+ME count 0 assembler slot 0 {} barrel {'minecraft:stick': 64, 'minecraft:iron_nugget': 81} owner {'0000000000752005': '1', '0000000000752006': '1'}

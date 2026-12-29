@@ -8,6 +8,9 @@ shift
 mkdir "$dest"
 cp -r "$base"/forge-1.16.5/{build.gradle,settings.gradle,src} "$dest/"
 cp "$fixture/StorageOrders.java" "$dest/src/main/java/dev/nstut/questweft/"
+if [[ ${WEFT_RECOVERY:-0} == 1 ]]; then
+    patch -d "$dest/src/main/java/dev/nstut/questweft" -p0 < "$fixture/recovery.diff"
+fi
 cat >> "$dest/build.gradle" <<'GRADLE'
 
 repositories {
