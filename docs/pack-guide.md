@@ -38,6 +38,8 @@ Never add the six faces together. They often expose the same storage. The same c
 
 Duration and grace use server ticks. Grace allows up to 72000 consecutive observed misses. It pauses a positive duration streak and gives no credit for a miss. A qualifying tick clears the miss count. Zero duration uses snapshots and ignores grace. An unavailable reading, a changed source set or a gap in sampling breaks continuity. PLAYER can pause during a miss when the same player remains the sole eligible member. With multiple members, a change in observed players breaks continuity. Use linked block stock for predictable refill tolerance. Completed FTB milestones stay complete until reset.
 
+For a complete quest book example, follow the [workshop migration and field checklist](migration.md).
+
 ## Upgrade or roll back
 
 1. Stop the server and back up the whole world, FTB quest definitions and deployed mod list together. Save both the previous and candidate JARs separately. The preview version number alone does not identify the build. Compare the SHA-256 hashes.

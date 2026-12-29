@@ -32,7 +32,7 @@ The 1.12.2 menu reported 19 active mods. Java 8 treated the legacy AE2 signature
 
 JVM counts and artifact replays apply to the packaged candidates. In-game evidence combines runs across development revisions. The modern standalone editor, KubeJS and selected machine fixtures predate the player hand-in and best-window changes. The 1.21.1 connected test covers the newer commands and stock edit synchronization. All profiles use disposable worlds or temporary tasks.
 
-These checks cover the 0.0.1 development preview. Build each target independently and install the core into Maven Local before running the matching adapter builds. The [fixture instructions](api.md) describe the test profiles.
+These checks cover the 0.0.1 development preview. Use the [staged core binaries](api.md) when repeating adapter builds. The [fixture instructions](api.md) describe the test profiles.
 
 | Target | Core | Create | Mekanism | AE2 | Refined Storage | Total |
 |---|---:|---:|---:|---:|---:|---:|
@@ -132,7 +132,7 @@ The editor uses temporary tasks. The 1.12.2 and 1.16.5 hand-in and best-window c
 * Full legacy gameplay parity, additional recipe paths, player-built rail routes, additional delivery providers, additional partial crafting retries and shared storage exposed through arbitrary proxies.
 * A basic rolling count can be met by a burst. Select sustained mode to require the quota in every trailing window. Unfinished rolling histories use saved game time. Older builds have no rolling buckets to recover. A completed milestone can outlive the state it measured.
 * Multi-client editor saves and live reward cycles outside the 1.21.1 loopback profile, cross-server team changes and prolonged production-scale load. The 1.21.1 network fixture also exercises server persistence after native creation callbacks.
-* Live Jenkins reconciliation, verified downstream CI and central publication and promotion. See [NsTut-CICD #1608](https://github.com/UpperMoon0/NsTut-CICD/pull/1608).
+* Live Jenkins reconciliation, verified downstream CI and central publication and promotion. The original internal tracking reference was NsTut-CICD #1608.
 
 Use a disposable world. This preview has no stable release approval.
 

@@ -1,0 +1,57 @@
+{
+  id: "6110000000000000"
+  group: ""
+  order_index: 1
+  filename: "6110000000000000"
+  default_quest_shape: ""
+  default_hide_dependency_lines: false
+  quests: [
+    {
+      id: "6110000000000001"
+      x: 0.0d
+      y: 0.0d
+      tasks: [
+        {
+          id: "6110000000000011"
+          type: "questweft:items"
+          scope: "LINKED"
+          aggregation: "SUM"
+          filter: "minecraft:bread"
+          comparison: "MINIMUM"
+          threshold: 64L
+          duration: 100
+          grace: 0
+        }
+      ]
+    }
+    {
+      id: "6110000000000002"
+      x: 2.0d
+      y: 0.0d
+      tasks: [
+        {
+          id: "6110000000000012"
+          type: "questweft:item_production"
+          scope: "LINKED"
+          output: "minecraft:iron_ingot"
+          count: 2L
+          batches: 2
+          window: 1200
+        }
+      ]
+    }
+    {
+      id: "6110000000000003"
+      x: 4.0d
+      y: 0.0d
+      tasks: [
+        {
+          id: "6110000000000013"
+          type: "questweft:compound"
+          members: "6110000000000011,6110000000000012"
+          required: 2
+        }
+      ]
+    }
+  ]
+}

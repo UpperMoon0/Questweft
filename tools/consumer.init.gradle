@@ -1,0 +1,32 @@
+// Inspect the actual consumer graph, including ForgeGradle's generated module.
+gradle.afterProject { p ->
+    if (p.extensions.extraProperties.has('coreVersion')) {
+        p.tasks.register('verifyCoreRuntime') {
+            doLast {
+                def module = "questweft-${p.projectDir.name}"
+                def gav = "dev.nstut.questweft:${module}:${p.coreVersion}"
+                def dep = p.dependencies.create(gav) { transitive = false }
+                def raw = p.configurations.detachedConfiguration(dep).singleFile
+                def digest = { file ->
+                    java.security.MessageDigest.getInstance('SHA-256').digest(file.bytes).encodeHex().toString()
+                }
+                def sha = digest(raw)
+                if (sha != p.property('expectedCoreSha256')) throw new GradleException("Unexpected bytes for $gav")
+                def mapped = p.projectDir.name.startsWith('forge-')
+                ['compileClasspath', 'runtimeClasspath'].each { name ->
+                    def artifacts = p.configurations.getByName(name).resolvedConfiguration.resolvedArtifacts
+                    def matches = artifacts.findAll { it.moduleVersion.id.group == 'dev.nstut.questweft' && it.name == module }
+                    if (matches.size() != 1) throw new GradleException("Expected one Core on $name, found $matches")
+                    def artifact = matches.first()
+                    def version = artifact.moduleVersion.id.version
+                    def hash = digest(artifact.file)
+                    if (mapped ? (!version.startsWith(p.coreVersion + '_mapped_') || hash == sha)
+                               : (version != p.coreVersion || hash != sha)) {
+                        throw new GradleException("Wrong Core variant on $name: $artifact")
+                    }
+                    println "Verified $gav $sha -> $name $version $hash"
+                }
+            }
+        }
+    }
+}

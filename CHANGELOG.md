@@ -2,6 +2,8 @@
 
 ## 0.0.1 · Unreleased
 
+- Added a [workshop chapter](examples/README.md) for each supported quest book format, with migration steps and team checks.
+
 - Added personal hand-ins on all five versions. Players can check their own receipt, contribute after another member finishes and earn a one-time XP payout.
 
 - Bound each operation token to one team per tick. Exclusive payments now prevent reuse by other event types and reject nested reports during consumption.

@@ -10,6 +10,8 @@ The table describes upstream candidates. Each loader directory is a separate bui
 | 1.21.1 | NeoForge 21.1.240 | 2101.1.42 | 2101.1.41 | 2101.1.12 |
 | 26.1.2 | NeoForge 26.1.2.76 | 26.1.2.10 | 26.1.2.13 | 26.1.2.5 |
 
+Use Java 8 on 1.12.2 and 1.16.5, Java 17 on 1.20.1, Java 21 on 1.21.1 and Java 25 on 26.1.2 for the game. Forge 1.12.2 requires Item Filters 1.0.4.2. Forge 1.16.5 requires Item Filters 1605.2.5-build.9 and Architectury 1.32.68. Forge 1.20.1 uses Architectury 9.2.14.
+
 The 1.21.1 build also pins Architectury 13.0.11. Optional FTB Chunks 2101.1.25 supplies current claim ownership and team claim enumeration. See ClaimedChunkManagerImpl.getChunk and ChunkTeamDataImpl.getClaimedChunks in its source artifact. Check the [FTB release index](https://maven.ftb.dev/releases/dev/ftb/mods/) before adding any new target. Verify future targets against the NeoForge release metadata for [FTB Quests](https://maven.ftb.dev/releases/dev/ftb/mods/ftb-quests-neoforge/maven-metadata.xml), [FTB Library](https://maven.ftb.dev/releases/dev/ftb/mods/ftb-library-neoforge/maven-metadata.xml) or [FTB Teams](https://maven.ftb.dev/releases/dev/ftb/mods/ftb-teams-neoforge/maven-metadata.xml). Development branches do not establish stable release availability.
 
 ## Porting boundaries
@@ -21,7 +23,7 @@ The 1.21.1 build also pins Architectury 13.0.11. Optional FTB Chunks 2101.1.25 s
 
 ## Furnace source references
 
-The furnace review used the [Minecraft source archive](https://github.com/UpperMoon0/MC-Modding-Src/tree/01087a3908d6e14c43de4ecc39cf1d4f5025a8bb) and the loader mappings for each build. These are the integration points to recheck before upgrading.
+The furnace review used the internal Minecraft source archive (MC-Modding-Src revision `01087a3908d6e14c43de4ecc39cf1d4f5025a8bb`) and the loader mappings for each build. These are the integration points to recheck before upgrading.
 
 | Version | Completion boundary | Safeguard |
 |---|---|---|

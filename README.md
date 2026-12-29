@@ -1,6 +1,6 @@
 # Questweft
 
-![Project mark](mark.svg)
+<img src="project-icon.png" alt="Questweft" width="96" align="right">
 
 Questweft connects FTB Quests to the state of a Minecraft world. A quest can ask players to keep a barrel stocked through the night, maintain a reserve of water or keep a particular structure available. Add integrations to measure more systems.
 
@@ -13,6 +13,8 @@ Questweft connects FTB Quests to the state of a Minecraft world. A quest can ask
 For a continuous production target, follow the [sustained rate example](docs/sustained.md). See [production and resource contracts](docs/resources.md) for furnace objectives, energy units, hopper throughput, delivery and provider requirements.
 
 See [processing contracts and compound objectives](docs/contracts.md) for rolling rates, batch sizes and combining milestones.
+
+[Import a workshop chapter](examples/README.md) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE)
 
 ## Minecraft targets
 
@@ -46,7 +48,7 @@ Install the same versions of NeoForge, Architectury, FTB Library, FTB Teams, FTB
 
 See the [player and pack author guide](docs/scopes.md) for multiple links, network measurements, team claims, area and inventory scopes, and administrator commands.
 
-## Task reference
+## Stock and milestone tasks
 
 | Task | Filter | Reading |
 |---|---|---|
@@ -56,7 +58,7 @@ See the [player and pack author guide](docs/scopes.md) for multiple links, netwo
 | `questweft:infrastructure` | Block ID | 1 for a matching loaded block entity |
 | `questweft:compound` | Task IDs from other quests | Count of completed milestones toward all, any or a specified threshold |
 
-An empty filter accepts all resources. Item and fluid filters compare registry identity only. The first three tasks use unsided capabilities by default. Append a face such as `@north` to the filter for sided storage. Each face is a separate view. They measure stock. Inserting or extracting resources never accrues manufacturing credit.
+For core item and fluid stock an empty filter accepts all resources. Item and fluid filters compare registry identity only. The first three tasks use unsided capabilities by default. Append a face such as `@north` to the filter for sided storage. Each face is a separate view. They measure stock. Inserting or extracting resources never accrues manufacturing credit.
 
 Minimum, maximum and exact comparisons include equality. Zero duration uses a snapshot every 20 ticks. Positive duration samples every server tick while a member is online. Optional grace pauses a streak on a brief threshold miss for up to the configured number of ticks. The default is zero. Interrupted observation, a restart or a missing reading breaks an unfinished streak. FTB persists completed tasks and cumulative processing progress. An unavailable target cannot satisfy even a zero threshold.
 

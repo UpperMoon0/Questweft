@@ -1,0 +1,12 @@
+{
+  x: 4.0d,
+  y: 0.0d,
+  tasks: [
+    {
+      uid: "61100013",
+      type: "questweft:compound",
+      members: "61100011,61100012",
+      required: 2
+    }
+  ]
+}

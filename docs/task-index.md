@@ -20,6 +20,7 @@ This index lists English task labels from the preview source trees. Optional dep
 | `questweft:item_throughput` | Items transferred (gross) | Yes | Yes | Yes | Yes | Yes |
 | `questweft:items` | Items in stock | Yes | Yes | Yes | Yes | Yes |
 | `questweft:personal_hand_in` | Personal hand-in (/questweft personal <task-id> <amount>) | Yes | Yes | Yes | Yes | Yes |
+| `questweft:unavailable` | Missing Questweft integration (read only) | — | — | — | Yes | Yes |
 
 ## [Questweft-Create](https://github.com/UpperMoon0/Questweft-Create/blob/feat/initial-implementation/docs/tasks.md)
 
@@ -227,5 +228,5 @@ This index lists English task labels from the preview source trees. Optional dep
 - forge-1.12.2 — 146 task labels
 - forge-1.16.5 — 169 task labels
 - forge-1.20.1 — 185 task labels
-- neoforge-1.21.1 — 185 task labels
-- neoforge-26.1.2 — 37 task labels
+- neoforge-1.21.1 — 186 task labels
+- neoforge-26.1.2 — 38 task labels

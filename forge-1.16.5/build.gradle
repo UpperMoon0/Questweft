@@ -87,3 +87,13 @@ repositories {
 dependencies {
     compileOnly('curse.maven:kubejs-238086:3647098@jar') { transitive = false }
 }
+
+processResources {
+    from('../LICENSE')
+    inputs.property('mod_version', project.version)
+    filesMatching('META-INF/mods.toml') {
+        filter { line -> line.replace('${file.jarVersion}', project.version.toString()) }
+    }
+}
+
+apply from: '../gradle/release.gradle'

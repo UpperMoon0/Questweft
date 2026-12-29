@@ -2,7 +2,9 @@
 
 See [ResourceEvents](resources.md) for quantity events, deduplication and filtering.
 
-Use a JDK 21 installation and run `./gradlew build publishToMavenLocal`. Integrations consume `dev.nstut.questweft:questweft-neoforge-1.21.1:0.0.1` as a binary. For local development set `-PquestweftMaven=file://$HOME/.m2/repository` on the downstream build. The default NsTut origin requires a separately admitted publication.
+For NeoForge 1.21.1 use JDK 21 and run `./gradlew :neoforge-1.21.1:build`. The four integrations resolve `dev.nstut.questweft:questweft-neoforge-1.21.1:0.0.1` from `https://nstut.cloud/maven`. Replace the loader and Minecraft suffix for each target. An unpublished candidate requires explicit staging. A normal consumer has no sibling core source requirement.
+
+For the release check, keep all five checkouts as siblings. From their parent directory run `python3 Questweft/tools/verify-consumers.py /absolute/path/to/new-stage`. Use a fresh directory for each candidate. Keep the five release core JARs and their digests together. For an individual downstream rerun against that stage, append `-PquestweftMaven=file:///absolute/path/to/new-stage -Pcore_version=0.0.1`. ForgeGradle remaps the runtime binary for development. Install the original reobfuscated JAR in a normal Forge pack.
 
 Register the following in common setup using `event.enqueueWork`. Use a unique namespace and supply the translation key `ftbquests.task.example.lit` and corresponding field labels.
 

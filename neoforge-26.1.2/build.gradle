@@ -106,3 +106,9 @@ repositories {
 dependencies {
     compileOnly('dev.latvian.mods:kubejs-neoforge:26.1.2-8.0.3@jar') { transitive = false }
 }
+
+processResources {
+    from('../LICENSE')
+}
+
+apply from: '../gradle/release.gradle'

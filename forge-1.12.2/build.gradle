@@ -127,3 +127,5 @@ if (project.hasProperty('editorTest') && project.hasProperty('diagnosticRoot')) 
         }
     }
 }
+
+apply from: '../gradle/release.gradle'
