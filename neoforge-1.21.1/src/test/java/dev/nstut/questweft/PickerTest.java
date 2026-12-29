@@ -11,6 +11,13 @@ public class PickerTest {
         assertEquals("minecraft:bread@inside", Picker.withSide("minecraft:stick@inside", "minecraft:bread"));
     }
 
+    @Test public void elapsedAndLimitUseTheSameTimeUnit() {
+        assertEquals("0:16", Picker.elapsed(324, 6000));
+        assertEquals("5:00", Picker.elapsed(6000, 6000));
+        assertEquals("7t", Picker.elapsed(7, 9));
+        assertEquals("9t", Picker.elapsed(9, 9));
+    }
+
     @Test public void displayCountsCompletedSecondsWithoutHourWrap() {
         assertEquals("0:00", Picker.clock(-1));
         assertEquals("0:59", Picker.clock(1199));

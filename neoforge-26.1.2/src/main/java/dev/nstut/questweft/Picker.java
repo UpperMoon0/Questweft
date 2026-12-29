@@ -128,6 +128,10 @@ public final class Picker {
         }, dev.ftb.mods.ftblibrary.platform.fluid.FluidStack.empty(), true).setNameKey("questweft.pick.choose_fluid");
     }
 
+    static String elapsed(long ticks, int duration) {
+        return duration % 20 == 0 ? clock(ticks) : Math.max(0L, ticks) + "t";
+    }
+
     static String clock(long ticks) {
         long seconds = Math.max(0L, ticks) / 20;
         return String.format(java.util.Locale.ROOT, "%d:%02d", seconds / 60, seconds % 60);
