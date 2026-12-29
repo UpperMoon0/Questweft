@@ -18,3 +18,12 @@ python3 "$fixture/audit.py" "$work/export"
 Expect `WEFT_AUTHOR_PASS` after both shutdowns. The export includes only filtered event lines, chapter snapshots, player ledgers, mod hashes and reader screenshots. The audit checks the evidence independently of the live Java assertions. Its SNBT checks assume the pinned writer format and deterministic player names.
 
 The server creates a blank chapter, grants WeftA FTB edit permission and waits for real FTB requests. The client opens the registered task creation GUI, submits widget events and sends CreateTaskAtMessage from the save callback. It bypasses the quest-tree context menu, physical hit testing and search debounce. Files synchronize stages. Task IDs, terms, progress and tooltip replies travel over the game connection. WeftB has a separate team and no editing rights. Both players are non-operators. The fixture sets up links and physical targets directly. Only normal FTB polling advances the tasks.
+
+The nine-goal scenario starts with a chest and disconnected drives. It switches the chest link to a barrel, supplies both grids and mounts an empty disk. Five lower readings are checked while the four infrastructure and network timers run. It then raises the stock and speed, feeds the factory, adds an ME controller and fills the disk to 75%. Before completion, the reader must receive all nine live values and at least 20 ticks of FTB progress for each. The run waits for every task to complete at 1,200 ticks. The independent audit also accepts the older five-goal evidence from c799be8.
+
+If the display stops after the author saved and before WeftB joined, wait for both processes to exit. With the same build and template, pass the stopped results directory as the optional fourth argument. The runner copies its configuration, world, original author logs and snapshots into a new directory and launches only the reader stage.
+
+~~~sh
+JAVA8="$JAVA8" python3 -u "$fixture/run.py" "$server" "$work/build" "$work/restarted" "$work/results"
+python3 "$fixture/audit.py" "$work/restarted" "$work/restarted-export"
+~~~

@@ -57,8 +57,7 @@ final class AuthorTargets {
         check(!installed && world.getServer().isDedicatedServer() && !world.getServer().usesAuthentication(),
                 "Use a fresh disposable offline server");
         world.getChunkAt(BARREL);
-        world.setBlockAndUpdate(BARREL, Blocks.BARREL.defaultBlockState());
-        ((IInventory) world.getBlockEntity(BARREL)).setItem(0, new ItemStack(Items.BREAD, 5));
+        world.setBlockAndUpdate(BARREL, Blocks.CHEST.defaultBlockState());
         world.setBlockAndUpdate(MILL.below(2), AllBlocks.CREATIVE_MOTOR.getDefaultState()
                 .setValue(BlockStateProperties.FACING, Direction.UP));
         world.setBlockAndUpdate(MILL.below(), AllBlocks.SHAFT.getDefaultState()
@@ -67,10 +66,22 @@ final class AuthorTargets {
         world.setBlockAndUpdate(FACTORY, MekanismBlocks.getFactory(FactoryTier.BASIC, FactoryType.SMELTING)
                 .getBlock().defaultBlockState());
         // An active ad-hoc network gives a measured zero for controller status.
-        place(world, ME.west(), "appliedenergistics2:creative_energy_cell");
         place(world, ME, "appliedenergistics2:drive");
-        place(world, DRIVE.west(), "refinedstorage:creative_controller");
         place(world, DRIVE, "refinedstorage:disk_drive");
+        Bindings bindings = Bindings.of(world.getServer());
+        for (BlockPos pos : new BlockPos[]{BARREL, MILL, FACTORY, ME, DRIVE})
+            check(bindings.add(team, world.getBlockEntity(pos)), "Binding rejected at " + pos);
+        installed = true;
+    }
+
+    static void power(ServerWorld world, UUID team) {
+        Bindings bindings = Bindings.of(world.getServer());
+        check(bindings.release(world.dimension(), BARREL), "Missing chest link");
+        world.setBlockAndUpdate(BARREL, Blocks.BARREL.defaultBlockState());
+        ((IInventory) world.getBlockEntity(BARREL)).setItem(0, new ItemStack(Items.BREAD, 5));
+        check(bindings.add(team, world.getBlockEntity(BARREL)), "Barrel link failed");
+        place(world, ME.west(), "appliedenergistics2:creative_energy_cell");
+        place(world, DRIVE.west(), "refinedstorage:creative_controller");
         DiskDriveTile drive = (DiskDriveTile) world.getBlockEntity(DRIVE);
         ItemStack stack = new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation("refinedstorage:1k_storage_disk")));
         StorageDiskItem item = (StorageDiskItem) stack.getItem();
@@ -81,10 +92,7 @@ final class AuthorTargets {
         manager.markForSaving();
         item.setId(stack, DISK);
         check(drive.getNode().getDisks().insertItem(0, stack, false).isEmpty(), "Disk rejected");
-        Bindings bindings = Bindings.of(world.getServer());
-        for (BlockPos pos : new BlockPos[]{BARREL, MILL, FACTORY, ME, DRIVE})
-            check(bindings.add(team, world.getBlockEntity(pos)), "Binding rejected at " + pos);
-        installed = true;
+        ticks = 0;
     }
 
     static void activate(ServerWorld world) {

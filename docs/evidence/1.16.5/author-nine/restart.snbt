@@ -1,0 +1,181 @@
+{
+	id: "000000000071A001"
+	group: ""
+	order_index: 0
+	filename: "000000000071A001"
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			x: 0.0d
+			y: 0.0d
+			id: "2BC08136670C5D8A"
+			tasks: [{
+				id: "707588BF5BE73042"
+				type: "questweft:items"
+				scope: "LINKED"
+				aggregation: "SUM"
+				dimension: ""
+				radius: 16
+				corners: ""
+				filter: "minecraft:bread"
+				threshold: 10L
+				duration: 1200
+				grace: 0
+				comparison: "MINIMUM"
+			}]
+		}
+		{
+			x: 2.0d
+			y: 0.0d
+			id: "7901880ACB9EA51F"
+			tasks: [{
+				id: "034A230A77A1BB60"
+				type: "questweft_create:rpm"
+				scope: "LINKED"
+				aggregation: "SUM"
+				dimension: ""
+				radius: 16
+				corners: ""
+				filter: "create:millstone"
+				threshold: 32L
+				duration: 1200
+				grace: 0
+				comparison: "MINIMUM"
+			}]
+		}
+		{
+			x: 4.0d
+			y: 0.0d
+			id: "221F826364EFD83E"
+			tasks: [{
+				id: "2042E32CAF15F852"
+				type: "questweft_mekanism:machine_active"
+				scope: "LINKED"
+				aggregation: "SUM"
+				dimension: ""
+				radius: 16
+				corners: ""
+				filter: "mekanism:basic_smelting_factory"
+				threshold: 1L
+				duration: 1200
+				grace: 0
+				comparison: "MINIMUM"
+			}]
+		}
+		{
+			x: 6.0d
+			y: 0.0d
+			id: "374CA9009A3F80A9"
+			tasks: [{
+				id: "540568A21FA3A4DE"
+				type: "questweft_ae2:controller"
+				scope: "LINKED"
+				aggregation: "SUM"
+				dimension: ""
+				radius: 16
+				corners: ""
+				filter: ""
+				threshold: 1L
+				duration: 1200
+				grace: 0
+				comparison: "MINIMUM"
+			}]
+		}
+		{
+			x: 8.0d
+			y: 0.0d
+			id: "52E43B4095B22FCF"
+			tasks: [{
+				id: "16BAE432FDE4D99B"
+				type: "questweft_refined_storage:disk_percent"
+				scope: "LINKED"
+				aggregation: "SUM"
+				dimension: ""
+				radius: 16
+				corners: ""
+				filter: "refinedstorage:1k_storage_disk"
+				threshold: 50L
+				duration: 1200
+				grace: 0
+				comparison: "MINIMUM"
+			}]
+		}
+		{
+			x: 10.0d
+			y: 0.0d
+			id: "1D13F5A5B73B09BA"
+			tasks: [{
+				id: "1F90E4384958EE41"
+				type: "questweft:infrastructure"
+				scope: "LINKED"
+				aggregation: "SUM"
+				dimension: ""
+				radius: 16
+				corners: ""
+				filter: "minecraft:barrel"
+				threshold: 1L
+				duration: 1200
+				grace: 0
+				comparison: "MINIMUM"
+			}]
+		}
+		{
+			x: 12.0d
+			y: 0.0d
+			id: "1E8D4D0C4BD11C61"
+			tasks: [{
+				id: "1D9C431429772B2C"
+				type: "questweft_ae2:online"
+				scope: "LINKED"
+				aggregation: "SUM"
+				dimension: ""
+				radius: 16
+				corners: ""
+				filter: ""
+				threshold: 1L
+				duration: 1200
+				grace: 0
+				comparison: "MINIMUM"
+			}]
+		}
+		{
+			x: 14.0d
+			y: 0.0d
+			id: "37FDA93EA468BD42"
+			tasks: [{
+				id: "08CDE4200F60DDFA"
+				type: "questweft_refined_storage:online"
+				scope: "LINKED"
+				aggregation: "SUM"
+				dimension: ""
+				radius: 16
+				corners: ""
+				filter: ""
+				threshold: 1L
+				duration: 1200
+				grace: 0
+				comparison: "MINIMUM"
+			}]
+		}
+		{
+			x: 16.0d
+			y: 0.0d
+			id: "0E70572D532D34A7"
+			tasks: [{
+				id: "641EB51EFE9BA2EE"
+				type: "questweft_refined_storage:controller"
+				scope: "LINKED"
+				aggregation: "SUM"
+				dimension: ""
+				radius: 16
+				corners: ""
+				filter: ""
+				threshold: 1L
+				duration: 1200
+				grace: 0
+				comparison: "MINIMUM"
+			}]
+		}
+	]
+}

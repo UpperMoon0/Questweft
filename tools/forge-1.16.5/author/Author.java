@@ -20,10 +20,16 @@ public final class Author {
     static final Path ROOT = Paths.get(System.getProperty("weft.root", "."));
     private static final boolean RESTART = Boolean.getBoolean("weft.restart");
     private static boolean ready, connected, ack, active, done;
-    private static int ticks, start;
+    private static int ticks, start, power;
+    private static boolean powered;
+    private static final Set<String> early = new HashSet<>(Arrays.asList(
+            "questweft:infrastructure", "questweft_ae2:online",
+            "questweft_refined_storage:online", "questweft_refined_storage:controller"));
     private static final Set<Long> credited = new HashSet<>();
     private static final Map<String, String> expected = new TreeMap<>();
     static {
+        for (String metric : early) expected.put(metric, " 1");
+        expected.put("questweft:infrastructure", "minecraft:barrel 1");
         expected.put("questweft:items", "minecraft:bread 10");
         expected.put("questweft_create:rpm", "create:millstone 32");
         expected.put("questweft_mekanism:machine_active", "mekanism:basic_smelting_factory 1");
@@ -44,12 +50,12 @@ public final class Author {
         }
     }
     private static void checkTasks(ServerQuestFile file, String phase) {
-        check(file.getChapter(CHAPTER).quests.size() == 5 && file.getAllTasks().size() == 5, "Unexpected tasks " + phase);
+        check(file.getChapter(CHAPTER).quests.size() == 9 && file.getAllTasks().size() == 9, "Unexpected tasks " + phase);
         Map<String, String> actual = new TreeMap<>();
         for (Task task : file.getAllTasks()) {
             CompoundNBT data = new CompoundNBT();
             task.writeData(data);
-            check(task instanceof MeasurementTask && task.getMaxProgress() == 60 &&
+            check(task instanceof MeasurementTask && task.getMaxProgress() == 1200 &&
                     "LINKED".equals(data.getString("scope")) && "SUM".equals(data.getString("aggregation"))
                     && "MINIMUM".equals(data.getString("comparison")), "Unexpected terms " + data);
             actual.put(task.getType().id.toString(), data.getString("filter") + " " + data.getLong("threshold"));
@@ -120,24 +126,34 @@ public final class Author {
             for (Task task : file.getAllTasks()) {
                 long progress = team.getProgress(task);
                 check(file.getData(id("WeftA")).getProgress(task) == 0, "Other team gained credit");
-                if (!active) check(progress == 0, "Premature progress " + task.getType().id);
-                if (active && !credited.contains(task.id)) {
-                    System.out.println("WEFT_PROGRESS " + task.getCodeString() + " elapsed=" + (ticks - start) + " progress=" + progress);
+                boolean initial = early.contains(task.getType().id.toString());
+                boolean tracking = initial ? powered : active;
+                int elapsed = ticks - (initial ? power : start);
+                if (!tracking) check(progress == 0, "Premature progress " + task.getType().id);
+                if (tracking && !credited.contains(task.id) && (elapsed % 20 == 0 || team.isCompleted(task))) {
+                    System.out.println("WEFT_PROGRESS " + task.getCodeString() + " elapsed=" + elapsed + " progress=" + progress);
                 }
                 if (team.isCompleted(task) && credited.add(task.id)) {
-                    check(progress == 60 && ticks - start >= 60, "Early completion");
-                    System.out.println("WEFT_COMPLETE " + task.getType().id + " elapsed=" + (ticks - start) + " progress=" + progress);
+                    check(progress == 1200 && elapsed >= 1200, "Early completion");
+                    System.out.println("WEFT_COMPLETE " + task.getType().id + " elapsed=" + elapsed + " progress=" + progress);
                 }
             }
-            if (!active && ack && seen("below")) {
-                System.out.println("WEFT_BELOW all=0 editor=0");
+            if (!powered && ack && seen("offline")) {
+                System.out.println("WEFT_OFFLINE all=0 editor=0");
+                AuthorTargets.power(server.overworld(), team.uuid);
+                powered = true;
+                power = ticks;
+                mark("powered");
+            }
+            if (powered && !active && seen("below")) {
+                System.out.println("WEFT_BELOW remainingFive=0 editor=0");
                 AuthorTargets.activate(server.overworld());
                 active = true;
                 start = ticks;
                 mark("activated");
             }
             if (!seen("above")) return;
-            check(credited.size() == 5 && active, "Incomplete server ledger");
+            check(credited.size() == 9 && active, "Incomplete server ledger");
             checkTasks(file, "completed");
         }
         file.saveNow();

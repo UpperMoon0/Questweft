@@ -38,6 +38,17 @@ difficulty=peaceful
 enable-rcon=false
 enable-query=false
 ''')
+cycles = (1, 2)
+if len(sys.argv) == 5:
+    source = Path(sys.argv[4]).resolve()
+    if not (source / 'saved').exists() or (source / 'reader').exists():
+        raise ValueError("Expected stopped author server before second player joined")
+    for name in ('world', 'config'):
+        shutil.copytree(source / 'server' / name, server / name)
+    shutil.copytree(source / 'quests-first', root / 'quests-first')
+    for name in ('cancelled.snbt', 'WeftA-first.log', 'server-first.log', 'saved', 'stop-first'):
+        shutil.copy(source / name, root / name)
+    cycles = (2,)
 processes = []
 common = [java, '-XX:ActiveProcessorCount=2', '-XX:TieredStopAtLevel=1',
           '-Dweft.root=' + str(root), '-Dhttp.proxyHost=127.0.0.1', '-Dhttp.proxyPort=1',
@@ -56,7 +67,7 @@ def start(directory, label, args, extra=None):
 
 
 def wait(marker, *alive):
-    end = time.monotonic() + 240
+    end = time.monotonic() + 420
     while not (root / marker).exists():
         for proc, label in processes:
             if proc in alive and proc.poll() is not None:
@@ -87,7 +98,7 @@ def finish(process):
 
 
 try:
-    for cycle in (1, 2):
+    for cycle in cycles:
         stage = 'first' if cycle == 1 else 'restart'
         srv = start(server, 'server-' + stage, ['-Xmx2304m', '-Dweft.restart=' + str(cycle == 2).lower(),
                                               '-jar', 'forge-1.16.5-36.2.42.jar', 'nogui'])
