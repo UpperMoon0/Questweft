@@ -1,0 +1,10 @@
+{
+  "commits": {
+    "core": "62194d640dc0d648fa0f8700dc38923279e13ee5",
+    "ae2": "7935932fdb3cd85ae624ef85c5515e8bb9937423",
+    "create": "da2ceb3e012fab7191f789be49428be5148ce796",
+    "refined_storage": "0e11dcf898c07c7c80c4d84286d87e255c3fa31a",
+    "mekanism": "44fa81a47fb25a540495cd01b63a9f51fdcee8be"
+  },
+  "hardware": "Cloud Linux amd64, AMD EPYC 9V74, cgroup 4 CPUs and 16 GiB"
+}
