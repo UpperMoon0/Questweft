@@ -6,6 +6,7 @@ This index lists English task labels from the preview source trees. Optional dep
 
 | Task ID | Label on latest listed build | 1.12.2 | 1.16.5 | 1.20.1 | 1.21.1 | 26.1.2 |
 |---|---|---|---|---|---|---|
+| `questweft:chain_production` | Linked two-stage production | Yes | — | — | — | — |
 | `questweft:compound` | Compound objective | Yes | Yes | Yes | Yes | Yes |
 | `questweft:efficiency` | Best conversion efficiency (basis points) | Yes | Yes | Yes | Yes | Yes |
 | `questweft:energy` | Stored energy (FE) | Yes | Yes | Yes | Yes | Yes |
@@ -13,6 +14,7 @@ This index lists English task labels from the preview source trees. Optional dep
 | `questweft:energy_generation` | Energy generated (FE) | Yes | Yes | Yes | Yes | Yes |
 | `questweft:fluid` | Fluid stored (mB) | Yes | Yes | Yes | Yes | Yes |
 | `questweft:fluid_production` | Fluid produced (mB) | Yes | Yes | Yes | Yes | Yes |
+| `questweft:furnace_active` | Furnace burning fuel | Yes | — | — | — | — |
 | `questweft:furnace_lit` | Lit furnaces | — | — | — | Yes | Yes |
 | `questweft:hand_in` | Hand in items (/questweft deliver) | Yes | Yes | Yes | Yes | Yes |
 | `questweft:infrastructure` | Loaded infrastructure | Yes | Yes | Yes | Yes | Yes |
@@ -256,7 +258,7 @@ This index lists English task labels from the preview source trees. Optional dep
 
 ## Catalog totals
 
-- forge-1.12.2 — 150 task labels
+- forge-1.12.2 — 152 task labels
 - forge-1.16.5 — 189 task labels
 - forge-1.20.1 — 185 task labels
 - neoforge-1.21.1 — 201 task labels

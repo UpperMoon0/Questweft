@@ -7,7 +7,8 @@ Each row describes implementation availability. [Validation](validation.md) reco
 | Item stock, inventory scopes | Yes | Yes | Yes | Yes | Yes |
 | Fluid stock | Forge fluid name | Registry ID | Registry ID | Registry ID | Registry ID |
 | Stored FE, loaded infrastructure | Yes | Yes | Yes | Yes | Yes |
-| Lit furnace condition and custom presentation | — | — | — | Yes | Yes |
+| Linked two-stage production | Yes | — | — | — | — |
+| Lit furnace condition and custom presentation | Burning only | — | — | Yes | Yes |
 | Typed output API | — | — | Units and fluids | Output quantities and jobs | Output quantities and jobs |
 | Committed production batch API | — | — | — | Yes | Yes |
 | Native item and block pickers | Yes | Yes | Yes | Yes | Yes |
@@ -41,3 +42,9 @@ Each row describes implementation availability. [Validation](validation.md) reco
 - The 26.1.2 integrations currently include Refined Storage only. Review new upstream releases before changing support.
 
 See the [pack guide](pack-guide.md) for recipes, configuration, server tuning and upgrades.
+
+## Forge 1.12.2 workshop
+
+Use [furnace_active](../tools/forge-1.12.2/workshop/core/config/ftbquests/normal/chapters/00771000/00771102.snbt) with an empty filter, a minimum of one and a duration of 100 ticks for five seconds of burning at 20 TPS. Fuel can burn while output is blocked. Use a production task to count smelted items.
+
+[chain_production](../tools/forge-1.12.2/workshop/extension/00771108.snbt) counts final output items. A provider must explicitly connect two committed steps using the [chain API](../forge-1.12.2/src/main/java/dev/nstut/questweft/ChainLinks.java). Link both distinct machines to the same team. The handle is single-use, must finish in the same server tick and requires the exact intermediate stack. The wheat-to-bread example needs the [workshop extension](../tools/forge-1.12.2/workshop/Bakery.java). Placing a hopper between unrelated machines does not create a chain.

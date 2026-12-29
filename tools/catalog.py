@@ -57,4 +57,16 @@ def render():
 
 
 if __name__ == '__main__':
-    render()
+    import argparse
+    from contextlib import redirect_stdout
+    from io import StringIO
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check', action='store_true', help='fail if the committed task index differs')
+    if parser.parse_args().check:
+        with redirect_stdout(StringIO()) as result:
+            render()
+        if result.getvalue() != (ROOT / 'Questweft/docs/task-index.md').read_text(encoding='utf8'):
+            raise SystemExit('Regenerate docs/task-index.md from the five matching checkouts')
+    else:
+        render()
