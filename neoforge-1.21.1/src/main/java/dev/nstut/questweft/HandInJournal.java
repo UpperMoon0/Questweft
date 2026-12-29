@@ -7,7 +7,7 @@ import java.util.zip.CRC32;
 
 /** One world, one server thread. Never remove a terminal receipt: it is the replay guard. */
 final class HandInJournal {
-    enum Stage { PENDING, DEBITED, CREDITED, VOID, SETTLED }
+    enum Stage { PENDING, DEBITED, CREDITED, VOID, SETTLED, DAMAGED }
     record Request(UUID operation, UUID player, UUID team, long quest, long task, String item, int amount, long before) {
         Request {
             Objects.requireNonNull(operation);
@@ -87,19 +87,21 @@ final class HandInJournal {
     private List<Entry> scan(boolean indexing) throws IOException {
         List<Entry> open = new ArrayList<>();
         if (Files.notExists(directory)) return open;
-        try (var files = Files.newDirectoryStream(directory, "*.receipt")) {
+        var visited = new HashSet<UUID>();
+        try (var files = Files.newDirectoryStream(directory, "*.{receipt,guard}")) {
             for (var file : files) {
                 String name = file.getFileName().toString();
                 UUID id = UUID.fromString(name.substring(0, name.indexOf('.')));
+                if (!visited.add(id)) continue;
                 Entry entry;
                 try {
                     entry = read(id);
                 } catch (IOException damage) {
-                    if (!indexing) throw damage;
                     // A separate checksummed copy identifies the affected team, payer and task.
                     // It can only fence an operation, never authorize recovery or settlement.
                     entry = read(id, guard(id));
                     if (entry == null || entry.stage() != Stage.PENDING) throw damage;
+                    entry = new Entry(entry.request(), Stage.DAMAGED);
                     System.getLogger(HandInJournal.class.getName()).log(System.Logger.Level.ERROR,
                             "Damaged hand-in " + id + ", preserving its payment fence", damage);
                 }
@@ -117,7 +119,12 @@ final class HandInJournal {
 
     private Path guard(UUID operation) { return directory.resolve(operation + ".guard"); }
 
-    Entry read(UUID operation) throws IOException { return read(operation, file(operation)); }
+    Entry read(UUID operation) throws IOException {
+        var entry = read(operation, file(operation));
+        if (entry == null && !Files.notExists(guard(operation)))
+            throw new IOException("Missing receipt for guarded payment " + operation);
+        return entry;
+    }
 
     private Entry read(UUID operation, Path source) throws IOException {
         byte[] bytes;

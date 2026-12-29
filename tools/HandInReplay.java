@@ -116,6 +116,22 @@ public final class HandInReplay {
                 check(Arrays.equals(bad, Files.readAllBytes(file)), "damaged evidence overwritten");
             }
         }
+        var guard = directory.resolve(CREDIT.operation() + ".guard");
+        byte[] proof = Files.readAllBytes(guard);
+        Files.delete(file);
+        var orphan = new HandInJournal(directory);
+        check(CREDIT.operation().equals(orphan.conflict(CREDIT)), "missing receipt lost team fence");
+        check(CREDIT.operation().equals(orphan.conflict(CREDIT.task(), OTHER, PLAYER)), "orphan lost payer fence");
+        check(orphan.conflict(0x999L, TEAM, PLAYER) == null, "orphan blocked unrelated task");
+        check(orphan.open().contains(new Entry(CREDIT, DAMAGED)), "no damaged receipt warning");
+        check(!orphan.begin(order("different", PLAYER, CREDIT.task())), "orphan accepted new operation");
+        try {
+            orphan.begin(new Request(CREDIT.operation(), OTHER, OTHER, 1L, 2L, "other", 1, 0));
+            throw new AssertionError("orphan operation reused");
+        } catch (IOException expected) {
+            check(Files.notExists(file) && Arrays.equals(proof, Files.readAllBytes(guard)), "guard replaced");
+        }
+        System.out.println("Orphan guard blocked same operation, team and payer, unrelated reward allowed");
     }
 
     public static void main(String[] args) throws IOException {
