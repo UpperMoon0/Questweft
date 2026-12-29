@@ -11,6 +11,8 @@ import net.minecraft.item.Items;
 import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.Hand;
+import net.minecraft.tileentity.TileEntity;
+import dev.nstut.questweft.api.Processing;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.server.ServerWorld;
 import net.minecraftforge.event.TickEvent;
@@ -25,7 +27,9 @@ import java.util.UUID;
 
 @Mod.EventBusSubscriber(modid = "questweft")
 public final class Loopback {
-    static final long STOCK = 0x71A010L, PAY = 0x71A017L;
+    static final long STOCK = 0x71A010L, PAY = 0x71A017L, HELD = 0x71A019L;
+    private static final long ROLLING = 0x71A018L;
+    private static final String PRODUCTION = "questweft:item_production";
     static final String PAYMENT = "/questweft personal 71A017 1 8caf79ba-7802-45ca-b069-02d7d2281301";
     static final Path ROOT = Paths.get(System.getProperty("weft.root", "."));
     private static final boolean RESTART = Boolean.getBoolean("weft.restart");
@@ -70,8 +74,53 @@ public final class Loopback {
             task.readData(tag);
             task.onCreated();
         }
+        Task rolling = TaskType.createTask(quest, PRODUCTION);
+        rolling.id = ROLLING;
+        CompoundNBT order = new CompoundNBT();
+        order.putLong("count", 3);
+        order.putInt("window", 20);
+        order.putString("output", "minecraft:bread");
+        rolling.readData(order);
+        rolling.onCreated();
+        Task sustained = TaskType.createTask(quest, "questweft:items");
+        sustained.id = HELD;
+        CompoundNBT goal = new CompoundNBT();
+        goal.putLong("threshold", 96);
+        goal.putString("filter", "minecraft:bread");
+        goal.putInt("duration", 40);
+        sustained.readData(goal);
+        sustained.onCreated();
         file.refreshIDMap();
         file.save();
+    }
+
+    // Run before handing the second barrel to the rival. Both links are restored
+    // in this tick, before normal stock sampling or the first client interaction.
+    private static void checkRepairs(MinecraftServer server, ServerQuestFile file, TeamData owner, TeamData rival) {
+        Bindings state = Bindings.of(server);
+        TileEntity primary = server.overworld().getBlockEntity(POS);
+        TileEntity secondary = server.overworld().getBlockEntity(POS.east());
+        check(state.bind(owner.uuid, primary) && state.add(owner.uuid, secondary), "Initial links");
+        Selection mismatch = new Selection();
+        mismatch.dimension = "minecraft:the_nether";
+        for (Selection.Scope scope : new Selection.Scope[]{Selection.Scope.SINGLE, Selection.Scope.RADIUS}) {
+            mismatch.scope = scope;
+            check(state.targetStatus(owner.uuid, mismatch) == Observation.Status.DIMENSION,
+                    "Wrong primary dimension ignored for " + scope);
+        }
+        check(state.bind(owner.uuid, primary) && state.bind(rival.uuid, secondary), "Restore independent links");
+        ProcessingTask rolling = (ProcessingTask) file.getTask(ROLLING);
+        for (int i = 0; i < 2; i++) {
+            Processing.record(primary, PRODUCTION, new Object(), null, ItemStack.EMPTY, new ItemStack(Items.BREAD));
+        }
+        check(owner.getProgress(rolling) == 2 && rival.getProgress(rolling) == 0, "Wrong production credit");
+        check(state.bind(owner.uuid, null), "Detach primary");
+        Observation.Reply detached = rolling.observation(owner, server, 1);
+        check(detached.status == Observation.Status.LINK && detached.value == 2, "Lost output on unlink");
+        check(state.bind(owner.uuid, primary), "Reattach primary");
+        Observation.Reply restored = rolling.observation(owner, server, 2);
+        check(restored.status == Observation.Status.VALUE && restored.value == 2, "Stale diagnosis after repair");
+        System.out.println("WEFT_REPAIR SINGLE=DIMENSION RADIUS=DIMENSION detached=LINK:2 restored=VALUE:2 rival=0");
     }
 
     @SubscribeEvent public static void commands(RegisterCommandsEvent event) {
@@ -119,8 +168,7 @@ public final class Loopback {
             if (!RESTART) {
                 owner.setCanEdit(true);
                 check(owner.getCanEdit(), "Editor permission");
-                check(Bindings.of(server).bind(owner.uuid, world.getBlockEntity(POS))
-                        && Bindings.of(server).bind(rival.uuid, world.getBlockEntity(POS.east())), "Link");
+                checkRepairs(server, file, owner, rival);
                 a.setItemInHand(Hand.MAIN_HAND, new ItemStack(Items.BREAD, 5));
                 HandIns.savePlayer(server, a);
             }
@@ -129,6 +177,10 @@ public final class Loopback {
         }
         MeasurementTask stock = (MeasurementTask) file.getTask(STOCK);
         ProcessingTask task = (ProcessingTask) file.getTask(PAY);
+        MeasurementTask held = (MeasurementTask) file.getTask(HELD);
+        check(held.getMaxProgress() == 40, "Lost sustained duration");
+        held.measure(owner, server);
+        held.measure(rival, server);
         stock.measure(owner, server);
         stock.measure(rival, server);
         if (!ack || stock.getMaxProgress() != 96) return;
@@ -152,9 +204,13 @@ public final class Loopback {
                 crossing++;
             } else if (crossing == 1 && seen("below")) {
                 check(rival.getProgress(stock) == 95 && !rival.isCompleted(stock), "Premature completion");
+                check(rival.getProgress(held) == 0, "Sustained credit below goal");
                 barrel.setItem(1, new ItemStack(Items.BREAD, 33));
                 crossing++;
             } else if (crossing == 2 && seen("above") && seen("isolated")) {
+                check(rival.isCompleted(held) && rival.getProgress(held) == 40 && owner.getProgress(held) == 0,
+                        "Sustained completion or isolation failed");
+                System.out.println("WEFT_SUSTAINED threshold=96 duration=40 progress=40 other=0");
                 check(rival.getProgress(stock) == 96 && rival.isCompleted(stock), "Missing completion");
                 check(barrel.getItem(0).getCount() + barrel.getItem(1).getCount() == 97, "Unexpected inventory");
                 file.saveNow();

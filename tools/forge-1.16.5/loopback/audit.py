@@ -27,6 +27,10 @@ for team, expected in ((payer, {'71A010': 37, '71A017': 1}), (rival, {'71A010': 
     rows = re.search(r'task_progress:\s*\{([^}]*)\}', text).group(1)
     found = {key: int(value) for key, value in re.findall(r'0000000000(71A01[07]):\s*(\d+)', rows)}
     require(found == expected, (team, found))
+    if '000000000071A019' in chapter:
+        held = re.search(r'000000000071A019:\s*(\d+)', rows)
+        require((int(held[1]) if held else 0) == (40 if team == rival and crossed else 0),
+                'sustained duration mismatch')
     require('can_edit: ' + str(team == payer).lower() in text, 'wrong editing permissions')
 
 player = gzip.decompress((world / 'playerdata' / (payer + '.dat')).read_bytes())

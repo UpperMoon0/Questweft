@@ -36,23 +36,26 @@ public final class LoopbackClient {
         MeasurementTask stock = (MeasurementTask)file.getTask(STOCK);
         if (stock == null) return;
         if (seen("crossing") && seen("restored")) {
+            MeasurementTask held = (MeasurementTask) file.getTask(HELD);
+            check(held != null && held.getMaxProgress() == 40, "Sustained goal missing after restart");
             long current = file.self.getProgress(stock);
             check(stock.getMaxProgress() == 96, "Edited target changed");
             if (!first && current == 96 && file.self.isCompleted(stock)) {
-                mark("above");
+                if (file.self.isCompleted(held) && file.self.getProgress(held) == 40) mark("above");
                 return;
             }
             if (!first && current == 95 && !file.self.isCompleted(stock) && !seen("below")) {
                 List<String> reading = new ArrayList<>();
-                stock.addMouseOverText(new TooltipList() {
+                (seen("instant") ? held : stock).addMouseOverText(new TooltipList() {
                     @Override public void add(ITextComponent text) { reading.add(text.getString()); }
                 }, file.self);
                 if (reading.contains("Current 95 items · Target 96 items")) {
                     System.out.println("WEFT_TOOLTIP WeftB-below " + reading);
-                    mark("below");
+                    if (!seen("instant")) mark("instant");
+                    else if (reading.stream().anyMatch(line -> line.contains("40 of 40 ticks left"))) mark("below");
                 }
             }
-            if (first && seen("above") && current == 37 && !file.self.isCompleted(stock)) mark("isolated");
+            if (first && seen("above") && file.self.getProgress(held) == 0 && current == 37 && !file.self.isCompleted(stock)) mark("isolated");
             return;
         }
         if (file.self.getProgress(stock) != (first ? 37 : 5)) return;

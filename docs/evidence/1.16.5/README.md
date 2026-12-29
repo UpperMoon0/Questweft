@@ -1,0 +1,13 @@
+# Forge 1.16.5 verification index
+
+These checks concern the Forge 36.2.42 modules only. The [build sheet](editor.md) lists the pinned Minecraft dependencies. Use new disposable directories and keep all instrumented JARs separate from the five regular MIT 0.0.1 builds.
+
+| Issue | Evidence | Boundary |
+| --- | --- | --- |
+| [#11](https://github.com/UpperMoon0/Questweft/issues/11) | [Nine interruption cases](../../../tools/forge-1.16.5/receipts/results.txt), [automatic XP](../../../tools/forge-1.16.5/receipts/automatic-results.txt), [command payer](../../../tools/forge-1.16.5/receipts/command.txt), [operator guide](../../../forge-1.16.5/README.md#hand-in-recovery-on-forge-1165) | Dedicated-server disk recovery uses offline FakePlayers. Actual reconnect and replay use the [two-client fixture](loopback/README.md). An uncertain external debit or reward requires review. |
+| [#12](https://github.com/UpperMoon0/Questweft/issues/12) | [Millstone and smelting](machines.md), [AE2 and Refined Storage](storage/README.md) | Forced exits followed flushed checkpoints. An AE2 assembler already holding input could stall. The disconnected assembler case preserves the full order. |
+| [#13](https://github.com/UpperMoon0/Questweft/issues/13) | [Editor controls](editor.md), [two-client persistence](loopback/README.md) | Automated mouse, text and FTB callbacks. Physical quest-tree placement and two-client playthroughs of every adapter remain unverified. |
+| [#14](https://github.com/UpperMoon0/Questweft/issues/14) | [Fourteen native tooltip captures](diagnostics/README.md), [two-team isolation](loopback/README.md) | The permissions exercise uses placement ownership. FTB Chunks and multiplayer reconnection for each broken provider were not tested. |
+| [#15](https://github.com/UpperMoon0/Questweft/issues/15) | [Timing, profiles and cleanup](factory.md) | Two scripted players on a private dedicated server with no sockets connected. No multiplayer traffic benchmark. |
+
+Each result identifies its own tested revisions. Earlier screenshots and logs remain tied to those builds. Later validation changes are documented separately. The observation channel now uses protocol 4. Update core on both clients and server together, and build adapters against the matching core.

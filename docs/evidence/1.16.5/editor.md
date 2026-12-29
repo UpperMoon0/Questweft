@@ -28,4 +28,12 @@ The fixture starts from a local chapter and uses FTB callbacks with synthetic te
 
 The [repeat run](missing-target.txt) entered absent_provider:bread while editing stock. Saving was blocked, the missing mod or target message appeared in the draft, and 33 items and 1,200 ticks survived correction. All six creation callbacks passed again. This checks a missing resource namespace in an installed stock task. A removed adapter that no longer registers a task with FTB cannot open that task's creation editor.
 
-The [follow-up client run](units.txt) rebuilt all five projects and checked matching clock units for sustained progress and its maximum, plus singular units. The diagnostic screenshots predate these formatting fixes. The adapter language revisions are dfc81eb (AE2), 62f6c4b (Refined Storage) and 09560ad (Mekanism).
+The [follow-up client run](units.txt) rebuilt all five projects and checked matching clock units for sustained progress and its maximum, plus singular units. The original diagnostic screenshots in 372e9b6 predate these formatting fixes. The adapter language revisions are dfc81eb (AE2), 62f6c4b (Refined Storage) and 09560ad (Mekanism).
+
+## Protocol 4 validation
+
+Core 3a313fe, Create 2568b9f, Mekanism 9bbadb6, AE2 7556f5f and Refined Storage 5fa0de7 passed [126 JUnit tests](protocol-4-tests.txt). The normal builds used the same pins and local dependency layout as above. Each adapter's opt-in fixture also compiled with compileJava and createSrgToMcp. The properties were `-PcreateLegacyTest`, `-Pacceptance`, `-PfactoryTest` and `-PfactoryTest` in that order. These compilation checks do not establish that every standalone legacy scenario ran.
+
+The updated [combined client run](protocol-4-editor.txt) passed eight native FTB creation callbacks. For flags, 33 is now rejected for one target or the highest single reading. A sum across linked targets can still use 33. The saved flag objectives use one barrel, one AE2 network, one active machine, one RS network and one active RS controller. Bread, disk percentage and millstone RPM use 33. All eight use 1,200 ticks. The fixture checks the saved task preview and matching clock units. It also rejects bread as an AE2 cell and filters on fixed QIO, boiler and SPS readings. The [invalid number dialog](invalid-number-2.png) shows the field message and disabled Accept control at GUI scale 2.
+
+The scope and rolling-window checks use the native editor draft. The [two-client run](loopback/README.md) exercises the server-side observation and stock checks. Subsecond objectives include hundredths in both progress and maximum so the display can distinguish the final tick.
