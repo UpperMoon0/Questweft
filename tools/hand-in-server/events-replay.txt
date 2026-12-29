@@ -1,0 +1,42 @@
+Source cf1f1ff, driver 903cd25, JDK 21, 1.21.1 NeoForge 21.1.240
+bash tools/hand-in-server/run.sh PREPARED_SERVER CORE_JAR FRESH_DIR claim split
+0a7aa14307d6421802e8c251b9a957be863f58069d4f8e02d1fefb872ef66e9c  ../scratch/payment-profile/neoforge-1.21.1/build/libs/questweft-neoforge-1.21.1-0.0.1.jar
+a5a864ab38b78e74270bf8db8d20fd72dfde3e99d1f0b9bef3c882bd8c16a9e5  tools/hand-in-server/run.sh
+235ed9b16001f2a2c961479624f18e804f935a008f1a4a614c256452c58216bf  tools/hand-in-server/HandInServer.java
+a86af9b06ef42837f961d3fe4dcd335d1e681b28ee6ba79be1b2f68a03dad307  tools/hand-in-server/audit.py
+HAND_IN_LEDGER claim crash held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+HAND_IN_LEDGER claim crash held/personal/team/xp expected=5/0/3/0 actual=5/0/3/0
+HAND_IN_NATIVE XP granted in memory, player checkpoint=false
+HAND_IN_HALT claim operation=dade4719-929a-31d1-b46e-87e2f0d2db73
+HAND_IN_DISK world-claim crash bread=5 progress=3 xp=0 claims=0
+HAND_IN_RECEIPT Entry[request=Request[operation=dade4719-929a-31d1-b46e-87e2f0d2db73, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=SETTLED]
+HAND_IN_LEDGER claim recover held/personal/team/xp expected=5/0/3/0 actual=5/0/3/0
+HAND_IN_NATIVE paid=0 ready=true settledPayment=true
+HAND_IN_REWARD Entry[request=Request[operation=ad7e2d49-7851-4cba-84d2-128716d7ea04, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, quest=7671810, task=7671812, item=shared_xp, amount=7, before=1], stage=PENDING]
+HAND_IN_LEDGER claim recover held/personal/team/xp expected=5/0/3/7 actual=5/0/3/7
+HAND_IN_PASS claim recover
+HAND_IN_DISK world-claim recover bread=5 progress=3 xp=7 claims=1
+HAND_IN_RECEIPT Entry[request=Request[operation=dade4719-929a-31d1-b46e-87e2f0d2db73, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=SETTLED]
+HAND_IN_LEDGER claim verify held/personal/team/xp expected=5/0/3/7 actual=5/0/3/7
+HAND_IN_LEDGER claim verify held/personal/team/xp expected=5/0/3/7 actual=5/0/3/7
+HAND_IN_PASS claim verify
+HAND_IN_DISK world-claim verify bread=5 progress=3 xp=7 claims=1
+HAND_IN_LEDGER split crash held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+HAND_IN_LEDGER split crash held/personal/team/xp expected=5/0/3/0 actual=5/0/3/0
+HAND_IN_NATIVE XP granted in memory, player checkpoint=true
+HAND_IN_HALT split operation=2b94d16f-fd1a-3b84-a03f-718b501db36f
+HAND_IN_DISK world-split crash bread=5 progress=3 xp=7 claims=0
+HAND_IN_RECEIPT Entry[request=Request[operation=2b94d16f-fd1a-3b84-a03f-718b501db36f, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=SETTLED]
+HAND_IN_LEDGER split recover held/personal/team/xp expected=5/0/3/7 actual=5/0/3/7
+HAND_IN_NATIVE paid=7 ready=true settledPayment=true
+HAND_IN_REWARD Entry[request=Request[operation=693bcc65-51e8-4134-ae07-ed32bcad7321, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, quest=7671810, task=7671812, item=shared_xp, amount=7, before=1], stage=PENDING]
+HAND_IN_OPERATOR marked existing payout claimed without another grant
+HAND_IN_LEDGER split recover held/personal/team/xp expected=5/0/3/7 actual=5/0/3/7
+HAND_IN_PASS split recover
+HAND_IN_DISK world-split recover bread=5 progress=3 xp=7 claims=1
+HAND_IN_RECEIPT Entry[request=Request[operation=2b94d16f-fd1a-3b84-a03f-718b501db36f, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=SETTLED]
+HAND_IN_LEDGER split verify held/personal/team/xp expected=5/0/3/7 actual=5/0/3/7
+HAND_IN_LEDGER split verify held/personal/team/xp expected=5/0/3/7 actual=5/0/3/7
+HAND_IN_PASS split verify
+HAND_IN_DISK world-split verify bread=5 progress=3 xp=7 claims=1
+driver exit 0

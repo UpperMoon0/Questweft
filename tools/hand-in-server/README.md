@@ -82,3 +82,15 @@ nice -n 3 tools/hand-in-server/run.sh /path/to/prepared/server \
 The payer starts with 24 bread and ends with nine after five hand-ins. The expected XP balances are six for the payer and seven for the teammate. Four discrepancies must remain open for independent review. The deliberate claim resets and edits exercise handler behavior within one process. Discard this world after testing.
 
 The [first event run](events-v4.txt) exercised the veto, changed XP and pending edits. The [second run](events-v5.txt) added the nested attempt during the successful teammate retry. Both exited successfully. Each evidence file records the candidate JAR hash, the branch base and the exact payment class hashes checked against the disposable copy.
+
+### Repeating both native XP interruptions
+
+At core cf1f1ff use the same prepared server and run the following from the checkout. Choose an unused output directory and reserve port 25681 for all six processes.
+
+```bash
+bash tools/hand-in-server/run.sh /path/to/prepared/server \
+  neoforge-1.21.1/build/libs/questweft-neoforge-1.21.1-0.0.1.jar \
+  /tmp/disposable-native-xp claim split
+```
+
+The [complete replay](events-replay.txt) supersedes the partial driver evidence in shared-results.txt. The early launcher was edited during execution and exited with a shell parse error after its assertions. This replay ran the unchanged driver from 903cd25 through exit 0. It includes the raw disk audit at every stop. The first saved balance was zero XP in claim and seven XP in split. Both had zero claim flags. Each second restart verified five bread, three team units, seven XP and one claim flag. The two different operator decisions are deliberate. Neither result justifies automatically retrying an uncertain payout.
