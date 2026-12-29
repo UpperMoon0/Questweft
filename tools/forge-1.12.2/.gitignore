@@ -1,0 +1,10 @@
+/*.log
+/*.jar
+/*-run/
+/diag-run.*/
+/disposable/
+/maven/
+/zulu*/
+/xvfb/
+/xvfb.deb
+__pycache__/
