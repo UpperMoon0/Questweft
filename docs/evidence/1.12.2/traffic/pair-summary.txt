@@ -1,0 +1,54 @@
+connection 1 span_ms 85240
+up all frames 310 framed_bytes 8322 decoded_bytes 7853
+up - frames 98 framed_bytes 2628 decoded_bytes 2434
+up FML|HS frames 6 framed_bytes 346 decoded_bytes 484
+up MC|Brand frames 1 framed_bytes 22 decoded_bytes 20
+up MEK frames 74 framed_bytes 1776 decoded_bytes 1628
+up REGISTER frames 1 framed_bytes 170 decoded_bytes 167
+up questweft frames 130 framed_bytes 3380 decoded_bytes 3120
+down all frames 2367 framed_bytes 93006 decoded_bytes 482285
+down - frames 1251 framed_bytes 24604 decoded_bytes 336180
+down FML|HS frames 17 framed_bytes 33153 decoded_bytes 110922
+down FORGE frames 1 framed_bytes 306 decoded_bytes 761
+down MC|Brand frames 1 framed_bytes 22 decoded_bytes 20
+down MEK frames 117 framed_bytes 10737 decoded_bytes 11347
+down REGISTER frames 1 framed_bytes 170 decoded_bytes 167
+down create frames 788 framed_bytes 15760 decoded_bytes 14184
+down ftblib frames 1 framed_bytes 33 decoded_bytes 31
+down ftbquests frames 59 framed_bytes 1812 decoded_bytes 2526
+down questweft frames 130 framed_bytes 6370 decoded_bytes 6110
+down refinedstorage frames 1 framed_bytes 39 decoded_bytes 37
+connection 2 span_ms 67569
+up all frames 291 framed_bytes 7772 decoded_bytes 7341
+up - frames 78 framed_bytes 2052 decoded_bytes 1898
+up FML|HS frames 6 framed_bytes 346 decoded_bytes 484
+up MC|Brand frames 1 framed_bytes 22 decoded_bytes 20
+up MEK frames 74 framed_bytes 1776 decoded_bytes 1628
+up REGISTER frames 1 framed_bytes 170 decoded_bytes 167
+up questweft frames 131 framed_bytes 3406 decoded_bytes 3144
+down all frames 2334 framed_bytes 91754 decoded_bytes 480916
+down - frames 1223 framed_bytes 23558 decoded_bytes 335006
+down FML|HS frames 17 framed_bytes 33153 decoded_bytes 110922
+down FORGE frames 1 framed_bytes 306 decoded_bytes 761
+down MC|Brand frames 1 framed_bytes 22 decoded_bytes 20
+down MEK frames 117 framed_bytes 10737 decoded_bytes 11347
+down REGISTER frames 1 framed_bytes 170 decoded_bytes 167
+down create frames 786 framed_bytes 15720 decoded_bytes 14148
+down ftblib frames 1 framed_bytes 33 decoded_bytes 31
+down ftbquests frames 57 framed_bytes 1695 decoded_bytes 2414
+down questweft frames 129 framed_bytes 6321 decoded_bytes 6063
+down refinedstorage frames 1 framed_bytes 39 decoded_bytes 37
+connection 1 00654003 core stock requests 18 responses 18 framed_bytes 1350
+connection 1 00654004 Create RPM requests 19 responses 19 framed_bytes 1425
+connection 1 00654005 Mekanism active requests 18 responses 18 framed_bytes 1350
+connection 1 00654006 AE2 stock requests 21 responses 21 framed_bytes 1575
+connection 1 00654007 RS disks requests 18 responses 18 framed_bytes 1350
+connection 1 00654008 RS online requests 18 responses 18 framed_bytes 1350
+connection 1 00654009 Mekanism matrix requests 18 responses 18 framed_bytes 1350
+connection 2 00654003 core stock requests 16 responses 16 framed_bytes 1200
+connection 2 00654004 Create RPM requests 18 responses 18 framed_bytes 1350
+connection 2 00654005 Mekanism active requests 24 responses 24 framed_bytes 1800
+connection 2 00654006 AE2 stock requests 24 responses 23 framed_bytes 1751
+connection 2 00654007 RS disks requests 17 responses 17 framed_bytes 1275
+connection 2 00654008 RS online requests 16 responses 16 framed_bytes 1200
+connection 2 00654009 Mekanism matrix requests 16 responses 15 framed_bytes 1151

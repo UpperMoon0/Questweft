@@ -1,0 +1,39 @@
+Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=1
+openjdk version "1.8.0_514"
+OpenJDK Runtime Environment (Zulu 8.98.0.201-CA-linux64) (build 1.8.0_514-b01)
+OpenJDK 64-Bit Server VM (Zulu 8.98.0.201-CA-linux64) (build 25.514-b01, mixed mode)
+6f4626368556a55b2eb3f51ce1d195c9c59d9d5092f166bab835318b254899b9  forge-1.12.2/src/main/java/dev/nstut/questweft/Window.java
+95237f319b018e916d681b93680ecc900302c7014a4cb36eb67626959d398d44  forge-1.12.2/src/main/java/dev/nstut/questweft/WindowStore.java
+11d7e66bacc4475046ae547411b17e9967eb5567f0c20452b8fc76769f4debb9  forge-1.12.2/src/main/java/dev/nstut/questweft/Quantity.java
+f64d012c5096d9435d062c1292be1f657b36e8657ed3a4128d8ed9fb224c755c  tools/PersistenceLoad.java
+fbb60534cfac886aa8c431031ac1a2b23c0197e25581b7a2d29c30161a3e04e3  tools/FactoryLoad.java
+Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=1
+Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=1
+100 teams, 10000 machines, 3600 ticks, 6368372 operations. Tick cost p50 63,674 ns, p95 118,064 ns, p99 188,819 ns, max 1,674,156 ns.
+Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=1
+tick wall_ns cpu_ns alloc_bytes gc_count gc_ms runnable_wait_ns
+42279 20160489 6032673 202992 1 12 0
+474 19321849 416139 209248 1 18 0
+204 18267179 883765 209360 1 17 0
+19401 17941576 17948091 207632 0 0 0
+10656 17538230 2945842 209696 1 12 0
+29630 17175534 2221945 197888 1 12 0
+29329 16026814 2025804 208080 1 12 62553
+35954 15498834 1711146 209920 1 12 0
+23004 15402601 1550407 209024 1 11 0
+39910 10954532 10957511 198336 0 0 0
+53905 10421614 7799802 185024 0 0 3846535
+1104 10371230 375009 208464 1 10 0
+53903 10276370 7634066 193200 0 0 3061616
+2224 10132567 402719 209472 1 9 0
+16981 9818272 1350489 207184 1 7 0
+43046 9412511 9394957 208912 0 0 19479
+19684 9186327 9188910 209696 0 0 0
+22924 9071306 7075606 209696 0 0 2584225
+42132 8802409 6544237 208912 0 0 3121454
+23908 8643024 324574 186976 1 8 0
+Observed accounting allocations 14522290008 bytes, GC 158 collections 806 ms
+Reloads including saves and checks p99_ns=24868501 max_ns=35804187
+Slowest tick 42279, 0 ticks above 50 ms.
+Accounting thread CPU p99 666952 ns, max 17948091 ns excluding save and reload.
+127367322 operations with rolling and peak checks, 100 teams, 10000 machines, 72000 simulated ticks, 240 save/reloads, largest snapshot 1672016 bytes. Accounting p99 787024 ns, max 20160489 ns excluding save and reload.
