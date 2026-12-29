@@ -23,6 +23,12 @@ import java.util.function.Supplier;
 final class Observation {
     enum Status { VALUE, LINK, UNLOADED, DENIED, NETWORK, STRUCTURE, FILTER, UNKNOWN, DIMENSION }
 
+    // Check even a cached view. A permitted proxy need not own its inventory.
+    static Status physicalStatus(UUID team, UUID owner, java.util.function.BooleanSupplier live) {
+        if (!team.equals(owner)) return Status.DENIED;
+        return live.getAsBoolean() ? Status.VALUE : Status.UNKNOWN;
+    }
+
     private static SimpleChannel channel;
 
     static final class Ask {

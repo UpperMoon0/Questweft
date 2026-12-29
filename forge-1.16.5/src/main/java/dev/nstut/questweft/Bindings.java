@@ -510,6 +510,7 @@ final class Bindings extends WorldSavedData {
         Set<Object> seen = Collections.newSetFromMap(new IdentityHashMap<>());
         long reading = -1;
         Metrics.Failure reason = Metrics.Failure.UNKNOWN;
+        Observation.Status rejected = null;
         if (sel.inventory() && key.toString().equals("questweft:items")) {
             ResourceLocation item = ResourceLocation.tryParse(filter);
             if (filter.isEmpty() || (item != null && ForgeRegistries.ITEMS.containsKey(item)
@@ -573,7 +574,10 @@ final class Bindings extends WorldSavedData {
                     }
                     if (backing instanceof TileEntity && backing != entity) {
                         TileEntity target = (TileEntity) backing;
-                        if (!sub.team.equals(attributed(target)) || resolve(location(target)) != target) {
+                        Observation.Status status = Observation.physicalStatus(sub.team, attributed(target),
+                                () -> resolve(location(target)) == target);
+                        if (status != Observation.Status.VALUE) {
+                            rejected = status;
                             reading = -1;
                             break;
                         }
@@ -604,10 +608,14 @@ final class Bindings extends WorldSavedData {
         }
         if (sel.aggregation == Selection.Aggregate.INVALID) reading = -1;
         Metrics.Failure failure = reason;
-        boolean diagnose = observations.requested(sub.team, task.id) && !sel.inventory();
+        Observation.Status rejection = rejected;
+        java.util.function.Supplier<Observation.Status> diagnostic =
+                observations.requested(sub.team, task.id) && !sel.inventory()
+                        ? () -> rejection != null ? rejection : unavailable(sub.team, sel, failure)
+                        : null;
         if (condition.duration() == 0 && !sel.inventory()) {
             long next = condition.progress(reading, 0, false);
-            if (diagnose) observations.report(server, data, task, reading, next, 0, () -> unavailable(sub.team, sel, failure));
+            if (diagnostic != null) observations.report(server, data, task, reading, next, 0, diagnostic);
             current.put(sub, new Streak(Collections.emptyList(), next, next, 0));
             if (data.getProgress(task) != next) data.setProgress(task, next);
             return;
@@ -619,7 +627,7 @@ final class Bindings extends WorldSavedData {
         int misses = Grace.pause(condition.duration(), task.grace, consecutive, reading,
                 consecutive ? before.progress : 0, next, consecutive ? before.misses : 0);
         if (misses > 0) next = before.progress;
-        if (diagnose) observations.report(server, data, task, reading, next, misses, () -> unavailable(sub.team, sel, failure));
+        if (diagnostic != null) observations.report(server, data, task, reading, next, misses, diagnostic);
         boolean publish = condition.duration() == 0 || next <= 1 || next % 20 == 0 || next == condition.maximum();
         current.put(sub, new Streak(seen.stream().map(WeakReference::new).collect(java.util.stream.Collectors.toList()), next, publish ? next : old, misses));
         if (publish && old != next) data.setProgress(task, next);
