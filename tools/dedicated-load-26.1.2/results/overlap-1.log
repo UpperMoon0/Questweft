@@ -1,0 +1,4 @@
+FACTORY_READY 1
+FACTORY_PACKETS WeftA Snapshot[inbound=Count[packets=521, bytes=1162], outbound=Count[packets=516, bytes=260251], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=239, bytes=14458], questweftInbound=Count[packets=0, bytes=0], questweftOutbound=Count[packets=0, bytes=0]]
+FACTORY_PACKETS WeftB Snapshot[inbound=Count[packets=524, bytes=1140], outbound=Count[packets=516, bytes=260251], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=239, bytes=14458], questweftInbound=Count[packets=0, bytes=0], questweftOutbound=Count[packets=0, bytes=0]]
+FACTORY_PASS 1 2

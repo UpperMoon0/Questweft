@@ -1,0 +1,2969 @@
+{
+  "one-1": {
+    "teams": 1,
+    "steady": 278,
+    "over50": 26,
+    "ms": [
+      13.329,
+      80.326,
+      151.752,
+      257.255
+    ],
+    "heap_mib": [
+      162.06,
+      172.16
+    ],
+    "io_ms": [
+      655.324,
+      8878.659
+    ],
+    "traffic": {
+      "inbound": 963,
+      "inboundBytes": 2104,
+      "outbound": 800,
+      "outboundBytes": 506289,
+      "ftbInbound": 0,
+      "ftbInboundBytes": 0,
+      "ftbOutbound": 240,
+      "ftbOutboundBytes": 14497,
+      "questweftInbound": 0,
+      "questweftInboundBytes": 0,
+      "questweftOutbound": 0,
+      "questweftOutboundBytes": 0
+    },
+    "profiles": [
+      {
+        "sample": 100,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.lang.StringLatin1.replace",
+            1
+          ],
+          [
+            "java.lang.invoke.DelegatingMethodHandle$Holder.delegate",
+            1
+          ],
+          [
+            "it.unimi.dsi.fastutil.objects.Reference2ObjectMaps.fastIterable",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 134,
+        "gc_ns": [],
+        "frames": [
+          [
+            "com.refinedmods.refinedstorage.api.network.impl.NetworkImpl.getComponent",
+            1
+          ],
+          [
+            "com.refinedmods.refinedstorage.common.PlatformProxy.getConfig",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 162,
+        "gc_ns": [],
+        "frames": [
+          [
+            "com.refinedmods.refinedstorage.api.autocrafting.task.TaskImpl.beforeInsert",
+            1
+          ],
+          [
+            "java.util.stream.StreamOpFlag.fromCharacteristics",
+            1
+          ],
+          [
+            "org.apache.logging.log4j.message.ReusableMessageFactory.newMessage",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 180,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.lang.invoke.DirectMethodHandle.allocateInstance",
+            1
+          ],
+          [
+            "net.minecraft.core.Holder$Reference.equals",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 182,
+        "gc_ns": [],
+        "frames": []
+      },
+      {
+        "sample": 193,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.world.level.biome.BiomeManager.getBiome",
+            1
+          ],
+          [
+            "net.minecraft.world.entity.animal.equine.AbstractHorse.aiStep",
+            1
+          ],
+          [
+            "net.minecraft.world.level.block.state.StateHolder.valueIndex",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 200,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.util.Optional.get",
+            1
+          ],
+          [
+            "net.minecraft.world.item.ItemStack.validateComponents",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 203,
+        "gc_ns": [
+          35687302
+        ],
+        "frames": []
+      },
+      {
+        "sample": 236,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.util.HashMap.hash",
+            1
+          ],
+          [
+            "java.lang.StringLatin1.equals",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 244,
+        "gc_ns": [],
+        "frames": [
+          [
+            "dev.nstut.questweft.Bindings.lambda$sample$4",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 278,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.lang.invoke.LambdaForm$MH.<class>.invoke",
+            1
+          ],
+          [
+            "com.google.common.collect.RegularImmutableMap.get",
+            1
+          ],
+          [
+            "net.minecraft.server.MinecraftServer.tickChildren",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 279,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.neoforged.neoforge.network.registration.NetworkRegistry.checkPacket",
+            1
+          ],
+          [
+            "java.util.stream.AbstractPipeline.<init>",
+            1
+          ],
+          [
+            "net.minecraft.server.level.ServerChunkCache.getChunk",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 280,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.util.HashMap$HashIterator.nextNode",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 293,
+        "gc_ns": [],
+        "frames": [
+          [
+            "dev.nstut.questweft.refined_storage.QuestweftRefinedStorage.resolve",
+            1
+          ],
+          [
+            "net.minecraft.world.timeline.AttributeTrackSampler.applyTimeBased",
+            1
+          ],
+          [
+            "it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap.rehash",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 298,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.world.item.ItemStack.typeHolder",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 299,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.util.SimpleBitStorage.get",
+            1
+          ],
+          [
+            "net.minecraft.resources.Identifier.toString",
+            1
+          ],
+          [
+            "java.lang.invoke.LambdaForm$MH.<class>.invoke",
+            1
+          ],
+          [
+            "org.apache.logging.log4j.spi.AbstractLogger.logIfEnabled",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 300,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.world.level.TicketStorage.addTicket",
+            1
+          ],
+          [
+            "java.util.HashMap$HashIterator.nextNode",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 301,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.util.List.spliterator",
+            1
+          ],
+          [
+            "java.util.concurrent.CompletableFuture.reportJoin",
+            1
+          ],
+          [
+            "java.lang.ThreadLocal.get",
+            1
+          ],
+          [
+            "java.util.Collections$UnmodifiableCollection$1.hasNext",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 304,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.lang.StrictMath.ceil",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 305,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.world.entity.EntityType.isBlockDangerous",
+            1
+          ],
+          [
+            "net.minecraft.server.MinecraftServer$$Lambda.<class>.getAsBoolean",
+            1
+          ],
+          [
+            "java.lang.ref.Reference.refersToImpl",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 311,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.lang.Math.addExact",
+            1
+          ],
+          [
+            "java.util.Arrays.copyOf",
+            1
+          ],
+          [
+            "net.minecraft.world.entity.Entity.getFirstPassenger",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 332,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.world.level.BlockCollisions.computeNext",
+            1
+          ],
+          [
+            "dev.ftb.mods.ftbteams.data.TeamManagerImpl.getTeamForPlayerID",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 334,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.util.ArrayList.iterator",
+            1
+          ],
+          [
+            "net.minecraft.world.entity.LivingEntity.baseTick",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 337,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.util.profiling.ProfilerFiller.incrementCounter",
+            1
+          ],
+          [
+            "java.util.HashMap.getNode",
+            1
+          ],
+          [
+            "java.lang.ThreadLocal.get",
+            1
+          ],
+          [
+            "java.util.EnumMap.get",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 355,
+        "gc_ns": [
+          73659411
+        ],
+        "frames": []
+      },
+      {
+        "sample": 363,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.lang.invoke.DirectMethodHandle$Holder.invokeStatic",
+            1
+          ],
+          [
+            "java.lang.StringBuilder.<init>",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 330,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.lang.String.replace",
+            1
+          ],
+          [
+            "jdk.internal.classfile.impl.AbstractDirectBuilder.writeAttribute",
+            1
+          ],
+          [
+            "sun.invoke.util.VerifyAccess.isSamePackage",
+            1
+          ],
+          [
+            "net.minecraft.resources.Identifier.hashCode",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 350,
+        "gc_ns": [
+          12963434,
+          10173238,
+          10847796,
+          20706349,
+          18098318,
+          43287035,
+          24323131,
+          65849710,
+          87393476,
+          44520212,
+          27053290,
+          21151203,
+          26338482,
+          22041915
+        ],
+        "frames": [
+          [
+            "java.lang.StringCoding.countPositives",
+            36
+          ],
+          [
+            "java.util.zip.ZipUtils.get16",
+            25
+          ],
+          [
+            "java.lang.String.newStringUTF8NoRepl",
+            20
+          ],
+          [
+            "java.util.zip.ZipFile$ZipEntryIterator.next",
+            17
+          ]
+        ]
+      }
+    ]
+  },
+  "overlap-1": {
+    "teams": 2,
+    "steady": 278,
+    "over50": 25,
+    "ms": [
+      14.173,
+      92.547,
+      385.641,
+      515.35
+    ],
+    "heap_mib": [
+      158.5,
+      169.68
+    ],
+    "io_ms": [
+      674.185,
+      11285.154
+    ],
+    "traffic": {
+      "inbound": 1045,
+      "inboundBytes": 2302,
+      "outbound": 1032,
+      "outboundBytes": 520502,
+      "ftbInbound": 0,
+      "ftbInboundBytes": 0,
+      "ftbOutbound": 478,
+      "ftbOutboundBytes": 28916,
+      "questweftInbound": 0,
+      "questweftInboundBytes": 0,
+      "questweftOutbound": 0,
+      "questweftOutboundBytes": 0
+    },
+    "profiles": [
+      {
+        "sample": 100,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.lang.StringLatin1.replace",
+            1
+          ],
+          [
+            "net.minecraft.world.item.Item.toString",
+            1
+          ],
+          [
+            "java.lang.invoke.Invokers$Holder.linkToTargetMethod",
+            1
+          ],
+          [
+            "com.refinedmods.refinedstorage.api.resource.list.MutableResourceListImpl.create",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 109,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.world.level.chunk.ChunkAccess.getMinY",
+            1
+          ],
+          [
+            "net.minecraft.server.level.ServerChunkCache.getChunk",
+            1
+          ],
+          [
+            "net.minecraft.world.entity.ai.control.LookControl.getXRotD",
+            1
+          ],
+          [
+            "net.minecraft.world.entity.Entity.checkInsideBlocks",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 110,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.world.level.chunk.PalettedContainer.get",
+            1
+          ],
+          [
+            "net.minecraft.world.entity.LivingEntity.getFrictionInfluencedSpeed",
+            1
+          ],
+          [
+            "net.minecraft.world.level.storage.SavedDataStorage.get",
+            1
+          ],
+          [
+            "net.minecraft.server.level.ServerLevel.getWorldBorder",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 122,
+        "gc_ns": [],
+        "frames": [
+          [
+            "com.refinedmods.refinedstorage.api.autocrafting.Pattern.hashCode",
+            1
+          ],
+          [
+            "java.util.Objects.requireNonNull",
+            1
+          ],
+          [
+            "dev.ftb.mods.ftbquests.quest.TeamData.isExcludedByOtherQuestline",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 142,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.util.HashMap.resize",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 147,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.world.item.crafting.RecipeMap.byKey",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 163,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.util.ArrayDeque.poll",
+            1
+          ],
+          [
+            "net.minecraft.server.level.ChunkMap.getVisibleChunkIfPresent",
+            1
+          ],
+          [
+            "net.minecraft.resources.Identifier.hashCode",
+            1
+          ],
+          [
+            "net.minecraft.world.level.Level.tickBlockEntities",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 166,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.util.LinkedHashMap$LinkedValueIterator.next",
+            1
+          ],
+          [
+            "java.util.LinkedHashMap$LinkedKeyIterator.<init>",
+            1
+          ],
+          [
+            "java.util.HashMap$HashIterator.<init>",
+            1
+          ],
+          [
+            "java.util.stream.ReferencePipeline.allMatch",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 167,
+        "gc_ns": [],
+        "frames": []
+      },
+      {
+        "sample": 175,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.server.level.ChunkMap.collectSpawningChunks",
+            1
+          ],
+          [
+            "net.minecraft.world.entity.ai.sensing.Sensing.tick",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 192,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.util.HashMap.get",
+            1
+          ],
+          [
+            "net.minecraft.server.level.GenerationChunkHolder.scheduleChunkGenerationTask",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 200,
+        "gc_ns": [
+          49771161
+        ],
+        "frames": []
+      },
+      {
+        "sample": 208,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.world.level.Level.dimensionType",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 211,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.lang.invoke.LambdaForm$MH.<class>.invoke",
+            3
+          ],
+          [
+            "net.minecraft.world.phys.shapes.BitSetDiscreteVoxelShape.isEmpty",
+            1
+          ],
+          [
+            "java.util.ArrayDeque.addFirst",
+            1
+          ],
+          [
+            "io.netty.util.internal.shaded.org.jctools.queues.atomic.BaseMpscLinkedAtomicArrayQueue.offer",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 212,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.util.KeyframeTrackSampler.getSegmentAt",
+            1
+          ],
+          [
+            "net.minecraft.server.level.LoadingChunkTracker.getLevel",
+            1
+          ],
+          [
+            "net.minecraft.util.profiling.ProfilerFiller.incrementCounter",
+            1
+          ],
+          [
+            "net.neoforged.bus.EventBus.post",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 258,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.core.Cursor3D.advance",
+            1
+          ],
+          [
+            "it.unimi.dsi.fastutil.longs.LongOpenHashSet$SetIterator.<init>",
+            1
+          ],
+          [
+            "net.minecraft.world.entity.Entity.baseTick",
+            1
+          ],
+          [
+            "java.lang.StrictMath.floor",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 272,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.world.entity.LivingEntity.getHealth",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 304,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.lang.invoke.DelegatingMethodHandle$Holder.delegate",
+            1
+          ],
+          [
+            "java.util.HashMap.containsKey",
+            1
+          ],
+          [
+            "dev.nstut.questweft.refined_storage.TickSamples.get",
+            1
+          ],
+          [
+            "net.minecraft.world.entity.Leashable.tickLeash",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 305,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.world.level.chunk.PalettedContainer.get",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 320,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.lang.Math.floorMod",
+            1
+          ],
+          [
+            "java.util.Optional.get",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 354,
+        "gc_ns": [
+          88940880
+        ],
+        "frames": [
+          [
+            "java.util.HashMap$HashIterator.<init>",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 360,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.lang.String.equals",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 366,
+        "gc_ns": [],
+        "frames": []
+      },
+      {
+        "sample": 372,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.world.inventory.AbstractContainerMenu.synchronizeSlotToRemote",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 376,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.world.level.NaturalSpawner.spawnCategoryForPosition",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 330,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.neoforged.accesstransformer.AccessTransformerList.lambda$getTargets$2",
+            1
+          ],
+          [
+            "de.marhali.json5.stream.Json5Writer.writeObject",
+            1
+          ],
+          [
+            "org.objectweb.asm.Type.hashCode",
+            1
+          ],
+          [
+            "jdk.internal.classfile.impl.SplitConstantPool.utf8Entry",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 350,
+        "gc_ns": [
+          122511494,
+          21495104,
+          49321886,
+          28135138,
+          15735278,
+          56542389,
+          140627622,
+          81591596,
+          63720905,
+          40515527,
+          45353005,
+          14978368,
+          13847188,
+          12695744
+        ],
+        "frames": [
+          [
+            "java.lang.StringCoding.countPositives",
+            50
+          ],
+          [
+            "java.lang.String.newStringUTF8NoRepl",
+            29
+          ],
+          [
+            "java.util.zip.ZipFile$ZipEntryIterator.next",
+            25
+          ],
+          [
+            "java.util.zip.ZipUtils.get16",
+            19
+          ]
+        ]
+      }
+    ]
+  },
+  "off-1": {
+    "teams": 0,
+    "steady": 278,
+    "over50": 12,
+    "ms": [
+      11.976,
+      41.798,
+      158.384,
+      239.86
+    ],
+    "heap_mib": [
+      157.5,
+      171.6
+    ],
+    "io_ms": [
+      422.827,
+      9136.629
+    ],
+    "traffic": {
+      "inbound": 969,
+      "inboundBytes": 2151,
+      "outbound": 1601,
+      "outboundBytes": 500973,
+      "ftbInbound": 0,
+      "ftbInboundBytes": 0,
+      "ftbOutbound": 2,
+      "ftbOutboundBytes": 78,
+      "questweftInbound": 0,
+      "questweftInboundBytes": 0,
+      "questweftOutbound": 0,
+      "questweftOutboundBytes": 0
+    },
+    "profiles": [
+      {
+        "sample": 100,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.util.zip.ZipUtils.get32",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 121,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.world.level.gamerules.GameRuleMap.get",
+            1
+          ],
+          [
+            "net.minecraft.world.level.NaturalSpawner.createState",
+            1
+          ],
+          [
+            "java.util.ImmutableCollections$SetN.contains",
+            1
+          ],
+          [
+            "java.util.ImmutableCollections$MapN$1.iterator",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 135,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.world.entity.ai.goal.RandomStrollGoal.canContinueToUse",
+            1
+          ],
+          [
+            "net.minecraft.world.entity.ai.navigation.PathNavigation.followThePath",
+            1
+          ],
+          [
+            "java.util.concurrent.CopyOnWriteArrayList$COWIterator.next",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 149,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.world.entity.Leashable.isLeashed",
+            1
+          ],
+          [
+            "net.minecraft.world.level.chunk.PalettedContainer.get",
+            1
+          ],
+          [
+            "dev.ftb.mods.ftbquests.FTBQuestsEventHandler.onPlayerTick",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 179,
+        "gc_ns": [],
+        "frames": [
+          [
+            "com.refinedmods.refinedstorage.common.support.network.NetworkRescans.tick",
+            1
+          ],
+          [
+            "net.minecraft.world.level.chunk.PalettedContainer.get",
+            1
+          ],
+          [
+            "com.google.common.collect.RegularImmutableMap.get",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 200,
+        "gc_ns": [
+          78281524
+        ],
+        "frames": []
+      },
+      {
+        "sample": 211,
+        "gc_ns": [],
+        "frames": []
+      },
+      {
+        "sample": 240,
+        "gc_ns": [],
+        "frames": [
+          [
+            "com.google.common.collect.ImmutableList.listIterator",
+            1
+          ],
+          [
+            "net.minecraft.core.Holder$Reference.equals",
+            1
+          ],
+          [
+            "net.minecraft.advancements.criterion.InventoryChangeTrigger$TriggerInstance.matches",
+            1
+          ],
+          [
+            "net.minecraft.advancements.criterion.InventoryChangeTrigger$TriggerInstance$Slots.matches",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 301,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.server.MinecraftServer.tickChildren",
+            1
+          ],
+          [
+            "java.lang.ref.Reference.refersToImpl",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 305,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.neoforged.bus.EventBus.post",
+            1
+          ],
+          [
+            "net.minecraft.world.level.chunk.LinearPalette.valueFor",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 323,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.util.EnumMap.get",
+            1
+          ],
+          [
+            "net.minecraft.world.level.BlockCollisions.computeNext",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 353,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.core.Vec3i.distToCenterSqr",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 330,
+        "gc_ns": [],
+        "frames": [
+          [
+            "org.objectweb.asm.Type.hashCode",
+            1
+          ],
+          [
+            "dev.ftb.mods.ftbquests.quest.Quest.lambda$writeTasks$0",
+            1
+          ],
+          [
+            "sun.nio.fs.UnixFileSystemProvider.move",
+            1
+          ],
+          [
+            "java.security.SecureClassLoader.getProtectionDomain",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 350,
+        "gc_ns": [
+          29889461,
+          27865704,
+          18623084,
+          49904964,
+          21056829,
+          18271341,
+          78288187,
+          146151808,
+          182315482,
+          35373318,
+          16863478,
+          37495836,
+          22407851,
+          19482423
+        ],
+        "frames": [
+          [
+            "java.lang.StringCoding.countPositives",
+            20
+          ],
+          [
+            "java.util.zip.ZipFile$ZipEntryIterator.next",
+            20
+          ],
+          [
+            "java.lang.String.newStringUTF8NoRepl",
+            13
+          ],
+          [
+            "java.util.zip.ZipUtils.get32",
+            6
+          ]
+        ]
+      }
+    ]
+  },
+  "overlap-2": {
+    "teams": 2,
+    "steady": 278,
+    "over50": 28,
+    "ms": [
+      17.168,
+      101.136,
+      413.028,
+      582.771
+    ],
+    "heap_mib": [
+      157.67,
+      171.71
+    ],
+    "io_ms": [
+      408.592,
+      11143.092
+    ],
+    "traffic": {
+      "inbound": 1041,
+      "inboundBytes": 2298,
+      "outbound": 1165,
+      "outboundBytes": 522170,
+      "ftbInbound": 0,
+      "ftbInboundBytes": 0,
+      "ftbOutbound": 478,
+      "ftbOutboundBytes": 28916,
+      "questweftInbound": 0,
+      "questweftInboundBytes": 0,
+      "questweftOutbound": 0,
+      "questweftOutboundBytes": 0
+    },
+    "profiles": [
+      {
+        "sample": 100,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.lang.StringLatin1.replace",
+            1
+          ],
+          [
+            "net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase.isSignalSource",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 110,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.world.entity.ai.control.MoveControl.tick",
+            1
+          ],
+          [
+            "net.minecraft.world.phys.shapes.DiscreteVoxelShape.isFullWide",
+            1
+          ],
+          [
+            "java.util.Collection.removeIf",
+            1
+          ],
+          [
+            "net.minecraft.world.phys.AABB.expandTowards",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 115,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.server.level.ServerChunkCache.getChunk",
+            1
+          ],
+          [
+            "net.minecraft.world.item.ItemStack.getMaxStackSize",
+            1
+          ],
+          [
+            "jdk.internal.classfile.impl.AbstractPoolEntry$ClassEntryImpl.asInternalName",
+            1
+          ],
+          [
+            "java.util.HashMap$KeySpliterator.forEachRemaining",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 141,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.util.stream.StreamOpFlag.fromCharacteristics",
+            1
+          ],
+          [
+            "net.minecraft.util.KeyframeTrackSampler.loopTicks",
+            1
+          ],
+          [
+            "net.minecraft.server.level.ServerChunkCache.storeInCache",
+            1
+          ],
+          [
+            "java.lang.ThreadLocal.getMap",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 152,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.world.entity.SpawnPlacementTypes$$Lambda.<class>.isSpawnPositionOk",
+            1
+          ],
+          [
+            "net.minecraft.util.SimpleBitStorage.get",
+            1
+          ],
+          [
+            "it.unimi.dsi.fastutil.longs.Long2BooleanOpenHashMap.insert",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 160,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.util.stream.StreamOpFlag.fromCharacteristics",
+            1
+          ],
+          [
+            "java.util.HashMap$HashIterator.nextNode",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 166,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.world.entity.LivingEntity.aiStep",
+            2
+          ],
+          [
+            "java.lang.ThreadLocal.get",
+            1
+          ],
+          [
+            "net.minecraft.util.SimpleBitStorage.get",
+            1
+          ],
+          [
+            "net.minecraft.world.level.chunk.LevelChunk.getBlockState",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 171,
+        "gc_ns": [
+          68017302
+        ],
+        "frames": [
+          [
+            "net.minecraft.world.level.Level.getBlockState",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 180,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.advancements.criterion.SimpleCriterionTrigger.trigger",
+            1
+          ],
+          [
+            "net.neoforged.neoforge.common.extensions.IItemStackExtension.getAttributeModifiers",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 199,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.util.ImmutableCollections.listFromTrustedArrayNullsAllowed",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 214,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.lang.invoke.LambdaForm$MH.<class>.invoke",
+            1
+          ],
+          [
+            "net.minecraft.world.entity.Entity.checkInsideBlocks",
+            1
+          ],
+          [
+            "java.util.Map.getOrDefault",
+            1
+          ],
+          [
+            "java.util.HashMap.hash",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 215,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.world.level.TicketStorage.lambda$purgeStaleTickets$0",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 216,
+        "gc_ns": [],
+        "frames": [
+          [
+            "dev.nstut.questweft.refined_storage.TickSamples.lambda$get$1",
+            1
+          ],
+          [
+            "net.minecraft.world.entity.Entity.setOldPos",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 217,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.world.level.chunk.ChunkAccess.getMinY",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 220,
+        "gc_ns": [],
+        "frames": []
+      },
+      {
+        "sample": 224,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.world.level.chunk.PalettedContainer.get",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 240,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.resources.Identifier.hashCode",
+            1
+          ],
+          [
+            "net.neoforged.bus.LockHelper.get",
+            1
+          ],
+          [
+            "it.unimi.dsi.fastutil.objects.ObjectArrayList$1.next",
+            1
+          ],
+          [
+            "net.minecraft.world.entity.Entity.baseTick",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 259,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.server.level.SimulationChunkTracker.getLevel",
+            1
+          ],
+          [
+            "java.util.AbstractList$RandomAccessSpliterator.get",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 260,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.util.AbstractList$RandomAccessSpliterator.get",
+            1
+          ],
+          [
+            "net.minecraft.world.entity.Entity.getSoundSource",
+            1
+          ],
+          [
+            "java.lang.StrictMath.floor",
+            1
+          ],
+          [
+            "com.refinedmods.refinedstorage.common.PlatformProxy.getConfig",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 280,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.world.level.chunk.PalettedContainer.get",
+            1
+          ],
+          [
+            "net.minecraft.advancements.criterion.SimpleCriterionTrigger.trigger",
+            1
+          ],
+          [
+            "net.minecraft.resources.Identifier.toString",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 283,
+        "gc_ns": [],
+        "frames": []
+      },
+      {
+        "sample": 307,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.world.level.levelgen.LegacyRandomSource.next",
+            1
+          ],
+          [
+            "net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent$MergedSpawnPredicate$$Lambda.<class>.test",
+            1
+          ],
+          [
+            "net.minecraft.world.entity.npc.CatSpawner.tick",
+            1
+          ],
+          [
+            "java.util.Objects.checkIndex",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 312,
+        "gc_ns": [],
+        "frames": [
+          [
+            "it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap.find",
+            1
+          ],
+          [
+            "net.minecraft.world.phys.shapes.DiscreteVoxelShape.isFullWide",
+            1
+          ],
+          [
+            "dev.nstut.questweft.Factory.post",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 336,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase.isSignalSource",
+            1
+          ],
+          [
+            "net.minecraft.util.SimpleBitStorage.get",
+            1
+          ],
+          [
+            "com.google.common.collect.AbstractIterator.hasNext",
+            1
+          ],
+          [
+            "java.util.Objects.hashCode",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 356,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.lang.invoke.LambdaForm$MH.<class>.invoke",
+            1
+          ],
+          [
+            "net.neoforged.neoforge.common.ModConfigSpec$ConfigValue.get",
+            1
+          ],
+          [
+            "net.minecraft.world.level.TicketStorage.lambda$purgeStaleTickets$0",
+            1
+          ],
+          [
+            "java.util.ArrayList.iterator",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 358,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.util.concurrent.CompletableFuture.getNow",
+            1
+          ],
+          [
+            "it.unimi.dsi.fastutil.objects.ObjectArrayList$1.next",
+            1
+          ],
+          [
+            "net.minecraft.world.entity.Entity$$Lambda.<class>.test",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 374,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.server.level.ChunkMap.collectSpawningChunks",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 377,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.neoforged.bus.EventBus.post",
+            1
+          ],
+          [
+            "net.minecraft.world.entity.ai.control.BodyRotationControl.isMoving",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 330,
+        "gc_ns": [],
+        "frames": [
+          [
+            "de.marhali.json5.internal.LinkedTreeMap.rebalance",
+            1
+          ],
+          [
+            "org.objectweb.asm.Type.hashCode",
+            1
+          ],
+          [
+            "net.neoforged.accesstransformer.AccessTransformerList$$Lambda.<class>.apply",
+            1
+          ],
+          [
+            "net.minecraft.advancements.AdvancementProgress.hasProgress",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 350,
+        "gc_ns": [
+          43363091,
+          107786523,
+          24040147,
+          117829117,
+          8265490,
+          7040745,
+          31537106,
+          143647816,
+          141612227,
+          21740898,
+          61233170,
+          21482489,
+          111265066,
+          30325277,
+          61052767
+        ],
+        "frames": [
+          [
+            "java.lang.StringCoding.countPositives",
+            24
+          ],
+          [
+            "java.util.zip.ZipFile$ZipEntryIterator.next",
+            23
+          ],
+          [
+            "java.lang.String.newStringUTF8NoRepl",
+            14
+          ],
+          [
+            "java.util.zip.ZipFile.getZipEntry",
+            13
+          ]
+        ]
+      }
+    ]
+  },
+  "off-2": {
+    "teams": 0,
+    "steady": 278,
+    "over50": 39,
+    "ms": [
+      15.256,
+      100.99,
+      152.935,
+      199.861
+    ],
+    "heap_mib": [
+      160.22,
+      172.19
+    ],
+    "io_ms": [
+      464.168,
+      13655.459
+    ],
+    "traffic": {
+      "inbound": 1153,
+      "inboundBytes": 2544,
+      "outbound": 552,
+      "outboundBytes": 492130,
+      "ftbInbound": 0,
+      "ftbInboundBytes": 0,
+      "ftbOutbound": 2,
+      "ftbOutboundBytes": 78,
+      "questweftInbound": 0,
+      "questweftInboundBytes": 0,
+      "questweftOutbound": 0,
+      "questweftOutboundBytes": 0
+    },
+    "profiles": [
+      {
+        "sample": 100,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.world.level.levelgen.BitRandomSource.nextFloat",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 107,
+        "gc_ns": [],
+        "frames": [
+          [
+            "it.unimi.dsi.fastutil.objects.ObjectArrayList.listIterator",
+            1
+          ],
+          [
+            "java.lang.invoke.DelegatingMethodHandle$Holder.delegate",
+            1
+          ],
+          [
+            "net.minecraft.world.entity.player.Player.aiStep",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 109,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.util.stream.StreamSupport.stream",
+            1
+          ],
+          [
+            "java.util.Objects.requireNonNull",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 122,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.server.players.PlayerList.getPlayer",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 139,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.server.level.ServerChunkCache.getChunk",
+            1
+          ],
+          [
+            "net.minecraft.stats.Stat.hashCode",
+            1
+          ],
+          [
+            "net.minecraft.resources.Identifier.hashCode",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 140,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.core.Vec3i.distToCenterSqr",
+            1
+          ],
+          [
+            "java.util.Collections.unmodifiableMap",
+            1
+          ],
+          [
+            "net.minecraft.advancements.criterion.InventoryChangeTrigger$TriggerInstance.matches",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 171,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.lang.StrictMath.floor",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 178,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.world.attribute.WeatherAttributes$$Lambda.<class>.applyTimeBased",
+            1
+          ],
+          [
+            "net.minecraft.server.level.ServerLevel.tickTime",
+            1
+          ],
+          [
+            "java.util.Objects.equals",
+            1
+          ],
+          [
+            "net.minecraft.world.item.crafting.RecipeManager.byKeyTyped",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 180,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.lang.invoke.DelegatingMethodHandle$Holder.delegate",
+            1
+          ],
+          [
+            "net.minecraft.advancements.criterion.ItemPredicate.test",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 182,
+        "gc_ns": [],
+        "frames": []
+      },
+      {
+        "sample": 186,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.neoforged.bus.EventBus.getListenerList",
+            1
+          ],
+          [
+            "net.minecraft.world.phys.Vec3.relative",
+            1
+          ],
+          [
+            "java.util.Objects.requireNonNull",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 189,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.lang.invoke.DelegatingMethodHandle$Holder.delegate",
+            1
+          ],
+          [
+            "net.minecraft.server.level.GenerationChunkHolder.getFullStatus",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 190,
+        "gc_ns": [],
+        "frames": []
+      },
+      {
+        "sample": 202,
+        "gc_ns": [],
+        "frames": [
+          [
+            "it.unimi.dsi.fastutil.longs.LongAVLTreeSet$Subset$SubsetIterator.<init>",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 210,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.lang.Math.floorMod",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 211,
+        "gc_ns": [
+          107856253
+        ],
+        "frames": []
+      },
+      {
+        "sample": 219,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.lang.Math.floorMod",
+            1
+          ],
+          [
+            "java.lang.ThreadLocal.get",
+            1
+          ],
+          [
+            "net.minecraft.world.entity.Entity$$Lambda.<class>.test",
+            1
+          ],
+          [
+            "net.neoforged.neoforge.common.ModConfigSpec$ConfigValue.get",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 220,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.util.HashMap.hash",
+            1
+          ],
+          [
+            "java.lang.invoke.VarHandleReferences$Array.compareAndExchange",
+            1
+          ],
+          [
+            "net.minecraft.advancements.criterion.InventoryChangeTrigger$TriggerInstance.matches",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 234,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.server.ServerFunctionManager.tick",
+            1
+          ],
+          [
+            "it.unimi.dsi.fastutil.objects.ObjectArrayList.listIterator",
+            1
+          ],
+          [
+            "java.util.Objects.equals",
+            1
+          ],
+          [
+            "java.lang.invoke.DirectMethodHandle.allocateInstance",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 240,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.lang.StringLatin1.inflate",
+            1
+          ],
+          [
+            "net.minecraft.server.level.ChunkHolder.getTickingChunk",
+            1
+          ],
+          [
+            "com.google.common.base.Preconditions.checkNotNull",
+            1
+          ],
+          [
+            "java.util.ImmutableCollections$ListN.isEmpty",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 252,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.lang.invoke.VarHandleReferences$Array.compareAndExchange",
+            1
+          ],
+          [
+            "net.minecraft.world.level.LevelAccessor.getGameTime",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 260,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.lang.invoke.LambdaForm$DMH.<class>.newInvokeSpecial",
+            1
+          ],
+          [
+            "net.minecraft.world.entity.ai.goal.PanicGoal.canUse",
+            1
+          ],
+          [
+            "java.util.EnumMap$EntryIterator$Entry.checkIndexForEntryUse",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 261,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.util.SimpleBitStorage.get",
+            1
+          ],
+          [
+            "net.minecraft.core.Cursor3D.advance",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 262,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.util.ImmutableCollections$List12.get",
+            1
+          ],
+          [
+            "net.minecraft.world.level.chunk.ImposterProtoChunk.getNoiseBiome",
+            1
+          ],
+          [
+            "net.minecraft.world.entity.EntityDimensions.scale",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 266,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.world.level.TicketStorage.lambda$purgeStaleTickets$0",
+            1
+          ],
+          [
+            "java.lang.invoke.DelegatingMethodHandle$Holder.delegate",
+            1
+          ],
+          [
+            "java.util.EnumMap.containsKey",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 270,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.server.level.SimulationChunkTracker.getLevel",
+            1
+          ],
+          [
+            "java.lang.invoke.LambdaForm$MH.<class>.guard",
+            1
+          ],
+          [
+            "net.minecraft.world.phys.shapes.OffsetDoubleList.getDouble",
+            1
+          ],
+          [
+            "net.minecraft.world.entity.ai.control.LookControl.getXRotD",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 272,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.lang.Math.floorMod",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 274,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.lang.ref.Reference.refersToImpl",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 276,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.network.Connection.flushQueue",
+            1
+          ],
+          [
+            "net.minecraft.world.phys.Vec3.get",
+            1
+          ],
+          [
+            "net.minecraft.util.SimpleBitStorage.get",
+            1
+          ],
+          [
+            "net.minecraft.server.network.ServerGamePacketListenerImpl.tick",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 277,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.world.level.NaturalSpawner$SpawnState.canSpawnForCategoryLocal",
+            1
+          ],
+          [
+            "net.minecraft.util.SimpleBitStorage.get",
+            1
+          ],
+          [
+            "net.minecraft.world.phys.shapes.BitSetDiscreteVoxelShape.isEmpty",
+            1
+          ],
+          [
+            "java.lang.invoke.DirectMethodHandle$Holder.invokeStatic",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 278,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.lang.Object.getClass",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 292,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.util.EnumMap.get",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 302,
+        "gc_ns": [],
+        "frames": []
+      },
+      {
+        "sample": 303,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.server.level.ServerLevel.lambda$tick$0",
+            1
+          ],
+          [
+            "net.minecraft.core.NonNullList.get",
+            1
+          ],
+          [
+            "java.util.Objects.equals",
+            1
+          ],
+          [
+            "net.minecraft.world.entity.Entity.getInputVector",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 304,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.util.Objects.hashCode",
+            1
+          ],
+          [
+            "net.minecraft.core.BlockPos$MutableBlockPos.immutable",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 328,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.util.SimpleBitStorage.get",
+            1
+          ],
+          [
+            "net.minecraft.world.level.LevelReader.getMinY",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 351,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.lang.invoke.VarHandleReferences$Array.compareAndExchange",
+            1
+          ],
+          [
+            "java.lang.Math.addExact",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 355,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.world.level.block.state.BlockBehaviour$Properties$$Lambda.<class>.test",
+            1
+          ],
+          [
+            "net.minecraft.world.phys.AABB.intersects",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 375,
+        "gc_ns": [],
+        "frames": [
+          [
+            "it.unimi.dsi.fastutil.longs.Long2ByteOpenHashMap.get",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 330,
+        "gc_ns": [],
+        "frames": [
+          [
+            "de.marhali.json5.internal.EcmaScriptIdentifier.decodeEs5UnicodeEscapes",
+            1
+          ],
+          [
+            "jdk.internal.misc.Unsafe.allocateUninitializedArray",
+            1
+          ],
+          [
+            "jdk.internal.classfile.impl.EntryMap.<init>",
+            1
+          ],
+          [
+            "net.neoforged.accesstransformer.AccessTransformerList.getTransformersForTarget",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 350,
+        "gc_ns": [
+          59399769,
+          33700592,
+          50828750,
+          33643873,
+          155505457,
+          73126354,
+          108677117,
+          187718538,
+          103019523,
+          29838048,
+          32626832,
+          24888920,
+          21503079,
+          61623654
+        ],
+        "frames": [
+          [
+            "java.lang.StringCoding.countPositives",
+            31
+          ],
+          [
+            "java.lang.StringBuilder.toString",
+            23
+          ],
+          [
+            "java.util.zip.ZipFile$ZipEntryIterator.next",
+            23
+          ],
+          [
+            "java.lang.String.newStringUTF8NoRepl",
+            22
+          ]
+        ]
+      }
+    ]
+  },
+  "one-2": {
+    "teams": 1,
+    "steady": 278,
+    "over50": 29,
+    "ms": [
+      18.224,
+      93.018,
+      269.965,
+      355.831
+    ],
+    "heap_mib": [
+      160.9,
+      171.58
+    ],
+    "io_ms": [
+      512.842,
+      16102.41
+    ],
+    "traffic": {
+      "inbound": 1231,
+      "inboundBytes": 2738,
+      "outbound": 827,
+      "outboundBytes": 507221,
+      "ftbInbound": 0,
+      "ftbInboundBytes": 0,
+      "ftbOutbound": 243,
+      "ftbOutboundBytes": 14677,
+      "questweftInbound": 0,
+      "questweftInboundBytes": 0,
+      "questweftOutbound": 0,
+      "questweftOutboundBytes": 0
+    },
+    "profiles": [
+      {
+        "sample": 100,
+        "gc_ns": [],
+        "frames": [
+          [
+            "jdk.internal.misc.Unsafe.allocateInstance",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 117,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.lang.invoke.DirectMethodHandle$Holder.newInvokeSpecial",
+            1
+          ],
+          [
+            "java.lang.StringLatin1.replace",
+            1
+          ],
+          [
+            "jdk.internal.classfile.impl.ClassHierarchyImpl.<init>",
+            1
+          ],
+          [
+            "net.minecraft.server.level.ServerPlayer.tick",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 130,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.server.level.ServerEntity.sendChanges",
+            1
+          ],
+          [
+            "java.util.Objects.requireNonNull",
+            1
+          ],
+          [
+            "net.minecraft.world.level.LevelReader.getMinY",
+            1
+          ],
+          [
+            "net.minecraft.world.entity.Entity$$Lambda.<class>.test",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 132,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.world.clock.ServerClockManager.tick",
+            1
+          ],
+          [
+            "net.minecraft.world.level.NaturalSpawner.spawnCategoryForPosition",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 134,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.lang.invoke.Invokers$Holder.invokeExact_MT",
+            1
+          ],
+          [
+            "net.minecraft.world.level.TicketStorage.removeTicketIf",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 148,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.util.HashMap.get",
+            1
+          ],
+          [
+            "java.util.AbstractList$RandomAccessSpliterator.getFence",
+            1
+          ],
+          [
+            "com.google.common.base.Preconditions.checkPositionIndex",
+            1
+          ],
+          [
+            "net.minecraft.server.level.SimulationChunkTracker.getLevel",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 153,
+        "gc_ns": [],
+        "frames": [
+          [
+            "dev.ftb.mods.ftbquests.FTBQuestsEventHandler.lambda$onPlayerTick$0",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 172,
+        "gc_ns": [],
+        "frames": [
+          [
+            "com.google.common.collect.AbstractIndexedListIterator.next",
+            1
+          ],
+          [
+            "java.util.Arrays.copyOf",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 177,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.util.HashMap.hash",
+            1
+          ],
+          [
+            "net.minecraft.server.level.GenerationChunkHolder.scheduleChunkGenerationTask",
+            1
+          ],
+          [
+            "net.minecraft.core.BlockPos.relative",
+            1
+          ],
+          [
+            "java.lang.reflect.Array.newInstance",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 188,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.world.level.chunk.LevelChunk.getBlockEntity",
+            1
+          ],
+          [
+            "java.util.Arrays.fill",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 203,
+        "gc_ns": [
+          47489772
+        ],
+        "frames": [
+          [
+            "net.minecraft.world.level.Level.dimensionType",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 204,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.world.phys.shapes.Shapes.create",
+            1
+          ],
+          [
+            "net.minecraft.world.level.entity.PersistentEntitySectionManager$Callback.onMove",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 206,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.world.level.LevelReader.getMinY",
+            1
+          ],
+          [
+            "net.minecraft.world.entity.ai.util.LandRandomPos.getPos",
+            1
+          ],
+          [
+            "net.minecraft.world.level.chunk.ChunkAccess.isYSpaceEmpty",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 222,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.world.level.chunk.ChunkAccess.getNoiseBiome",
+            1
+          ],
+          [
+            "java.util.stream.AbstractPipeline.wrapAndCopyInto",
+            1
+          ],
+          [
+            "java.lang.invoke.LambdaForm$MH.<class>.invoke",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 224,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.util.IdentityHashMap.hash",
+            1
+          ],
+          [
+            "java.util.HashMap$HashIterator.<init>",
+            1
+          ],
+          [
+            "net.minecraft.world.clock.ServerClockManager.tick",
+            1
+          ],
+          [
+            "net.minecraft.util.SimpleBitStorage.get",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 230,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.world.item.ItemStack.validateComponents",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 245,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.util.Collection.removeIf",
+            1
+          ],
+          [
+            "it.unimi.dsi.fastutil.ints.Int2ObjectLinkedOpenHashMap$ValueIterator.next",
+            1
+          ],
+          [
+            "java.lang.ref.Reference.refersToImpl",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 268,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.lang.ThreadLocal.getMap",
+            1
+          ],
+          [
+            "java.lang.invoke.LambdaForm$MH.<class>.invoke",
+            1
+          ],
+          [
+            "java.util.stream.Sink$ChainedReference.begin",
+            1
+          ],
+          [
+            "java.util.stream.AbstractPipeline.copyIntoWithCancel",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 278,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.world.entity.Mob.checkDespawn",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 287,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.util.ImmutableCollections$SetN.iterator",
+            1
+          ],
+          [
+            "java.lang.StringBuilder.toString",
+            1
+          ],
+          [
+            "java.lang.String.valueOf",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 306,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.util.HashMap.getNode",
+            1
+          ],
+          [
+            "net.minecraft.world.entity.ai.goal.LookAtPlayerGoal.canUse",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 312,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.lang.invoke.LambdaForm$MH.<class>.invoke",
+            2
+          ],
+          [
+            "java.util.stream.Nodes.flatten",
+            1
+          ],
+          [
+            "java.util.Objects.hashCode",
+            1
+          ],
+          [
+            "it.unimi.dsi.fastutil.longs.LongAVLTreeSet.subSet",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 315,
+        "gc_ns": [],
+        "frames": [
+          [
+            "java.util.HashMap.getNode",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 328,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.neoforged.bus.EventBus.post",
+            1
+          ],
+          [
+            "it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap.computeIfAbsent",
+            1
+          ],
+          [
+            "java.util.Collections.unmodifiableMap",
+            1
+          ],
+          [
+            "net.minecraft.core.Holder$Reference.hashCode",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 345,
+        "gc_ns": [],
+        "frames": [
+          [
+            "com.google.common.collect.RegularImmutableMap.get",
+            1
+          ],
+          [
+            "net.minecraft.world.item.ItemStack.inventoryTick",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 347,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.world.level.NaturalSpawner.createState",
+            1
+          ],
+          [
+            "dev.ftb.mods.ftbquests.FTBQuestsEventHandler.lambda$onPlayerTick$0",
+            1
+          ],
+          [
+            "dev.ftb.mods.ftbquests.util.DeferredInventoryDetection.tick",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 354,
+        "gc_ns": [
+          172278605
+        ],
+        "frames": [
+          [
+            "it.unimi.dsi.fastutil.longs.Long2ObjectLinkedOpenHashMap.get",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 366,
+        "gc_ns": [],
+        "frames": [
+          [
+            "it.unimi.dsi.fastutil.longs.Long2ObjectLinkedOpenHashMap.get",
+            1
+          ],
+          [
+            "java.lang.ref.ReferenceQueue.poll",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 373,
+        "gc_ns": [],
+        "frames": [
+          [
+            "net.minecraft.server.level.ChunkMap.euclideanDistanceSquared",
+            1
+          ],
+          [
+            "java.lang.ref.Reference.refersToImpl",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 330,
+        "gc_ns": [],
+        "frames": [
+          [
+            "sun.nio.ch.FileChannelImpl.implCloseChannel",
+            1
+          ],
+          [
+            "sun.nio.fs.UnixChannelFactory$Flags.toFlags",
+            1
+          ],
+          [
+            "java.lang.String.startsWith",
+            1
+          ],
+          [
+            "java.util.HashMap$HashIterator.<init>",
+            1
+          ]
+        ]
+      },
+      {
+        "sample": 350,
+        "gc_ns": [
+          97866417,
+          50402728,
+          61131398,
+          73220650,
+          74221561,
+          16682768,
+          56211727,
+          79799809,
+          142034444,
+          50549020,
+          32757766,
+          29154079,
+          45228277,
+          64812644
+        ],
+        "frames": [
+          [
+            "java.lang.StringCoding.countPositives",
+            40
+          ],
+          [
+            "java.lang.String.newStringUTF8NoRepl",
+            33
+          ],
+          [
+            "java.util.zip.ZipFile.getZipEntry",
+            21
+          ],
+          [
+            "java.util.zip.ZipFile$ZipEntryIterator.next",
+            21
+          ]
+        ]
+      }
+    ]
+  }
+}
