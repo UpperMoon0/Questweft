@@ -1,0 +1,13 @@
+#!/bin/bash
+set -eu
+here=$(cd "$(dirname "$0")" && pwd)
+cd "$here/../.."
+work=$(mktemp -d)
+echo "$work"
+cp -r gradle gradlew gradle.properties settings.gradle "$work/"
+module=neoforge-1.21.1
+mkdir "$work/$module"
+cp -r "$module/src" "$module/build.gradle" "$work/$module/"
+cp "$here"/Loopback*.java "$work/$module/src/multiplayer/java/dev/nstut/questweft/"
+cd "$work"
+./gradlew --max-workers=1 -PmultiplayerTest :neoforge-1.21.1:runClient :neoforge-1.21.1:runGameTestServer "$@"

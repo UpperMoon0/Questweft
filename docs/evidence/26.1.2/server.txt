@@ -31,3 +31,5 @@ Questweft RS physical barrel full partial retry circulation removal passed
 [14:36:10] [Server thread/INFO] [de.ns.qu.re.ControllerGameTest/]: Questweft Refined Storage controller acceptance passed
 [14:36:11] [Server thread/INFO] [minecraft/GameTestServer]: All 2 required tests passed :)
 BUILD SUCCESSFUL in 2m 13s
+Core 20d309e after matching elapsed and target time units, 51 tests, zero failures, errors or skips.
+da2b3082b8c8bb892bf21fdcb295c065a0fc9fa2f57bc0b11218a49cd7191dde questweft-neoforge-26.1.2-0.0.1.jar

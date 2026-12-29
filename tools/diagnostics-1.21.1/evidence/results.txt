@@ -1,0 +1,64 @@
+Minecraft 1.21.1, NeoForge 21.1.240, Java 21, one offline client and one GameTest server
+Core src/main matches 20d309e51c39203263291d97c47ee8715e34cf6c (49 files)
+Server and client excerpts grouped by process
+
+DIAG_READY
+DIAG_LOGIN non-op uuid=ee149af8-7257-37a6-b924-f37a34de62df team=ee149af8-7257-37a6-b924-f37a34de62df
+DIAG_CHANGE questweft_refined_storage:online ready refinedstorage:creative_controller
+DIAG_CHANGE questweft_refined_storage:online broken refinedstorage:creative_controller
+DIAG_CHANGE questweft_refined_storage:online repaired refinedstorage:creative_controller
+DIAG_CHANGE questweft_ae2:online ready ae2:creative_energy_cell
+DIAG_CHANGE questweft_ae2:online broken ae2:creative_energy_cell
+DIAG_CHANGE questweft_ae2:online repaired ae2:creative_energy_cell
+DIAG_CHANGE questweft_mekanism:matrix_formed ready mekanism:induction_casing
+DIAG_CHANGE questweft_mekanism:matrix_formed broken mekanism:induction_casing
+DIAG_CHANGE questweft_mekanism:matrix_formed repaired mekanism:induction_casing
+DIAG_PASS
+[14:44:51] [Server thread/INFO] [minecraft/GameTestServer]: All 1 required tests passed :)
+[14:45:01] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+
+DIAG_HOVER questweft_refined_storage-ready [Refined Storage · Storage network online ≥ 1 network for 6000 ticks, 0:09 / 5:00 [3%], 5831 of 6000 ticks left · Grace remaining 80 ticks, Current 1 network · Target 1 network]
+DIAG_CAPTURE Saved screenshot as questweft_refined_storage-ready.png
+DIAG_HOVER questweft_refined_storage-broken [Refined Storage · Storage network online ≥ 1 network for 6000 ticks, 0:00 / 5:00 [0%], 6000 of 6000 ticks left · Grace remaining 80 ticks, Network unavailable. Check power and reconnect the device.]
+DIAG_CAPTURE Saved screenshot as questweft_refined_storage-broken.png
+DIAG_HOVER questweft_refined_storage-repaired [Refined Storage · Storage network online ≥ 1 network for 6000 ticks, 0:01 / 5:00 [1%], 5970 of 6000 ticks left · Grace remaining 80 ticks, Current 1 network · Target 1 network]
+DIAG_CAPTURE Saved screenshot as questweft_refined_storage-repaired.png
+DIAG_HOVER questweft_ae2-ready [AE2 · ME network online ≥ 1 network for 6000 ticks, 0:01 / 5:00 [1%], 5967 of 6000 ticks left · Grace remaining 80 ticks, Current 1 network · Target 1 network]
+DIAG_CAPTURE Saved screenshot as questweft_ae2-ready.png
+DIAG_HOVER questweft_ae2-broken [AE2 · ME network online ≥ 1 network for 6000 ticks, 0:00 / 5:00 [0%], 6000 of 6000 ticks left · Grace remaining 80 ticks, Network unavailable. Check power and reconnect the device.]
+DIAG_CAPTURE Saved screenshot as questweft_ae2-broken.png
+DIAG_HOVER questweft_ae2-repaired [AE2 · ME network online ≥ 1 network for 6000 ticks, 0:02 / 5:00 [1%], 5950 of 6000 ticks left · Grace remaining 80 ticks, Current 1 network · Target 1 network]
+DIAG_CAPTURE Saved screenshot as questweft_ae2-repaired.png
+DIAG_HOVER questweft_mekanism-ready [Induction Matrix formed ≥ 1 for 6000 ticks, 0:02 / 5:00 [1%], 5962 of 6000 ticks left · Grace remaining 80 ticks, Current 1 · Target 1]
+DIAG_CAPTURE Saved screenshot as questweft_mekanism-ready.png
+DIAG_HOVER questweft_mekanism-broken [Induction Matrix formed ≥ 1 for 6000 ticks, 0:00 / 5:00 [0%], 6000 of 6000 ticks left · Grace remaining 80 ticks, Structure unavailable. Repair the casing and check the port.]
+DIAG_CAPTURE Saved screenshot as questweft_mekanism-broken.png
+DIAG_HOVER questweft_mekanism-repaired [Induction Matrix formed ≥ 1 for 6000 ticks, 0:02 / 5:00 [1%], 5960 of 6000 ticks left · Grace remaining 80 ticks, Current 1 · Target 1]
+DIAG_CAPTURE Saved screenshot as questweft_mekanism-repaired.png
+
+SHA-256 for loaded mods, test drivers, and client captures
+e43255aefc06987223aede77cc2cec658b2820ff2863994ec44cf08768ac04da  Loopback.java
+f2e933c398a59a2def01978375022a093a7b812c8c80e3f13f5fdce5c3e0d54e  LoopbackClient.java
+12abcf2280adf25307109751c52ced0dc875f581ff5878f062767f884da1a14f  run.py
+0f56e7f79e33c8b7d634a5ef1bacedd460eabe54b9821431d18816591d32a130  prepare.sh
+b0d02064d44af822a25df3c95a9bef976ce31594f1cbc030e8e923dbaf544af0  mods/Mekanism-1.21.1-10.7.20.86.jar
+510f4041c41739f1d8ea8850ab8364d3e3a5fada8529beed5d9f479e2523db52  mods/Registrate-MC1.21-1.3.0+67.jar
+219cbf2b3e677567d843ddeea568eda75db35dea545b04b7b904c8587c264077  mods/ae2-7Ac6mXbf.jar
+f0652bee27460f2d26a748f537cb5d687981441378d3a526d17ffaab5a1072bb  mods/create-1.21.1-6.0.10-280-slim.jar
+31dda15c205eb596d3b3449ef03f6af7363a6cd35b3da4bfe916b304f9e5337e  mods/flywheel-neoforge-1.21.1-1.0.6.jar
+8803bcfb02241e34217e189841c305e43cb38ccf229af803801fbe8df72e7711  mods/guideme-21.1.1.jar
+0cf4611ad853042b689ac386184c5bbe02950efcffddb49e5f604e82baddb0dc  mods/ponder-neoforge-1.0.82+mc1.21.1.jar
+056dca08a6da88c49d0be043760a95c77bb38abe753b2788c12bcbb29dc5cd75  mods/questweft_ae2-neoforge-1.21.1-0.0.1.jar
+73d903525e2c046ae3ddf38e888ac3d17969d3effb425078248ef98ca96c07f8  mods/questweft_create-neoforge-1.21.1-0.0.1.jar
+6d2e4f63b264ce7d7944d2b7bf9bf08e608baeea1f6f8a590be67903ef5d5ba9  mods/questweft_mekanism-neoforge-1.21.1-0.0.1.jar
+38c32889424ddf617281afea9c73c0854a33510b9cc3d9f919b2a7e68538ed8e  mods/questweft_refined_storage-neoforge-1.21.1-0.0.1.jar
+08ae6fc387eb58b76e71b2d3da98968ff95cb2ee044e4e972c3febea50734fc0  mods/refined-storage-sHHQkypn.jar
+280265ef9f8c57a4ecdbfb51d344ffb212dab2b2a3b0413fe279f20ae17060c9  screenshots/questweft_ae2-broken.png
+1cbf085f5ab60b9d8914bd57c17e401302bc5f3ec7cd62c199786ea85dde4cce  screenshots/questweft_ae2-ready.png
+b9b11c38d5a0947fb8b5402377dbbf0ff873492c695a0b6bea422ca863abd812  screenshots/questweft_ae2-repaired.png
+9a9aec32576969668e55fcded8d9013c37f06543f6f5925e81ad62ae177828b8  screenshots/questweft_mekanism-broken.png
+9809383801da5123bb6d533d90fd8096942b081736a15741d3cb90ae79587791  screenshots/questweft_mekanism-ready.png
+78e5e06742694e4cee998e2c991f36075a80c82947e3bfbd2daf22f044e64909  screenshots/questweft_mekanism-repaired.png
+cf3e00cabc62a96f2e77d99f0027c5b83e57ea7ed4f48cf2b452bc51c8e1b5ab  screenshots/questweft_refined_storage-broken.png
+8febb35c89a8d83538595fea1f4e846776b16ba58bcda06eb37ab4f037cdb5c1  screenshots/questweft_refined_storage-ready.png
+5603e07a8ecbec6ac94d7fdd18587ed5b0aca2abbf5e266fd77250c614033f21  screenshots/questweft_refined_storage-repaired.png

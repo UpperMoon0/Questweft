@@ -148,3 +148,5 @@ QUESTWEFT_RESTART_READY
 QUESTWEFT_RESTART_PASS stock=95 then 97, saved target=96
 WeftB 95/96 incomplete
 WeftB 96/96 complete
+Core 20d309e after matching elapsed and target time units, 52 tests, zero failures, errors or skips.
+9320c374e9968007ae28440f7b56f9eb52f823e2ad102451e0110e58828223cd questweft-neoforge-1.21.1-0.0.1.jar
