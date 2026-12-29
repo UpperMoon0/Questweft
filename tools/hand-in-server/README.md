@@ -64,3 +64,21 @@ The `party` case uses four processes, a real FTB Teams party and three determini
 2. Before loading that player's save, remove the member from the party through FTB Teams. Recovery on their personal team must keep the receipt pending and both team counters at zero for that objective. Rejoin the original party and restore the milestone without charging again. Pay another three into a third objective. During the FTB quest completion callback, save the team and halt before the journal can record credit.
 3. Check that the third member now has three bread and three units on each objective. Recovery must leave the ambiguous DEBITED receipt unchanged. The test operator acknowledges the payment after verifying the saved player and team data.
 4. Reload the same world and replay recovery. Check all payments, XP, claim flags, team progress and terminal receipt state again.
+
+## Reward event tests
+
+Run the `events` case by itself with a fresh output directory. It uses a disposable copy of the core JAR containing [RewardEvents](RewardEvents.java). The fixture drives real FTB Teams, FTB Quests and NeoForge events on one dedicated offline server with two FakePlayers.
+
+```bash
+nice -n 3 tools/hand-in-server/run.sh /path/to/prepared/server \
+  neoforge-1.21.1/build/libs/questweft-neoforge-1.21.1-0.0.1.jar \
+  /tmp/disposable-reward-events events
+```
+
+- Veto a ready shared XP reward via `ClaimRewardEvent.Pre`. The file count must stay unchanged, with no XP call or claim flag. Remove the veto. During the teammate’s retry, the pre-claim handler immediately attempts to claim the same reward as the first payer. The nested attempt must stop before the pre-claim event fires again. The teammate must collect exactly seven XP and leave no unresolved receipt.
+- Cancel a seven-XP personal payout using `PlayerXpEvent.XpChange`, then use another objective to reduce seven XP to three. Each payment must leave three personal units, zero team units and a pending receipt. Attempt recovery twice, then offer a new operation. Check one debit and one XP event per objective.
+- Repeat both XP mutations on native shared rewards. Reset the FTB claim flag to exercise the Questweft guard while FTB would allow another claim. Try both members. On the cancelled case change the reward to individual. On the reduced case delete the last hand-in task. Retry both members after each edit and call the original payer's personal TeamData directly. The pending receipt and XP balances must stay unchanged.
+
+The payer starts with 24 bread and ends with nine after five hand-ins. The expected XP balances are six for the payer and seven for the teammate. Four discrepancies must remain open for independent review. The deliberate claim resets and edits exercise handler behavior within one process. Discard this world after testing.
+
+The [first event run](events-v4.txt) exercised the veto, changed XP and pending edits. The [second run](events-v5.txt) added the nested attempt during the successful teammate retry. Both exited successfully. Each evidence file records the candidate JAR hash, the branch base and the exact payment class hashes checked against the disposable copy.

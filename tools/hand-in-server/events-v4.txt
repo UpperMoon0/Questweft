@@ -1,0 +1,33 @@
+NeoForge 21.1.240, Minecraft 1.21.1, Questweft 0.0.1, Linux amd64, Java 21.0.13.1+2-LTS
+Architectury 13.0.11, FTB Library 2101.1.41, FTB Teams 2101.1.12, FTB Quests 2101.1.42
+Dedicated offline server on loopback, no network clients, nice 3, -Xmx1900m -XX:ActiveProcessorCount=1 -XX:TieredStopAtLevel=1
+Tested branch base c62875596eb68e81b1763462a31a955cfc28b74f plus uncommitted payment changes
+Input JAR SHA-256 08e367cb9cc94151518da02152d303327b872d70f79fda4fcff57cd10db00dac
+Disposable copy SHA-256 9d1bf40d5ee7616eb2c313a1824bcb561fc3f03adf6ce8847143b6b36c7be618
+a44c2bab4146048bc2e973217ea3d6afd13140eb1312ecc6cc5b2c6c8bd10cf7  dev/nstut/questweft/HandInJournal$Entry.class
+2d532a37b558eec2ecb858d80dbad4b6d7fb2bd5459713cffe307b2827d45ea8  dev/nstut/questweft/HandInJournal$Request.class
+587f2819ab8221cfa6e040dcdfbeabccca4aa4f50695327ead8561e9f7868e0a  dev/nstut/questweft/HandInJournal$Stage.class
+9ac01563ceb33e661e7694429d3476ef879cf8936020d674eaba4aed43a97e12  dev/nstut/questweft/HandInJournal.class
+4665a9dc00921a2243d1d263278300799999b1de5c6ad2404067012229916d20  dev/nstut/questweft/HandIns.class
+20ab308a6a76872e46e651c6f65c6f933d981a6bfa6f2293edd82613770ce3a9  dev/nstut/questweft/ProcessingTask.class
+0fd9dadf5050aa3514c381f378b26195059aca57d0e9a31aa2f894a93d0f7606  dev/nstut/questweft/SharedClaims$Attempt.class
+7799e32a7ffa09eea870cd8c67e6d37e1abc4fedad227d6b4c86ebc0afa56adb  dev/nstut/questweft/SharedClaims.class
+7db1c713971adee506dd64b97c822484b133c38fdb0e228ddde4eab97813c3d8  dev/nstut/questweft/mixin/ApprovedReward.class
+53e95884cb28753994d19f129596dcad3cbe263ef5f71a0b7bfac594eabb2963  dev/nstut/questweft/mixin/FurnaceCommit.class
+dde07329db2ab06d949a355da58bf652cd3bd83851df49c6b5de0a4fa6510ec4  dev/nstut/questweft/mixin/HopperPush.class
+71f440876aff60208110619b93e64c0a4c99770f7e4873225c28a61c4581a8ad  dev/nstut/questweft/mixin/PlayerSave.class
+9a771b83e26352b3fcc7f0eddb51ec135afec8477e6b8159879281ee13fc087b  dev/nstut/questweft/mixin/SharedClaim.class
+fd0ddd8c8a6de8996f8a611203fee5de6917ba1d83c027ebf1ceb754ff366aca  dev/nstut/questweft/mixin/ValidateEditor.class
+9a4b12f61abb8a3ee27d5168dcfd16d9d8266bd5fbd9f9e20716e01910ad0064  dev/nstut/questweft/RewardEvents.class
+
+events-live.log (exit 0)
+HAND_IN_VETO receiptDelta=0 grantCount=0 retryXP=7 sharedClaims=1
+[13:47:23] [Server thread/WARN] [de.ns.qu.HandIns/]: Hand-in bb0962c6-767c-37d7-876f-cdf33038e064 needs operator review
+HAND_IN_PERSONAL requested=7 actual=0 personal=3 team=0 stage=PENDING retries=2
+[13:47:23] [Server thread/WARN] [de.ns.qu.HandIns/]: Hand-in ef3c427e-8ade-3066-8d18-4cd077511b59 needs operator review
+HAND_IN_PERSONAL requested=7 actual=3 personal=3 team=0 stage=PENDING retries=2
+[13:47:24] [Server thread/WARN] [de.ns.qu.HandIns/]: Hand-in 08b8b952-edfa-4484-ba2b-a11cdeb583af needs operator review
+HAND_IN_SHARED requested=7 actual=0 stage=PENDING retries=5 edit=individual
+[13:47:24] [Server thread/WARN] [de.ns.qu.HandIns/]: Hand-in 0950a52d-a84b-47ec-9e26-b4b4797ceded needs operator review
+HAND_IN_SHARED requested=7 actual=3 stage=PENDING retries=5 edit=removed-hand-in
+HAND_IN_PASS events live payer=6 teammate=7 bread=9 pending=4

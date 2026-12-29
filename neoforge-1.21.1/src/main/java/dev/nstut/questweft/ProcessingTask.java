@@ -102,6 +102,10 @@ public final class ProcessingTask extends Task {
 
     private int personalXp;
 
+    int payout(ServerPlayer player, int amount) {
+        return personal() && personalProgress(player) + amount == getMaxProgress() ? personalXp : 0;
+    }
+
     boolean handIn() { return exclusive; }
     boolean personal() { return kind().equals("questweft:personal_hand_in"); }
 

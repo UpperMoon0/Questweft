@@ -21,6 +21,7 @@ import java.util.function.BooleanSupplier;
 import static dev.nstut.questweft.HandInJournal.Stage.*;
 
 final class HandIns {
+    private static final String EXPECTED = "questweft:expected_xp";
     private static final String TERMS = "questweft:last_terms";
     private static final String LAST = "questweft:last_debit";
     private static final org.slf4j.Logger LOG = com.mojang.logging.LogUtils.getLogger();
@@ -35,7 +36,8 @@ final class HandIns {
     }
 
     // PlayerList and SNBT writes can fail without throwing. Verify the actual snapshots.
-    private static boolean checkpoint(MinecraftServer server, ServerPlayer player, ProcessingTask task, UUID operation) throws IOException {
+    private static boolean checkpoint(MinecraftServer server, ServerPlayer player, ProcessingTask task, UUID operation, long expectedXp) throws IOException {
+        player.getPersistentData().putLong(EXPECTED, expectedXp >= 0 && player.totalExperience != expectedXp ? Long.MAX_VALUE : expectedXp);
         player.getPersistentData().putUUID(LAST, operation);
         player.getPersistentData().putString(TERMS, task.paymentTerms());
         ((PlayerSave) server.getPlayerList()).questweft$save(player);
@@ -45,7 +47,11 @@ final class HandIns {
 
     private static boolean confirmed(MinecraftServer server, ServerPlayer player, ProcessingTask task, UUID operation)
             throws IOException {
-        var saved = playerSnapshot(server, player).getCompound("NeoForgeData");
+        var snapshot = playerSnapshot(server, player);
+        var saved = snapshot.getCompound("NeoForgeData");
+        if (saved.contains(EXPECTED) && saved.getLong(EXPECTED) >= 0
+                && (!snapshot.contains("XpTotal") || snapshot.getInt("XpTotal") != saved.getLong(EXPECTED)
+                || player.totalExperience != saved.getLong(EXPECTED))) return false;
         return saved.hasUUID(LAST) && operation.equals(saved.getUUID(LAST))
                 && task.paymentTerms().equals(saved.getString(TERMS));
     }
@@ -77,12 +83,14 @@ final class HandIns {
                 return false;
             }
             if (!journal.begin(request)) return false;
+            int approved = player == null ? 0 : task.payout(player, amount);
+            long expectedXp = approved > 0 ? (long) player.totalExperience + approved : -1;
             if (!debit.getAsBoolean()) {
                 journal.advance(operation, PENDING, VOID);
                 return false;
             }
             removed = true;
-            if (player != null && !checkpoint(server, player, task, operation))
+            if (player != null && !checkpoint(server, player, task, operation, expectedXp))
                 throw new IOException("Player save did not confirm debit");
             if (!journal.advance(operation, PENDING, DEBITED)) throw new IOException("Unexpected debit state");
             boolean automatic = canAutoClaim(team, task);

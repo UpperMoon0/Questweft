@@ -28,6 +28,10 @@ final class HandInJournal {
     }
 
     UUID conflict(Request request) throws IOException {
+        return conflict(request.task(), request.team(), request.player());
+    }
+
+    UUID conflict(long id, UUID team, UUID payer) throws IOException {
         if (blocked == null) {
             var index = new HashMap<UUID, Entry>();
             for (var entry : open()) {
@@ -37,8 +41,8 @@ final class HandInJournal {
         }
         for (var entry : blocked.values()) {
             var other = entry.request();
-            if (other.task() == request.task() && (other.team().equals(request.team())
-                    || request.player() != null && request.player().equals(other.player())))
+            if (other.task() == id && (other.team().equals(team)
+                    || payer != null && payer.equals(other.player())))
                 return other.operation();
         }
         return null;

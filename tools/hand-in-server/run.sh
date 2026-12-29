@@ -14,7 +14,12 @@ cp "$server/eula.txt" .
 cp "$server"/mods/{architectury,ftb-*}*.jar mods/
 cp "$core" mods/test-core.jar
 classpath=$(find -L libraries mods -name '*.jar' -print | paste -sd:)
-javac -proc:none -cp "$classpath" -d classes "$fixture/HandInServer.java"
+if [[ ${4:-} = events && $# = 4 ]]; then
+    source_file=RewardEvents.java
+else
+    source_file=HandInServer.java
+fi
+javac -proc:none -cp "$classpath" -d classes "$fixture/$source_file"
 jar --update --file mods/test-core.jar -C classes .
 touch disposable-hand-in-world
 printf '%s\n' 'server-ip=127.0.0.1' 'server-port=25681' 'online-mode=false' 'enforce-secure-profile=false' \
@@ -23,10 +28,11 @@ printf '%s\n' 'server-ip=127.0.0.1' 'server-port=25681' 'online-mode=false' 'enf
 shift 3
 if [[ $# = 0 ]]; then set -- before removed credited xp; fi
 for step in "$@"; do
-    case "$step" in before|removed|credited|xp|claim|split|party) ;; *) exit 2 ;; esac
+    case "$step" in events) test "$source_file" = RewardEvents.java ;; before|removed|credited|xp|claim|split|party) ;; *) exit 2 ;; esac
     # FTB Quest definitions are global to the server config. Isolate each case.
     test ! -e "config-$step"
     phases=(crash recover verify)
+    if [[ $step = events ]]; then phases=(live); fi
     if [[ $step = party ]]; then phases=(crash move recover verify); fi
     for phase in "${phases[@]}"; do
         log=$step-$phase.log

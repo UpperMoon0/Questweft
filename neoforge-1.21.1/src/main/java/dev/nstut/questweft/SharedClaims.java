@@ -32,34 +32,80 @@ public final class SharedClaims {
                 && saved.getCompound("completion_count").getInt(reward.getQuest().getCodeString()) > request.before();
     }
 
-    public static void run(TeamData team, ServerPlayer player, Reward reward, long when, Runnable claim) {
-        if (reward.getClass() != XPReward.class || !reward.isTeamReward()
-                || reward.getQuest().getTasks().stream().noneMatch(t -> t instanceof ProcessingTask p && p.handIn())
-                || !team.isRewardReadyToClaim(player.getUUID(), reward)) {
-            claim.run();
-            return;
+    private static final ThreadLocal<Attempt> ACTIVE = new ThreadLocal<>();
+
+    private static final class Attempt {
+        final Attempt parent = ACTIVE.get();
+        final TeamData team;
+        final ServerPlayer payer;
+        final Reward reward;
+        final UUID operation = UUID.randomUUID();
+        int before;
+        long expected;
+        boolean started;
+        boolean exact;
+
+        Attempt(TeamData team, ServerPlayer payer, Reward reward) {
+            this.team = team;
+            this.payer = payer;
+            this.reward = reward;
         }
+    }
+
+    /** Called only after FTB's pre-claim event allows the native callback. */
+    public static boolean grant(Reward reward, ServerPlayer player, java.util.function.BooleanSupplier grant) {
+        var attempt = ACTIVE.get();
+        if (attempt == null || attempt.reward != reward || attempt.payer != player) return grant.getAsBoolean();
+        if (attempt.started || !attempt.team.isRewardReadyToClaim(player.getUUID(), reward)) return false;
         var server = player.serverLevel().getServer();
-        var journal = HandIns.journal(server);
-        var quest = reward.getQuest();
         var tag = new CompoundTag();
         reward.writeData(tag, server.registryAccess());
         int xp = tag.getInt("xp");
-        if (xp <= 0) {
-            claim.run();
-            return;
-        }
-        var operation = UUID.randomUUID();
-        int before = team.getCompletionCount(quest);
-        var request = new HandInJournal.Request(operation, player.getUUID(), team.getTeamId(), quest.id,
-                reward.id, "shared_xp", xp, before);
+        if (xp <= 0) return false;
+        attempt.before = attempt.team.getCompletionCount(reward.getQuest());
+        attempt.expected = (long) player.totalExperience + xp;
+        var request = new HandInJournal.Request(attempt.operation, player.getUUID(), attempt.team.getTeamId(),
+                reward.getQuest().id, reward.id, "shared_xp", xp, attempt.before);
         try {
-            UUID conflict = journal.conflict(request);
-            if (conflict != null || !journal.begin(request)) {
-                HandIns.review(player, conflict == null ? operation : conflict);
+            if (!HandIns.journal(server).begin(request)) return false;
+        } catch (IOException failure) {
+            com.mojang.logging.LogUtils.getLogger().error("Could not record shared XP claim", failure);
+            return false;
+        }
+        attempt.started = true;
+        boolean granted = grant.getAsBoolean();
+        attempt.exact = granted && player.totalExperience == attempt.expected;
+        return granted;
+    }
+
+    public static void run(TeamData team, ServerPlayer player, Reward reward, long when, Runnable claim) {
+        var server = player.serverLevel().getServer();
+        var journal = HandIns.journal(server);
+        var quest = reward.getQuest();
+        // An event listener can synchronously try the same claim before the journal begins.
+        for (var nested = ACTIVE.get(); nested != null; nested = nested.parent) {
+            if (nested.reward.id == reward.id && (nested.team.getTeamId().equals(team.getTeamId())
+                    || nested.payer.getUUID().equals(player.getUUID()))) return;
+        }
+        var attempt = new Attempt(team, player, reward);
+        var operation = attempt.operation;
+        var outer = ACTIVE.get();
+        try {
+            UUID conflict = journal.conflict(reward.id, team.getTeamId(), player.getUUID());
+            if (conflict != null) {
+                HandIns.review(player, conflict);
                 return;
             }
+            if (reward.getClass() != XPReward.class || !reward.isTeamReward()
+                    || quest.getTasks().stream().noneMatch(t -> t instanceof ProcessingTask p && p.handIn())
+                    || !team.isRewardReadyToClaim(player.getUUID(), reward)) {
+                claim.run();
+                return;
+            }
+            ACTIVE.set(attempt);
             claim.run();
+            if (!attempt.started) return;
+            int before = attempt.before;
             boolean reset = quest.canBeRepeated() && team.getCompletionCount(quest) == before + 1;
             if (!reset && !team.isRewardClaimed(player.getUUID(), reward)) {
                 HandIns.review(player, operation);
@@ -73,8 +119,8 @@ public final class SharedClaims {
             team.saveIfChanged();
             var file = server.getWorldPath(ServerQuestFile.FTBQUESTS_DATA).resolve(team.getTeamId() + ".snbt");
             var snbt = SNBT.read(file);
-            if (data.hasUUID(MARKER) && operation.equals(data.getUUID(MARKER))
-                    && saved.getInt("XpTotal") == player.totalExperience && snbt != null
+            if (attempt.exact && player.totalExperience == attempt.expected && data.hasUUID(MARKER) && operation.equals(data.getUUID(MARKER))
+                    && saved.contains("XpTotal") && saved.getInt("XpTotal") == attempt.expected && snbt != null
                     && (reset ? snbt.getCompound("completion_count").getInt(quest.getCodeString()) == before + 1
                     : when > 0 && snbt.getCompound("claimed_rewards").getLong(
                             QuestKey.forReward(player.getUUID(), reward).toString()) == when)) {
@@ -83,6 +129,9 @@ public final class SharedClaims {
         } catch (IOException failure) {
             HandIns.review(player, operation);
             com.mojang.logging.LogUtils.getLogger().error("Could not confirm shared XP claim {}", operation, failure);
+        } finally {
+            if (outer == null) ACTIVE.remove();
+            else ACTIVE.set(outer);
         }
     }
 }
