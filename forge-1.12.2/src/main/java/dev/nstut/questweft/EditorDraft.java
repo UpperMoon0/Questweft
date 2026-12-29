@@ -73,11 +73,11 @@ public final class EditorDraft {
         ResourceLocation id = new ResourceLocation(filter);
         if (rule.picker == Objective.Picker.BLOCK) {
             if (!ForgeRegistries.BLOCKS.containsKey(id)) return "Choose a registered block";
-            if (key.equals("questweft:infrastructure")) {
-                net.minecraft.block.Block block = ForgeRegistries.BLOCKS.getValue(id);
-                if (block.getBlockState().getValidStates().stream().noneMatch(block::hasTileEntity))
-                    return "Choose a block with a tile entity";
-            }
+            net.minecraft.block.Block block = ForgeRegistries.BLOCKS.getValue(id);
+            String problem = rule.blockProblem(block);
+            if (!problem.isEmpty()) return problem;
+            if (block.getBlockState().getValidStates().stream().noneMatch(block::hasTileEntity))
+                return "Choose a block with a tile entity";
             return "";
         }
         return ForgeRegistries.ITEMS.containsKey(id) ? "" : "Choose a registered item";

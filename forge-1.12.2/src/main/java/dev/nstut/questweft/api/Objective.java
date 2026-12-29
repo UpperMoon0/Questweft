@@ -4,6 +4,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.function.Function;
+import java.util.function.Predicate;
+import net.minecraft.block.Block;
 import net.minecraft.tileentity.TileEntity;
 
 /** Optional hints registered alongside a provider's task types on both sides. */
@@ -12,6 +14,22 @@ public final class Objective {
     public enum Problem { UNKNOWN, LINK, CLAIM, UNLOADED, REPLACED, OFFLINE, STRUCTURE, LOCKED, FILTER, WAITING, DIMENSION }
 
     private boolean flag;
+    private Predicate<Block> compatible;
+    private String incompatible;
+
+    /** Restrict a block picker using the provider's own classes, without creating a tile. */
+    public static void blockFilter(String id, Predicate<Block> accepts, String error) {
+        Objective rule = Objects.requireNonNull(RULES.get(id), id);
+        if (rule.picker != Picker.BLOCK || rule.compatible != null)
+            throw new IllegalStateException("Unexpected block filter for " + id);
+        rule.incompatible = Objects.requireNonNull(error);
+        rule.compatible = Objects.requireNonNull(accepts);
+    }
+
+    public String blockProblem(Block block) {
+        if (compatible != null && !compatible.test(block)) return incompatible;
+        return "";
+    }
 
     /** Each source returns zero or one. Only sums across sources can exceed one. */
     public static void flag(String key) {

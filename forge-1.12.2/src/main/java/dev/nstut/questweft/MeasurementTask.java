@@ -178,8 +178,8 @@ public final class MeasurementTask extends Task {
             lines.add(comparison.name() + " " + threshold + unit());
             if (duration > 0) lines.add(Math.max(0, duration - reply.streak) + " / " + duration + " ticks left");
             else lines.add("One reading every 20 ticks");
-            if (reply.value == 0 && threshold > 0 && comparison != Condition.MAXIMUM)
-                lines.add("Check the filter and input side.");
+            String hint = ZeroHint.forReading(type.getRegistryName().toString(), reply.value, threshold, comparison);
+            if (!hint.isEmpty()) lines.add(hint);
             if (reply.misses > 0) lines.add("Grace left: " + Math.max(0, grace - reply.misses) + " ticks");
         }
     }
