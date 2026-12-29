@@ -66,6 +66,7 @@ final class AuthorClient {
                 book.selectChapter(chapter);
             }
             case 1 -> {
+                if (index == 1 && !checkAddTask(mc, chapter)) return;
                 var win = mc.getWindow();
                 var move = net.minecraft.client.MouseHandler.class.getDeclaredMethod("onMove", long.class, double.class, double.class);
                 move.setAccessible(true);
@@ -82,13 +83,10 @@ final class AuthorClient {
                 if (index == 0) shot(mc, "chapter-menu");
             }
             case 4 -> {
-                var menu = book.getContextMenu().orElseThrow();
-                String name = TaskTypes.TYPES.get(Identifier.parse(metric)).getDisplayName().getString();
-                var choices = menu.getWidgets().stream().filter(Button.class::isInstance).map(Button.class::cast).toList();
-                var choice = choices.stream().filter(b -> b.getTitle().getString().equals(name)).findFirst()
-                        .orElseThrow(() -> new AssertionError("Missing " + name + " in " + choices.stream()
-                                .map(b -> b.getTitle().getString()).toList()));
-                choice.onClicked(MouseButton.LEFT);
+                var id = Identifier.parse(metric);
+                String provider = Component.translatable("questweft.menu." + id.getNamespace()).getString();
+                String name = TaskTypes.TYPES.get(id).getDisplayName().getString();
+                if (!clickMenu(mc, provider, name, Component.translatable("book.page_button.next").getString()).equals(name)) return;
             }
             case 5 -> {
                 var editor = (EditConfigScreen) ((ScreenWrapper) mc.screen).getGui();
@@ -176,6 +174,65 @@ final class AuthorClient {
             }
         }
         step++;
+    }
+
+    private static Button pending;
+    private static int navigation;
+    private static final String[] STEPS = {"questweft.menu.ftbquests", "book.page_button.next", "book.page_button.previous", "gui.back"};
+
+    private static boolean checkAddTask(Minecraft mc, Chapter chapter) throws Exception {
+        if (navigation == 0 && pending == null) {
+            new dev.ftb.mods.ftbquests.client.gui.quests.AddTaskButton(book.questPanel, chapter.getQuests().getFirst())
+                    .onClicked(MouseButton.LEFT);
+        }
+        if (navigation == STEPS.length) {
+            if (book.getContextMenu().orElseThrow().getWidgets().stream().noneMatch(b ->
+                    b.getTitle().getString().equals(Component.translatable("questweft.menu.questweft").getString())))
+                throw new AssertionError("Back did not restore the provider list");
+            book.closeContextMenu();
+            return true;
+        }
+        if (!clickMenu(mc, Component.translatable(STEPS[navigation]).getString()).isEmpty()) navigation++;
+        return false;
+    }
+
+    private static String clickMenu(Minecraft mc, String... labels) throws Exception {
+        var menu = book.getContextMenu().orElseThrow();
+        var win = mc.getWindow();
+        var choices = menu.getWidgets().stream().filter(Button.class::isInstance).map(Button.class::cast).toList();
+        var titles = choices.stream().map(b -> b.getTitle().getString()).toList();
+        if (titles.contains(Component.translatable("ftbquests.task.questweft.unavailable").getString()))
+            throw new AssertionError("Unavailable task listed");
+        for (var b : choices) {
+            if (b.getX() < 0 || b.getY() < 0 || b.getX() + b.getWidth() > win.getGuiScaledWidth()
+                    || b.getY() + b.getHeight() > win.getGuiScaledHeight())
+                throw new AssertionError("Off-screen menu " + titles);
+        }
+        for (var label : labels) {
+            if (!titles.contains(label)) continue;
+            var choice = choices.get(titles.indexOf(label));
+            double x = choice.getX() + choice.getWidth() / 2.0;
+            double y = choice.getY() + choice.getHeight() / 2.0;
+            if (pending == null) {
+                pending = choice;
+                if (labels.length > 1 && label.equals(labels[1])) {
+                    if (index == 0) shot(mc, "stock-page");
+                    if (index == 1) shot(mc, "infrastructure-page");
+                }
+                var move = net.minecraft.client.MouseHandler.class.getDeclaredMethod("onMove", long.class, double.class, double.class);
+                move.setAccessible(true);
+                move.invoke(mc.mouseHandler, win.handle(), x * win.getScreenWidth() / win.getGuiScaledWidth(),
+                        y * win.getScreenHeight() / win.getGuiScaledHeight());
+                return "";
+            }
+            if (choice != pending || !choice.isMouseOver() || !menu.mousePressed(MouseButton.LEFT))
+                throw new AssertionError("Cursor missed " + label);
+            menu.mouseReleased(MouseButton.LEFT);
+            pending = null;
+            System.out.println("EDIT_MENU " + label + " cursor " + x + "," + y + " choices " + titles);
+            return label;
+        }
+        throw new AssertionError("Missing " + java.util.Arrays.toString(labels) + " in " + titles);
     }
 
     static void shot(Minecraft mc, String label) {

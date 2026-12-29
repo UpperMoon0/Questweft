@@ -16,13 +16,21 @@ Each invocation prints its new directory first. Set `author`, `observer` and `di
 
 ## What drives the screens
 
-The author receives in-game editing permission on this server only. The test moves the Minecraft mouse, right-clicks the chapter through the quest panel, invokes the selected context menu button, uses the native editor and searches the loaded item catalog. It uses FTB widget methods for input and acceptance. FTB's own placement callback chooses the coordinates and submits the request. The observer checks previews and below/above readings on bound physical sources. The saved chapter test does not remove mods.
+The author receives in-game editing permission on this server only. The test right-clicks the chapter through the quest panel and checks that each menu button fits on screen. It moves the Minecraft pointer over the selected row and dispatches a left click through the context menu. It then uses the native editor and searches the loaded item catalog. It uses FTB widget methods for input and acceptance. FTB's own placement callback chooses the coordinates and submits the request. The observer checks previews and below/above readings on bound physical sources. The saved chapter test does not remove mods.
 
 The diagnostic client holds the FTB quest screen open, moves the pointer over task buttons and checks tooltip lines before requesting native captures. The test sets up faults on the server. The denied example uses an explicit stock identity resolver to model a linked endpoint whose backing barrel belongs to the other team. The unload example temporarily forces the target chunk, releases it and checks for an absent loaded chunk at capture. A broken prerequisite is repaired by granting completion of its predecessor. The furnace uses the vanilla smelting recipe. The grace check changes the stack on the same linked barrel and waits through expiration. These scenarios exercise live server observations and the client display. They do not test a third-party claims mod or OS-level mouse automation.
 
 ## Editor evidence
 
-The [server chapter](evidence/0000000000721001.json5) has four distinct coordinates in a previously blank chapter. See the [placement menu](evidence/chapter-menu.png), [missing resource feedback](evidence/missing-provider.png), [stock objective](evidence/objective-0.png), [disk objective](evidence/objective-3.png) and [audited logs](evidence/editor.txt). WeftA used the synchronized registry and FTB search for bread, a barrel and a 1k storage disk. The rejected resource kept its filter, threshold of 33 and duration of 1,200 ticks. WeftB received the same four objective titles on a newly started server, with independent team progress.
+### Task menu navigation
+
+The [provider menu](evidence/provider-menu.png) groups the original FTB actions in pages of up to twelve rows, with the image action on the chapter menu. The author selects [Items in stock](evidence/stock-page.png) on page one and [Loaded infrastructure](evidence/infrastructure-page.png) on page two. The two Refined Storage selections also span two pages. The test constructs FTB’s Add Task button for the first created quest and invokes its click handler. It then uses the cursor to check FTB Quests → Next Page → Previous Page → Back without creating another task. The read-only placeholder must stay hidden on every inspected page.
+
+These screenshots show the pages before moving to the target row. The [menu audit](evidence/menu.txt) records fourteen pointer selections, four server placements and the second player’s readings from a new world using the [saved quests](evidence/menu-chapter.json5). The audit calls the provider screenshot `chapter-menu.png`, its original filename. This run used loopback port 25703. Run `python3 verify.py "$author" "$observer"` to audit just the editor profiles. The client used 1280 × 800 at GUI scale 2 and English labels. This checks the pinned pack and window size. Other languages, scales and third-party menu extensions can change the space required.
+
+### Earlier editor run
+
+The [server chapter](evidence/0000000000721001.json5) has four distinct coordinates in a previously blank chapter. See the [original placement menu](evidence/chapter-menu.png), [missing resource feedback](evidence/missing-provider.png), [stock objective](evidence/objective-0.png), [disk objective](evidence/objective-3.png) and [audited logs](evidence/editor.txt). WeftA used the synchronized registry and FTB search for bread, a barrel and a 1k storage disk. The rejected resource kept its filter, threshold of 33 and duration of 1,200 ticks. WeftB received the same four objective titles on a newly started server, with independent team progress.
 
 | Physical change | Before | After |
 | --- | --- | --- |

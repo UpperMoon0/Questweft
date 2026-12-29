@@ -44,7 +44,18 @@ def editor(author, observer):
     for line in created:
         if line.startswith('EDIT_CATALOG '):
             print(line)
-    for name in ['chapter-menu', 'missing-provider']:
+    clicks = [line for line in created if line.startswith('EDIT_MENU ')]
+    labels = [line.removeprefix('EDIT_MENU ').split(' cursor ')[0] for line in clicks]
+    require(labels == [
+        'Questweft', 'Items in stock', 'FTB Quests', 'Next Page', 'Previous Page', 'Back',
+        'Questweft', 'Next Page', 'Loaded infrastructure',
+        'Refined Storage', 'Refined Storage · Storage network online',
+        'Refined Storage', 'Next Page', 'Refined Storage · Disk utilization by type (%)',
+    ], labels)
+    require('Image' in clicks[0] and 'Image' not in clicks[2], 'Chapter and Add Task menus')
+    for line in clicks:
+        print(line)
+    for name in ['chapter-menu', 'stock-page', 'infrastructure-page', 'missing-provider']:
         capture(author, 'WeftA', name)
     spots = set()
     chapter = (author / 'server/config/ftbquests/quests/chapters/0000000000721001.json5').read_text()
@@ -96,5 +107,8 @@ def diagnostics(root):
 
 
 if __name__ == '__main__':
+    if len(sys.argv) not in (3, 4):
+        raise SystemExit("Usage: verify.py AUTHOR OBSERVER [DIAGNOSTICS]")
     editor(Path(sys.argv[1]), Path(sys.argv[2]))
-    diagnostics(Path(sys.argv[3]))
+    if len(sys.argv) == 4:
+        diagnostics(Path(sys.argv[3]))
