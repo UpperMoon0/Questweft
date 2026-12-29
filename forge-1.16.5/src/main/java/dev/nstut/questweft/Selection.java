@@ -123,7 +123,7 @@ final class Selection {
                         new Aggregate[]{Aggregate.SUM, Aggregate.HIGHEST, Aggregate.LOWEST})
                         .name(v -> new net.minecraft.util.text.TranslationTextComponent("questweft.aggregate." + v)).create()).setNameKey("questweft.editor.aggregation");
         group.addString("dimension", dimension, v -> dimension = v, "", null).setNameKey("questweft.editor.dimension");
-        if (!exclusive) group.addInt("radius", radius, v -> radius = v, 16, 0, 256).setNameKey("questweft.editor.radius");
+        if (!exclusive) group.add("radius", Picker.integer(0, 256), radius, v -> radius = v, 16).setNameKey("questweft.editor.radius");
         if (!exclusive) group.addString("corners", corners, v -> corners = v, "", null).setNameKey("questweft.editor.corners");
     }
 

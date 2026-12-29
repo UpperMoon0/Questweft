@@ -106,6 +106,22 @@ public final class ProcessingTask extends Task {
 
     private int personalXp;
 
+    int payout(ServerPlayerEntity player, int amount) {
+        return personal() && personalProgress(player) + amount == getMaxProgress() ? personalXp : 0;
+    }
+
+    boolean handIn() { return exclusive; }
+
+    boolean renewing(TeamData team) {
+        return exclusive && !personal() && team.isCompleted(this) && paidOrder(team);
+    }
+
+    private void resetOrder(TeamData team) {
+        dev.ftb.mods.ftbquests.util.ProgressChange reset = new dev.ftb.mods.ftbquests.util.ProgressChange(ServerQuestFile.INSTANCE);
+        reset.origin = quest;
+        quest.forceProgressRaw(team, reset);
+    }
+
     boolean personal() { return kind().equals("questweft:personal_hand_in"); }
 
     // Stored alongside inventory and XP in the player's own save, independent of party changes.
@@ -113,22 +129,44 @@ public final class ProcessingTask extends Task {
     private String receiptKey() { return "questweft:v1:" + Long.toHexString(id); }
     private String terms() { return output + "/" + count + "/" + batches + "/" + personalXp; }
 
-    long personalProgress(net.minecraft.entity.player.ServerPlayerEntity player) {
-        net.minecraft.nbt.CompoundNBT persisted = player.getPersistentData().getCompound(PLAYER_SAVE);
+    String paymentTerms() {
+        return kind() + "/" + terms() + "/" + orderKey("") + "/" + best + "/" + consecutive + "/" + sustain;
+    }
+
+    boolean restoreMilestone(ServerPlayerEntity player, TeamData team, HandInJournal journal, HandInJournal.Request request)
+            throws java.io.IOException {
+        if (IN_PAYMENT.get() != null || team.isLocked() || !team.canStartTasks(quest)
+                || !exclusive || !output.equals(request.item())) return false;
+        long units = personal() ? personalProgress(player) : request.before() + request.amount();
+        if (units < request.amount() || units > getMaxProgress()) return false;
+        IN_PAYMENT.set(Boolean.TRUE);
+        try {
+            if (!journal.advance(request.operation(), HandInJournal.Stage.PENDING, HandInJournal.Stage.DEBITED))
+                return false;
+            if (renewing(team)) resetOrder(team);
+            if (team.getProgress(this) < units) team.setProgress(this, units);
+            return journal.advance(request.operation(), HandInJournal.Stage.DEBITED, HandInJournal.Stage.CREDITED);
+        } finally {
+            IN_PAYMENT.remove();
+        }
+    }
+
+    long personalProgress(ServerPlayerEntity player) {
+        CompoundNBT persisted = player.getPersistentData().getCompound(PLAYER_SAVE);
         if (!persisted.contains(receiptKey())) return 0;
-        net.minecraft.nbt.CompoundNBT receipt = persisted.getCompound(receiptKey());
+        CompoundNBT receipt = persisted.getCompound(receiptKey());
         if (!terms().equals(receipt.getString("terms")) || !receipt.contains("units")) return -1;
         return receipt.getLong("units");
     }
 
     boolean payPersonal(TeamData data, net.minecraft.server.MinecraftServer server,
-            net.minecraft.entity.player.ServerPlayerEntity player, int amount) {
+            ServerPlayerEntity player, int amount, java.util.UUID operation) {
         if (!personal() || IN_PAYMENT.get() != null || !player.isAlive() || player.isSpectator() || player.isCreative()
                 || window != 0 || sustain != 0 || best || consecutive || output.isEmpty() || !input.isEmpty()
                 || !recipe.isEmpty() || (selection.scope != Selection.Scope.SINGLE && selection.scope != Selection.Scope.LINKED)
                 || data.isLocked() || !data.canStartTasks(quest)) return false;
         Bindings state = Bindings.of(server);
-        net.minecraft.tileentity.TileEntity terminal = state.terminal(data.uuid);
+        TileEntity terminal = state.terminal(data.uuid);
         if (terminal == null || !state.accepts(data.uuid, terminal, selection)) return false;
         ItemStack held = player.getMainHandItem();
         long target = Window.target(count, batches);
@@ -136,17 +174,20 @@ public final class ProcessingTask extends Task {
         if (next < 0 || held.isEmpty() || !matches(output, held)) return false;
         IN_PAYMENT.set(Boolean.TRUE);
         try {
-            net.minecraft.nbt.CompoundNBT persistent = player.getPersistentData().getCompound(PLAYER_SAVE);
-            net.minecraft.nbt.CompoundNBT receipt = new net.minecraft.nbt.CompoundNBT();
-            receipt.putString("terms", terms());
-            receipt.putLong("units", next);
-            persistent.put(receiptKey(), receipt);
-            player.getPersistentData().put(PLAYER_SAVE, persistent);
-            held.shrink(amount);
-            if (next == target && personalXp > 0) player.giveExperiencePoints(personalXp);
-            // FTB displays one shared milestone. Never sum two partial personal payments.
-            if (data.getProgress(this) < next) data.setProgress(this, next);
-            return true;
+            return HandIns.submit(server, player, data, this, operation, output, amount, () -> {
+                CompoundNBT persistent = player.getPersistentData().getCompound(PLAYER_SAVE);
+                CompoundNBT receipt = new CompoundNBT();
+                receipt.putString("terms", terms());
+                receipt.putLong("units", next);
+                persistent.put(receiptKey(), receipt);
+                player.getPersistentData().put(PLAYER_SAVE, persistent);
+                held.shrink(amount);
+                if (next == target && personalXp > 0) player.giveExperiencePoints(personalXp);
+                return true;
+            }, () -> {
+                // FTB displays one shared milestone. Never sum two partial personal payments.
+                if (data.getProgress(this) < next) data.setProgress(this, next);
+            });
         } finally {
             IN_PAYMENT.remove();
         }
@@ -156,6 +197,45 @@ public final class ProcessingTask extends Task {
         long units = personalProgress(player);
         if (units < 0) line.accept("changed", new Object[0]);
         else line.accept("personal", new Object[]{units, getMaxProgress(), personalXp});
+    }
+
+    private final Observation.Hover hover = new Observation.Hover();
+
+    boolean observable(TeamData team) {
+        return window > 0 && window <= Window.LIMIT && !consecutive && !exclusive && !invalidSustain()
+                && !team.isLocked() && !team.isCompleted(this) && team.canStartTasks(quest)
+                && !quest.chapter.alwaysInvisible && quest.isVisible(team);
+    }
+
+    Observation.Reply observation(TeamData team, net.minecraft.server.MinecraftServer server, long generation) {
+        long progress = team.getProgress(this);
+        long rate = Bindings.of(server).windows.current(orderKey(team.uuid), server.overworld().getGameTime(),
+                window, Window.target(count, batches), progress, sustain, best);
+        return new Observation.Reply(id, team.uuid, Observation.Status.VALUE, rate, progress, 0, generation);
+    }
+
+    void receive(Observation.Reply reply) {
+        hover.receive(reply);
+    }
+
+    @Override public void addMouseOverText(dev.ftb.mods.ftblibrary.util.TooltipList list, TeamData team) {
+        if (team == null || team.isCompleted(this) || window <= 0 || consecutive || exclusive) { hover.clear(); return; }
+        if (!observable(team)) {
+            hover.clear();
+            if (team.isLocked() || !team.canStartTasks(quest))
+                list.add(new net.minecraft.util.text.TranslationTextComponent(team.isLocked() ? "questweft.observe.denied" : "questweft.observe.blocked"));
+            return;
+        }
+        Observation.Reply latest = hover.request(id, team.uuid);
+        if (latest == null) {
+            list.add(new net.minecraft.util.text.TranslationTextComponent("questweft.observe.waiting"));
+            return;
+        }
+        list.add(new net.minecraft.util.text.TranslationTextComponent("questweft.status.rolling",
+                window, latest.value, Window.target(count, batches)));
+        if (sustain > 0) list.add(new net.minecraft.util.text.TranslationTextComponent("questweft.observe.rate_remaining",
+                Math.max(0L, sustain - Math.max(0L, latest.progress - 1L))));
+        if (latest.value == 0) list.add(new net.minecraft.util.text.TranslationTextComponent("questweft.status.hint"));
     }
 
     void status(TeamData data, net.minecraft.server.MinecraftServer server,
@@ -219,18 +299,23 @@ public final class ProcessingTask extends Task {
 
     public static void quantity(TileEntity source, ResourceLocation key, Object operation, ResourceLocation recipe,
                               ItemStack input, ItemStack output, String fluid, long amount) {
-        dispatch(source, key, operation, recipe, input, output, fluid, amount, null);
+        dispatch(source, key, operation, recipe, input, output, fluid, amount, null, null);
     }
 
     public static boolean surrender(TileEntity source, ResourceLocation key, Object operation, ItemStack offered,
                                     java.util.function.BooleanSupplier consume) {
+        return surrender(source, key, operation, offered, consume, null);
+    }
+
+    static boolean surrender(TileEntity source, ResourceLocation key, Object operation, ItemStack offered,
+                             java.util.function.BooleanSupplier consume, ServerPlayerEntity player) {
         if (source == null || offered == null || offered.isEmpty() || consume == null) return false;
-        return dispatch(source, key, operation, null, ItemStack.EMPTY, offered, null, offered.getCount(), consume);
+        return dispatch(source, key, operation, null, ItemStack.EMPTY, offered, null, offered.getCount(), consume, player);
     }
 
     private static boolean dispatch(TileEntity source, ResourceLocation key, Object operation, ResourceLocation recipe,
                                     ItemStack input, ItemStack output, String fluid, long amount,
-                                    java.util.function.BooleanSupplier consume) {
+                                    java.util.function.BooleanSupplier consume, ServerPlayerEntity player) {
         if (IN_PAYMENT.get() != null) return false;
         if (amount <= 0) return false;
         if (!(source.getLevel() instanceof ServerWorld) || !source.getLevel().getServer().isSameThread()
@@ -270,14 +355,13 @@ public final class ProcessingTask extends Task {
             if (paid < 0 || paid >= targetCount || amount > targetCount - paid) return false;
             IN_PAYMENT.set(Boolean.TRUE);
             try {
-                if (!consume.getAsBoolean()) return false;
-                if (renewals.contains(order)) {
-                    dev.ftb.mods.ftbquests.util.ProgressChange reset = new dev.ftb.mods.ftbquests.util.ProgressChange(file);
-                    reset.origin = order.quest;
-                    order.quest.forceProgressRaw(data, reset);
-                }
-                order.update(data, source.getLevel().getServer(), amount, operation);
-                return true;
+                java.util.UUID receipt = operation instanceof java.util.UUID
+                        ? (java.util.UUID) operation : java.util.UUID.randomUUID();
+                net.minecraft.server.MinecraftServer server = source.getLevel().getServer();
+                return HandIns.submit(server, player, data, order, receipt, order.output, (int) amount, consume, () -> {
+                    if (renewals.contains(order)) order.resetOrder(data);
+                    order.update(data, server, amount, operation);
+                });
             } finally {
                 IN_PAYMENT.remove();
             }
@@ -308,14 +392,19 @@ public final class ProcessingTask extends Task {
             Picker.item(group, "choose_input", false, id -> input = id);
         if (!power() && !kind().equals("questweft:fluid_production"))
             Picker.item(group, "choose_output", false, id -> output = id);
+        if (kind().equals("questweft:fluid_production")) group.add("choose_fluid",
+                new dev.ftb.mods.ftblibrary.config.FluidConfig(true), net.minecraft.fluid.Fluids.EMPTY, fluid -> {
+                    if (fluid != null && fluid != net.minecraft.fluid.Fluids.EMPTY)
+                        output = Registry.FLUID.getKey(fluid).toString();
+                }, net.minecraft.fluid.Fluids.EMPTY).setNameKey("questweft.pick.choose_fluid");
         WindowEditor edit = new WindowEditor(window, sustain, consecutive);
-        if (!exclusive && !peak()) group.addInt("window", window, v -> { edit.window = v; applyEditor(edit); }, 0, 0, Window.LIMIT).setNameKey("questweft.editor.window");
-        if (!exclusive && !peak()) group.addInt("sustain", sustain, v -> { edit.sustain = v; applyEditor(edit); }, 0, 0, Integer.MAX_VALUE).setNameKey("questweft.editor.sustain");
+        if (!exclusive && !peak()) group.add("window", Picker.integer(0, Window.LIMIT), window, v -> { edit.window = v; applyEditor(edit); }, 0).setNameKey("questweft.editor.window");
+        if (!exclusive && !peak()) group.add("sustain", Picker.integer(0, Integer.MAX_VALUE), sustain, v -> { edit.sustain = v; applyEditor(edit); }, 0).setNameKey("questweft.editor.sustain");
         if (!exclusive && !peak()) group.addBool("best", best, v -> best = v, false).setNameKey("questweft.editor.best");
         if (!exclusive && !peak()) group.addBool("consecutive", consecutive, v -> { edit.consecutive = v; applyEditor(edit); }, false).setNameKey("questweft.editor.consecutive");
-        if (personal()) group.addInt("personal_xp", personalXp, v -> personalXp = v, 0, 0, 1000000).setNameKey("questweft.editor.personal_xp");
-        if (!peak()) group.addInt("batches", batches, v -> batches = v, 1, 1, Integer.MAX_VALUE).setNameKey("questweft.editor.batches");
-        group.addLong("count", count, v -> count = v, 1, 1, peak() ? 10000L : Long.MAX_VALUE).setNameKey(countLabel());
+        if (personal()) group.add("personal_xp", Picker.integer(0, 1000000), personalXp, v -> personalXp = v, 0).setNameKey("questweft.editor.personal_xp");
+        if (!peak()) group.add("batches", Picker.integer(1, Integer.MAX_VALUE), batches, v -> batches = v, 1).setNameKey("questweft.editor.batches");
+        group.add("count", Picker.amount(1, peak() ? 10000L : Long.MAX_VALUE), count, v -> count = v, 1L).setNameKey(countLabel());
     }
 
     @Override public void writeData(CompoundNBT tag) {
@@ -336,6 +425,7 @@ public final class ProcessingTask extends Task {
 
     @Override public void readData(CompoundNBT tag) {
         super.readData(tag);
+        hover.clear();
         selection.read(tag);
         renew = tag.getBoolean("renew");
         window = tag.getInt("window");
@@ -368,6 +458,7 @@ public final class ProcessingTask extends Task {
 
     @Override public void readNetData(PacketBuffer buf) {
         super.readNetData(buf);
+        hover.clear();
         selection.read(buf);
         recipe = buf.readUtf();
         input = buf.readUtf();

@@ -1,7 +1,10 @@
 package dev.nstut.questweft;
 
 import dev.ftb.mods.ftblibrary.config.ConfigGroup;
-import dev.ftb.mods.ftblibrary.config.NameMap;
+import dev.ftb.mods.ftblibrary.util.TooltipList;
+import net.minecraft.util.text.TranslationTextComponent;
+import net.minecraft.util.text.StringTextComponent;
+import net.minecraft.util.text.LanguageMap;
 import dev.ftb.mods.ftbquests.quest.Quest;
 import dev.ftb.mods.ftbquests.quest.TeamData;
 import dev.ftb.mods.ftbquests.quest.task.*;
@@ -38,7 +41,7 @@ public final class MeasurementTask extends Task {
 
     @Override
     public void submitTask(TeamData data, ServerPlayerEntity player, ItemStack stack) {
-        if (data.isLocked() || data.isCompleted(this) || !data.canStartTasks(quest)) return;
+        if (!active(data)) return;
         measure(data, player.getLevel().getServer());
     }
 
@@ -46,29 +49,94 @@ public final class MeasurementTask extends Task {
         Bindings.of(server).sample(data, this, key, probe, filter, condition());
     }
 
+    boolean active(TeamData data) {
+        return !data.isLocked() && !data.isCompleted(this) && data.canStartTasks(quest);
+    }
+
+    boolean observable(TeamData data) {
+        return !selection.inventory() && active(data) && !quest.chapter.alwaysInvisible && quest.isVisible(data);
+    }
+
+    private final Observation.Hover hover = new Observation.Hover();
+
+    void receive(Observation.Reply reply) {
+        hover.receive(reply);
+    }
+
+    @Override public void addMouseOverText(TooltipList list, TeamData data) {
+        if (data == null || data.isCompleted(this)) { hover.clear(); return; }
+        if (!active(data)) {
+            hover.clear();
+            list.add(new net.minecraft.util.text.TranslationTextComponent(data.isLocked() ? "questweft.observe.denied" : "questweft.observe.blocked"));
+            return;
+        }
+        if (selection.inventory() || quest.chapter.alwaysInvisible || !quest.isVisible(data)) { hover.clear(); return; }
+        Observation.Reply latest = hover.request(id, data.uuid);
+        if (latest == null) {
+            list.add(new TranslationTextComponent("questweft.observe.waiting"));
+            return;
+        }
+        appendReading(list, latest);
+    }
+
+    boolean showLowHint(long value) {
+        return comparison == Comparison.MINIMUM && value >= 0 && value < threshold;
+    }
+
+    void appendReading(TooltipList list, Observation.Reply latest) {
+        if (duration > 0) list.add(new TranslationTextComponent("questweft.observe.remaining",
+                latest.remaining(duration), duration, latest.graceLeft(grace)));
+        if (latest.status == Observation.Status.VALUE) {
+            list.add(new TranslationTextComponent("questweft.observe.value", quantity(latest.value), quantity(threshold)));
+            if (showLowHint(latest.value)) {
+                if (LanguageMap.getInstance().has(label("low"))) list.add(new TranslationTextComponent(label("low")));
+            }
+        } else {
+            list.add(new TranslationTextComponent("questweft.observe." + latest.status.name().toLowerCase(java.util.Locale.ROOT)));
+        }
+    }
+
     @Override public String formatProgress(TeamData team, long progress) {
         return duration > 0 ? Picker.clock(progress) : super.formatProgress(team, progress);
     }
 
     @Override public ITextComponent getAltTitle() {
-        return new net.minecraft.util.text.TranslationTextComponent("questweft.goal", getType().getDisplayName(),
-                new String[]{"≥","≤","=","⚠"}[comparison.ordinal()],
-                threshold, filter.startsWith("minecraft:") ? filter.substring(10) : filter, duration == 0 ? "" : new net.minecraft.util.text.TranslationTextComponent("questweft.duration", duration));
+        return objective(comparison, threshold, filter, duration);
+    }
+
+    private ITextComponent objective(Comparison comparison, long threshold, String filter, int duration) {
+        return new TranslationTextComponent("questweft.goal", getType().getDisplayName(),
+                terms(comparison, threshold, filter, duration));
+    }
+
+    ITextComponent terms(Comparison comparison, long threshold, String filter, int duration) {
+        return new TranslationTextComponent("questweft.terms",
+                new String[]{">=", "<=", "=", "!"}[comparison.ordinal()],
+                quantity(threshold), filter.startsWith("minecraft:") ? filter.substring(10) : filter,
+                duration == 0 ? new TranslationTextComponent("questweft.once") : new TranslationTextComponent("questweft.duration", duration));
+    }
+
+    private String label(String suffix) {
+        return "questweft.metric." + key.getNamespace() + "." + key.getPath() + "." + suffix;
+    }
+
+    private ITextComponent quantity(long amount) {
+        StringTextComponent result = new StringTextComponent(Long.toString(amount));
+        if (LanguageMap.getInstance().has(label("unit"))) result.append(new TranslationTextComponent(label("unit")));
+        return result;
     }
 
     @Override public void getConfig(ConfigGroup group) {
         super.getConfig(group);
         selection.edit(group, key.toString().equals("questweft:items"), true);
-        group.addString("filter", filter, v -> filter = v, "", null);
-        if (key.toString().equals("questweft:items")) Picker.item(group, "choose_item", false, id -> filter = Picker.withSide(filter, id));
-        if (key.toString().equals("questweft:infrastructure")) Picker.item(group, "choose_block", true, id -> filter = id);
-        group.addLong("threshold", threshold, v -> threshold = v, 1, 0, Long.MAX_VALUE);
-        group.addInt("duration", duration, v -> duration = v, 0, 0, Integer.MAX_VALUE);
-        group.addInt("grace", grace, v -> grace = v, 0, 0, Window.LIMIT).setNameKey("questweft.editor.grace");
-        group.addEnum("comparison", comparison, v -> comparison = v,
-                NameMap.of(Comparison.MINIMUM, comparison == Comparison.INVALID ? Comparison.values()
-                                : new Comparison[]{Comparison.MINIMUM, Comparison.MAXIMUM, Comparison.EXACT})
-                        .name(v -> new net.minecraft.util.text.TranslationTextComponent("questweft." + v.name())).create());
+        EditorDraft draft = new EditorDraft(this, group, key, filter, threshold, duration, comparison);
+        group.add("preview", draft, "", ignored -> {
+            filter = draft.resource();
+            threshold = draft.amount.value;
+            duration = draft.ticks.value;
+            comparison = draft.mode.value;
+        }, "").setNameKey("questweft.editor.preview").setCanEdit(false);
+        group.add("grace", Picker.integer(0, Window.LIMIT), grace, v -> grace = v, 0).setNameKey("questweft.editor.grace");
     }
 
     @Override public void writeData(CompoundNBT tag) {
@@ -83,6 +151,7 @@ public final class MeasurementTask extends Task {
 
     @Override public void readData(CompoundNBT tag) {
         super.readData(tag);
+        hover.clear();
         selection.read(tag);
         filter = tag.getString("filter");
         threshold = tag.contains("threshold") ? Math.max(0, tag.getLong("threshold")) : 1;
@@ -103,6 +172,7 @@ public final class MeasurementTask extends Task {
 
     @Override public void readNetData(PacketBuffer buf) {
         super.readNetData(buf);
+        hover.clear();
         selection.read(buf);
         filter = buf.readUtf();
         threshold = Math.max(0, buf.readLong());

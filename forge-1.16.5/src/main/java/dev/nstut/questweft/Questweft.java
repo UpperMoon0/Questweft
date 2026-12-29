@@ -4,6 +4,10 @@ import com.mojang.brigadier.context.CommandContext;
 import dev.ftb.mods.ftbquests.quest.ServerQuestFile;
 import dev.nstut.questweft.api.Metrics;
 import net.minecraft.command.*;
+import java.util.UUID;
+import net.minecraft.command.arguments.UUIDArgument;
+import net.minecraft.util.text.StringTextComponent;
+import net.minecraft.util.text.TranslationTextComponent;
 import net.minecraft.command.arguments.EntityArgument;
 import net.minecraft.command.arguments.BlockPosArgument;
 import net.minecraft.util.registry.Registry;
@@ -23,6 +27,11 @@ import static net.minecraft.command.Commands.*;
 @Mod("questweft")
 public final class Questweft {
     static boolean deliver(net.minecraft.server.MinecraftServer server, net.minecraft.entity.player.ServerPlayerEntity player, java.util.UUID team, int amount) {
+        return deliver(server, player, team, amount, UUID.randomUUID());
+    }
+
+    static boolean deliver(net.minecraft.server.MinecraftServer server, net.minecraft.entity.player.ServerPlayerEntity player,
+                           UUID team, int amount, UUID operation) {
         if (amount < 1 || !player.isAlive() || player.isSpectator() || player.isCreative()) return false;
         net.minecraft.item.ItemStack held = player.getMainHandItem();
         if (held.isEmpty() || held.getCount() < amount) return false;
@@ -30,13 +39,14 @@ public final class Questweft {
         if (terminal == null) return false;
         net.minecraft.item.ItemStack offer = held.copy();
         offer.setCount(amount);
-        return dev.nstut.questweft.api.Processing.surrender(terminal, "questweft:hand_in", new Object(), offer, () -> {
+        return ProcessingTask.surrender(terminal, new ResourceLocation("questweft:hand_in"), operation, offer, () -> {
             if (player.getMainHandItem() != held || held.getCount() < amount) return false;
             held.shrink(amount);
             return true;
-        });
+        }, player);
     }
     public Questweft() {
+        Observation.register();
         IEventBus bus = net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus();
         Linker.register(bus);
         bus.addListener(this::setup);
@@ -114,45 +124,63 @@ public final class Questweft {
         });
     }
 
+    private static com.mojang.brigadier.builder.RequiredArgumentBuilder<CommandSource, Integer> offer(boolean personal) {
+        return argument("amount", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1))
+                .executes(context -> pay(context, personal, UUID.randomUUID()))
+                .then(argument("operation", UUIDArgument.uuid())
+                        .executes(context -> pay(context, personal, UUIDArgument.getUuid(context, "operation"))));
+    }
+
+    private static int pay(CommandContext<CommandSource> context, boolean personal, UUID operation)
+            throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        CommandSource source = context.getSource();
+        net.minecraft.entity.player.ServerPlayerEntity player = source.getPlayerOrException();
+        dev.ftb.mods.ftbquests.quest.TeamData team = ServerQuestFile.INSTANCE.getData(player);
+        if (team == null) return 0;
+        int amount = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(context, "amount");
+        source.sendSuccess(new StringTextComponent("Hand-in " + operation), false);
+        if (HandIns.resume(source.getServer(), player, team, operation)) {
+            source.sendSuccess(new StringTextComponent("Existing operation. No new payment attempted."), false);
+            return 0;
+        }
+        if (!personal) {
+            boolean paid = deliver(source.getServer(), player, team.uuid, amount, operation);
+            if (paid) source.sendSuccess(new TranslationTextComponent("questweft.hand_in.paid", amount), false);
+            else source.sendFailure(new TranslationTextComponent("questweft.hand_in.refused"));
+            return paid ? 1 : 0;
+        }
+        java.util.function.BiConsumer<String, Object[]> line = (key, values) ->
+                source.sendSuccess(new TranslationTextComponent("questweft.status." + key, values), false);
+        long id;
+        try { id = Long.parseUnsignedLong(context.getArgument("task", String.class), 16); }
+        catch (NumberFormatException ex) {
+            line.accept("missing", new Object[0]);
+            return 0;
+        }
+        Object task = ServerQuestFile.INSTANCE.getTask(id);
+        if (!(task instanceof ProcessingTask)) {
+            line.accept("missing", new Object[0]);
+            return 0;
+        }
+        ProcessingTask order = (ProcessingTask) task;
+        if (!order.payPersonal(team, source.getServer(), player, amount, operation)) {
+            line.accept("refused", new Object[0]);
+            return 0;
+        }
+        order.personalStatus(source.getPlayerOrException(), line);
+        return 1;
+    }
+
     private void commands(RegisterCommandsEvent event) {
         event.getDispatcher().register(literal("questweft")
-                .then(literal("deliver").then(argument("amount", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1)).executes(context -> {
-                    CommandSource source = context.getSource();
-                    java.util.Optional<dev.ftb.mods.ftbquests.quest.TeamData> team = java.util.Optional.ofNullable(ServerQuestFile.INSTANCE.getData(source.getPlayerOrException()));
-                    if (!team.isPresent()) return 0;
-                    int amount = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(context, "amount");
-                    boolean paid = deliver(source.getServer(), source.getPlayerOrException(), team.get().uuid, amount);
-                    if (paid) source.sendSuccess(new net.minecraft.util.text.TranslationTextComponent("questweft.hand_in.paid", amount), false);
-                    else source.sendFailure(new net.minecraft.util.text.TranslationTextComponent("questweft.hand_in.refused"));
-                    return paid ? 1 : 0;
-                })))
+                .then(literal("receipts").requires(source -> source.hasPermission(2))
+                        .executes(HandIns::receipts)
+                        .then(argument("operation", UUIDArgument.uuid())
+                                .then(literal("settled").executes(context -> HandIns.resolve(context, true)))
+                                .then(literal("void").executes(context -> HandIns.resolve(context, false)))))
+                .then(literal("deliver").then(offer(false)))
                 .then(literal("personal").then(argument("task", com.mojang.brigadier.arguments.StringArgumentType.word())
-                        .then(argument("amount", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1)).executes(context -> {
-                    CommandSource source = context.getSource();
-                    java.util.Optional<dev.ftb.mods.ftbquests.quest.TeamData> team = java.util.Optional.ofNullable(ServerQuestFile.INSTANCE.getData(source.getPlayerOrException()));
-                    if (!team.isPresent()) return 0;
-                    java.util.function.BiConsumer<String, Object[]> line = (key, values) ->
-                            source.sendSuccess(new net.minecraft.util.text.TranslationTextComponent("questweft.status." + key, values), false);
-                    long id;
-                    try { id = Long.parseUnsignedLong(context.getArgument("task", String.class), 16); }
-                    catch (NumberFormatException ex) {
-                        line.accept("missing", new Object[0]);
-                        return 0;
-                    }
-                    Object task = ServerQuestFile.INSTANCE.getTask(id);
-                    if (!(task instanceof ProcessingTask)) {
-                        line.accept("missing", new Object[0]);
-                        return 0;
-                    }
-                    ProcessingTask order = (ProcessingTask) task;
-                    if (!order.payPersonal(team.get(), source.getServer(), source.getPlayerOrException(),
-                            com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(context, "amount"))) {
-                        line.accept("refused", new Object[0]);
-                        return 0;
-                    }
-                    order.personalStatus(source.getPlayerOrException(), line);
-                    return 1;
-                }))))
+                        .then(offer(true))))
                 .then(literal("status").then(argument("task", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(context -> {
                     CommandSource source = context.getSource();
                     java.util.Optional<dev.ftb.mods.ftbquests.quest.TeamData> team = java.util.Optional.ofNullable(ServerQuestFile.INSTANCE.getData(source.getPlayerOrException()));

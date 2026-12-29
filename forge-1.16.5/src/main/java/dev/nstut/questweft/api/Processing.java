@@ -24,7 +24,16 @@ public final class Processing {
         TaskTypes.register(key, quest -> new ProcessingTask(0, quest, key, true), () -> Icon.getIcon(icon));
     }
 
-    /** Use a dedicated token for this tick. Recheck and debit the entire stack, or return false without mutation. */
+    /**
+     * Use a dedicated operation token. Reuse in another provider or team in this tick is rejected.
+     * Offer a homogeneous batch from an explicitly linked source to a single exact order.
+     * The callback must recheck and remove exactly the offered batch synchronously or return
+     * false without mutation. It must never edit quests, change bindings or submit other events.
+     * Returns false without invoking the callback for absent, ambiguous or oversized orders.
+     * Persist a random UUID before the first call and reuse it for the same payment across restarts.
+     * Other tokens retain only tick-local identity. An exception can leave an unresolved debit.
+     * Do not retry a failed operation with a fresh token. Review /questweft receipts first.
+     */
     public static boolean surrender(TileEntity source, String id, Object operation, net.minecraft.item.ItemStack offered,
                                     java.util.function.BooleanSupplier consume) {
         return ProcessingTask.surrender(source, new ResourceLocation(id), operation, offered, consume);

@@ -159,9 +159,12 @@ final class Bindings extends WorldSavedData {
         final Object backing;
         final long amount;
 
-        Snapshot(Object backing, long amount) {
+        final Metrics.Failure reason;
+
+        Snapshot(Object backing, Metrics.Result<Long> result) {
             this.backing = backing;
-            this.amount = amount;
+            this.amount = result.value();
+            this.reason = result.reason();
         }
     }
 
@@ -196,7 +199,16 @@ final class Bindings extends WorldSavedData {
     }
 
 
+    final Observation observations = new Observation();
+
     void releaseSamples() {
+        observations.expire(server.getTickCount());
+        // With no sample, the next observation cannot continue a streak. Drop task
+        // references even if the last team disconnected and sample() never runs again.
+        if (tick != server.getTickCount() && (!current.isEmpty() || !previous.isEmpty())) {
+            previous = Collections.emptyMap();
+            current = new HashMap<>();
+        }
         if (server.getTickCount() % 20 == 0) windows.prune(server.overworld().getGameTime());
         readings.clear();
         searches.clear();
@@ -441,6 +453,34 @@ final class Bindings extends WorldSavedData {
         return candidates;
     }
 
+    boolean hasSamples(UUID team) {
+        return current.keySet().stream().anyMatch(s -> s.team.equals(team))
+                || previous.keySet().stream().anyMatch(s -> s.team.equals(team));
+    }
+
+    Observation.Status unavailable(UUID team, Selection sel, Metrics.Failure reason) {
+        if (sel.scope == Selection.Scope.SINGLE || sel.scope == Selection.Scope.LINKED || sel.scope == Selection.Scope.RADIUS) {
+            Map<Position, Binding> links = bindings.get(team);
+            if (links == null || links.isEmpty()) return Observation.Status.LINK;
+            for (Binding link : links.values()) {
+                if (!sel.dimensionMatches(link.dimension.location())) continue;
+                net.minecraft.world.server.ServerWorld level = server.getLevel(link.dimension);
+                if (level == null || level.getChunkSource().getChunkNow(link.pos.getX() >> 4, link.pos.getZ() >> 4) == null)
+                    return Observation.Status.UNLOADED;
+                TileEntity entity = resolve(link);
+                if (entity == null) return Observation.Status.LINK;
+                if (!team.equals(attributed(entity))) return Observation.Status.DENIED;
+                if (sel.scope != Selection.Scope.LINKED) break;
+            }
+        }
+        switch (reason) {
+            case FILTER: return Observation.Status.FILTER;
+            case NETWORK: return Observation.Status.NETWORK;
+            case STRUCTURE: return Observation.Status.STRUCTURE;
+            default: return Observation.Status.UNKNOWN;
+        }
+    }
+
     void sample(TeamData data, MeasurementTask task, ResourceLocation key, Metrics.Probe probe,
                 String filter, Condition condition) {
         int now = server.getTickCount();
@@ -456,6 +496,7 @@ final class Bindings extends WorldSavedData {
         if (current.containsKey(sub)) return;
         Set<Object> seen = Collections.newSetFromMap(new IdentityHashMap<>());
         long reading = -1;
+        Metrics.Failure reason = Metrics.Failure.UNKNOWN;
         if (sel.inventory() && key.toString().equals("questweft:items")) {
             ResourceLocation item = ResourceLocation.tryParse(filter);
             if (filter.isEmpty() || (item != null && Registry.ITEM.containsKey(item)
@@ -500,7 +541,9 @@ final class Bindings extends WorldSavedData {
                 Object identity;
                 Snapshot snapshot;
                 try {
-                    identity = Metrics.identity(key, entity);
+                    Metrics.Result<Object> resolved = Metrics.inspect(() -> Metrics.identity(key, entity));
+                    identity = resolved.value();
+                    if (identity == null && resolved.reason() != Metrics.Failure.UNKNOWN) reason = resolved.reason();
                     if (identity == null || (!(probe instanceof StockProbe) && seen.contains(identity))) continue;
                     Reading request = new Reading(entity, key, filter);
                     snapshot = readings.get(request);
@@ -523,7 +566,8 @@ final class Bindings extends WorldSavedData {
                         }
                     }
                     if (snapshot == null) {
-                        snapshot = new Snapshot(backing, read(request, probe, view));
+                        Object source = view;
+                        snapshot = new Snapshot(backing, Metrics.inspect(() -> read(request, probe, source)));
                         readings.put(request, snapshot);
                     }
                     if (probe instanceof StockProbe && dev.nstut.questweft.api.StockIdentity.registered(entity))
@@ -534,7 +578,10 @@ final class Bindings extends WorldSavedData {
                 }
                 long value = snapshot.amount;
                 Object backing = snapshot.backing;
-                if (value < 0) continue;
+                if (value < 0) {
+                    if (snapshot.reason != Metrics.Failure.UNKNOWN) reason = snapshot.reason;
+                    continue;
+                }
                 StockViews.Result result = views.observe(backing, value);
                 if (result == StockViews.Result.CONFLICT) { reading = -1; break; }
                 if (result == StockViews.Result.DUPLICATE) continue;
@@ -543,6 +590,15 @@ final class Bindings extends WorldSavedData {
             }
         }
         if (sel.aggregation == Selection.Aggregate.INVALID) reading = -1;
+        Metrics.Failure failure = reason;
+        boolean diagnose = observations.requested() && !sel.inventory();
+        if (condition.duration() == 0 && !sel.inventory()) {
+            long next = condition.progress(reading, 0, false);
+            if (diagnose) observations.report(data, task, reading, next, 0, () -> unavailable(sub.team, sel, failure));
+            current.put(sub, new Streak(Collections.emptyList(), next, next, 0));
+            if (data.getProgress(task) != next) data.setProgress(task, next);
+            return;
+        }
         Streak before = previous.get(sub);
         long old = data.getProgress(task);
         boolean consecutive = before != null && before.sources.size() == seen.size() && before.sources.stream().allMatch(ref -> seen.contains(ref.get())) && before.published == old;
@@ -550,6 +606,7 @@ final class Bindings extends WorldSavedData {
         int misses = Grace.pause(condition.duration(), task.grace, consecutive, reading,
                 consecutive ? before.progress : 0, next, consecutive ? before.misses : 0);
         if (misses > 0) next = before.progress;
+        if (diagnose) observations.report(data, task, reading, next, misses, () -> unavailable(sub.team, sel, failure));
         boolean publish = condition.duration() == 0 || next <= 1 || next % 20 == 0 || next == condition.maximum();
         current.put(sub, new Streak(seen.stream().map(WeakReference::new).collect(java.util.stream.Collectors.toList()), next, publish ? next : old, misses));
         if (publish && old != next) data.setProgress(task, next);

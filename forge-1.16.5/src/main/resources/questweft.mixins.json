@@ -3,6 +3,7 @@
   "minVersion": "0.8",
   "package": "dev.nstut.questweft.mixin",
   "compatibilityLevel": "JAVA_8",
-  "mixins": ["FurnaceCommit", "HopperPush"],
+  "mixins": ["FurnaceCommit", "HopperPush", "SharedClaim"],
+  "client": ["EditorSave"],
   "injectors": { "defaultRequire": 1 }
 }
