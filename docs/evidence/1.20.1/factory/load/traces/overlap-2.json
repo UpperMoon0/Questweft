@@ -1,0 +1,150 @@
+[
+  {
+    "phase": "steady",
+    "sample": 51,
+    "elapsed_ns": 102582426,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 4,
+    "top_frames": [
+      [
+        "net.minecraft.world.level.chunk.LevelChunk.m_156410_",
+        1
+      ],
+      [
+        "org.objectweb.asm.ClassReader.<init>",
+        1
+      ],
+      [
+        "java.lang.reflect.Field.copy",
+        1
+      ],
+      [
+        "org.objectweb.asm.ClassReader.readCode",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 106,
+    "elapsed_ns": 116704510,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 5,
+    "top_frames": [
+      [
+        "mekanism.common.tile.base.TileEntityUpdateable.setChanged",
+        1
+      ],
+      [
+        "net.minecraft.server.level.ChunkHolder.m_140085_",
+        1
+      ],
+      [
+        "net.minecraft.server.level.ServerChunkCache.m_8490_",
+        1
+      ],
+      [
+        "net.minecraft.server.level.ChunkMap.m_183879_",
+        1
+      ],
+      [
+        "net.minecraft.world.level.chunk.LevelChunk$BoundTickingBlockEntity.m_142224_",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 114,
+    "elapsed_ns": 62084661,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 3,
+    "top_frames": [
+      [
+        "net.minecraft.server.level.ServerChunkCache.m_8490_",
+        2
+      ],
+      [
+        "net.minecraft.server.level.ChunkHolder.m_140054_",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 231,
+    "elapsed_ns": 53485120,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 0,
+    "top_frames": []
+  },
+  {
+    "phase": "save",
+    "sample": 271,
+    "elapsed_ns": 184441508,
+    "io_ns": 180944071,
+    "gc_overlap_ns": [],
+    "server_samples": 7,
+    "top_frames": [
+      [
+        "dev.ftb.mods.ftblibrary.snbt.SNBT.append",
+        1
+      ],
+      [
+        "it.unimi.dsi.fastutil.longs.Long2ObjectLinkedOpenHashMap$MapIterator.forEachRemaining",
+        1
+      ],
+      [
+        "it.unimi.dsi.fastutil.objects.Object2IntRBTreeMap.compare",
+        1
+      ],
+      [
+        "it.unimi.dsi.fastutil.objects.Object2IntRBTreeMap.add",
+        1
+      ],
+      [
+        "java.lang.StringLatin1.compareTo",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "reload",
+    "sample": 381,
+    "elapsed_ns": 7302111873,
+    "io_ns": 7292161385,
+    "gc_overlap_ns": [
+      87734262,
+      45842344,
+      42793128,
+      58054964
+    ],
+    "server_samples": 83,
+    "top_frames": [
+      [
+        "net.minecraft.world.phys.shapes.IndirectMerger.<init>",
+        14
+      ],
+      [
+        "net.minecraft.world.phys.shapes.DiscreteCubeMerger.m_6200_",
+        4
+      ],
+      [
+        "java.lang.StringBuilder.toString",
+        3
+      ],
+      [
+        "net.minecraft.world.phys.shapes.VoxelShape.m_83256_",
+        3
+      ],
+      [
+        "com.google.common.base.Objects.equal",
+        2
+      ]
+    ]
+  }
+]

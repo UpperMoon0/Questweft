@@ -17,7 +17,7 @@ sys.path[:0] = [str(TOOLS), str(TOOLS / "factory-load-live")]
 import factory_restart as restart
 from factory_compare import require
 from collect import digest, manifest, profile
-from audit import audit
+from audit_load import audit
 
 ARGS = "libraries/net/minecraftforge/forge/1.20.1-47.4.21/unix_args.txt"
 JVM = ["java", "-XX:ActiveProcessorCount=2", "-XX:TieredStopAtLevel=1", "-Xmx3G"]
@@ -91,7 +91,7 @@ def load(seed, out, controls_path):
     }
     controls.update(minecraft="1.20.1", loader="Forge 47.4.21", java=runtime(),
                     dependencies=digest(deps), world_sha256=digest(manifest(seed / "world")),
-                    activity="Two deterministic Forge FakePlayers alternate held items every 20 ticks. No connected clients.",
+                    activity="Two deterministic ServerPlayers alternate held items every 20 ticks. Embedded Netty PLAY channels capture serialized clientbound packets. No external clients.",
                     chunk_plan="Force [100,100], await entity ticking, warm up 40 ticks, produce for 440, release for 160, sample 10 idle ticks.",
                     jvm=" ".join(command))
     results = out / "results"
@@ -128,6 +128,7 @@ def load(seed, out, controls_path):
             (results / (name + ".json")).write_text(json.dumps(meta, indent=2) + "\n")
             shutil.copyfile(run / "samples.csv", results / (name + ".csv"))
             shutil.copyfile(run / "trace.csv", results / "traces" / (name + ".csv"))
+            shutil.copyfile(run / "packets.csv", results / "traces" / (name + "-packets.csv"))
             profile(run, results, name)
     report = audit(results)
     for run in report["runs"]:

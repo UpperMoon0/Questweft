@@ -24,7 +24,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.event.TickEvent.ServerTickEvent;
 import net.minecraftforge.event.TickEvent.Phase;
 
@@ -38,12 +37,13 @@ public final class FactoryLoad {
     private static final BlockPos MILL = new BlockPos(1605, 100, 1605), FACTORY = MILL.east(3), BARREL = MILL.south(2);
     private static final int BASE = 10, BEGIN = BASE + 40, END = BEGIN + 440, COOL = END + 160;
     private final int teams = Integer.getInteger("weft.teams", -1);
-    private final List<FakePlayer> players = new ArrayList<>();
+    private final List<PlayerLink> players = new ArrayList<>();
     private final List<TeamData> data = new ArrayList<>();
     private final List<Task> scans = new ArrayList<>();
     private Task gravel, iron;
     private Object state;
     private final Map<String, Field> fields = new HashMap<>();
+    private final StringBuilder packets = new StringBuilder("tick,phase,player,packet,bytes,task,progress\n");
     private final StringBuilder csv = new StringBuilder("tick,phase,elapsed_ns,packets,heap_after_gc_bytes,players,machines,teams,subscriptions,loaded_chunks,forced_chunks,retained,polls,output\n");
     private final StringBuilder trace = new StringBuilder("sample,server_tick,epoch_ms,vanilla_ns,io_ns,gravel,iron,owner_mill,owner_factory,rival\n");
     private int t, last, sample, subscriptions, polls, retained;
@@ -75,8 +75,11 @@ public final class FactoryLoad {
         }
         for (String name : List.of("WeftA", "WeftB")) {
             UUID id = UUID.nameUUIDFromBytes(("OfflinePlayer:" + name).getBytes(StandardCharsets.UTF_8));
-            players.add(new FakePlayer(server.overworld(), new GameProfile(id, name)));
-            data.add(ServerQuestFile.INSTANCE.getOrCreateTeamData(id));
+            var link = new PlayerLink(server, new GameProfile(id, name));
+            players.add(link);
+            var team = ServerQuestFile.INSTANCE.getOrCreateTeamData(id);
+            check(team.getOnlineMembers().contains(link.player), "FTB did not find " + name);
+            data.add(team);
         }
     }
 
@@ -171,9 +174,10 @@ public final class FactoryLoad {
                 var energy = factory.getEnergyContainer();
                 energy.setEnergy(energy.getMaxEnergy());
                 for (int i = 0; i < players.size(); i++) {
-                    var player = players.get(i);
+                    var player = players.get(i).player;
                     if (t % 20 == 0) player.setItemInHand(InteractionHand.MAIN_HAND,
                             new ItemStack(t % 40 == 0 ? Items.COBBLESTONE : Items.RAW_IRON));
+                    player.inventoryMenu.broadcastChanges();
                     if (i < teams) for (Task task : scans) task.submitTask(data.get(i), player, ItemStack.EMPTY);
                 }
                 if (t == BEGIN + 220 || t == BEGIN + 330) {
@@ -235,7 +239,9 @@ public final class FactoryLoad {
             System.gc();
             heap = Long.toString(Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory());
         }
-        csv.append(++sample + "," + phase + "," + elapsed + ",0," + heap + "," + players.size() + ","
+        int sent = 0;
+        for (var link : players) sent += link.drain(sample + 1, phase, packets);
+        csv.append(++sample + "," + phase + "," + elapsed + "," + sent + "," + heap + "," + players.size() + ","
                 + (active ? 2 : 0) + "," + (active ? teams : 0) + "," + subscriptions + "," + (loaded ? 1 : 0)
                 + "," + tickets + "," + retained + "," + polls + "," + (active ? stone + ingots - last : 0) + "\n");
         last = stone + ingots;
@@ -247,6 +253,8 @@ public final class FactoryLoad {
             try {
                 Files.writeString(Path.of("samples.csv"), csv);
                 Files.writeString(Path.of("trace.csv"), trace);
+                Files.writeString(Path.of("packets.csv"), packets);
+                players.forEach(PlayerLink::close);
             } catch (Exception e) { throw new IllegalStateException(e); }
             System.out.println("WEFT_LOAD_COMPLETE " + teams);
             server.halt(false);

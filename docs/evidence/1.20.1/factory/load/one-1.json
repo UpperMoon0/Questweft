@@ -1,0 +1,35 @@
+{
+  "mode": "one",
+  "repeat": 1,
+  "overlapping_targets": 0,
+  "controls": {
+    "commits": {
+      "core": "62194d640dc0d648fa0f8700dc38923279e13ee5",
+      "ae2": "7935932fdb3cd85ae624ef85c5515e8bb9937423",
+      "create": "da2ceb3e012fab7191f789be49428be5148ce796",
+      "refined_storage": "0e11dcf898c07c7c80c4d84286d87e255c3fa31a",
+      "mekanism": "44fa81a47fb25a540495cd01b63a9f51fdcee8be"
+    },
+    "hardware": "Cloud Linux amd64, AMD EPYC 9V74, cgroup 4 CPUs and 16 GiB",
+    "offline_players": {
+      "WeftA": "7bbdb0b1-1967-335b-be5d-3c1a10fe3328",
+      "WeftB": "825aeb94-1e3d-361c-9365-6e51a5ac3ebb"
+    },
+    "minecraft": "1.20.1",
+    "loader": "Forge 47.4.21",
+    "java": "openjdk version \"17.0.21.1\" 2026-11-17 LTS",
+    "dependencies": "5ef62d33bd8c53001b6472579b217277f7c787d9e94c2575c2efb5be5c1c821e",
+    "world_sha256": "ba3cf71f6cc1f67a492517ab75a0ded3d08ac9bee63c46df0d0569a65a795a82",
+    "activity": "Two deterministic ServerPlayers alternate held items every 20 ticks. Embedded Netty PLAY channels capture serialized clientbound packets. No external clients.",
+    "chunk_plan": "Force [100,100], await entity ticking, warm up 40 ticks, produce for 440, release for 160, sample 10 idle ticks.",
+    "jvm": "java -XX:ActiveProcessorCount=2 -XX:TieredStopAtLevel=1 -Xmx3G -Xms1024m -XX:StartFlightRecording=filename=profile.jfr,settings=profile,dumponexit=true -Dweft.teams={teams} @libraries/net/minecraftforge/forge/1.20.1-47.4.21/unix_args.txt nogui"
+  },
+  "expected": {
+    "WeftA": 5
+  },
+  "credited": {
+    "WeftA": 5
+  },
+  "jfr_sha256": "75ab7f7eeab19a6dfed070bdbd463ac0a7cca16fcdfbf02cd9f4de9b9decb53c",
+  "loading_ticks": 40
+}

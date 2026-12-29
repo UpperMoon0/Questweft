@@ -1,0 +1,494 @@
+[
+  {
+    "phase": "steady",
+    "sample": 51,
+    "elapsed_ns": 50848258,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 0,
+    "top_frames": []
+  },
+  {
+    "phase": "steady",
+    "sample": 74,
+    "elapsed_ns": 204512333,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 2,
+    "top_frames": [
+      [
+        "dev.nstut.questweft.Bindings.handler",
+        1
+      ],
+      [
+        "net.minecraftforge.eventbus.api.EventPriority.invoke",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 118,
+    "elapsed_ns": 310570609,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 13,
+    "top_frames": [
+      [
+        "net.minecraft.server.level.ChunkHolder.m_140085_",
+        3
+      ],
+      [
+        "net.minecraft.server.level.ServerChunkCache.m_8490_",
+        3
+      ],
+      [
+        "java.util.concurrent.CompletableFuture.getNow",
+        3
+      ],
+      [
+        "dev.nstut.questweft.Bindings.candidates",
+        1
+      ],
+      [
+        "dev.architectury.event.forge.EventHandlerImplCommon.event",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 160,
+    "elapsed_ns": 329180569,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 17,
+    "top_frames": [
+      [
+        "net.minecraft.server.level.ServerChunkCache.m_8490_",
+        5
+      ],
+      [
+        "net.minecraft.world.level.entity.PersistentEntitySectionManager.m_202165_",
+        4
+      ],
+      [
+        "net.minecraft.server.level.ChunkHolder.m_140085_",
+        1
+      ],
+      [
+        "mekanism.api.recipes.cache.OneInputCachedRecipe.isInputValid",
+        1
+      ],
+      [
+        "com.simibubi.create.content.contraptions.minecart.CouplingHandler.forEachLoadedCoupling",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 161,
+    "elapsed_ns": 70629967,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 3,
+    "top_frames": [
+      [
+        "com.google.common.collect.Maps.newIdentityHashMap",
+        1
+      ],
+      [
+        "io.netty.util.internal.InternalThreadLocalMap.slowGet",
+        1
+      ],
+      [
+        "java.util.concurrent.CompletableFuture.getNow",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 202,
+    "elapsed_ns": 270155279,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 7,
+    "top_frames": [
+      [
+        "net.minecraft.server.level.ServerChunkCache.m_8490_",
+        1
+      ],
+      [
+        "mekanism.api.math.FloatingLong.divideToUnsignedLong",
+        1
+      ],
+      [
+        "java.util.concurrent.ConcurrentLinkedQueue.poll",
+        1
+      ],
+      [
+        "dev.ftb.mods.ftbquests.quest.task.CustomTask$TaskSync.tick",
+        1
+      ],
+      [
+        "com.google.common.base.Stopwatch.stop",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 203,
+    "elapsed_ns": 390561511,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 5,
+    "top_frames": [
+      [
+        "net.minecraftforge.registries.ForgeRegistry.getKey",
+        2
+      ],
+      [
+        "java.util.concurrent.CompletableFuture.getNow",
+        2
+      ],
+      [
+        "java.util.PriorityQueue.clear",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 247,
+    "elapsed_ns": 193536251,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 10,
+    "top_frames": [
+      [
+        "net.minecraft.server.level.ServerChunkCache.m_8490_",
+        3
+      ],
+      [
+        "java.util.concurrent.CompletableFuture.reportJoin",
+        2
+      ],
+      [
+        "java.util.concurrent.CompletableFuture.getNow",
+        2
+      ],
+      [
+        "net.minecraft.server.level.ChunkHolder.m_140085_",
+        2
+      ],
+      [
+        "net.minecraft.server.level.ServerChunkCache.m_8366_",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 250,
+    "elapsed_ns": 169099811,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 1,
+    "top_frames": [
+      [
+        "java.util.HashMap.getNode",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 289,
+    "elapsed_ns": 188006083,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 13,
+    "top_frames": [
+      [
+        "net.minecraft.server.level.ServerChunkCache.m_8490_",
+        4
+      ],
+      [
+        "java.util.concurrent.CompletableFuture.getNow",
+        2
+      ],
+      [
+        "java.util.concurrent.CompletableFuture.reportJoin",
+        2
+      ],
+      [
+        "net.minecraft.world.inventory.Slot.m_7993_",
+        1
+      ],
+      [
+        "java.lang.Class.cast",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 301,
+    "elapsed_ns": 74538248,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 6,
+    "top_frames": [
+      [
+        "net.minecraft.advancements.critereon.SimpleCriterionTrigger.m_66234_",
+        1
+      ],
+      [
+        "java.util.HashMap$HashIterator.nextNode",
+        1
+      ],
+      [
+        "io.netty.channel.ChannelOutboundBuffer$Entry.newInstance",
+        1
+      ],
+      [
+        "it.unimi.dsi.fastutil.longs.Long2ObjectLinkedOpenHashMap$MapIterator.nextEntry",
+        1
+      ],
+      [
+        "jdk.internal.org.objectweb.asm.SymbolTable.<init>",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 401,
+    "elapsed_ns": 103611661,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 2,
+    "top_frames": [
+      [
+        "java.util.concurrent.CompletableFuture.getNow",
+        1
+      ],
+      [
+        "net.minecraft.server.level.ServerChunkCache.m_8490_",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 436,
+    "elapsed_ns": 57127013,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 2,
+    "top_frames": [
+      [
+        "net.minecraft.server.level.ServerChunkCache.m_8490_",
+        1
+      ],
+      [
+        "it.unimi.dsi.fastutil.longs.Long2ObjectLinkedOpenHashMap$MapIterator.nextEntry",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 439,
+    "elapsed_ns": 73183102,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 3,
+    "top_frames": [
+      [
+        "java.util.concurrent.CompletableFuture.getNow",
+        2
+      ],
+      [
+        "net.minecraft.server.level.ChunkHolder.m_140054_",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 460,
+    "elapsed_ns": 53298771,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 3,
+    "top_frames": [
+      [
+        "net.minecraft.server.level.ServerChunkCache.m_8490_",
+        1
+      ],
+      [
+        "java.util.concurrent.CompletableFuture.reportJoin",
+        1
+      ],
+      [
+        "java.util.HashMap.getNode",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 461,
+    "elapsed_ns": 57528568,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 4,
+    "top_frames": [
+      [
+        "net.minecraft.advancements.critereon.SimpleCriterionTrigger.m_66234_",
+        1
+      ],
+      [
+        "java.util.HashMap$HashIterator.nextNode",
+        1
+      ],
+      [
+        "net.minecraft.advancements.critereon.InventoryChangeTrigger$TriggerInstance.m_43186_",
+        1
+      ],
+      [
+        "net.minecraft.server.level.ServerChunkCache.m_8490_",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 462,
+    "elapsed_ns": 62435798,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 1,
+    "top_frames": [
+      [
+        "net.minecraft.server.level.ServerChunkCache.m_8490_",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 464,
+    "elapsed_ns": 81453552,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 1,
+    "top_frames": [
+      [
+        "it.unimi.dsi.fastutil.longs.Long2ObjectLinkedOpenHashMap$MapIterator.nextEntry",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 465,
+    "elapsed_ns": 69027677,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 2,
+    "top_frames": [
+      [
+        "net.minecraft.server.level.ChunkHolder.m_140085_",
+        1
+      ],
+      [
+        "net.minecraft.server.level.ServerChunkCache.m_8490_",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 466,
+    "elapsed_ns": 65058432,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 3,
+    "top_frames": [
+      [
+        "java.util.concurrent.CompletableFuture.reportJoin",
+        2
+      ],
+      [
+        "net.minecraft.server.level.ServerChunkCache.m_8490_",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "save",
+    "sample": 271,
+    "elapsed_ns": 157001084,
+    "io_ns": 153607237,
+    "gc_overlap_ns": [],
+    "server_samples": 3,
+    "top_frames": [
+      [
+        "net.minecraftforge.registries.ForgeRegistry.getKey",
+        1
+      ],
+      [
+        "java.lang.StringLatin1.compareToUTF16",
+        1
+      ],
+      [
+        "net.minecraft.nbt.CompoundTag.m_6434_",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "reload",
+    "sample": 381,
+    "elapsed_ns": 8497596436,
+    "io_ns": 8463011864,
+    "gc_overlap_ns": [
+      39167001,
+      57751133,
+      77982487,
+      92613953,
+      85977423,
+      130987854,
+      79817480,
+      58877496
+    ],
+    "server_samples": 112,
+    "top_frames": [
+      [
+        "net.minecraft.world.phys.shapes.IndirectMerger.<init>",
+        34
+      ],
+      [
+        "net.minecraft.world.phys.shapes.DiscreteVoxelShape.m_82850_",
+        10
+      ],
+      [
+        "net.minecraft.world.phys.shapes.Shapes.m_83058_",
+        5
+      ],
+      [
+        "com.google.common.collect.RegularImmutableMap.get",
+        3
+      ],
+      [
+        "net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase$Cache.<init>",
+        3
+      ]
+    ]
+  }
+]

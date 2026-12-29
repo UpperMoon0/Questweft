@@ -1,0 +1,158 @@
+[
+  {
+    "phase": "steady",
+    "sample": 51,
+    "elapsed_ns": 118569244,
+    "io_ns": 0,
+    "gc_overlap_ns": [
+      39264254
+    ],
+    "server_samples": 5,
+    "top_frames": [
+      [
+        "net.minecraft.world.level.chunk.PalettedContainer.m_188064_",
+        2
+      ],
+      [
+        "net.minecraft.server.level.ChunkHolder.m_140085_",
+        1
+      ],
+      [
+        "java.util.Formatter.parse",
+        1
+      ],
+      [
+        "net.minecraft.server.level.ServerChunkCache.m_7587_",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 256,
+    "elapsed_ns": 245768729,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 11,
+    "top_frames": [
+      [
+        "net.minecraft.server.level.ServerChunkCache.m_8490_",
+        4
+      ],
+      [
+        "net.minecraft.server.level.ChunkHolder.m_140085_",
+        3
+      ],
+      [
+        "java.util.concurrent.CompletableFuture.getNow",
+        2
+      ],
+      [
+        "java.util.concurrent.CompletableFuture.reportJoin",
+        1
+      ],
+      [
+        "net.minecraft.server.level.ChunkHolder.m_140054_",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 261,
+    "elapsed_ns": 74229237,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 4,
+    "top_frames": [
+      [
+        "net.minecraft.advancements.critereon.SimpleCriterionTrigger.m_66234_",
+        3
+      ],
+      [
+        "net.minecraft.advancements.critereon.EntityPredicate.m_36616_",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 349,
+    "elapsed_ns": 54811905,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 1,
+    "top_frames": [
+      [
+        "net.minecraft.server.level.ChunkMap.m_140353_",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "save",
+    "sample": 271,
+    "elapsed_ns": 627365246,
+    "io_ns": 594922075,
+    "gc_overlap_ns": [],
+    "server_samples": 12,
+    "top_frames": [
+      [
+        "java.lang.StringLatin1.compareTo",
+        3
+      ],
+      [
+        "java.lang.invoke.DirectMethodHandle$Holder.invokeStatic",
+        3
+      ],
+      [
+        "it.unimi.dsi.fastutil.longs.Long2ObjectLinkedOpenHashMap$MapIterator.forEachRemaining",
+        1
+      ],
+      [
+        "com.mojang.serialization.MapEncoder.withLifecycle",
+        1
+      ],
+      [
+        "net.minecraft.nbt.ListTag.m_6434_",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "reload",
+    "sample": 381,
+    "elapsed_ns": 7877248791,
+    "io_ns": 7866719377,
+    "gc_overlap_ns": [
+      81847382,
+      43359088,
+      104264419,
+      81905064,
+      213793528
+    ],
+    "server_samples": 106,
+    "top_frames": [
+      [
+        "org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable.setReturnValue",
+        8
+      ],
+      [
+        "java.lang.StringBuilder.toString",
+        5
+      ],
+      [
+        "net.minecraft.world.phys.shapes.DiscreteCubeMerger.m_6200_",
+        4
+      ],
+      [
+        "java.lang.StringLatin1.newString",
+        3
+      ],
+      [
+        "java.util.HashMap.resize",
+        3
+      ]
+    ]
+  }
+]

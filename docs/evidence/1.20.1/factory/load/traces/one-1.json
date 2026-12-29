@@ -1,0 +1,200 @@
+[
+  {
+    "phase": "steady",
+    "sample": 51,
+    "elapsed_ns": 56845572,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 3,
+    "top_frames": [
+      [
+        "java.util.HashMap$KeySpliterator.tryAdvance",
+        2
+      ],
+      [
+        "net.minecraft.world.level.entity.PersistentEntitySectionManager.m_202165_",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 189,
+    "elapsed_ns": 60741302,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 1,
+    "top_frames": [
+      [
+        "net.minecraft.server.level.ServerChunkCache.m_8490_",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 201,
+    "elapsed_ns": 510927376,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 12,
+    "top_frames": [
+      [
+        "net.minecraft.advancements.critereon.SimpleCriterionTrigger.m_66234_",
+        6
+      ],
+      [
+        "net.minecraft.world.level.Level.m_7702_",
+        1
+      ],
+      [
+        "net.minecraft.advancements.critereon.EntityPredicate.m_36616_",
+        1
+      ],
+      [
+        "java.util.HashMap$HashIterator.nextNode",
+        1
+      ],
+      [
+        "io.netty.util.DefaultAttributeMap.attr",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 243,
+    "elapsed_ns": 445117614,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 18,
+    "top_frames": [
+      [
+        "net.minecraft.server.level.ChunkHolder.m_140085_",
+        4
+      ],
+      [
+        "java.util.concurrent.CompletableFuture.reportJoin",
+        3
+      ],
+      [
+        "net.minecraft.server.level.ServerChunkCache.m_8490_",
+        3
+      ],
+      [
+        "java.util.stream.AbstractPipeline.copyInto",
+        1
+      ],
+      [
+        "appeng.hooks.ticking.TickHandler.onServerTickStart",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 250,
+    "elapsed_ns": 173477280,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 3,
+    "top_frames": [
+      [
+        "java.util.concurrent.locks.ReentrantReadWriteLock$Sync.tryAcquire",
+        1
+      ],
+      [
+        "dev.ftb.mods.ftbquests.quest.TeamData.getOnlineMembers",
+        1
+      ],
+      [
+        "io.netty.util.concurrent.DefaultPromise.setUncancellable",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 306,
+    "elapsed_ns": 53733858,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 2,
+    "top_frames": [
+      [
+        "net.minecraft.world.level.entity.PersistentEntitySectionManager.m_202165_",
+        1
+      ],
+      [
+        "java.util.concurrent.CompletableFuture.getNow",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "save",
+    "sample": 271,
+    "elapsed_ns": 171332286,
+    "io_ns": 167305736,
+    "gc_overlap_ns": [],
+    "server_samples": 5,
+    "top_frames": [
+      [
+        "java.util.concurrent.CompletableFuture.reportJoin",
+        1
+      ],
+      [
+        "net.minecraftforge.registries.ForgeRegistry.getResourceKey",
+        1
+      ],
+      [
+        "it.unimi.dsi.fastutil.objects.Object2IntRBTreeMap.add",
+        1
+      ],
+      [
+        "java.lang.StringLatin1.compareTo",
+        1
+      ],
+      [
+        "java.lang.StringUTF16.checkIndex",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "reload",
+    "sample": 381,
+    "elapsed_ns": 6790535798,
+    "io_ns": 6776612617,
+    "gc_overlap_ns": [
+      25717332,
+      28822282,
+      202611961,
+      44333488,
+      73482518
+    ],
+    "server_samples": 86,
+    "top_frames": [
+      [
+        "net.minecraft.world.phys.shapes.IndirectMerger.<init>",
+        10
+      ],
+      [
+        "java.util.HashMap.computeIfAbsent",
+        4
+      ],
+      [
+        "java.lang.StringUTF16.checkIndex",
+        3
+      ],
+      [
+        "org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable.setReturnValue",
+        3
+      ],
+      [
+        "net.minecraft.world.phys.shapes.Shapes.m_83058_",
+        3
+      ]
+    ]
+  }
+]
