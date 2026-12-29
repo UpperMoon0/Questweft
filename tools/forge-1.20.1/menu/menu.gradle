@@ -1,0 +1,3 @@
+if (!project.hasProperty('multiplayerTest')) throw new GradleException('Use -PmenuTest with -PmultiplayerTest')
+sourceSets.main.java.exclude '**/Loopback*.java'
+sourceSets.main.java.srcDir '../tools/forge-1.20.1/menu/java'

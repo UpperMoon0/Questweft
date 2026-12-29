@@ -4,6 +4,6 @@
   "package": "dev.nstut.questweft.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": ["FurnaceCommit", "HopperPush", "SharedClaim", "PreserveProviderTask"],
-  "client": ["ValidateEditor"],
+  "client": ["ValidateEditor", "TaskMenu"],
   "injectors": { "defaultRequire": 1 }
 }

@@ -70,3 +70,5 @@ Using f3f0d4b and the four adapter revisions above, all 11 [standalone tests](ad
 For #13 see the [native blank-chapter submission, second player after full restart and fourteen sustained readings](submission/README.md).
 
 The [missing-provider restart check](provider/README.md) compares the authored chapter and FTB progress with both Refined Storage jars removed and restored.
+
+The [blank chapter mouse test](menu/README.md) exercises the task list, cancellation and a second placement. The [combined regression log](regression.txt) covers the provider and menu fixes with 55 core tests, both packaged replays and all eight integrated server tests. The earlier factory runs used the builds identified in their own evidence.

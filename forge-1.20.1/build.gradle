@@ -218,3 +218,5 @@ if (project.hasProperty('multiplayerTest')) {
         }
     }
 }
+
+if (project.hasProperty('menuTest')) apply from: '../tools/forge-1.20.1/menu/menu.gradle'

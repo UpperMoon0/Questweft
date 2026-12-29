@@ -1,4 +1,6 @@
 {
+  "questweft.task_menu.previous": "Previous page (%s of %s)",
+  "questweft.task_menu.next": "Next page (%s of %s)",
   "questweft.metric.questweft.items.unit.one": " item",
   "questweft.metric.questweft.items.unit": " items",
   "questweft.metric.questweft.fluid.unit": " mB",
