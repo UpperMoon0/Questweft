@@ -42,3 +42,19 @@ Every row uses Minecraft 1.20.1, Forge 47.4.21 and MIT 0.0.1. The adapter builds
 ## Core GameTests
 
 Run `./gradlew -p forge-1.20.1 -Pacceptance -x downloadAssets runGameTestServer` against a fresh disposable world. All four required tests passed. The run included the scope selector return-value refactor after 62194d6. The [log extract](core-game.txt) records the interrupted debit, host and guest saves, ownership checks, linked inventory behavior, streak grace and recirculation. The barrel test asserted an active subscription before pausing and verified its release after polling stopped. The unloaded target check used a distant chunk and verified it remained absent.
+
+## Follow-up verification
+
+The [client instructions](clients.md) and [packaged factory runs](factory/README.md) describe independent fixtures. Each factory result identifies its own seed and installed artifacts.
+
+The two-client [run log](multiplayer.txt) records distinct synthetic UUIDs, an interrupted personal payment across reconnect, competing offers and claims, and a party split. Both player files contained three personal units. The non-operator saw [missing binding](hover/stock-link.png), [denial](hover/stock-denied.png), [measured zero](hover/stock-zero.png), [five units](hover/stock-5.png) and [three after the target edit](hover/stock-3.png). All captures are from the same client. Vanilla onboarding notices appear in the corner of the fresh profile. The run predates the addition of item units to the rolling rate text.
+
+[aa24dd3](https://github.com/UpperMoon0/Questweft/commit/aa24dd3) passed 52 core JVM tests and the packaged journal and UUID replay suites. This includes the 1.21.1 updates through b435d07. The journal lists a damaged operation using the surviving guard. Its task, team and payer remain protected. A guard alone cannot establish whether a debit or reward was delivered. For a DAMAGED entry, stop payments, preserve the damaged files and restore a verified consistent backup before reconciliation. The resolution command requires the valid receipt.
+
+## Editor checks for #13
+
+The [full-pack client](editor/run.txt) reopened all seven creation callback results with matching previews. The checks covered stock, infrastructure, both network online flags, disk utilization, millstone speed and active smelting. The client rejected invalid drafts including absent resources and a flag threshold of 33 for a single source. The linked sum was valid. The exported stock task used 33 bread, 1,200 ticks and 100 ticks of grace. The separate layout example shows 128 bread on the north side and 40 ticks of grace. Compare [scale 2](editor/objective-2.png), [scale 3](editor/objective-3.png) and the [invalid numeric input](editor/invalid-number-3.png).
+
+The rebuilt adapter revisions were [AE2 b21d2a7](https://github.com/UpperMoon0/Questweft-AE2/commit/b21d2a7), [Create 35e5da6](https://github.com/UpperMoon0/Questweft-Create/commit/35e5da6), [Mekanism f889138](https://github.com/UpperMoon0/Questweft-Mekanism/commit/f889138) and [Refined Storage c39f64e](https://github.com/UpperMoon0/Questweft-Refined-Storage/commit/c39f64e). Their 71 JVM tests and 52 core tests passed with no skips.
+
+The [restart check](multiplayer.txt) used a copy of the completed two-client world. A fresh server found the saved 96-item objective and a new WeftB client showed 95/96 incomplete. Raising physical stock to 97 completed the task at 96/96.

@@ -83,7 +83,7 @@ if (providers.gradleProperty('acceptance').isPresent()) {
 }
 
 if (providers.gradleProperty('storagePack').isPresent()) {
-    if (!providers.gradleProperty('acceptance').isPresent()) throw new GradleException('Use -Pacceptance with -PstoragePack')
+    if (!project.hasProperty('diagnosticTest') && !providers.gradleProperty('acceptance').isPresent()) throw new GradleException('Use -Pacceptance with -PstoragePack')
     repositories {
         maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
         maven { url = providers.gradleProperty('questweftMaven').orElse('https://nstut.cloud/maven').get(); content { includeGroup 'dev.nstut.questweft' } }
@@ -95,7 +95,7 @@ if (providers.gradleProperty('storagePack').isPresent()) {
         runtimeOnly fg.deobf('dev.nstut.questweft:questweft-ae2-forge-1.20.1:0.0.1') { transitive = false }
         runtimeOnly fg.deobf('dev.nstut.questweft:questweft-refined-storage-forge-1.20.1:0.0.1') { transitive = false }
     }
-    minecraft.runs.gameTestServer.property 'questweft.packTest', 'true'
+    if (!project.hasProperty('diagnosticTest')) minecraft.runs.gameTestServer.property 'questweft.packTest', 'true'
 }
 
 if (providers.gradleProperty('allIntegrations').isPresent()) {
@@ -115,7 +115,7 @@ if (providers.gradleProperty('allIntegrations').isPresent()) {
         runtimeOnly fg.deobf('dev.nstut.questweft:questweft-create-forge-1.20.1:0.0.1') { transitive = false }
         runtimeOnly fg.deobf('dev.nstut.questweft:questweft-mekanism-forge-1.20.1:0.0.1') { transitive = false }
     }
-    minecraft.runs.gameTestServer.property 'questweft.allIntegrations', 'true'
+    if (!project.hasProperty('diagnosticTest')) minecraft.runs.gameTestServer.property 'questweft.allIntegrations', 'true'
 }
 
 if (providers.gradleProperty('acceptance').isPresent()) {
@@ -124,7 +124,18 @@ if (providers.gradleProperty('acceptance').isPresent()) {
     tasks.matching { it.name == 'runGameTestServer' }.configureEach {
         def log = new File(gameTestDir, 'logs/latest.log')
         long started
-        doFirst { started = System.currentTimeMillis() }
+        doFirst {
+            gameTestDir.mkdirs()
+            def settings = new File(gameTestDir, 'server.properties')
+            if (!settings.exists()) {
+                settings.text = '''level-type=minecraft:flat
+generate-structures=false
+level-seed=1048576
+server-ip=127.0.0.1
+'''
+            }
+            started = System.currentTimeMillis()
+        }
         doLast {
             if (!log.isFile() || log.lastModified() < started ||
                     !log.getText('UTF-8').contains("All ${expected} required tests passed")) {
@@ -155,4 +166,40 @@ dependencies {
 if (project.hasProperty('handInTest')) {
     sourceSets.main.java.srcDir '../tools/forge-1.20.1/hand-in/java'
     tasks.withType(Jar).configureEach { enabled = false }
+}
+
+if (project.hasProperty('multiplayerTest')) {
+    if (project.hasProperty('acceptance') || project.hasProperty('editorTest')) {
+        throw new GradleException('Run multiplayer in its own disposable profile')
+    }
+    sourceSets.main.java.srcDir 'src/multiplayer/java'
+    if (project.hasProperty('diagnosticTest')) {
+        sourceSets.main.java.exclude '**/Loopback*.java'
+        sourceSets.main.java.srcDir '../tools/forge-1.20.1/diagnostics/java'
+    }
+    sourceSets.main.resources.srcDir 'src/multiplayer/resources'
+    processResources {
+        from('src/acceptance/resources') { include 'data/questweft/structures/empty.nbt' }
+    }
+    tasks.withType(Jar).configureEach { enabled = false }
+    minecraft.runs.create('gameTestServer') {
+        property 'forge.enabledGameTestNamespaces', 'questweft'
+        args '--mixin.config', 'questweft.loopback.json'
+    }
+    // Resolve arguments through ForgeGradle. The launcher starts each copy in its own directory.
+    tasks.matching { it.name in ['runGameTestServer', 'runClient'] }.configureEach { run ->
+        def launchMain
+        run.doFirst {
+            launchMain = run.mainClass.get()
+            run.mainClass.set('dev.nstut.questweft.fixture.LaunchArguments')
+        }
+        run.doLast {
+            def out = file("build/loopback/${run.name}.json")
+            out.parentFile.mkdirs()
+            def env = run.environment.findAll { key, value -> key in ['MOD_CLASSES', 'MCP_MAPPINGS', 'FORGE_SPEC'] }
+            def command = run.allJvmArgs +
+                    ['-cp', run.classpath.asPath, launchMain] + run.args
+            out.text = groovy.json.JsonOutput.toJson([args:command, env:env])
+        }
+    }
 }

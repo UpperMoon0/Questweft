@@ -30,7 +30,12 @@ public final class EditorFixture {
                 net.minecraft.client.Screenshot.grab(mc.gameDirectory, name, mc.getMainRenderTarget(),
                         message -> System.out.println("Questweft layout " + message.getString()));
             }
-            if (capture == 170) mc.stop();
+            if (capture == 145) EditorInteraction.showInvalidNumber(mc);
+            if (capture == 160) {
+                net.minecraft.client.Screenshot.grab(mc.gameDirectory, "invalid-number-3.png", mc.getMainRenderTarget(),
+                        message -> System.out.println("Questweft numeric error " + message.getString()));
+            }
+            if (capture == 180) mc.stop();
             return;
         }
         if (!(mc.screen instanceof TitleScreen) || mc.getOverlay() != null || ++ticks != 30) return;
@@ -57,6 +62,15 @@ public final class EditorFixture {
             throw new AssertionError("Missing grace period control");
         var value = fields.getValues().stream().filter(v -> v.getPath().endsWith(".threshold"))
                 .map(dev.ftb.mods.ftblibrary.config.LongConfig.class::cast).findFirst().orElseThrow();
+        @SuppressWarnings("unchecked")
+        var scope = (dev.ftb.mods.ftblibrary.config.ConfigValue<Selection.Scope>) fields.getValues().stream()
+                .filter(v -> v.id.equals("scope")).findFirst().orElseThrow();
+        for (var inventory : java.util.List.of(Selection.Scope.PLAYER, Selection.Scope.TEAM)) {
+            scope.setCurrentValue(inventory);
+            if (Picker.error(group).isEmpty()) throw new AssertionError("Accepted a sided inventory");
+        }
+        scope.setCurrentValue(Selection.Scope.SINGLE);
+        if (Picker.error(group).isPresent()) throw new AssertionError("Rejected a sided block inventory");
         value.setCurrentValue(96L);
         group.save(false);
         var check = new CompoundTag();
