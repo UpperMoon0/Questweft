@@ -21,7 +21,7 @@ public final class SaveProbe {
         CompoundNBT reply = new CompoundNBT();
         task.writeData(reply);
         if (reply.contains("filter") || reply.contains("type") || reply.contains("threshold")
-                || !reply.getString("title").startsWith("Restore Refined Storage"))
+                || !reply.getString("title").startsWith("Restore "))
             throw new AssertionError("Unexpected editor data " + reply);
         PacketBuffer buffer = new PacketBuffer(Unpooled.buffer());
         try {

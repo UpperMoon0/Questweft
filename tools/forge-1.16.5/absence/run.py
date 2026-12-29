@@ -7,7 +7,9 @@ import subprocess
 import sys
 import time
 
-source, jar, out, java = [Path(s).resolve() for s in sys.argv[1:]]
+matrix = sys.argv[-1] == '--matrix'
+source, jar, out, java = [Path(s).resolve() for s in sys.argv[1:5]]
+assert len(sys.argv) == 5 + matrix
 server = out / 'server'
 chapter = Path('config/ftbquests/quests/chapters/000000000071A001.snbt')
 teams = Path('world/ftbquests')
@@ -32,14 +34,22 @@ def snapshot(name):
         f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n' for p in sorted(mods.glob('*.jar'))))
 
 snapshot('initial')
-for phase in ('present', 'absent', 'restored'):
-    if phase != 'present':
-        for name in pair:
+groups = {
+    'create': ['Create.jar', 'flywheel-486392-3459739.jar', 'questweft-create-forge-1.16.5-0.0.1.jar'],
+    'mekanism': ['Mekanism.jar', 'questweft-mekanism-forge-1.16.5-0.0.1.jar'],
+    'ae2': ['AE2.jar', 'questweft-ae2-forge-1.16.5-0.0.1.jar'],
+    'refined_storage': pair,
+}
+phases = ['present', 'core', *groups, 'restored'] if matrix else ['present', 'absent', 'restored']
+for phase in phases:
+    for key, names in groups.items():
+        enabled = phase in ('present', 'restored', key) or (phase == 'absent' and names != pair)
+        for name in names:
             a, b = mods / name, out / name
-            if phase == 'absent':
-                a.rename(b)
-            else:
+            if enabled and b.exists():
                 b.rename(a)
+            elif not enabled and a.exists():
+                a.rename(b)
     print(phase, flush=True)
     log = out / (phase + '.log')
     before = {p: (server / p).stat().st_mtime_ns for p in inputs}

@@ -16,7 +16,7 @@ abstract class MissingStorage {
             target = "Ldev/ftb/mods/ftbquests/quest/task/TaskType;createTask(Ldev/ftb/mods/ftbquests/quest/Quest;Ljava/lang/String;)Ldev/ftb/mods/ftbquests/quest/task/Task;"))
     private Task questweft$loadStorage(Quest quest, String type) {
         Task task = TaskType.createTask(quest, type);
-        return task == null && type.startsWith("questweft_refined_storage:")
+        return task == null && StoredObjective.provider(type) != null
                 ? new StoredObjective(quest, type) : task;
     }
 }

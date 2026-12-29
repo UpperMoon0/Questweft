@@ -19,6 +19,19 @@ public final class StoredObjective extends Task {
         this.type = type;
     }
 
+    /** Only Questweft's shipped adapter namespaces own this fallback. */
+    public static String provider(String type) {
+        int colon = type.indexOf(':');
+        if (colon < 1 || colon == type.length() - 1) return null;
+        switch (type.substring(0, colon)) {
+            case "questweft_create": return "Create";
+            case "questweft_mekanism": return "Mekanism";
+            case "questweft_ae2": return "AE2";
+            case "questweft_refined_storage": return "Refined Storage";
+            default: return null;
+        }
+    }
+
     @Override public TaskType getType() { return TaskTypes.CUSTOM; }
     @Override public boolean checkOnLogin() { return false; }
     @Override public long getMaxProgress() { return maximum; }
@@ -29,14 +42,20 @@ public final class StoredObjective extends Task {
         original.merge(tag);
         original.remove("id"); // The chapter writer supplies the live ID.
         super.readData(tag);
-        title = "Restore Refined Storage and its Questweft add-on";
-        if (type.endsWith(":internal_craft") || type.endsWith(":completed_job")) {
+        title = "Restore " + provider(type) + " and its Questweft add-on";
+        maximum = maximum(tag);
+    }
+
+    static long maximum(CompoundNBT tag) {
+        // ProcessingTask always writes count, batches and sustain. Classify by the saved
+        // schema so the core need not maintain a second registry of adapter operation IDs.
+        if (tag.contains("count") || tag.contains("sustain") || tag.contains("batches")) {
             int sustain = tag.getInt("sustain");
             int batches = tag.contains("batches") ? tag.getInt("batches") : 1;
-            maximum = sustain > 0 ? sustain + 1L
+            return sustain > 0 ? sustain + 1L
                     : Math.max(1, Window.target(Math.max(1, tag.getLong("count")), batches));
         } else {
-            maximum = new Condition(tag.contains("threshold") ? tag.getLong("threshold") : 1,
+            return new Condition(tag.contains("threshold") ? tag.getLong("threshold") : 1,
                     tag.contains("comparison") ? Condition.Comparison.parse(tag.getString("comparison"))
                             : Condition.Comparison.MINIMUM, tag.getInt("duration")).maximum();
         }
