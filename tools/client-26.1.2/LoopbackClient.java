@@ -11,6 +11,7 @@ import java.nio.file.*;
 @EventBusSubscriber(modid = "questweft", value = Dist.CLIENT)
 public final class LoopbackClient {
     private static int phase, stable;
+    private static long current;
     private static dev.ftb.mods.ftbquests.client.gui.quests.QuestScreen book;
     private static dev.ftb.mods.ftbquests.client.gui.quests.TaskButton findButton(
             dev.ftb.mods.ftblibrary.client.gui.widget.Panel panel) throws ReflectiveOperationException {
@@ -18,7 +19,7 @@ public final class LoopbackClient {
             if (widget instanceof dev.ftb.mods.ftbquests.client.gui.quests.TaskButton button) {
                 var field = dev.ftb.mods.ftbquests.client.gui.quests.TaskButton.class.getDeclaredField("task");
                 field.setAccessible(true);
-                if (((dev.ftb.mods.ftbquests.quest.task.Task) field.get(button)).id == Loopback.task(phase)) return button;
+                if (((dev.ftb.mods.ftbquests.quest.task.Task) field.get(button)).id == current) return button;
             } else if (widget instanceof dev.ftb.mods.ftblibrary.client.gui.widget.Panel child) {
                 var found = findButton(child);
                 if (found != null) return found;
@@ -33,16 +34,24 @@ public final class LoopbackClient {
         if (mc.player == null || mc.level == null || !ClientQuestFile.exists()) return;
         var file = ClientQuestFile.getInstance();
         if (file.selfTeamData == null || mc.player.tickCount < 40) return;
-        if (!Loopback.MODE.equals("diag")) { AuthorClient.run(mc, file); return; }
+        if (!Loopback.ABSENT && !Loopback.MODE.equals("diag")) { AuthorClient.run(mc, file); return; }
         if (!initialized) {
-            phase = mc.getUser().getName().equals("WeftB") ? 14 : Files.exists(Loopback.ROOT.resolve("seen-15")) ? 16 : 0;
-            Files.createFile(Loopback.ROOT.resolve("ready-" + (phase == 0 ? 0 : phase == 14 ? 1 : 2)));
+            phase = Loopback.ABSENT ? 11 : mc.getUser().getName().equals("WeftB") ? 14 : Files.exists(Loopback.ROOT.resolve("seen-15")) ? 16 : 0;
+            Files.createFile(Loopback.ROOT.resolve("ready-" + (phase < 14 ? 0 : phase == 14 ? 1 : 2)));
             initialized = true;
         }
-        if (phase >= Loopback.STATES.length || phase != 0 && !Files.exists(Loopback.ROOT.resolve("seen-" + (phase - 1)))) return;
+        if (phase >= (Loopback.ABSENT ? 14 : Loopback.STATES.length) || phase != (Loopback.ABSENT ? 11 : 0) && !Files.exists(Loopback.ROOT.resolve("seen-" + (phase - 1)))) return;
         if ((phase == 14 || phase == 15) != mc.getUser().getName().equals("WeftB")) return;
-        var task = file.getTask(Loopback.task(phase));
+        current = Loopback.ABSENT && phase == 11 ? file.getChapter(0x721001).getQuests().stream()
+                .flatMap(q -> q.getTasks().stream()).filter(UnavailableTask.class::isInstance).findFirst().orElseThrow().id
+                : Loopback.task(phase);
+        var task = file.getTask(current);
         if (task == null) return;
+        if (Loopback.ABSENT && phase == 11 && book == null) {
+            var paste = new dev.ftb.mods.ftbquests.client.gui.quests.AddTaskButton.PasteTaskMenuItem(task, ignored -> {});
+            if (paste.isEnabled() || !task.hideProgressNumbers()) throw new AssertionError("Editable placeholder");
+            System.out.println("DIAG_INERT paste=false progressNumbers=false");
+        }
         if (book == null) {
             book = ClientQuestFile.openGui(task.getQuest(), true);
             return;
@@ -71,6 +80,7 @@ public final class LoopbackClient {
             case 5 -> "Target unloaded.";
             case 7, 9 -> "Current 1 network";
             case 8 -> "Network unavailable.";
+            case 11 -> Loopback.ABSENT ? "Restore the missing Questweft" : "Current 8 items";
             case 10 -> "Complete the earlier tasks";
             case 12 -> "Last 600 ticks: 0 / 2 items";
             case 13 -> "Last 600 ticks: 1 / 2 items";
@@ -97,7 +107,9 @@ public final class LoopbackClient {
         if (++stable < 18) return;
         int showing = phase++;
         stable = 0;
-        String label = Loopback.STATES[showing];
+        if (Loopback.ABSENT && showing == 13 && lines.stream().noneMatch(s -> s.contains("0:00 / 0:10")))
+            throw new AssertionError("Mixed progress units " + lines);
+        String label = Loopback.ABSENT && showing == 11 ? "absent" : Loopback.STATES[showing];
         System.out.println("DIAG_HOVER " + label + " " + lines);
         net.minecraft.client.Screenshot.grab(mc.gameDirectory, label + ".png", mc.getMainRenderTarget(), 1, text -> {
             try {

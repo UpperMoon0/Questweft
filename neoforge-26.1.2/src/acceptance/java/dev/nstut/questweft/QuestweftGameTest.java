@@ -54,6 +54,21 @@ public class QuestweftGameTest {
         var barrel = (BarrelBlockEntity) level.getBlockEntity(test.absolutePos(pos));
         var file = ServerQuestFile.getInstance();
         var quest = new Quest(10001, new Chapter(10002, file, new ChapterGroup(10003, file)));
+        if (!net.neoforged.fml.ModList.get().isLoaded("questweft_refined_storage")) {
+            String providerId = "questweft_refined_storage:disk_percent";
+            var unavailable = dev.ftb.mods.ftbquests.quest.task.TaskType.getOrThrow(providerId).create(10099, quest);
+            test.assertTrue(unavailable instanceof UnavailableTask && unavailable.hideProgressNumbers()
+                    && unavailable.autoSubmitOnPlayerTick() == 0, "Missing adapter must be inert");
+            var original = new Json5Object();
+            original.addProperty("type", providerId);
+            original.addProperty("custom", "opaque@filter");
+            unavailable.readData(original, level.registryAccess());
+            var rewritten = new Json5Object();
+            rewritten.addProperty("type", "questweft:unavailable");
+            unavailable.writeData(rewritten, level.registryAccess());
+            test.assertTrue(original.equals(rewritten), "Lost unknown adapter settings");
+            test.assertTrue(UnavailableTask.fallback("other:missing") == null, "Intercepted foreign namespace");
+        }
         var type = TaskTypes.TYPES.get(Identifier.parse("questweft:items"));
         var rule = dev.nstut.questweft.api.EditorRules.forMetric(Identifier.parse("questweft:items"));
         test.assertTrue(rule.problem("absent_provider:bread").equals("questweft.editor.missing_resource"),

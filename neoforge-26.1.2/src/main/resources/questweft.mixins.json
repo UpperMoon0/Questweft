@@ -3,7 +3,7 @@
   "minVersion": "0.8",
   "package": "dev.nstut.questweft.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["FurnaceCommit", "HopperPush", "PlayerSave", "SharedClaim", "ApprovedReward"],
-  "client": ["ValidateEditor"],
+  "mixins": ["FurnaceCommit", "HopperPush", "PlayerSave", "SharedClaim", "ApprovedReward", "AbsentAdapter"],
+  "client": ["ValidateEditor", "UnavailablePaste"],
   "injectors": { "defaultRequire": 1 }
 }

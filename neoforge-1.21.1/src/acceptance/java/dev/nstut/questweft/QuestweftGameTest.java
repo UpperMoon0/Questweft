@@ -60,6 +60,21 @@ public class QuestweftGameTest {
         var barrel = (BarrelBlockEntity) level.getBlockEntity(test.absolutePos(pos));
         var file = ServerQuestFile.INSTANCE;
         var quest = new Quest(10001, new Chapter(10002, file, new ChapterGroup(10003, file)));
+        if (!net.neoforged.fml.ModList.get().isLoaded("questweft_refined_storage")) {
+            String providerId = "questweft_refined_storage:disk_percent";
+            var unavailable = dev.ftb.mods.ftbquests.quest.task.TaskType.createTask(10099, quest, providerId);
+            test.assertTrue(unavailable instanceof UnavailableTask && unavailable.hideProgressNumbers()
+                    && unavailable.autoSubmitOnPlayerTick() == 0, "Missing adapter must be inert");
+            var original = new CompoundTag();
+            original.putString("type", providerId);
+            original.putString("custom", "opaque@filter");
+            unavailable.readData(original, level.registryAccess());
+            var rewritten = new CompoundTag();
+            rewritten.putString("type", "questweft:unavailable");
+            unavailable.writeData(rewritten, level.registryAccess());
+            test.assertTrue(original.equals(rewritten), "Lost unknown adapter settings");
+            test.assertTrue(UnavailableTask.fallback("other:missing") == null, "Intercepted foreign namespace");
+        }
         if (Boolean.getBoolean("questweft.packTest")) {
             for (var id : java.util.List.of("questweft_create:milling", "questweft_mekanism:factory_processing",
                     "questweft_ae2:online", "questweft_refined_storage:online")) {

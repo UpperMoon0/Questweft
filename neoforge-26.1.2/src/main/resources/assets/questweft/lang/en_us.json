@@ -1,4 +1,6 @@
 {
+  "ftbquests.task.questweft.unavailable": "Missing Questweft integration (read only)",
+  "questweft.restore_adapter": "Restore the missing Questweft adapter and its mod, then restart.",
   "questweft.editor.missing_resource": "Target unavailable. Check the provider and selected resource.",
   "ftbquests.task.questweft.hand_in": "Hand in items (/questweft deliver)",
   "questweft.hand_in.paid": "Handed in %s items.",

@@ -1,4 +1,6 @@
 {
+  "ftbquests.task.questweft.unavailable": "Missing Questweft integration (read only)",
+  "questweft.restore_adapter": "Restore the missing Questweft adapter and its mod, then restart.",
   "questweft.editor.missing_resource": "Target unavailable. Check the provider and selected resource.",
   "questweft.editor.numeric": "Enter a whole number from %s to %s.",
   "questweft.editor.infrastructure": "Choose a block with a block entity, such as a barrel.",

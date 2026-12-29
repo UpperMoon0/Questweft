@@ -61,6 +61,7 @@ public final class Questweft {
                     if (server.isSameThread()) Bindings.of(server).bind(deletion.getTeam().getId(), null);
                 }
             });
+            UnavailableTask.register();
             CompoundTask.register();
             dev.nstut.questweft.api.Processing.register("questweft:item_production", "minecraft:item/iron_ingot");
             dev.nstut.questweft.api.Processing.register("questweft:fluid_production", "minecraft:item/water_bucket");
