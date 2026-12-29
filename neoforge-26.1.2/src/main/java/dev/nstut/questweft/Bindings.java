@@ -36,10 +36,12 @@ final class Bindings extends SavedData {
     private static final class Snapshot {
         final Object backing;
         final long amount;
+        final Metrics.Failure failure;
 
-        Snapshot(Object backing, long amount) {
+        Snapshot(Object backing, long amount, Metrics.Failure failure) {
             this.backing = backing;
             this.amount = amount;
+            this.failure = failure;
         }
     }
 
@@ -74,7 +76,10 @@ final class Bindings extends SavedData {
     }
 
 
+    final Observation observations = new Observation();
+
     void releaseSamples() {
+        observations.expire(server.getTickCount());
         // With no sample, the next observation cannot continue a streak. Drop task
         // references even if the last team disconnected and sample() never runs again.
         if (tick != server.getTickCount() && (!current.isEmpty() || !previous.isEmpty())) {
@@ -335,6 +340,41 @@ final class Bindings extends SavedData {
         return candidates;
     }
 
+    Observation.Status targetStatus(UUID team, Selection sel) {
+        if (sel.scope == Selection.Scope.SINGLE || sel.scope == Selection.Scope.LINKED || sel.scope == Selection.Scope.RADIUS) {
+            var links = bindings.get(team);
+            if (links == null || links.isEmpty()) return Observation.Status.LINK;
+            boolean matched = false;
+            for (var link : links.values()) {
+                if (!sel.dimensionMatches(link.dimension.identifier())) {
+                    if (sel.scope != Selection.Scope.LINKED) return Observation.Status.DIMENSION;
+                    continue;
+                }
+                matched = true;
+                var level = server.getLevel(link.dimension);
+                if (level == null || level.getChunkSource().getChunkNow(link.pos.getX() >> 4, link.pos.getZ() >> 4) == null)
+                    return Observation.Status.UNLOADED;
+                var entity = resolve(link);
+                if (entity == null) return Observation.Status.LINK;
+                if (!team.equals(attributed(entity))) return Observation.Status.DENIED;
+                if (sel.scope != Selection.Scope.LINKED) break;
+            }
+            if (!matched) return Observation.Status.DIMENSION;
+        }
+        return Observation.Status.VALUE;
+    }
+
+    Observation.Status unavailable(UUID team, Selection sel, Metrics.Failure reason) {
+        var status = targetStatus(team, sel);
+        if (status != Observation.Status.VALUE) return status;
+        return switch (reason) {
+            case NETWORK -> Observation.Status.NETWORK;
+            case STRUCTURE -> Observation.Status.STRUCTURE;
+            case FILTER -> Observation.Status.FILTER;
+            default -> Observation.Status.UNKNOWN;
+        };
+    }
+
     void sample(TeamData data, MeasurementTask task, Identifier key, Metrics.Probe probe,
                 String filter, Condition condition) {
         int now = server.getTickCount();
@@ -350,6 +390,7 @@ final class Bindings extends SavedData {
         if (current.containsKey(sub)) return;
         Set<Object> seen = Collections.newSetFromMap(new IdentityHashMap<>());
         long reading = -1;
+        Metrics.Failure failureReason = Metrics.Failure.UNKNOWN;
         if (sel.inventory() && key.toString().equals("questweft:items")) {
             var item = Identifier.tryParse(filter);
             if (filter.isEmpty() || (item != null && BuiltInRegistries.ITEM.containsKey(item)
@@ -395,7 +436,9 @@ final class Bindings extends SavedData {
                 Object identity;
                 Snapshot snapshot;
                 try {
-                    identity = Metrics.identity(key, entity);
+                    var source = Metrics.inspect(() -> Metrics.identity(key, entity));
+                    identity = source.value();
+                    if (identity == null && source.reason() != Metrics.Failure.UNKNOWN) failureReason = source.reason();
                     if (identity == null || (!(probe instanceof StockProbe) && seen.contains(identity))) continue;
                     Reading request = new Reading(entity, key, filter);
                     snapshot = readings.get(request);
@@ -418,7 +461,9 @@ final class Bindings extends SavedData {
                         }
                     }
                     if (snapshot == null) {
-                        snapshot = new Snapshot(backing, read(request, probe, view));
+                        var sampleView = view;
+                        var result = Metrics.inspect(() -> read(request, probe, sampleView));
+                        snapshot = new Snapshot(backing, result.value(), result.reason());
                         readings.put(request, snapshot);
                     }
                     if (probe instanceof StockProbe && dev.nstut.questweft.api.StockIdentity.registered(entity))
@@ -429,7 +474,10 @@ final class Bindings extends SavedData {
                 }
                 long value = snapshot.amount;
                 Object backing = snapshot.backing;
-                if (value < 0) continue;
+                if (value < 0) {
+                    if (snapshot.failure != Metrics.Failure.UNKNOWN) failureReason = snapshot.failure;
+                    continue;
+                }
                 StockViews.Result result = views.observe(backing, value);
                 if (result == StockViews.Result.CONFLICT) { reading = -1; break; }
                 if (result == StockViews.Result.DUPLICATE) continue;
@@ -445,6 +493,9 @@ final class Bindings extends SavedData {
         int misses = Grace.pause(condition.duration(), task.grace, consecutive, reading,
                 consecutive ? before.progress : 0, next, consecutive ? before.misses : 0);
         if (misses > 0) next = before.progress;
+        var reason = failureReason;
+        if (observations.requested(sub.team, task.id) && !sel.inventory())
+            observations.report(server, data, task, reading, next, misses, () -> unavailable(sub.team, sel, reason));
         boolean publish = condition.duration() == 0 || next <= 1 || next % 20 == 0 || next == condition.maximum();
         current.put(sub, new Streak(seen.stream().map(WeakReference::new).toList(), next, publish ? next : old, misses));
         if (publish && old != next) data.setProgress(task, next);

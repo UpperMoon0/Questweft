@@ -55,6 +55,12 @@ public class QuestweftGameTest {
         var file = ServerQuestFile.getInstance();
         var quest = new Quest(10001, new Chapter(10002, file, new ChapterGroup(10003, file)));
         var type = TaskTypes.TYPES.get(Identifier.parse("questweft:items"));
+        var rule = dev.nstut.questweft.api.EditorRules.forMetric(Identifier.parse("questweft:items"));
+        test.assertTrue(rule.problem("absent_provider:bread").equals("questweft.editor.missing_resource"),
+                "Missing item did not identify an unavailable provider or target");
+        test.assertTrue(rule.problem("minecraft:air").equals("questweft.editor.item"),
+                "Registered air incorrectly reported as a missing resource");
+        test.assertTrue(rule.problem("bread").isEmpty(), "Valid shorthand item rejected");
         var task = (MeasurementTask) type.create(10004, quest);
         Json5Object config = new Json5Object();
         config.addProperty("threshold", 64);
@@ -199,7 +205,7 @@ public class QuestweftGameTest {
         test.assertTrue(!Processing.surrender(hopper, orderId, new Object(), bread, reject), "Non-primary source");
         // An external provider can fail after taking items. Never retry the same receipt
         // or issue credit for a callback that failed to confirm the debit.
-        var interrupted = new Object();
+        var interrupted = UUID.randomUUID();
         var escrow = new ItemStack(Items.BREAD, 1);
         var fault = new IllegalStateException("Injected interruption after removal");
         try {
@@ -213,6 +219,23 @@ public class QuestweftGameTest {
         }
         test.assertTrue(escrow.isEmpty() && data.getProgress(order) == 0, "Unconfirmed payment credited");
         test.assertTrue(!Processing.surrender(furnace, orderId, interrupted, bread, reject), "Interrupted receipt replayed");
+        // A deserialized UUID has fresh Java identity and bypasses the tick-local token guard.
+        test.assertTrue(!Processing.surrender(furnace, orderId, UUID.fromString(interrupted.toString()),
+                new ItemStack(Items.BREAD), reject), "Reconstructed operation replayed");
+        try {
+            var journal = HandIns.journal(level.getServer());
+            var request = new HandInJournal.Request(interrupted, null, data.getTeamId(), 51001, 51101,
+                    "minecraft:bread", 1, 0);
+            var pending = new HandInJournal.Entry(request, HandInJournal.Stage.PENDING);
+            test.assertTrue(pending.equals(journal.read(interrupted)), "Uncertain external debit lost");
+            test.assertTrue(!journal.resolve(interrupted, false, true), "Unauthorized resolution");
+            escrow.grow(1); // Test operator restores the withheld bread before voiding.
+            test.assertTrue(escrow.getCount() == 1 && journal.resolve(interrupted, true, false)
+                    && !journal.resolve(interrupted, true, true) && data.getProgress(order) == 0,
+                    "Resolution changed quest progress or settled twice");
+        } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException(e);
+        }
         System.out.println("Questweft interrupted debit refused credit and replay");
         var priorDelivery = new Object();
         ResourceEvents.delivered(furnace, priorDelivery, bread);
@@ -236,6 +259,68 @@ public class QuestweftGameTest {
             return true;
         }) && data.isCompleted(order) && data.getProgress(rival) == 0, "Exact order failed");
         System.out.println("Questweft exclusive debit checks passed");
+        try {
+            var server = level.getServer();
+            for (var malformed : java.util.List.of("{}", "{name:'incomplete',lock:false}")) {
+                var broken = UUID.randomUUID();
+                var bad = server.getWorldPath(ServerQuestFile.FTBQUESTS_DATA).resolve(broken + ".json5");
+                java.nio.file.Files.createDirectories(bad.getParent());
+                java.nio.file.Files.writeString(bad, malformed, java.nio.file.StandardOpenOption.CREATE_NEW);
+                try {
+                    HandIns.savedTeam(server, broken);
+                    throw new AssertionError("Invalid JSON5 team accepted");
+                } catch (java.io.IOException expected) {
+                    test.assertTrue(expected.getCause() != null, "Lost invalid team diagnosis");
+                } finally {
+                    java.nio.file.Files.delete(bad);
+                }
+            }
+            System.out.println("Questweft incomplete team JSON5 rejected");
+            var payer = new net.neoforged.neoforge.common.util.FakePlayer(level,
+                    new com.mojang.authlib.GameProfile(UUID.nameUUIDFromBytes(
+                            "OfflinePlayer:Weft26".getBytes(java.nio.charset.StandardCharsets.UTF_8)), "Weft26"));
+            payer.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+            payer.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.BREAD, 8));
+            var goal = new Quest(51110, quest.getChapter());
+            goal.onCreated();
+            var personal = (ProcessingTask) TaskTypes.TYPES.get(Identifier.parse("questweft:personal_hand_in")).create(51111, goal);
+            var terms = new Json5Object();
+            terms.addProperty("count", 3L);
+            terms.addProperty("output", "minecraft:bread");
+            terms.addProperty("personal_xp", 7);
+            personal.readData(terms, level.registryAccess());
+            personal.onCreated();
+            var reward = new dev.ftb.mods.ftbquests.quest.reward.XPReward(51112, goal, 7);
+            var tag = new Json5Object();
+            tag.addProperty("team_reward", true);
+            tag.addProperty("auto", "disabled");
+            tag.addProperty("xp", 7);
+            reward.readData(tag, level.registryAccess());
+            reward.onCreated();
+            var op = UUID.randomUUID();
+            test.assertTrue(personal.payPersonal(data, server, payer, 3, op), "Personal payment failed");
+            test.assertTrue(HandIns.journal(server).read(op).stage() == HandInJournal.Stage.SETTLED,
+                    "Unverified JSON5 payment");
+            test.assertTrue(HandIns.resume(server, payer, data, op) && payer.getMainHandItem().getCount() == 5
+                    && payer.totalExperience == 7 && HandIns.savedTeam(server, data.getTeamId()).getProgress(personal) == 3,
+                    "Personal payment replay");
+            test.assertTrue(reward.isTeamReward(), "Expected shared reward");
+            data.claimReward(payer, reward, false);
+            data.claimReward(payer, reward, false);
+            var snapshot = HandIns.playerSnapshot(server, payer);
+            var claimId = UUID.fromString(snapshot.getCompoundOrEmpty("NeoForgeData")
+                    .getStringOr("questweft:last_shared_xp", ""));
+            var settled = HandIns.journal(server).read(claimId);
+            test.assertTrue(settled != null && settled.request().task() == reward.id
+                    && settled.stage() == HandInJournal.Stage.SETTLED, "Missing shared claim proof");
+            test.assertTrue(payer.totalExperience == 14 && snapshot.getIntOr("XpTotal", -1) == 14
+                    && HandIns.savedTeam(server, data.getTeamId()).isRewardClaimed(payer.getUUID(), reward)
+                    && HandIns.journal(server).open().stream().noneMatch(e -> e.request().task() == reward.id),
+                    "Shared payout did not settle exactly once");
+            System.out.println("Questweft personal and shared payment verified 5 bread, 3 units, 14 saved XP and one flag");
+        } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException(e);
+        }
         for (var indexed : tasks) test.assertTrue(file.getTask(indexed.id) == indexed, "Resource task missing from FTB index");
         Object token = new Object();
         ResourceEvents.generated(furnace, token, 123);

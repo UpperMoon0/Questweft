@@ -90,6 +90,9 @@ tasks.withType(JavaCompile).configureEach { options.incremental = false }
 
 if (project.hasProperty('editorTest')) {
     sourceSets.main.java.srcDir 'src/editorTest/java'
+    neoForge.runs.client {
+        programArguments.addAll('--width', '1280', '--height', '800')
+    }
     tasks.withType(Jar).configureEach { enabled = false }
 }
 

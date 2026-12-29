@@ -2,6 +2,7 @@ package dev.nstut.questweft;
 
 import dev.ftb.mods.ftblibrary.util.NameMap;
 import dev.ftb.mods.ftblibrary.client.config.EditableConfigGroup;
+import dev.ftb.mods.ftblibrary.client.config.editable.EditableConfigValue;
 import net.minecraft.core.BlockPos;
 import de.marhali.json5.Json5Object;
 import dev.ftb.mods.ftblibrary.json5.Json5Util;
@@ -29,14 +30,16 @@ final class Selection {
     private int[] bounds() {
         if (!corners.equals(parsed)) {
             parsed = corners;
-            bounds = null;
-            String[] fields = corners.trim().split("[,\\s]+", 7);
-            if (fields.length == 6) {
-                try { bounds = Arrays.stream(fields).mapToInt(Integer::parseInt).toArray(); }
-                catch (NumberFormatException ignored) { }
-            }
+            bounds = parseBounds(corners);
         }
         return bounds;
+    }
+
+    private static int[] parseBounds(String corners) {
+        String[] fields = corners.trim().split("[,\\s]+", 7);
+        if (fields.length != 6) return null;
+        try { return Arrays.stream(fields).mapToInt(Integer::parseInt).toArray(); }
+        catch (NumberFormatException ignored) { return null; }
     }
 
     boolean overlaps(Identifier dim, int x, int z, BlockPos center) {
@@ -83,23 +86,46 @@ final class Selection {
         };
     }
 
-    void edit(EditableConfigGroup group, boolean stock, boolean measurement) {
-        edit(group, stock, measurement, false);
+    static boolean validDimension(Scope selected, String dim) {
+        if (dim.isEmpty()) return selected != Scope.AREA && selected != Scope.DIMENSION;
+        var parsed = Identifier.tryParse(dim);
+        return parsed != null && parsed.toString().equals(dim);
     }
 
-    void edit(EditableConfigGroup group, boolean stock, boolean measurement, boolean exclusive) {
+    record Draft(EditableConfigValue<Scope> scope, EditableConfigValue<Aggregate> aggregation, EditableConfigValue<String> dimension,
+                 EditableConfigValue<String> corners, boolean stock) {
+        boolean inventory() { return scope.getValue() == Scope.PLAYER || scope.getValue() == Scope.TEAM; }
+        boolean sumsMany() { return scope.getValue() != Scope.SINGLE && aggregation.getValue() == Aggregate.SUM; }
+
+        String problem() {
+            Scope selected = scope.getValue();
+            if (selected == Scope.INVALID || inventory() && !stock) return "questweft.editor.bad_scope";
+            if (aggregation != null && aggregation.getValue() == Aggregate.INVALID) return "questweft.editor.bad_aggregation";
+            if (!validDimension(selected, dimension.getValue())) return "questweft.editor.bad_dimension";
+            if (selected == Scope.AREA && (corners == null || parseBounds(corners.getValue()) == null))
+                return "questweft.editor.bad_corners";
+            return "";
+        }
+    }
+
+    Draft edit(EditableConfigGroup group, boolean stock, boolean measurement) {
+        return edit(group, stock, measurement, false);
+    }
+
+    Draft edit(EditableConfigGroup group, boolean stock, boolean measurement, boolean exclusive) {
         Scope[] options = exclusive ? new Scope[]{Scope.SINGLE, Scope.LINKED} : Arrays.stream(Scope.values()).filter(s -> s == scope || (s != Scope.INVALID &&
                 (stock || (s != Scope.PLAYER && s != Scope.TEAM)))).toArray(Scope[]::new);
-        group.addEnum("scope", scope, v -> scope = v, NameMap.of(Scope.SINGLE, options)
+        var selected = group.addEnum("scope", scope, v -> scope = v, NameMap.of(Scope.SINGLE, options)
                 .name(v -> Component.translatable("questweft.scope." + v)).create()).setNameKey("questweft.editor.scope");
-        if (measurement) group.addEnum("aggregation", aggregation, v -> aggregation = v,
+        var aggregate = measurement ? group.addEnum("aggregation", aggregation, v -> aggregation = v,
                 NameMap.of(Aggregate.SUM, aggregation == Aggregate.INVALID ? Aggregate.values() :
                         new Aggregate[]{Aggregate.SUM, Aggregate.HIGHEST, Aggregate.LOWEST})
-                        .name(v -> Component.translatable("questweft.aggregate." + v)).create()).setNameKey("questweft.editor.aggregation");
-        group.addString("dimension", dimension, v -> dimension = v, "", null).setNameKey("questweft.editor.dimension");
-        if (exclusive) return;
-        group.addInt("radius", radius, v -> radius = v, 16, 0, 256).setNameKey("questweft.editor.radius");
-        group.addString("corners", corners, v -> corners = v, "", null).setNameKey("questweft.editor.corners");
+                        .name(v -> Component.translatable("questweft.aggregate." + v)).create()).setNameKey("questweft.editor.aggregation") : null;
+        var dim = group.addString("dimension", dimension, v -> dimension = v, "", null).setNameKey("questweft.editor.dimension");
+        if (exclusive) return new Draft(selected, aggregate, dim, null, stock);
+        group.add("radius", Picker.integer(0, 256), radius, v -> radius = v, 16).setNameKey("questweft.editor.radius");
+        var area = group.addString("corners", corners, v -> corners = v, "", null).setNameKey("questweft.editor.corners");
+        return new Draft(selected, aggregate, dim, area, stock);
     }
 
     void write(Json5Object tag) {

@@ -54,7 +54,7 @@ public final class CompoundTask extends Task {
     @Override public void fillConfigGroup(EditableConfigGroup group) {
         super.fillConfigGroup(group);
         group.addString("members", members, v -> configure(v, required), "", null);
-        group.addInt("required", required, v -> configure(members, v), 0, 0, 64);
+        group.add("required", Picker.integer(0, 64), required, v -> configure(members, v), 0);
     }
 
     @Override public void writeData(Json5Object tag, HolderLookup.Provider provider) {

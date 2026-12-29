@@ -16,12 +16,37 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 /** Display a native task editor with a transient quest in an isolated client run. */
 @EventBusSubscriber(modid = "questweft", value = Dist.CLIENT)
 public final class EditorFixture {
-    private static int ticks;
+    private static int ticks, capture;
     @SubscribeEvent public static void tick(ClientTickEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
+        if (capture != 0) {
+            if (++capture == 30 || capture == 90) {
+                int scale = capture == 30 ? 2 : 3;
+                mc.options.guiScale().set(scale);
+                mc.resizeGui();
+            }
+            if (capture == 75 || capture == 140) {
+                String name = "objective-" + mc.getWindow().getGuiScale() + ".png";
+                net.minecraft.client.Screenshot.grab(mc.gameDirectory, name, mc.getMainRenderTarget(), 1,
+                        message -> System.out.println("Questweft layout " + message.getString()));
+            }
+            if (capture == 145) EditorInteraction.showInvalidNumber(mc);
+            if (capture == 160) {
+                net.minecraft.client.Screenshot.grab(mc.gameDirectory, "invalid-number-" + mc.getWindow().getGuiScale() + ".png",
+                        mc.getMainRenderTarget(), 1,
+                        message -> System.out.println("Questweft numeric error " + message.getString()));
+            }
+            if (capture == 180) mc.stop();
+            return;
+        }
         if (!(mc.screen instanceof TitleScreen) || mc.getOverlay() != null || ++ticks != 30) return;
         var file = new ClientQuestFile();
-        var quest = new Quest(10001, new Chapter(10002, file, new ChapterGroup(10003, file)));
+        var chapter = new Chapter(10002, file, file.getDefaultChapterGroup());
+        chapter.onCreated();
+        if (!chapter.getQuests().isEmpty()) throw new AssertionError("Expected blank chapter");
+        EditorInteraction.run(chapter);
+        var quest = new Quest(10001, chapter);
+        quest.onCreated();
         checkSustained(quest);
         var type = TaskTypes.TYPES.get(Identifier.parse("questweft:items"));
         var task = type.create(10004, quest);
@@ -53,6 +78,26 @@ public final class EditorFixture {
                 net.minecraft.world.item.Items.BREAD, net.minecraft.core.component.DataComponentMap.EMPTY);
         selected.updateValue(new net.minecraft.world.item.ItemStack(bread, 1));
         value.updateValue(128L);
+        var duration = fields.getValues().stream().filter(v -> v.id.equals("duration"))
+                .map(dev.ftb.mods.ftblibrary.client.config.editable.EditableInt.class::cast).findFirst().orElseThrow();
+        var preview = fields.getValues().stream().filter(v -> v.id.equals("preview"))
+                .map(dev.ftb.mods.ftblibrary.client.config.editable.EditableString.class::cast).findFirst().orElseThrow();
+        for (var text : java.util.List.of("", "+", "-", "-1", " 1", "9223372036854775808"))
+            if (duration.parse(null, text) || value.parse(null, text)) throw new AssertionError("Accepted " + text);
+        if (!duration.parse(duration::updateValue, "010") || duration.getValue() != 10
+                || !value.parse(value::updateValue, "010") || value.getValue() != 10L
+                || duration.scrollValue(Integer.MAX_VALUE, true).isPresent()
+                || value.scrollValue(Long.MAX_VALUE, true).isPresent())
+            throw new AssertionError("Decimal parsing or scroll bounds");
+        value.updateValue(128L);
+        duration.updateValue(0);
+        String instant = preview.getStringForGUI("").getString();
+        if (!instant.contains("once") || !instant.contains("bread@north") || !instant.contains("128 items"))
+            throw new AssertionError("One-time preview " + instant);
+        duration.updateValue(1200);
+        String sustained = preview.getStringForGUI("").getString();
+        if (!sustained.contains("1200 ticks") || sustained.contains("once"))
+            throw new AssertionError("Sustained preview " + sustained);
         group.save(true);
         task.writeData(check, net.minecraft.core.RegistryAccess.EMPTY);
         var restored = type.create(10005, quest);
@@ -73,8 +118,10 @@ public final class EditorFixture {
         if (Json5Util.getLong(after, "threshold").orElseThrow() != 128 || Json5Util.getInt(after, "duration").orElseThrow() != 1200
                 || Json5Util.getInt(after, "grace").orElseThrow() != 40
                 || !"minecraft:bread@north".equals(Json5Util.getString(after, "filter").orElseThrow())) throw new AssertionError("Editor reload failed");
+        if (!restored.getAltTitle().getString().endsWith(sustained)) throw new AssertionError("Reloaded preview");
         System.out.println("Questweft editor cancel, save and reload passed with 40 ticks of grace");
         restored.onEditButtonClicked(mc::stop, restored.getAltTitle());
+        if ("1".equals(System.getenv("QUESTWEFT_CAPTURE_EDITOR"))) capture = 1;
     }
 
     private static void checkSustained(Quest quest) {
