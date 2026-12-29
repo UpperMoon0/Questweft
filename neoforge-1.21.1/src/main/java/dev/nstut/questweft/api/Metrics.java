@@ -52,6 +52,44 @@ public final class Metrics {
         long read(BlockEntity target, String filter);
     }
 
+    /** Common setup only. All fields are optional extensions to the existing probe model. */
+    public record Presentation(int interval, java.util.function.LongFunction<net.minecraft.network.chat.Component> quantity) {
+        public Presentation {
+            // Limit intervals to the lifetime of an outstanding hover request.
+            if (interval < 1 || interval > 20) throw new IllegalArgumentException("Expected 1..20 ticks");
+            java.util.Objects.requireNonNull(quantity);
+        }
+    }
+
+    private static final java.util.Map<ResourceLocation, Presentation> displays = new java.util.HashMap<>();
+
+    public static void present(String id, Presentation display) {
+        var key = ResourceLocation.parse(id);
+        if (!identities.containsKey(key)) throw new IllegalArgumentException("Register the metric first: " + id);
+        if (displays.putIfAbsent(key, java.util.Objects.requireNonNull(display)) != null)
+            throw new IllegalStateException("Duplicate presentation for " + id);
+    }
+
+    public static Presentation presentation(ResourceLocation key) { return displays.get(key); }
+
+    /** Register a binary machine, network or structure condition. A null identity means unavailable.
+     * Resolve the same live identity for every endpoint of one logical machine.
+     * The detector is invoked only for applicable endpoints. */
+    public static void registerCondition(String id, String icon,
+            java.util.function.Function<BlockEntity, Object> identity,
+            java.util.function.BiPredicate<BlockEntity, String> detector, EditorRules.Rule filter) {
+        java.util.Objects.requireNonNull(detector);
+        java.util.Objects.requireNonNull(filter);
+        if (TaskTypes.TYPES.containsKey(ResourceLocation.parse(id))) throw new IllegalStateException("Duplicate task " + id);
+        java.util.Objects.requireNonNull(identity);
+        EditorRules.register(id, filter.kind(), filter.optional(), filter.sided(), filter.error(), filter.accepts());
+        EditorRules.flag(id);
+        register(id, icon, (entity, value) -> {
+            if (!filter.problem(value).isEmpty()) return unavailable(Failure.FILTER);
+            return detector.test(entity, value) ? 1 : 0;
+        }, identity);
+    }
+
     public static void register(String id, String icon, Probe probe) {
         register(id, icon, probe, entity -> entity);
     }

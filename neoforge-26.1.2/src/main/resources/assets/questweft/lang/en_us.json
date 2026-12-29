@@ -1,4 +1,13 @@
 {
+  "questweft.observe.best": "Best window: %s%s",
+  "questweft.observe.recent": "Recent readings: %s",
+  "ftbquests.task.questweft.furnace_lit": "Lit furnaces",
+  "ftbquests.task.questweft.furnace_lit.threshold": "Lit furnaces",
+  "ftbquests.task.questweft.furnace_lit.duration": "Consecutive ticks",
+  "ftbquests.task.questweft.furnace_lit.comparison": "Comparison",
+  "ftbquests.task.questweft.furnace_lit.filter": "Leave blank",
+  "questweft.lit": "%s lit",
+  "questweft.metric.questweft.furnace_lit.low": "Supply fuel and a valid recipe. A lit furnace can still have a blocked output.",
   "questweft.observe.jobs": " jobs",
   "questweft.editor.jobs": "Completed jobs per batch",
   "questweft.editor.mb": "Millibuckets per batch",

@@ -237,6 +237,25 @@ public class QuestweftGameTest {
             test.assertTrue(data.getProgress(metric) == (mode == 0 ? 90 : mode == 1 ? 250 : 1),
                     "Output registration, filter or deduplication failed for " + id);
         }
+        var production = TaskTypes.TYPES.get(Identifier.parse("questweft:item_production"));
+        for (String result : java.util.List.of("", "minecraft:apple", "minecraft:stick")) {
+            var batch = (ProcessingTask) production.create(51920 + tasks.size(), quest);
+            var config = new Json5Object();
+            config.addProperty("count", 1000);
+            config.addProperty("output", result);
+            config.addProperty("input", "minecraft:oak_log");
+            batch.readData(config, level.registryAccess());
+            batch.onCreated();
+            tasks.add(batch);
+        }
+        var batchToken = new Object();
+        for (int repeat = 0; repeat < 2; repeat++)
+            ResourceEvents.producedBatch(furnace, batchToken, null, new ItemStack(Items.OAK_LOG),
+                    java.util.List.of(new ItemStack(Items.STICK, 2), ItemStack.EMPTY,
+                            new ItemStack(Items.APPLE), new ItemStack(Items.STICK, 4)));
+        test.assertTrue(data.getProgress(tasks.get(tasks.size() - 3)) == 7
+                && data.getProgress(tasks.get(tasks.size() - 2)) == 1
+                && data.getProgress(tasks.getLast()) == 6, "Secondary or repeated output miscounted");
         String orderId = "questweft:test_surrender";
         var orderKey = Identifier.parse(orderId);
         if (!TaskTypes.TYPES.containsKey(orderKey)) Processing.registerSurrender(orderId, "minecraft:item/bread");
@@ -389,6 +408,11 @@ public class QuestweftGameTest {
         ResourceEvents.converted(furnace, new Object(), 4, 5);
         ResourceEvents.converted(furnace, new Object(), 1, 2);
         furnace.setItem(2, new ItemStack(Items.IRON_INGOT, 7));
+        var lit = (MeasurementTask) TaskTypes.TYPES.get(Identifier.parse("questweft:furnace_lit")).create(51950, quest);
+        lit.onCreated();
+        test.assertTrue(lit.autoSubmitOnPlayerTick() == 5, "Provider sampling interval");
+        lit.measure(data, level.getServer());
+        test.assertTrue(data.getProgress(lit) == 0, "Cold furnace");
         furnace.setItem(0, new ItemStack(Items.RAW_IRON));
         furnace.setItem(1, new ItemStack(Items.COAL));
         long[] expected = {0, 123, 50, 7, 3, 500, 8000};
@@ -397,6 +421,9 @@ public class QuestweftGameTest {
                     "Incorrect evidence for " + tasks.get(i).key + " got " + data.getProgress(tasks.get(i)));
         }
         test.runAfterDelay(12, () -> {
+            lit.measure(data, level.getServer());
+            test.assertTrue(data.getProgress(lit) == 1, "Burning furnace");
+            lit.deleteSelf();
             test.assertTrue(hopper.getItem(0).getCount() == 3 && data.getProgress(tasks.get(3)) == 7, "Blocked push counted");
             receiver.clearContent();
         });

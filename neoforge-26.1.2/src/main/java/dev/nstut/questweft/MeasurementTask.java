@@ -35,7 +35,10 @@ public final class MeasurementTask extends Task {
     }
 
     @Override public TaskType getType() { return TaskTypes.TYPES.get(key); }
-    @Override public int autoSubmitOnPlayerTick() { return duration > 0 ? 1 : 20; }
+    @Override public int autoSubmitOnPlayerTick() {
+        var display = Metrics.presentation(key);
+        return duration > 0 ? 1 : display == null ? 20 : display.interval();
+    }
     private Condition condition() { return new Condition(threshold, comparison, duration); }
     @Override public long getMaxProgress() { return condition().maximum(); }
 
@@ -78,6 +81,8 @@ public final class MeasurementTask extends Task {
             return;
         }
         appendReading(list, latest);
+        String recent = hover.recent();
+        if (!recent.isEmpty()) list.add(net.minecraft.network.chat.Component.translatable("questweft.observe.recent", recent));
     }
 
     boolean showLowHint(long value) {
@@ -111,6 +116,8 @@ public final class MeasurementTask extends Task {
     }
 
     private Component quantity(long amount) {
+        var display = Metrics.presentation(key);
+        if (display != null) return display.quantity().apply(amount);
         var unit = Component.translatableWithFallback(label("unit"), "");
         if (amount == 1) unit = Component.translatableWithFallback(label("unit.one"), unit.getString());
         return Component.literal(Long.toString(amount)).append(unit);

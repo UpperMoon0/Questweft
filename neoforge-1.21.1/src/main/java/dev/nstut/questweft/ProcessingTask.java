@@ -237,6 +237,10 @@ public final class ProcessingTask extends Task {
         });
         list.add(net.minecraft.network.chat.Component.translatable("questweft.observe.rolling",
                 window, latest.value(), Window.target(count, batches), unit));
+        String recent = hover.recent();
+        if (!recent.isEmpty()) list.add(net.minecraft.network.chat.Component.translatable("questweft.observe.recent", recent));
+        if (best && latest.status() == Observation.Status.VALUE)
+            list.add(net.minecraft.network.chat.Component.translatable("questweft.observe.best", latest.progress(), unit));
         if (sustain > 0) list.add(net.minecraft.network.chat.Component.translatable("questweft.observe.rate_remaining",
                 Math.max(0L, sustain - Math.max(0L, latest.progress() - 1L))));
         if (latest.value() == 0) list.add(net.minecraft.network.chat.Component.translatable("questweft.status.hint"));
@@ -359,7 +363,20 @@ public final class ProcessingTask extends Task {
 
     public static void quantity(BlockEntity source, ResourceLocation key, Object operation, @org.jetbrains.annotations.Nullable ResourceLocation recipe,
                               ItemStack input, ItemStack output, String fluid, long amount) {
-        if (amount <= 0 || IN_PAYMENT.get() != null) return;
+        if (amount <= 0) return;
+        distribute(source, key, operation, recipe, input,
+                filter -> (fluid == null ? matches(filter, output) : filter.isEmpty() || filter.equals(fluid)) ? amount : 0);
+    }
+
+    public static void batch(BlockEntity source, Object operation, ResourceLocation recipe, ItemStack input,
+                             java.util.Map<String, Long> amounts) {
+        distribute(source, ResourceLocation.parse("questweft:item_production"), operation, recipe, input,
+                filter -> amounts.getOrDefault(filter, 0L));
+    }
+
+    private static void distribute(BlockEntity source, ResourceLocation key, Object operation, ResourceLocation recipe,
+                                   ItemStack input, java.util.function.ToLongFunction<String> units) {
+        if (source == null || IN_PAYMENT.get() != null) return;
         if (!(source.getLevel() instanceof ServerLevel level) || !level.getServer().isSameThread()
                 || source.isRemoved() || operation == null) return;
         Bindings state = Bindings.of(level.getServer());
@@ -369,16 +386,18 @@ public final class ProcessingTask extends Task {
         var data = file.getNullableTeamData(team);
         if (data == null || data.isLocked()) return;
         // Freeze eligibility before any completion can unlock the next task or quest.
-        var eligible = new java.util.ArrayList<ProcessingTask>();
+        record Credit(ProcessingTask task, long units) {}
+        var eligible = new java.util.ArrayList<Credit>();
         for (var task : state.processingTasks(file, key)) {
             if (task.exclusive || state.wasLocked(team, operation, task)) continue;
             if (!state.accepts(team, source, task.selection) || file.getTask(task.id) != task || (!task.recipe.isEmpty() && (recipe == null || !task.recipe.equals(recipe.toString())))
-                    || !matches(task.input, input) || !(fluid == null ? matches(task.output, output) : task.output.isEmpty() || task.output.equals(fluid))
+                    || !matches(task.input, input)
                     || data.isCompleted(task) || !data.canStartTasks(task.getQuest()) || !task.checkTaskSequence(data)) continue;
-            if (data.getProgress(task) < task.getMaxProgress()) eligible.add(task);
+            long amount = units.applyAsLong(task.output);
+            if (amount > 0 && data.getProgress(task) < task.getMaxProgress()) eligible.add(new Credit(task, amount));
         }
-        for (var task : eligible) {
-            task.update(data, source.getLevel().getServer(), amount, operation);
+        for (var credit : eligible) {
+            credit.task().update(data, source.getLevel().getServer(), credit.units(), operation);
         }
     }
 
