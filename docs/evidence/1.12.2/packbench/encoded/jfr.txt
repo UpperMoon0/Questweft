@@ -1,0 +1,64 @@
+Trial 1, teams=2 (bench2.skkBmv)
+verified=200 over50ms=0 p95Ns=3575180 p99Ns=21438380 maxNs=43026780
+sample=1 start=2026-12-29T14:54:01.932950769Z markerNs=27849357 gameNs=27881935
+sample=2 start=2026-12-29T14:54:02.010198167Z markerNs=43005389 gameNs=43026780
+  jdk.ExecutionSample 2026-12-29T14:54:02.027506203Z durationNs=0 java.lang.String.equals <- org.objectweb.asm.Item.isEqualTo <- org.objectweb.asm.ClassWriter.get <- org.objectweb.asm.ClassWriter.addType <- org.objectweb.asm.MethodWriter.visitFrame <- org.objectweb.asm.commons.LocalVariablesSorter.visitFrame <- org.objectweb.asm.commons.RemappingMethodAdapter.visitFrame <- org.objectweb.asm.ClassReader.readCode <- org.objectweb.asm.ClassReader.readMethod <- org.objectweb.asm.ClassReader.accept <- org.objectweb.asm.ClassReader.accept <- net.minecraftforge.fml.common.asm.transformers.DeobfuscationTransformer.transform <- net.minecraft.launchwrapper.LaunchClassLoader.runTransformers
+sample=23 start=2026-12-29T14:54:03.034434359Z markerNs=7673704 gameNs=7694685
+sample=77 start=2026-12-29T14:54:05.737971209Z markerNs=18343421 gameNs=21438380
+sample=102 start=2026-12-29T14:54:06.982686519Z markerNs=12858486 gameNs=12867991
+  jdk.ExecutionSample 2026-12-29T14:54:06.990306844Z durationNs=0 org.objectweb.asm.ClassReader.<init> <- net.minecraftforge.fml.common.asm.transformers.TerminalTransformer.transform <- net.minecraft.launchwrapper.LaunchClassLoader.runTransformers <- net.minecraft.launchwrapper.LaunchClassLoader.findClass <- java.lang.ClassLoader.loadClass <- java.lang.ClassLoader.loadClass <- dev.nstut.questweft.refined_storage.Traffic.record <- dev.nstut.questweft.refined_storage.Traffic.deliver <- com.raoulvdberge.refinedstorage.apiimpl.network.node.NetworkNodeExporter.update <- com.raoulvdberge.refinedstorage.apiimpl.network.NetworkNodeListener.onWorldTick <- net.minecraftforge.fml.common.eventhandler.ASMEventHandler_148_NetworkNodeListener_onWorldTick_WorldTickEvent.invoke
+overlappingServerEvents=3 overlappingGCPauses=0
+Trial 2, teams=0 (bench0.KKuwAU)
+verified=200 over50ms=0 p95Ns=1667086 p99Ns=9267138 maxNs=46622303
+sample=1 start=2026-12-29T14:54:35.323980777Z markerNs=46588574 gameNs=46622303
+  GC pause 2026-12-29T14:54:35.342676677Z durationNs=15465286
+  jdk.ExecutionSample 2026-12-29T14:54:35.358444806Z durationNs=0 java.util.HashMap.resize <- java.util.HashMap.putVal <- java.util.HashMap.put <- sun.net.www.protocol.jar.URLJarFile.getManifest <- net.minecraft.launchwrapper.LaunchClassLoader.findClass <- java.lang.ClassLoader.loadClass <- java.lang.ClassLoader.loadClass <- appeng.helpers.PatternHelper.isValidItemForSlot <- appeng.helpers.PatternHelper.getOutput <- appeng.crafting.CraftingTreeProcess.<init> <- appeng.crafting.CraftingTreeNode.<init> <- appeng.crafting.CraftingJob.getCraftingTree <- appeng.crafting.CraftingJob.<init> <- appeng.me.cache.CraftingGridCache.beginCraftingJob <- dev.nstut.questweft.PackBench.craft
+sample=2 start=2026-12-29T14:54:35.419880391Z markerNs=37009404 gameNs=37020711
+  jdk.ExecutionSample 2026-12-29T14:54:35.429642532Z durationNs=0 java.util.HashMap.getNode <- java.util.HashMap.get <- sun.net.www.protocol.jar.URLJarFile.getManifest <- net.minecraft.launchwrapper.LaunchClassLoader.findClass <- java.lang.ClassLoader.loadClass <- java.lang.ClassLoader.loadClass <- com.raoulvdberge.refinedstorage.apiimpl.autocrafting.registry.CraftingTaskFactory.create <- com.raoulvdberge.refinedstorage.apiimpl.autocrafting.CraftingManager.create <- com.raoulvdberge.refinedstorage.apiimpl.autocrafting.CraftingManager.request <- dev.nstut.questweft.PackBench.craft <- dev.nstut.questweft.PackBench.observe <- net.minecraftforge.fml.common.eventhandler.ASMEventHandler_115_PackBench_observe_WorldTickEvent.invoke
+sample=11 start=2026-12-29T14:54:35.824644446Z markerNs=9235771 gameNs=9267138
+sample=149 start=2026-12-29T14:54:42.724042664Z markerNs=5548674 gameNs=5619489
+sample=150 start=2026-12-29T14:54:42.778868248Z markerNs=5245766 gameNs=5268019
+overlappingServerEvents=3 overlappingGCPauses=1
+Trial 3, teams=1 (bench1.QbqBbm)
+verified=200 over50ms=0 p95Ns=5712071 p99Ns=11980127 maxNs=33450937
+sample=1 start=2026-12-29T14:55:08.555885559Z markerNs=25040314 gameNs=25055466
+sample=2 start=2026-12-29T14:55:08.630205808Z markerNs=33453391 gameNs=33450937
+  jdk.ExecutionSample 2026-12-29T14:55:08.635869717Z durationNs=0 sun.net.www.protocol.jar.URLJarFile.getManifest <- net.minecraft.launchwrapper.LaunchClassLoader.findClass <- java.lang.ClassLoader.loadClass <- java.lang.ClassLoader.loadClass <- appeng.me.cluster.implementations.CraftingCPUCluster.getListOfItem <- appeng.me.cluster.implementations.CraftingCPUCluster.prepareElapsedTime <- appeng.me.cluster.implementations.CraftingCPUCluster.submitJob <- appeng.me.cache.CraftingGridCache.submitJob <- dev.nstut.questweft.PackBench.craft <- dev.nstut.questweft.PackBench.observe <- net.minecraftforge.fml.common.eventhandler.ASMEventHandler_115_PackBench_observe_WorldTickEvent.invoke
+sample=23 start=2026-12-29T14:55:09.657200492Z markerNs=8741673 gameNs=8742233
+sample=108 start=2026-12-29T14:55:13.914670295Z markerNs=7058252 gameNs=9034926
+sample=150 start=2026-12-29T14:55:16.013181161Z markerNs=11966457 gameNs=11980127
+overlappingServerEvents=4 overlappingGCPauses=0
+Trial 4, teams=1 (bench1.z4Z9xs)
+verified=200 over50ms=0 p95Ns=3088900 p99Ns=6495299 maxNs=41786382
+sample=1 start=2026-12-29T14:55:41.688189590Z markerNs=41755587 gameNs=41786382
+  GC pause 2026-12-29T14:55:41.705881902Z durationNs=15471441
+sample=2 start=2026-12-29T14:55:41.779242296Z markerNs=38084726 gameNs=38083645
+sample=11 start=2026-12-29T14:55:42.189788331Z markerNs=6017741 gameNs=6026204
+sample=23 start=2026-12-29T14:55:42.788870614Z markerNs=6475058 gameNs=6495299
+sample=150 start=2026-12-29T14:55:49.142014581Z markerNs=5596068 gameNs=5611311
+overlappingServerEvents=4 overlappingGCPauses=1
+Trial 5, teams=0 (bench0.fKIp4q)
+verified=200 over50ms=1 p95Ns=1643171 p99Ns=10387355 maxNs=51142533
+sample=1 start=2026-12-29T14:56:15.323947958Z markerNs=51105168 gameNs=51142533
+  GC pause 2026-12-29T14:56:15.351013150Z durationNs=17313420
+  jdk.JavaMonitorEnter 2026-12-29T14:56:15.350917529Z durationNs=17863618 com.melonstudios.createlegacy.tileentity.TileEntityHandCrank.tick <- com.melonstudios.createlegacy.tileentity.abstractions.AbstractTileEntityKinetic.func_73660_a <- net.minecraft.world.World.func_72939_s <- net.minecraft.world.WorldServer.func_72939_s <- net.minecraft.server.MinecraftServer.func_71190_q
+  jdk.ExecutionSample 2026-12-29T14:56:15.325129827Z durationNs=0 java.nio.HeapByteBuffer.<init> <- java.nio.ByteBuffer.wrap <- java.nio.ByteBuffer.wrap <- java.util.zip.ZipCoder.getBytes <- java.util.zip.ZipFile.getEntry <- java.util.jar.JarFile.getEntry <- java.util.jar.JarFile.getJarEntry <- sun.misc.URLClassPath$JarLoader.getResource <- sun.misc.URLClassPath$JarLoader.findResource <- sun.misc.URLClassPath.findResource <- java.net.URLClassLoader$2.run <- java.net.URLClassLoader$2.run <- java.security.AccessController.doPrivileged <- java.net.URLClassLoader.findResource <- net.minecraft.launchwrapper.LaunchClassLoader.findCodeSourceConnectionFor <- net.minecraft.launchwrapper.LaunchClassLoader.findClass
+  jdk.ExecutionSample 2026-12-29T14:56:15.335688368Z durationNs=0 sun.net.www.protocol.jar.URLJarFile.getManifest <- net.minecraft.launchwrapper.LaunchClassLoader.findClass <- java.lang.ClassLoader.loadClass <- java.lang.ClassLoader.loadClass <- appeng.crafting.CraftingTreeNode.<init> <- appeng.crafting.CraftingJob.getCraftingTree <- appeng.crafting.CraftingJob.<init> <- appeng.me.cache.CraftingGridCache.beginCraftingJob <- dev.nstut.questweft.PackBench.craft <- dev.nstut.questweft.PackBench.observe <- net.minecraftforge.fml.common.eventhandler.ASMEventHandler_115_PackBench_observe_WorldTickEvent.invoke <- net.minecraftforge.fml.common.eventhandler.ASMEventHandler.invoke
+sample=2 start=2026-12-29T14:56:15.424381216Z markerNs=35695210 gameNs=35724473
+  jdk.ExecutionSample 2026-12-29T14:56:15.430103102Z durationNs=0 java.util.HashMap$HashIterator.nextNode <- java.util.HashMap$KeyIterator.next <- sun.net.www.protocol.jar.URLJarFile.getManifest <- net.minecraft.launchwrapper.LaunchClassLoader.findClass <- java.lang.ClassLoader.loadClass <- java.lang.ClassLoader.loadClass <- appeng.me.cluster.implementations.CraftingCPUCluster.prepareElapsedTime <- appeng.me.cluster.implementations.CraftingCPUCluster.submitJob <- appeng.me.cache.CraftingGridCache.submitJob <- dev.nstut.questweft.PackBench.craft <- dev.nstut.questweft.PackBench.observe <- net.minecraftforge.fml.common.eventhandler.ASMEventHandler_115_PackBench_observe_WorldTickEvent.invoke
+  jdk.ExecutionSample 2026-12-29T14:56:15.441209173Z durationNs=0 org.objectweb.asm.ClassReader.readUTF <- org.objectweb.asm.ClassReader.readUTF8 <- org.objectweb.asm.ClassReader.readClass <- org.objectweb.asm.ClassReader.readFrameType <- org.objectweb.asm.ClassReader.readFrame <- org.objectweb.asm.ClassReader.readCode <- org.objectweb.asm.ClassReader.readMethod <- org.objectweb.asm.ClassReader.accept <- org.objectweb.asm.ClassReader.accept <- dev.nstut.questweft.refined_storage.launch.CraftTransformer.transform <- net.minecraftforge.fml.common.asm.ASMTransformerWrapper$TransformerWrapper.transform <- net.minecraft.launchwrapper.LaunchClassLoader.runTransformers
+sample=11 start=2026-12-29T14:56:15.824506499Z markerNs=10364762 gameNs=10387355
+  jdk.ExecutionSample 2026-12-29T14:56:15.828631797Z durationNs=0 org.objectweb.asm.MethodWriter.put <- org.objectweb.asm.ClassWriter.toByteArray <- net.minecraftforge.fml.common.asm.transformers.SideTransformer.transform <- net.minecraftforge.fml.common.asm.ASMTransformerWrapper$TransformerWrapper.transform <- net.minecraft.launchwrapper.LaunchClassLoader.runTransformers <- net.minecraft.launchwrapper.LaunchClassLoader.findClass <- java.lang.ClassLoader.loadClass <- java.lang.ClassLoader.loadClass <- dev.nstut.questweft.Claims.owner <- dev.nstut.questweft.ProcessingTask.dispatch <- dev.nstut.questweft.ProcessingTask.quantity <- dev.nstut.questweft.ProcessingTask.record
+sample=149 start=2026-12-29T14:56:22.723741453Z markerNs=5768924 gameNs=5782805
+sample=150 start=2026-12-29T14:56:22.778755371Z markerNs=5062178 gameNs=5082288
+overlappingServerEvents=6 overlappingGCPauses=1
+Trial 6, teams=2 (bench2.Cyu3QF)
+verified=200 over50ms=0 p95Ns=2638233 p99Ns=9072921 maxNs=36004548
+sample=1 start=2026-12-29T14:56:48.321935340Z markerNs=26811139 gameNs=26843587
+sample=2 start=2026-12-29T14:56:48.398143517Z markerNs=35882307 gameNs=36004548
+  jdk.ExecutionSample 2026-12-29T14:56:48.407144601Z durationNs=0 sun.net.www.protocol.jar.URLJarFile.getManifest <- net.minecraft.launchwrapper.LaunchClassLoader.findClass <- java.lang.ClassLoader.loadClass <- java.lang.ClassLoader.loadClass <- com.raoulvdberge.refinedstorage.apiimpl.API.createCraftingRequestInfo <- com.raoulvdberge.refinedstorage.apiimpl.autocrafting.CraftingManager.create <- com.raoulvdberge.refinedstorage.apiimpl.autocrafting.CraftingManager.request <- dev.nstut.questweft.PackBench.craft <- dev.nstut.questweft.PackBench.observe <- net.minecraftforge.fml.common.eventhandler.ASMEventHandler_115_PackBench_observe_WorldTickEvent.invoke <- net.minecraftforge.fml.common.eventhandler.ASMEventHandler.invoke
+  jdk.ExecutionSample 2026-12-29T14:56:48.428124985Z durationNs=0 org.objectweb.asm.ClassReader.readClass <- org.objectweb.asm.ClassReader.readCode <- org.objectweb.asm.ClassReader.readMethod <- org.objectweb.asm.ClassReader.accept <- org.objectweb.asm.ClassReader.accept <- net.minecraftforge.fml.common.asm.transformers.TerminalTransformer.transform <- net.minecraft.launchwrapper.LaunchClassLoader.runTransformers <- net.minecraft.launchwrapper.LaunchClassLoader.findClass <- java.lang.ClassLoader.loadClass <- java.lang.ClassLoader.loadClass <- com.raoulvdberge.refinedstorage.apiimpl.autocrafting.task.CraftingTask.calculateInternal <- com.raoulvdberge.refinedstorage.apiimpl.autocrafting.task.CraftingTask.calculate
+sample=11 start=2026-12-29T14:56:48.824342023Z markerNs=7305766 gameNs=7325175
+sample=23 start=2026-12-29T14:56:49.422793360Z markerNs=8974616 gameNs=9072921
+sample=149 start=2026-12-29T14:56:55.722108229Z markerNs=7412556 gameNs=7409120
+overlappingServerEvents=2 overlappingGCPauses=0

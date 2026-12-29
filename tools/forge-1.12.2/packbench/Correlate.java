@@ -1,5 +1,5 @@
 import java.nio.file.*;
-import java.time.*;
+import java.io.PrintWriter;
 import java.util.*;
 import jdk.jfr.consumer.*;
 
@@ -48,13 +48,25 @@ public final class Correlate {
         ticks.sort(Comparator.comparingInt(e -> e.getInt("sample")));
         long[] game = new long[200];
         String line = Files.readAllLines(Paths.get(args[1])).stream()
-                .filter(s -> s.contains("PACKBENCH 2 tickNs=")).findFirst().get();
+                .filter(s -> s.contains("PACKBENCH ") && s.contains(" tickNs=")).findFirst().get();
         String[] expected = line.substring(line.indexOf("tickNs=[") + 8, line.lastIndexOf(']')).split(", ");
         for (int i = 0; i < ticks.size(); i++) {
             RecordedEvent t = ticks.get(i);
             game[i] = t.getLong("gameNanos");
             if (t.getInt("sample") != i + 1 || game[i] != Long.parseLong(expected[i]))
                 throw new AssertionError("Tick mismatch " + (i + 1));
+        }
+        if (args.length == 3) {
+            try (PrintWriter out = new PrintWriter(Files.newBufferedWriter(Paths.get(args[2])))) {
+                out.println("sample,start,game_ns,marker_ns,cpu_ns,observer_wall_ns,observer_cpu_ns,packets,payload_bytes");
+                for (RecordedEvent t : ticks) {
+                    out.println(t.getInt("sample") + "," + t.getStartTime() + "," + t.getLong("gameNanos")
+                            + "," + t.getDuration().toNanos() + "," + t.getLong("cpuNanos")
+                            + "," + t.getLong("observerNanos") + "," + t.getLong("observerCpuNanos")
+                            + "," + t.getInt("encodedPackets") + "," + t.getInt("encodedBytes"));
+                }
+                if (out.checkError()) throw new java.io.IOException("Unable to write tick CSV");
+            }
         }
         Arrays.sort(game);
         long limit = Math.min(game[195], 50000001L);

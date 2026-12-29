@@ -95,3 +95,7 @@ trial=$(sed -n 's/^Trial 2 in //p' profile.log)
 The [instrumentation pilot](pilot.txt) had three ticks above 50 ms. Its [event matches](pilot-correlation.txt) include class loading beneath AE2 job planning on sample 1 and two Mekanism component stacks on sample 105. Sample 2 had no matching selected server-thread event. Marker setup overlapped the first measured tick in that pilot.
 
 With marker setup moved to warmup, the follow-up had zero ticks above 50 ms, p95 of 4.629 ms, p99 of 25.958 ms and a maximum of 44.247 ms. The slowest tick was sample 2. Two execution samples there showed class loading during AE2 job submission and class transformation during Refined Storage task creation. Sample 1 showed class transformation under Create Legacy. Neither recording had a GC pause overlapping a measured marker. Both profiled passes matched the production ledger and 170 FTB progress writes. The original six runs did not have JFR instrumentation, so the causes of their individual slow ticks remain unresolved.
+
+## Matched CPU and packet measurements
+
+A [six-trial profiled comparison](encoded/README.md) adds encoded FTB packet counts, payload lengths, server thread CPU clocks and separate timings for the observer loop. The results above remain the original unprofiled comparison and two early JFR runs.

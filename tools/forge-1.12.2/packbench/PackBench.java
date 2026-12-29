@@ -16,6 +16,9 @@ import com.melonstudios.createlegacy.tileentity.TileEntityMillstone;
 import io.netty.channel.*;
 import net.minecraft.util.EnumFacing;
 import net.minecraftforge.fml.common.network.NetworkRegistry;
+import net.minecraftforge.fml.common.network.internal.FMLProxyPacket;
+import java.lang.management.ManagementFactory;
+import java.lang.management.ThreadMXBean;
 import net.minecraftforge.fml.relauncher.Side;
 import java.util.concurrent.Future;
 import com.feed_the_beast.ftbquests.quest.Quest;
@@ -80,10 +83,18 @@ public final class PackBench {
     public static final class ProfileTick extends jdk.jfr.Event {
         public int sample;
         public long gameNanos;
+        public long cpuNanos;
+        public long observerNanos;
+        public long observerCpuNanos;
+        public int encodedPackets;
+        public int encodedBytes;
     }
 
     private static final boolean PROFILING = Boolean.getBoolean("weft.profile");
     private static ProfileTick marker;
+    private static final ThreadMXBean CPU = ManagementFactory.getThreadMXBean();
+    private static long tickCpuStart;
+    private static int encoded, payloadBytes;
 
     private static final int WARM = 50, SAMPLES = 200;
     private static final int TEAMS = MODE.equals("off") ? 0 : Integer.parseInt(MODE);
@@ -122,7 +133,25 @@ public final class PackBench {
         Quest quest = file.getTask(RS).quest;
         add(quest, "questweft_create:milling", TASK - 1, "input", "minecraft:wool");
         add(quest, "questweft_mekanism:factory_processing", TASK, "output", "minecraft:iron_ingot");
-        NetworkRegistry.INSTANCE.getChannel("ftbquests", Side.SERVER).pipeline().addLast(new ChannelOutboundHandlerAdapter() {
+        ChannelPipeline pipeline = NetworkRegistry.INSTANCE.getChannel("ftbquests", Side.SERVER).pipeline();
+        // Outbound Netty traversal is tail to head. Observe the encoded buffer before
+        // FMLOutboundHandler selects recipients. Never consume or retain the buffer.
+        pipeline.addAfter("fml:outbound", "packbench:encoded", new ChannelOutboundHandlerAdapter() {
+            @Override public void write(ChannelHandlerContext ctx, Object msg, ChannelPromise promise) {
+                if (ticks > WARM && ticks <= WARM + SAMPLES && msg instanceof FMLProxyPacket) {
+                    FMLProxyPacket packet = (FMLProxyPacket) msg;
+                    int bytes = packet.payload().readableBytes();
+                    encoded++;
+                    payloadBytes += bytes;
+                    if (marker != null) {
+                        marker.encodedPackets++;
+                        marker.encodedBytes += bytes;
+                    }
+                }
+                ctx.write(msg, promise);
+            }
+        });
+        pipeline.addLast(new ChannelOutboundHandlerAdapter() {
             @Override public void write(ChannelHandlerContext ctx, Object msg, ChannelPromise promise) throws Exception {
                 if (ticks > WARM && ticks <= WARM + SAMPLES) {
                     packets++;
@@ -154,9 +183,15 @@ public final class PackBench {
         if (event.phase != TickEvent.Phase.START || event.world.provider.getDimension() != 0
                 || second == null || ticks > WARM + SAMPLES) return;
         if (ticks > WARM) craft((WorldServer) event.world);
+        long start = marker == null ? 0 : System.nanoTime();
+        long cpu = marker == null ? 0 : CPU.getCurrentThreadCpuTime();
         for (int i = 0; i < TEAMS; i++) for (TaskData metric : active[i]) {
             metric.submitTask(observers[i], ItemStack.EMPTY);
             polls++;
+        }
+        if (marker != null) {
+            marker.observerCpuNanos = CPU.getCurrentThreadCpuTime() - cpu;
+            marker.observerNanos = System.nanoTime() - start;
         }
     }
 
@@ -170,6 +205,8 @@ public final class PackBench {
         if (ticks == 0) {
             loadStart(server, world);
             if (PROFILING) {
+                check(CPU.isCurrentThreadCpuTimeSupported() && CPU.isThreadCpuTimeEnabled(), "Thread CPU clock unavailable");
+                CPU.getCurrentThreadCpuTime();
                 ProfileTick warmup = new ProfileTick();
                 warmup.begin();
                 warmup.end();
@@ -290,8 +327,10 @@ public final class PackBench {
             check(actual == (TEAMS == 0 ? 0 : id == TASK - 1 ? 2 : 1), "Wrong credit " + id + "=" + actual);
             check(file.getData(RIVAL).getTaskData(file.getTask(id)).progress == 0, "Misattributed output");
         }
+        check(encoded == updates && packets == updates && payloadBytes >= encoded, "FTB encoding mismatch");
         System.out.println("PACKBENCH " + MODE + " gold=" + gold + " iron=" + iron + " string="
-                + mill.getStackInSlot(1).getCount() + " ftbWrites=" + packets + " updates=" + updates);
+                + mill.getStackInSlot(1).getCount() + " ftbWrites=" + packets + " updates=" + updates
+                + " encoded=" + encoded + " payloadBytes=" + payloadBytes);
     }
 
     @SubscribeEvent public static void tick(TickEvent.ServerTickEvent event) throws Exception {
@@ -300,12 +339,14 @@ public final class PackBench {
             if (PROFILING && ticks > WARM && ticks <= WARM + SAMPLES) {
                 marker = new ProfileTick();
                 marker.sample = ticks - WARM;
+                tickCpuStart = CPU.getCurrentThreadCpuTime();
                 marker.begin();
             }
             return;
         }
         if (marker != null) {
             marker.end();
+            marker.cpuNanos = CPU.getCurrentThreadCpuTime() - tickCpuStart;
             MinecraftServer current = FMLCommonHandler.instance().getMinecraftServerInstance();
             marker.gameNanos = current.tickTimeArray[current.getTickCounter() % 100];
             marker.commit();
