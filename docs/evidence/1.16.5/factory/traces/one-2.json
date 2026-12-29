@@ -1,0 +1,54 @@
+[
+  {
+    "phase": "steady",
+    "sample": 347,
+    "elapsed_ns": 65541536,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 1,
+    "top_frames": [
+      [
+        "java.lang.ThreadLocal$ThreadLocalMap.getEntryAfterMiss",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "save",
+    "sample": 271,
+    "elapsed_ns": 495874351,
+    "io_ns": 494395916,
+    "gc_overlap_ns": [
+      10104624
+    ],
+    "server_samples": 0,
+    "top_frames": []
+  },
+  {
+    "phase": "reload",
+    "sample": 381,
+    "elapsed_ns": 3142877750,
+    "io_ns": 3140463945,
+    "gc_overlap_ns": [
+      9307169,
+      21108075,
+      27432059,
+      22160172,
+      18137934,
+      21304229,
+      21865260,
+      27925110
+    ],
+    "server_samples": 2,
+    "top_frames": [
+      [
+        "com.mojang.brigadier.CommandDispatcher.addPaths",
+        1
+      ],
+      [
+        "net.minecraft.item.crafting.Ingredient.test",
+        1
+      ]
+    ]
+  }
+]

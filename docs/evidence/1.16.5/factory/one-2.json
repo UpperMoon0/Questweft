@@ -1,0 +1,35 @@
+{
+  "mode": "one",
+  "repeat": 2,
+  "overlapping_targets": 0,
+  "expected": {
+    "WeftA": 5
+  },
+  "credited": {
+    "WeftA": 5
+  },
+  "controls": {
+    "hardware": "Shared AMD EPYC 9V45 Cloud instance, cgroup 4 CPUs and 16 GiB",
+    "jvm": "Amazon Corretto 8u514, -Xmx2304m -XX:ActiveProcessorCount=2 -XX:TieredStopAtLevel=1 -XX:StartFlightRecording=settings=profile,filename=profile.jfr,dumponexit=true",
+    "minecraft": "1.16.5",
+    "loader": "Forge 36.2.42",
+    "commits": {
+      "core": "c933b75",
+      "create": "894cde4",
+      "mekanism": "06a8fe1",
+      "ae2": "ede06fe",
+      "refined_storage": "1b753d0"
+    },
+    "activity": "Two offline Forge FakePlayers, zero sockets, switch held cobblestone and iron ore every 20 ticks. One Create millstone and one Mekanism smelting factory.",
+    "chunk_plan": "Force overworld chunk 100,100 for the active interval and release before cooldown. Seed 1048576.",
+    "script_sha256": "fa994c832078a02b487d6138cac9fb07b5644c1d3ccc85ee4ecfc8886093a4dc",
+    "offline_players": {
+      "WeftA": "7bbdb0b1-1967-335b-be5d-3c1a10fe3328",
+      "WeftB": "825aeb94-1e3d-361c-9365-6e51a5ac3ebb"
+    },
+    "dependencies": "157b1558870bd4ea5af218c61b4f630e0b3fff3219faa796d1cad1f8e733673f",
+    "world_sha256": "6cafcb22e2fe40d242d466140148230b78d72c70bc1fddae3144eb8f5f2aaa76"
+  },
+  "loading_ticks": 13,
+  "jfr_sha256": "6019d869e921f27e1e849a504650db5ad0306b242b2f49bd28a6293a793c9afc"
+}

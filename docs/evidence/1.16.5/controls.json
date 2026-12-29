@@ -1,0 +1,9 @@
+{
+  "hardware":"Shared AMD EPYC 9V45 Cloud instance, cgroup 4 CPUs and 16 GiB",
+  "jvm":"Amazon Corretto 8u514, -Xmx2304m -XX:ActiveProcessorCount=2 -XX:TieredStopAtLevel=1 -XX:StartFlightRecording=settings=profile,filename=profile.jfr,dumponexit=true",
+  "minecraft":"1.16.5",
+  "loader":"Forge 36.2.42",
+  "commits":{"core":"c933b75","create":"894cde4","mekanism":"06a8fe1","ae2":"ede06fe","refined_storage":"1b753d0"},
+  "activity":"Two offline Forge FakePlayers, zero sockets, switch held cobblestone and iron ore every 20 ticks. One Create millstone and one Mekanism smelting factory.",
+  "chunk_plan":"Force overworld chunk 100,100 for the active interval and release before cooldown. Seed 1048576."
+}

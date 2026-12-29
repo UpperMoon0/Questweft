@@ -1,0 +1,59 @@
+[
+  {
+    "phase": "steady",
+    "sample": 404,
+    "elapsed_ns": 47151466,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 2,
+    "top_frames": [
+      [
+        "java.util.Objects.hash",
+        1
+      ],
+      [
+        "java.util.ArrayList.ensureExplicitCapacity",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "save",
+    "sample": 271,
+    "elapsed_ns": 509002630,
+    "io_ns": 507362803,
+    "gc_overlap_ns": [
+      9926831
+    ],
+    "server_samples": 1,
+    "top_frames": [
+      [
+        "net.minecraft.world.server.ChunkManager$$Lambda$8916.1971873272.apply",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "reload",
+    "sample": 381,
+    "elapsed_ns": 2941684514,
+    "io_ns": 2940147482,
+    "gc_overlap_ns": [
+      14056864,
+      23173999,
+      20889636,
+      40540850,
+      20890156,
+      20202182,
+      26820107,
+      25646102
+    ],
+    "server_samples": 1,
+    "top_frames": [
+      [
+        "net.minecraft.util.math.shapes.VoxelShapes.func_199862_a",
+        1
+      ]
+    ]
+  }
+]

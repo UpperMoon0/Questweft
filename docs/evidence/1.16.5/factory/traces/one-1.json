@@ -1,0 +1,62 @@
+[
+  {
+    "phase": "steady",
+    "sample": 108,
+    "elapsed_ns": 43616329,
+    "io_ns": 0,
+    "gc_overlap_ns": [
+      40705161
+    ],
+    "server_samples": 1,
+    "top_frames": [
+      [
+        "java.util.ArrayList.ensureExplicitCapacity",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "save",
+    "sample": 271,
+    "elapsed_ns": 604236453,
+    "io_ns": 602905403,
+    "gc_overlap_ns": [
+      10091226
+    ],
+    "server_samples": 2,
+    "top_frames": [
+      [
+        "net.minecraft.world.biome.BiomeContainer.func_227055_a_",
+        1
+      ],
+      [
+        "net.minecraft.util.BitArray.func_188141_a",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "reload",
+    "sample": 381,
+    "elapsed_ns": 3186145351,
+    "io_ns": 3184310976,
+    "gc_overlap_ns": [
+      9619525,
+      9743362,
+      21522412,
+      23904385,
+      18742042,
+      15658910,
+      21208854,
+      24065985,
+      23238981
+    ],
+    "server_samples": 1,
+    "top_frames": [
+      [
+        "net.minecraft.util.math.shapes.IndirectMerger.<init>",
+        1
+      ]
+    ]
+  }
+]
