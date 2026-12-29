@@ -25,7 +25,7 @@ public final class EditorDraft {
         drafts.add(new EditorDraft(group, task));
     }
 
-    private static MeasurementTask find(ConfigGroup root) {
+    static MeasurementTask find(ConfigGroup root) {
         for (EditorDraft draft : drafts) {
             for (ConfigGroup g = draft.group.get(); g != null; g = g.parent) {
                 if (g == root) return draft.task.get();
