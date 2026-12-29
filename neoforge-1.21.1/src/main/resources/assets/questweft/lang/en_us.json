@@ -1,4 +1,12 @@
 {
+  "questweft.menu.next": "Next page",
+  "questweft.menu.previous": "Previous page",
+  "questweft.menu.ftbquests": "FTB Quests",
+  "questweft.menu.questweft": "Questweft",
+  "questweft.menu.questweft_create": "Create",
+  "questweft.menu.questweft_mekanism": "Mekanism",
+  "questweft.menu.questweft_ae2": "Applied Energistics 2",
+  "questweft.menu.questweft_refined_storage": "Refined Storage",
   "ftbquests.task.questweft.unavailable": "Missing Questweft integration (read only)",
   "questweft.restore_adapter": "Restore the missing Questweft adapter and its mod, then restart.",
   "questweft.editor.missing_resource": "Target unavailable. Check the provider and selected resource.",

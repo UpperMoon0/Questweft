@@ -14,6 +14,10 @@ for helper in ['Loopback.java', 'LoopbackClient.java', 'EditorTargets.java']:
     source = base.parents[1] / 'src/multiplayer/java/dev/nstut/questweft' / helper
     if source.read_bytes() != Path(__file__).with_name(helper).read_bytes():
         raise RuntimeError(f'Please rebuild the test profile with the current {helper}')
+editor = base.parents[1] / 'src/multiplayer/java/dev/nstut/questweft/EditorInteraction.java'
+expected = Path(__file__).resolve().parents[2] / 'neoforge-1.21.1/src/editorTest/java/dev/nstut/questweft/EditorInteraction.java'
+if editor.read_bytes() != expected.read_bytes():
+    raise RuntimeError("Rebuild with the current editor checks")
 restart = len(sys.argv) == 4
 root = Path(tempfile.mkdtemp(dir=base))
 if restart:

@@ -43,3 +43,30 @@ for i, line in enumerate(readings):
     if expected[metric][i % 2] not in text:
         raise SystemExit("Unexpected reading " + line)
 print("Seven matching previews and fourteen live readings passed.")
+
+if Path(sys.argv[1]).resolve() == Path(__file__).resolve().with_name("results.txt") and not select("EDIT_MENU "):
+    print("Original fixed-coordinate transcript. No pointer assertions.")
+    sys.exit(0)
+
+if select("EDIT_RETAINED ") != ["absent_provider:bread and retained filter, target and duration"]:
+    raise SystemExit("Missing invalid-filter retention check")
+positions = [entry.split() for entry in select("EDIT_POSITION ")]
+if len(positions) != 7 or len({p for p, m in positions}) != 7 or {m for p, m in positions} != set(expected):
+    raise SystemExit("Expected distinct placement from seven menu callbacks")
+for metric in expected:
+    steps = select("EDIT_MENU " + metric + " ")
+    clicks = select("EDIT_POINTER " + metric + " ")
+    expected_clicks = 3 if metric.split(":")[1] in {"infrastructure", "rpm", "machine_active", "disk_percent"} else 2
+    if len(clicks) != expected_clicks or steps != ["0", "1", "2"] + ["3", "4"] * len(clicks) + ["5"]:
+        raise SystemExit("Incomplete menu selection " + metric)
+    if any("gui." in row or "questweft.menu." in row for row in clicks):
+        raise SystemExit("Missing navigation translation")
+    if len(clicks) > 2 and not all(row.endswith(" Next page") for row in clicks[1:-1]):
+        raise SystemExit("Missing next-page click")
+    for row in clicks:
+        dimensions, count, origin, label = row.split(" ", 3)
+        w, h = map(int, dimensions.split("x"))
+        x, y = map(int, origin.removeprefix("at=").split(","))
+        if not (0 <= x < w and 0 <= y < h and label and 1 <= int(count.removeprefix("rows=")) <= 15):
+            raise SystemExit("Offscreen click " + row)
+print("Seven distinct placements from in-bounds menu clicks passed.")

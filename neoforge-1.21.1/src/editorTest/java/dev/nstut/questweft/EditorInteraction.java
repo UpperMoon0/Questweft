@@ -157,6 +157,28 @@ final class EditorInteraction {
         // Supply an offline return screen and capture the callback before network dispatch.
         var parent = new EditConfigScreen(new ConfigGroup("ftbquests"));
         type.getGuiProvider().openCreationGui(parent, new Quest(0L, chapter), created::add);
+        String text = fill(metric, invalid, picker, expected, created);
+        if (created.size() != 1) throw new AssertionError("Save failed " + metric);
+        var saved = new CompoundTag();
+        created.getFirst().writeData(saved, RegistryAccess.EMPTY);
+        if (saved.getLong("threshold") != threshold(metric) || !expected.equals(saved.getString("filter"))
+                || saved.getInt("duration") != 1200) throw new AssertionError("Wrong committed values: " + saved);
+        var reopened = type.createTask(nextId++, new Quest(0L, chapter));
+        reopened.readData(saved, RegistryAccess.EMPTY);
+        String title = reopened.getAltTitle().getString();
+        if (!title.endsWith(text)) throw new AssertionError("Reload mismatch: " + title + " vs " + text);
+        System.out.println("Questweft creation " + metric + " rejected " + invalid + ", callback=1, reopened " + title);
+    }
+
+    private static long threshold(String metric) {
+        return switch (metric) {
+            case "questweft:infrastructure", "questweft_ae2:online", "questweft_refined_storage:online",
+                 "questweft_mekanism:machine_active" -> 1L;
+            default -> 33L;
+        };
+    }
+
+    static String fill(String metric, String invalid, String picker, String expected, List<Task> created) {
         var editor = (EditConfigScreen) ((ScreenWrapper) Minecraft.getInstance().screen).getGui();
         var fields = draft(editor);
         var amount = (LongConfig) field(fields, "threshold");
@@ -164,11 +186,7 @@ final class EditorInteraction {
         edit(editor, amount, "33 RPM", "033");
         edit(editor, duration, "-", "1200");
         var filter = (StringConfig) field(fields, "filter");
-        boolean flag = switch (metric) {
-            case "questweft:infrastructure", "questweft_ae2:online", "questweft_refined_storage:online",
-                 "questweft_mekanism:machine_active" -> true;
-            default -> false;
-        };
+        boolean flag = threshold(metric) == 1;
         if (flag || metric.equals("questweft:items")) checkScope(fields, filter, flag);
         if (metric.equals("questweft:items")) {
             edit(editor, filter, null, "absent_provider:bread");
@@ -177,7 +195,7 @@ final class EditorInteraction {
                     || !filter.getValue().equals("absent_provider:bread") || amount.getValue() != 33L
                     || duration.getValue() != 1200) throw new AssertionError("Lost draft for missing resource");
             editor.popModalPanel();
-            System.out.println("Questweft editor rejected absent_provider:bread and retained filter, target and duration");
+            System.out.println("EDIT_RETAINED absent_provider:bread and retained filter, target and duration");
         }
         if (flag) {
             if (!editor.keyPressed(ACCEPT) || !editor.anyModalPanelOpen() || !created.isEmpty())
@@ -217,16 +235,8 @@ final class EditorInteraction {
         if (metric.endsWith(":online") && !text.contains("1 network for 1200 ticks"))
             throw new AssertionError("Singular network preview: " + text);
         if (!text.contains("1200 ticks")) throw new AssertionError("Missing sustained duration: " + text);
-        if (!editor.keyPressed(ACCEPT) || created.size() != 1) throw new AssertionError("Save failed " + metric);
-        var saved = new CompoundTag();
-        created.getFirst().writeData(saved, RegistryAccess.EMPTY);
-        if (saved.getLong("threshold") != threshold || !expected.equals(saved.getString("filter"))
-                || saved.getInt("duration") != 1200) throw new AssertionError("Wrong committed values: " + saved);
-        var reopened = type.createTask(nextId++, new Quest(0L, chapter));
-        reopened.readData(saved, RegistryAccess.EMPTY);
-        String title = reopened.getAltTitle().getString();
-        if (!title.endsWith(text)) throw new AssertionError("Reload mismatch: " + title + " vs " + text);
-        System.out.println("Questweft creation " + metric + " rejected " + invalid + ", callback=1, reopened " + title);
+        if (!editor.keyPressed(ACCEPT) || editor.anyModalPanelOpen()) throw new AssertionError("Save failed " + metric);
+        return text;
     }
 
     static void showInvalidNumber(Minecraft mc) {

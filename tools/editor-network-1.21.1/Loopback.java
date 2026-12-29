@@ -81,11 +81,19 @@ public final class Loopback {
                             players.getOps().add(new net.minecraft.server.players.ServerOpListEntry(player.getGameProfile(), 2, false));
                             team.setPlayerEditMode(player, true);
                             test.assertTrue(dev.ftb.mods.ftbquests.integration.PermissionsHelper.canPlayerEdit(player), "No edit permission");
+                            dev.architectury.networking.NetworkManager.sendToPlayer(player,
+                                    dev.ftb.mods.ftbquests.net.SyncEditorPermissionMessage.forPlayer(player));
                             Files.createFile(ROOT.resolve("operator"));
                             phase++;
                         }
                         if (!Files.exists(ROOT.resolve("synced"))) return;
                         test.assertTrue(chapter.getQuests().size() == METRICS.size(), "Server missing objectives");
+                        var positions = new HashSet<String>();
+                        for (var quest : chapter.getQuests()) {
+                            String position = quest.getX() + "," + quest.getY();
+                            test.assertTrue(positions.add(position), "Duplicate position");
+                            System.out.println("EDIT_POSITION " + position + " " + quest.getTasks().iterator().next().getType().getTypeId());
+                        }
                         file.markDirty();
                         file.saveNow();
                         System.out.println("EDIT_PASS saved=" + chapter.getQuests().size());

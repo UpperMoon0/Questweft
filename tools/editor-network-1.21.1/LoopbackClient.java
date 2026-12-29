@@ -2,9 +2,11 @@ package dev.nstut.questweft;
 
 import dev.ftb.mods.ftbquests.client.ClientQuestFile;
 import dev.ftb.mods.ftbquests.quest.Chapter;
-import dev.ftb.mods.ftbquests.quest.task.Task;
-import dev.ftb.mods.ftbquests.net.CreateQuestAndTaskMessage;
-import dev.architectury.networking.NetworkManager;
+import dev.ftb.mods.ftblibrary.ui.Button;
+import dev.ftb.mods.ftblibrary.ui.input.MouseButton;
+import dev.ftb.mods.ftbquests.client.gui.quests.QuestScreen;
+import dev.ftb.mods.ftbquests.quest.task.TaskTypes;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -14,17 +16,100 @@ import java.nio.file.*;
 
 @EventBusSubscriber(modid = "questweft", value = Dist.CLIENT)
 public final class LoopbackClient {
-    private static boolean started;
-    private static int count;
-    static void submit(Chapter chapter, String metric, Task task) {
-        try {
-            Files.createDirectories(Loopback.ROOT.resolve("previews"));
-            Files.writeString(Loopback.preview(metric), task.getAltTitle().getString(), StandardOpenOption.CREATE_NEW);
-            NetworkManager.sendToServer(CreateQuestAndTaskMessage.requestCreation(chapter,
-                    2 * (count % 4), 2 * (count / 4), task));
-            count++;
-            System.out.println("EDIT_SEND " + metric + " " + task.getAltTitle().getString());
-        } catch (java.io.IOException e) { throw new java.io.UncheckedIOException(e); }
+    private static int index, step, ticks;
+    private static QuestScreen book;
+    private static Button target;
+    private static int clicks;
+    private static boolean chosen;
+    private static void point(Minecraft mc, String metric) throws Exception {
+        var win = mc.getWindow();
+        var menu = book.getContextMenu().orElseThrow();
+        var choices = menu.getWidgets().stream().filter(Button.class::isInstance).map(Button.class::cast).toList();
+        for (var button : choices) {
+            if (button.getX() < 0 || button.getY() < 0 || button.getX()+button.getWidth() > win.getGuiScaledWidth()
+                    || button.getY()+button.getHeight() > win.getGuiScaledHeight())
+                throw new AssertionError("Offscreen row " + button.getTitle().getString() + " at " + button.getX()+","+button.getY());
+        }
+        var key = ResourceLocation.parse(metric);
+        String name = TaskTypes.TYPES.get(key).getDisplayName().getString();
+        String group = net.minecraft.network.chat.Component.translatable("questweft.menu." + key.getNamespace()).getString();
+        String next = net.minecraft.network.chat.Component.translatable("questweft.menu.next").getString();
+        if (++clicks>15) throw new AssertionError("Unreachable " + name);
+        String want = clicks == 1 ? group : name;
+        target = choices.stream().filter(b -> b.getTitle().getString().equals(want)).findFirst().orElseGet(
+                () -> choices.stream().filter(b -> b.getTitle().getString().equals(next)).findFirst().orElseThrow());
+        chosen = clicks > 1 && target.getTitle().getString().equals(name);
+        double x = (target.getX()+target.getWidth()*0.5)*win.getScreenWidth()/win.getGuiScaledWidth();
+        double y = (target.getY()+target.getHeight()*0.5)*win.getScreenHeight()/win.getGuiScaledHeight();
+        var move = net.minecraft.client.MouseHandler.class.getDeclaredMethod("onMove", long.class, double.class, double.class);
+        move.setAccessible(true);
+        move.invoke(mc.mouseHandler, win.getWindow(), x, y);
+        System.out.println("EDIT_POINTER " + metric + " " + win.getGuiScaledWidth()+"x"+win.getGuiScaledHeight()
+                + " rows="+choices.size()+" at="+target.getX()+","+target.getY()+" "+target.getTitle().getString());
+    }
+
+    static void place(Minecraft mc, Chapter chapter) throws Exception {
+        if (chapter.getQuests().size() != index || ticks++ < 9) return;
+        ticks = 0;
+        String metric = Loopback.METRICS.get(index);
+        System.out.println("EDIT_MENU " + metric + " " + step);
+        switch (step) {
+            case 0 -> {
+                book = ClientQuestFile.openGui();
+                book.selectChapter(chapter);
+            }
+            case 1 -> {
+                var win = mc.getWindow();
+                var move = net.minecraft.client.MouseHandler.class.getDeclaredMethod("onMove", long.class, double.class, double.class);
+                move.setAccessible(true);
+                move.invoke(mc.mouseHandler, win.getWindow(), win.getScreenWidth() * (0.32 + 0.16 * (index % 4)),
+                        win.getScreenHeight() * (index < 4 ? 0.34 : 0.68));
+            }
+            case 2 -> {
+                if (!book.questPanel.isMouseOver() || !book.questPanel.mousePressed(MouseButton.RIGHT))
+                    throw new AssertionError("No quest panel");
+                book.questPanel.mouseReleased(MouseButton.RIGHT);
+            }
+            case 3 -> point(mc, metric);
+            case 4 -> {
+                if (index == 0 || metric.endsWith(":rpm") || metric.endsWith(":disk_percent")) {
+                    String label = "menu-" + index + "-" + clicks;
+                    net.minecraft.client.Screenshot.grab(mc.gameDirectory, label + ".png", mc.getMainRenderTarget(),
+                            text -> System.out.println("EDIT_CAPTURE " + text.getString()));
+                }
+                if (!target.isMouseOver() || !book.mousePressed(MouseButton.LEFT))
+                    throw new AssertionError("Missed " + target.getTitle().getString());
+                book.mouseReleased(MouseButton.LEFT);
+                if (!chosen) { step = 3; return; }
+                clicks = 0;
+            }
+            case 5 -> {
+                String item = switch (metric) {
+                    case "questweft:items" -> "minecraft:bread";
+                    case "questweft:infrastructure" -> "minecraft:barrel";
+                    case "questweft_create:rpm" -> "create:millstone";
+                    case "questweft_mekanism:machine_active" -> "mekanism:basic_smelting_factory";
+                    case "questweft_refined_storage:disk_percent" -> "refinedstorage:1k_storage_disk";
+                    default -> "";
+                };
+                String invalid = switch (metric) {
+                    case "questweft:items" -> "minecraft:bread@invalid";
+                    case "questweft:infrastructure" -> "minecraft:stone";
+                    case "questweft_create:rpm", "questweft_mekanism:machine_active" -> item + "@north";
+                    default -> "minecraft:bread";
+                };
+                boolean block = !item.isEmpty() && !metric.endsWith(":items") && !metric.endsWith(":disk_percent");
+                String picker = item.isEmpty() ? "" : block ? "choose_block" : "choose_item";
+                var terms = EditorInteraction.fill(metric, invalid, picker, item, java.util.List.of());
+                String name = TaskTypes.TYPES.get(ResourceLocation.parse(metric)).getDisplayName().getString();
+                String preview = net.minecraft.network.chat.Component.translatable("questweft.goal", name, terms).getString();
+                Files.createDirectories(Loopback.ROOT.resolve("previews"));
+                Files.writeString(Loopback.preview(metric), preview, StandardOpenOption.CREATE_NEW);
+                System.out.println("EDIT_SEND " + metric + " " + preview);
+                index++;
+            }
+        }
+        step = (step + 1) % 6;
     }
 
     @SubscribeEvent public static void tick(ClientTickEvent.Post event) throws Exception {
@@ -33,11 +118,8 @@ public final class LoopbackClient {
         if (mc.player == null || mc.level == null || file == null || file.selfTeamData == null) return;
         var chapter = file.getChapter(Loopback.ID);
         if (chapter == null) return;
-        if (!Loopback.RESTART && !started) {
-            if (!Files.exists(Loopback.ROOT.resolve("operator"))) return;
-            started = true;
-            EditorInteraction.run(chapter);
-            if (count != Loopback.METRICS.size()) throw new AssertionError("Missing save");
+        if (!Loopback.RESTART && index < Loopback.METRICS.size()) {
+            if (Files.exists(Loopback.ROOT.resolve("operator")) && file.canEdit()) place(mc, chapter);
             return;
         }
         if (chapter.getQuests().size() != Loopback.METRICS.size()) return;
