@@ -52,7 +52,10 @@ def verify(world):
         expected[original] = (None if step == "provider" else PAYER, 0x751003, "minecraft:bread", 3, "VOID")
         original = operation("fresh")
     expected[original] = (PAYER, 0x751003, "minecraft:bread", 3, "SETTLED")
-    claims = {"claim": ["VOID", "SETTLED"], "split": ["SETTLED"], "mismatch": ["PENDING"]}
+    if step == "auto":
+        expected[operation("renew")] = (PAYER, 0x751003, "minecraft:bread", 3, "SETTLED")
+    claims = {"claim": ["VOID", "SETTLED"], "split": ["SETTLED"], "mismatch": ["PENDING"],
+              "auto": ["SETTLED", "SETTLED"]}
     payouts = Counter((PAYER, 0x751004, "shared_xp", 7, stage) for stage in claims.get(step, []))
     actual = dict(read(file) for file in (world / "questweft/hand-ins").glob("*.receipt"))
     for op, fields in expected.items():

@@ -1,0 +1,85 @@
+Questweft #11 automatic XP regression · Forge 1.16.5-36.2.42 · Corretto 8u514 · Gradle 8.14
+Production sources match c36f0ed. See exact file hashes below.
+run.sh case order auto claim mismatch. Each phase used one dedicated server, -Xmx1800m -XX:ActiveProcessorCount=2.
+The expected phase exit codes were 71 / 0 / 0. Selected HAND_IN markers omit logger prefixes.
+
+SHA-256 checks
+8b99c11e62af14ed63c83c474d27074fdb8cac05102d06cec0329351733f0ad8 forge-1.16.5/src/main/java/dev/nstut/questweft/HandInJournal.java
+3383ea9ad10dac6c28c976cbcc4f950c96c34608d33b5dfa8f758f2ce1a0a5b2 forge-1.16.5/src/main/java/dev/nstut/questweft/HandIns.java
+999da97431189da7b16e766fb79dbf79ec4b10cc2357d2a3153599626a7d6e53 forge-1.16.5/src/main/java/dev/nstut/questweft/ProcessingTask.java
+202e3936ca746d984ee751b25ad35b96a0bde3408c01674312114259e9ed7cea forge-1.16.5/src/main/java/dev/nstut/questweft/Questweft.java
+43660983b4e548dbc3b2cd21ec2b800947e06170d528d44e16779a467b230b0c forge-1.16.5/src/main/java/dev/nstut/questweft/SharedClaims.java
+e6ed50eaf166f7cbb39d83058de53a289d43d2d662bb4960051c1e099fe20137 forge-1.16.5/src/main/java/dev/nstut/questweft/mixin/SharedClaim.java
+909787c2b2cfcef37cc372f840a707a332ca9f28da734b7e47aedef80aa5c671 tools/forge-1.16.5/receipts/HandInServer.java
+b4cc3e9f241f929fba494b42cac30ca271f345157766cd9ff3ea8fc067d7e332 tools/forge-1.16.5/receipts/audit.py
+ff318692c256a809eb734f3e33f21e63107afb78ecbbf93e87f82568ea8a0d48 tools/forge-1.16.5/receipts/build.sh
+fb7ab2e2eb2460b0f7363cbf75a0de912b5b37d153cabc618a0c2b82ec8aacd9 tools/forge-1.16.5/receipts/run.sh
+75be695922db46facafec4f4f615469ab170396c8d9d93ff1f2e56ebd326f304 tools/forge-1.16.5/receipts/verify.py
+cd0de77d8cc0f8460fcd0971a15a4d97b081cd5f617f72abd13e73dddc77837c dev/nstut/questweft/HandInJournal.class
+20313576cbe9922c7b5e8b41c47ef2ec98d2640be768a959acc12f86e009f2d0 dev/nstut/questweft/HandIns.class
+0052a9c384491e0b23d18d3a6fa7d47a20771c27a7825b1ca4d17d51315033ad dev/nstut/questweft/ProcessingTask.class
+8dc16458792089a75e28aae51095af65326fd4f642ddf1a076fb0f5335c2c940 dev/nstut/questweft/Questweft.class
+586f088efb67fb0bcd2e035aaf33e1e03146c56174a8c729b47ee83e15061408 dev/nstut/questweft/SharedClaims.class
+4a15f25c5236e6bc411169f2e6c727e9bf120e4f4c6eea12822f007b6ab17a36 dev/nstut/questweft/mixin/SharedClaim.class
+
+e240c66919e3920d864de30138f0790072fdd72e3a27b69ba2865ab92153fba3  mods/architectury-forge-1.32.68.jar
+e511617ac16c7250fd802c97e1405c2c564cf5192d9cd2d24dfaf59135baf7e9  mods/disposable-only.jar
+53e2fedb5709a9f0c4171409e980cf3a44597e6c65ae7de847a1fa666d7b5127  mods/ftb-library-forge-1605.3.5-build.724.jar
+4042e9b94cd5d00625396ab1e565f6cf094f41d68da2ce466f78918673e9a815  mods/ftb-quests-forge-1605.3.7-build.199.jar
+f229515a617f45366684bc630e5802a7afd80d462d2056eee04e07d601f854bd  mods/ftb-teams-forge-1605.3.0-build.157.jar
+5855abf2b4c42dfaac7590bcd22c2f6cab05ad33ee403e62eec2816f01663f05  mods/item-filters-309674-3376819.jar
+HAND_IN_LEDGER auto crash held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+HAND_IN_RECEIPT stage=SETTLED operation=deb4e3a6-979f-3468-a744-0e890b6b93be player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 quest=7671810 task=7671811 item=minecraft:bread amount=3
+HAND_IN_LEDGER auto crash held/personal/team/xp expected=5/0/3/7 actual=5/0/3/7
+HAND_IN_HALT auto operation=deb4e3a6-979f-3468-a744-0e890b6b93be
+HAND_IN_DISK auto crash bread=5 personal=0 team=3 xp=7 claims=1
+HAND_IN_RECEIPT stage=SETTLED operation=deb4e3a6-979f-3468-a744-0e890b6b93be player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 quest=7671810 task=7671811 item=minecraft:bread amount=3
+HAND_IN_LEDGER auto recover held/personal/team/xp expected=5/0/3/7 actual=5/0/3/7
+HAND_IN_RECEIPT stage=SETTLED operation=a546cabc-633a-3d02-b459-54ffa2c98f44 player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 quest=7671810 task=7671811 item=minecraft:bread amount=3
+HAND_IN_LEDGER auto recover held/personal/team/xp expected=2/0/3/14 actual=2/0/3/14
+HAND_IN_PASS auto recover
+HAND_IN_DISK auto recover bread=2 personal=0 team=3 xp=14 claims=1
+HAND_IN_RECEIPT stage=SETTLED operation=deb4e3a6-979f-3468-a744-0e890b6b93be player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 quest=7671810 task=7671811 item=minecraft:bread amount=3
+HAND_IN_LEDGER auto verify held/personal/team/xp expected=2/0/3/14 actual=2/0/3/14
+HAND_IN_PASS auto verify
+HAND_IN_DISK auto verify bread=2 personal=0 team=3 xp=14 claims=1
+HAND_IN_LEDGER claim crash held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+HAND_IN_LEDGER claim crash held/personal/team/xp expected=5/0/3/0 actual=5/0/3/0
+HAND_IN_NATIVE XP granted in memory, player checkpoint=false
+HAND_IN_HALT claim operation=dade4719-929a-31d1-b46e-87e2f0d2db73
+HAND_IN_DISK claim crash bread=5 personal=0 team=3 xp=0 claims=0
+HAND_IN_RECEIPT stage=SETTLED operation=dade4719-929a-31d1-b46e-87e2f0d2db73 player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 quest=7671810 task=7671811 item=minecraft:bread amount=3
+HAND_IN_LEDGER claim recover held/personal/team/xp expected=5/0/3/0 actual=5/0/3/0
+HAND_IN_NATIVE paid=0 ready=true settledPayment=true
+HAND_IN_REWARD stage=PENDING operation=56b061d8-ef26-4c36-be6b-f7244e7ab86a player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 quest=7671810 task=7671812 item=shared_xp amount=7
+HAND_IN_LEDGER claim recover held/personal/team/xp expected=5/0/3/7 actual=5/0/3/7
+HAND_IN_PASS claim recover
+HAND_IN_DISK claim recover bread=5 personal=0 team=3 xp=7 claims=1
+HAND_IN_RECEIPT stage=SETTLED operation=dade4719-929a-31d1-b46e-87e2f0d2db73 player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 quest=7671810 task=7671811 item=minecraft:bread amount=3
+HAND_IN_LEDGER claim verify held/personal/team/xp expected=5/0/3/7 actual=5/0/3/7
+HAND_IN_LEDGER claim verify held/personal/team/xp expected=5/0/3/7 actual=5/0/3/7
+HAND_IN_PASS claim verify
+HAND_IN_DISK claim verify bread=5 personal=0 team=3 xp=7 claims=1
+HAND_IN_LEDGER mismatch crash held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+HAND_IN_LEDGER mismatch crash held/personal/team/xp expected=5/0/3/0 actual=5/0/3/0
+HAND_IN_LEDGER mismatch crash held/personal/team/xp expected=5/0/3/3 actual=5/0/3/3
+HAND_IN_HALT mismatch operation=64d7de42-c18a-3ebc-87d7-f8a357d233bf
+HAND_IN_DISK mismatch crash bread=5 personal=0 team=3 xp=3 claims=1
+HAND_IN_RECEIPT stage=SETTLED operation=64d7de42-c18a-3ebc-87d7-f8a357d233bf player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 quest=7671810 task=7671811 item=minecraft:bread amount=3
+HAND_IN_REWARD stage=PENDING operation=f59e44aa-0507-4d3e-82d6-8b4b1ae22838 player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 quest=7671810 task=7671812 item=shared_xp amount=7
+HAND_IN_LEDGER mismatch recover held/personal/team/xp expected=5/0/3/3 actual=5/0/3/3
+HAND_IN_PASS mismatch recover
+HAND_IN_DISK mismatch recover bread=5 personal=0 team=3 xp=3 claims=1
+HAND_IN_RECEIPT stage=SETTLED operation=64d7de42-c18a-3ebc-87d7-f8a357d233bf player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 quest=7671810 task=7671811 item=minecraft:bread amount=3
+HAND_IN_REWARD stage=PENDING operation=f59e44aa-0507-4d3e-82d6-8b4b1ae22838 player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 quest=7671810 task=7671812 item=shared_xp amount=7
+HAND_IN_LEDGER mismatch verify held/personal/team/xp expected=5/0/3/3 actual=5/0/3/3
+HAND_IN_PASS mismatch verify
+HAND_IN_DISK mismatch verify bread=5 personal=0 team=3 xp=3 claims=1
+
+Final disk checks by verify.py
+HAND_IN_DISK auto verify bread=2 personal=0 team=3 xp=14 claims=1
+HAND_IN_JOURNAL auto payments=2 claims=2 pending=0
+HAND_IN_DISK claim verify bread=5 personal=0 team=3 xp=7 claims=1
+HAND_IN_JOURNAL claim payments=1 claims=2 pending=0
+HAND_IN_DISK mismatch verify bread=5 personal=0 team=3 xp=3 claims=1
+HAND_IN_JOURNAL mismatch payments=1 claims=1 pending=1

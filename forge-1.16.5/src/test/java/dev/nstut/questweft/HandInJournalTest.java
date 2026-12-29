@@ -92,7 +92,7 @@ class HandInJournalTest {
             assertThrows(IOException.class, () -> journal.begin(request));
             assertThrows(IOException.class, () -> journal.advance(op, PENDING, DEBITED));
             assertThrows(IOException.class, () -> journal.resolve(op, true, true));
-            assertThrows(IOException.class, journal::open);
+            assertEquals(java.util.Collections.singletonList(new Entry(request, DAMAGED)), journal.open());
             assertArrayEquals(bad, Files.readAllBytes(file));
         }
         assertTrue(new HandInJournal(world).begin(offer("independent", OTHER, RIVAL)));
@@ -133,7 +133,9 @@ class HandInJournalTest {
         HandInJournal missing = new HandInJournal(world);
         assertEquals(op, missing.conflict(request));
         assertThrows(IOException.class, () -> missing.begin(offer("legacy", OTHER, RIVAL)));
-        assertThrows(IOException.class, missing::open);
+        assertEquals(java.util.Collections.singletonList(new Entry(request, DAMAGED)), missing.open());
+        assertArrayEquals(pending, Files.readAllBytes(guard));
+        assertFalse(Files.exists(world.resolve(op + ".receipt")));
         assertThrows(IOException.class, () -> missing.resolve(op, true, false));
     }
 

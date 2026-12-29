@@ -7,7 +7,7 @@ import java.util.zip.CRC32;
 
 /** One world, one server thread. Never remove a terminal receipt: it is the replay guard. */
 final class HandInJournal {
-    enum Stage { PENDING, DEBITED, CREDITED, VOID, SETTLED }
+    enum Stage { PENDING, DEBITED, CREDITED, VOID, SETTLED, DAMAGED }
     static final class Request {
         private final UUID operation;
         private final UUID player;
@@ -163,11 +163,11 @@ final class HandInJournal {
                     entry = read(id);
                     if (entry == null) throw new IOException("Missing receipt " + id);
                 } catch (IOException damage) {
-                    if (!indexing) throw damage;
                     // A guard can only block its original task for the payer and team.
-                    // Listing, recovery and settlement always require the actual receipt.
+                    // Recovery and settlement always require the actual receipt.
                     entry = read(id, guard(id));
                     if (entry == null || entry.stage() != Stage.PENDING) throw damage;
+                    entry = new Entry(entry.request(), Stage.DAMAGED);
                     java.util.logging.Logger.getLogger(HandInJournal.class.getName()).log(
                             java.util.logging.Level.SEVERE, "Damaged hand-in " + id + ", preserving payment fence", damage);
                 }
@@ -208,6 +208,7 @@ final class HandInJournal {
             Request request = new Request(operation, player, UUID.fromString(in.readUTF()),
                     in.readLong(), in.readLong(), in.readUTF(), in.readInt(), in.readLong());
             Stage stage = Stage.valueOf(in.readUTF());
+            if (stage == Stage.DAMAGED) throw new IOException("Invalid persisted damage marker");
             if (in.readLong() != crc.getValue() || in.read() != -1) throw new IOException("Damaged receipt " + operation);
             return new Entry(request, stage);
         } catch (IllegalArgumentException e) {

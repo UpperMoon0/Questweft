@@ -31,7 +31,8 @@ public final class HandInServer {
     private static final UUID OP = id("receipt-" + STEP);
     private static final boolean MISMATCH = STEP.equals("mismatch");
     private static final boolean PROVIDER = STEP.equals("provider");
-    private static final boolean SHARED = STEP.equals("claim") || STEP.equals("split") || MISMATCH;
+    private static final boolean AUTO = STEP.equals("auto");
+    private static final boolean SHARED = STEP.equals("claim") || STEP.equals("split") || MISMATCH || AUTO;
     private static final long REWARD = 0x751004L;
     private static final long TASK = 0x751003L;
     private static boolean ran, armed;
@@ -120,7 +121,7 @@ public final class HandInServer {
             CompoundNBT config = new CompoundNBT();
             config.putLong("count", 3);
             config.putString("output", "minecraft:bread");
-            config.putBoolean("renew", MISMATCH);
+            config.putBoolean("renew", MISMATCH || AUTO);
             if (!SHARED && !PROVIDER) config.putInt("personal_xp", 7);
             task.readData(config);
             task.onCreated();
@@ -129,7 +130,7 @@ public final class HandInServer {
                 reward.id = REWARD;
                 CompoundNBT tag = new CompoundNBT();
                 tag.putBoolean("team_reward", true);
-                tag.putString("auto", "disabled");
+                tag.putString("auto", AUTO ? "no_toast" : "disabled");
                 tag.putInt("xp", 7);
                 reward.readData(tag);
                 reward.onCreated();
@@ -250,6 +251,28 @@ public final class HandInServer {
         check(journal.open().isEmpty(), "Unexpected unresolved operations");
     }
 
+    private static void automatic(MinecraftServer server, TeamData team, Payer payer, UUID payment) throws Exception {
+        dev.ftb.mods.ftbteams.data.TeamManager manager = dev.ftb.mods.ftbteams.FTBTeamsAPI.getManager();
+        manager.playerLoggedIn(null, payer.getUUID(), "WeftA");
+        manager.saveNow();
+        // FTB 1605 looks up online team members by UUID during completion.
+        java.util.Map<UUID, net.minecraft.entity.player.ServerPlayerEntity> byId =
+                net.minecraftforge.fml.common.ObfuscationReflectionHelper.getPrivateValue(
+                        net.minecraft.server.management.PlayerList.class, server.getPlayerList(), "field_177454_f");
+        check(byId.putIfAbsent(payer.getUUID(), payer) == null, "Unexpected online payer");
+        try {
+            check(team.getOnlineMembers().contains(payer), "FTB cannot see recipient");
+            check(Questweft.deliver(server, payer, team.uuid, 3, payment), "Automatic payment refused");
+            HandInJournal journal = HandIns.journal(server);
+            HandInJournal.Entry entry = journal.read(payment);
+            check(entry != null && entry.stage() == HandInJournal.Stage.SETTLED && journal.open().isEmpty(),
+                    "Automatic payment or claim not settled");
+            describe("HAND_IN_RECEIPT", entry);
+        } finally {
+            byId.remove(payer.getUUID(), payer);
+        }
+    }
+
     private static void shared(MinecraftServer server, Payer payer, Payer other, ProcessingTask task,
                                TeamData team, TeamData rival) throws Exception {
         ServerQuestFile file = ServerQuestFile.INSTANCE;
@@ -262,6 +285,12 @@ public final class HandInServer {
             file.saveNow();
             server.saveAllChunks(true, true, true);
             snapshot(payer, task, team, 8, 0, 0, 0);
+            if (AUTO) {
+                automatic(server, team, payer, OP);
+                snapshot(payer, task, team, 5, 0, 3, 7);
+                armed = true;
+                interrupt("auto");
+            }
             check(Questweft.deliver(server, payer, team.uuid, 3, OP), "Shared debit failed");
             check(team.isCompleted(task.quest) && team.getClaimType(payer.getUUID(), reward).canClaim(), "Reward not ready");
             snapshot(payer, task, team, 5, 0, 3, 0);
@@ -281,6 +310,21 @@ public final class HandInServer {
                 && entry.request().player().equals(payer.getUUID()) && entry.request().team().equals(team.uuid)
                 && entry.request().amount() == 3 && entry.request().task() == TASK, "Missing payment receipt");
         describe("HAND_IN_RECEIPT", entry);
+        if (AUTO) {
+            UUID renewal = id("renew");
+            check(team.isRewardClaimed(payer.getUUID(), reward) && HandIns.journal(server).open().isEmpty(), "Payment still open");
+            check(!Questweft.deliver(server, payer, team.uuid, 3, OP), "Replayed original order");
+            if (PHASE.equals("recover")) {
+                snapshot(payer, task, team, 5, 0, 3, 7);
+                automatic(server, team, payer, renewal);
+            }
+            check(team.isRewardClaimed(payer.getUUID(), reward), "Missing automatic claim");
+            team.claimReward(other, reward, false);
+            check(other.totalExperience == 0 && rival.getProgress(task) == 0, "Rival gain");
+            check(!Questweft.deliver(server, payer, team.uuid, 3, renewal), "Replayed automatic payment");
+            snapshot(payer, task, team, 2, 0, 3, 14);
+            return;
+        }
         if (MISMATCH) {
             HandInJournal journal = HandIns.journal(server);
             check(team.isRewardClaimed(payer.getUUID(), reward), "Missing FTB claim");

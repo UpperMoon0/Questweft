@@ -16,14 +16,16 @@ def require(condition, reason):
 
 def audit(root, phase):
     step = root.name.partition("world-")[2]
-    require(step in ("before", "removed", "credited", "xp", "claim", "split", "move", "mismatch", "provider"), "invalid world")
+    require(step in ("before", "removed", "credited", "xp", "claim", "split", "move", "mismatch", "provider", "auto"), "invalid world")
     require(phase in ("crash", "recover", "verify"), "invalid phase")
     crash = phase == "crash"
-    shared = step in ("claim", "split", "mismatch")
+    shared = step in ("claim", "split", "mismatch", "auto")
     held = 8 if crash and step in ("before", "xp", "provider") else 5
     xp = 0 if held == 8 or step == "provider" or crash and step == "claim" else 7
     if step == "mismatch":
         xp = 3
+    if step == "auto" and not crash:
+        held, xp = 2, 14
     progress = 0 if held == 8 or crash and step in ("removed", "move") else 3
     units = 0 if held == 8 or shared or step == "provider" else 3
 
@@ -43,7 +45,7 @@ def audit(root, phase):
     task = r'"?0000000000751003"?:\s*3' if progress else ""
     require(re.search(r"task_progress:\s*\{\s*" + task + r"\s*\}", team), "wrong team progress")
     claims = re.findall(r'"00000000000000000000000000000000:0000000000751004":\s*[1-9]\d*L', team)
-    require(len(claims) == int(step == "mismatch" or shared and not crash), "wrong shared claim count")
+    require(len(claims) == int(step in ("mismatch", "auto") or shared and not crash), "wrong shared claim count")
     print(f"HAND_IN_DISK {step} {phase} bread={held} personal={units} team={progress} xp={xp} claims={len(claims)}")
 
 

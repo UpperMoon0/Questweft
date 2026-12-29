@@ -33,3 +33,17 @@ The fixture reads the saved balances before operator reconciliation. It voids kn
 The provider case has no XP reward. It halts inside the public surrender callback, before removal. The unresolved offer must block another provider and a player. The server command dispatcher must allow the console to list and void the receipt and reject both operations for WeftB at permission level zero. Only after the void can a new player delivery take three bread and credit the task. Repeated resolution must fail.
 
 The identities are Forge FakePlayers using deterministic offline UUIDs for WeftA and WeftB. The fixture uses the server player-list save and load methods and direct FTB TeamData calls. It does not simulate a network login. A new player save or XP balance alone cannot establish the origin of a payment on a live server.
+
+## Automatic shared XP and renewal
+
+The [original nine cases](results.txt) ran against the payment implementation in `c933b75`. The [automatic payout regression](automatic-results.txt) used a later candidate with automatic claim settlement and repeated the interrupted native claim and reduced payout cases. Select the additional `auto` case explicitly.
+
+```bash
+PATH="$JDK8/bin:$PATH" bash "$fixture/run.sh" /path/to/server \
+    /tmp/receipt-build/disposable-only.jar /tmp/receipt-auto auto claim mismatch
+python3 -B "$fixture/verify.py" /tmp/receipt-auto/world-*
+```
+
+For `auto`, the fixture registers WeftA in the server player UUID map during each payment so FTB Teams can find the online recipient. FTB Quests performs the automatic claim when the task completes. The first three-bread payment and seven-XP payout must settle immediately before the forced exit. Recovery rejects the old operation and pays a fresh three-bread renewal, earning seven more XP. A final restart must show two bread, three team units, fourteen XP, two settled payments, two settled payouts and one current FTB claim flag. There is no operator intervention.
+
+The nine original cases used c933b75. The three automatic and manual payout regressions used c36f0ed. The following Forge build also passed all 59 core unit tests with the 4c9c12c review behavior. A checksummed guard identifies a damaged or absent receipt as DAMAGED for operators and preserves its payer and team conflict. Payment, recovery and settlement still require an intact receipt. Missing or untrusted guards alongside a damaged receipt require restoration and restart.

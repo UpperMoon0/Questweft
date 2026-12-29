@@ -22,7 +22,7 @@ printf '%s\n' 'server-ip=127.0.0.1' 'server-port=25681' 'online-mode=false' 'vie
     'allow-nether=false' 'enable-rcon=false' 'enable-query=false' > server.properties
 if [[ $# = 0 ]]; then set -- before removed credited xp claim split mismatch move provider; fi
 for step in "$@"; do
-    case "$step" in before|removed|credited|xp|claim|split|move|mismatch|provider) ;; *) exit 2 ;; esac
+    case "$step" in before|removed|credited|xp|claim|split|move|mismatch|provider|auto) ;; *) exit 2 ;; esac
     test ! -e "config-$step"
     mkdir config
     echo 'versionCheck = false' > config/fml.toml
