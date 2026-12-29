@@ -131,7 +131,7 @@ The editor uses temporary tasks. The 1.12.2 and 1.16.5 hand-in and best-window c
 
 * Full legacy gameplay parity, additional recipe paths, player-built rail routes, additional delivery providers, additional partial crafting retries and shared storage exposed through arbitrary proxies.
 * A basic rolling count can be met by a burst. Select sustained mode to require the quota in every trailing window. Unfinished rolling histories use saved game time. Older builds have no rolling buckets to recover. A completed milestone can outlive the state it measured.
-* Multi-client editor saves and live reward cycles outside the 1.21.1 loopback profile, cross-server team changes and prolonged production-scale load. Editor fixtures use temporary tasks and local configuration callbacks.
+* Multi-client editor saves and live reward cycles outside the 1.21.1 loopback profile, cross-server team changes and prolonged production-scale load. The 1.21.1 network fixture also exercises server persistence after native creation callbacks.
 * Live Jenkins reconciliation, verified downstream CI and central publication and promotion. See [NsTut-CICD #1608](https://github.com/UpperMoon0/NsTut-CICD/pull/1608).
 
 Use a disposable world. This preview has no stable release approval.
@@ -190,7 +190,7 @@ The first server accepted the author's real FTB edit from 64 to 96 and synchroni
 | --- | --- |
 | #11 | [Native claim and split replay](../tools/hand-in-server/events-replay.txt) covers separate dedicated server restarts. A real integrated host interruption and external providers with their own transaction evidence remain untested. Unknown grants and providers without debit proof require operator reconciliation. The [party command rerun](../tools/hand-in-server/party-command.txt) covers verified automatic settlement, offline reassignment and recovery after saving team credit. |
 | #12 | The forced exit follows a completed save. An interrupted write and independent rollback of upstream storage are untested. See [network runs](storage-restart.md) for the exact physical destinations and [machine runs](factory-restart.md) for output and rival totals. |
-| #13 | The missing-resource case uses an absent registry key. Removing a provider from a live pack, actual quest-tree placement by mouse and second-client persistence and below/above-threshold checks for every adapter remain unverified. Local callbacks and file round trips are narrower. |
+| #13 | The missing-resource case uses an absent registry key. Removing a provider from a live pack and quest-tree placement by mouse remain unverified. The [restarted chapter](../tools/editor-network-1.21.1/README.md) checks seven saved objectives and fourteen target states with another player, using scripted grid positions. |
 | #14 | The [non-operator screen captures](../tools/diagnostics-1.21.1/README.md) cover supply loss and repair on both networks and casing loss and repair on a Mekanism matrix. Rejoining during every failure and running down a battery without disconnecting the supply remain untested. A narrow 1.21.1 window cannot establish legacy layout fit. |
 | #15 | No connected-client packet comparison across the six matched workloads. The live hover timing is separate. No isolated hardware attribution, active storage jobs under load, long soak or capacity extrapolation. |
 
