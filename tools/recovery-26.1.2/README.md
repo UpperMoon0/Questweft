@@ -9,9 +9,10 @@ Run from this directory. The first line from prepare.sh is an absolute path to t
 ```sh
 bash prepare.sh --no-daemon > profile.log
 export CLIENT_PROFILE=$(head -1 profile.log)
-bash run.sh /absolute/path/to/installed/server /absolute/path/to/new/output > run.log
-python3 audit.py /absolute/path/to/new/output
-python3 -B evidence.py --exits run.log /absolute/path/to/new/output
+cases=(claim split before removed credited xp party)
+bash run.sh /absolute/path/to/installed/server /absolute/path/to/new/output "${cases[@]}" > run.log
+python3 audit.py /absolute/path/to/new/output "${cases[@]}"
+python3 -B evidence.py --exits run.log /absolute/path/to/new/output "${cases[@]}"
 ```
 
 For the offline route used in [the recorded run](results.txt), use an existing core development profile with a captured runClient.json, generated for this same version by prepare.sh or the [packet fixture](../packet-load-26.1.2/). Replace the first two commands above with the following. The original profile supplies the runtime classpath and asset paths. The helper replaces both mod folders with classes and resources from the supplied production core JAR in a new directory and compiles only RecoveryClient.java.
@@ -21,7 +22,7 @@ export CLIENT_PROFILE=/absolute/path/to/new/client-profile
 python3 offline.py /absolute/path/to/existing/profile /absolute/path/to/core.jar "$CLIENT_PROFILE"
 ```
 
-Supply one or more case names after the output path to run.sh, audit.py and evidence.py for a subset. For a server-only smoke test, unset CLIENT_PROFILE. This uses server test players for every phase and omits network evidence. In this mode run only audit.py after run.sh. The separate evidence.py requires client replay responses.
+The Bash array above preserves the recorded execution order and connection numbers. Shorten it to run a subset. For a server-only smoke test, unset CLIENT_PROFILE. This uses server test players for every phase and omits network evidence. In this mode run only audit.py after run.sh. The separate evidence.py requires client replay responses.
 
 ## Run provenance
 

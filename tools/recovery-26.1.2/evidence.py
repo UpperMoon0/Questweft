@@ -1,6 +1,7 @@
 """Check TCP replies and process markers against audited checkpoints and print a compact record."""
 from pathlib import Path
 import argparse
+import hashlib
 from audit import audit, uid, players
 
 parser = argparse.ArgumentParser(description=__doc__)
@@ -16,7 +17,10 @@ print("Minecraft 26.1.2 / NeoForge 26.1.2.76 / loopback port 25701")
 print("Server input SHA-256 before adding the test subscriber")
 for line in (base / "inputs.sha256").read_text().splitlines():
     digest, filename = line.split(maxsplit=1)
-    print(digest, Path(filename).name)
+    name = Path(filename).name
+    if name in {"HandInServer.java", "run.sh"}:
+        assert digest == hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest(), name
+    print(digest, name)
 for step in steps:
     print()
     phases = ['crash', 'move', 'recover', 'verify'] if step == 'party' else ['crash', 'recover', 'verify']
