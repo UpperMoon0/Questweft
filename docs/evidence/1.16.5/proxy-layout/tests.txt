@@ -1,0 +1,28 @@
+Forge 1.16.5, Gradle 8.14, core d9984a1 including 633b8b1
+bash ../gradlew --max-workers=3 -Porg.gradle.java.installations.paths=/tmp/q8 --offline cleanTest build
+dev.nstut.questweft.BestWindowTest 3
+dev.nstut.questweft.ConditionTest 5
+dev.nstut.questweft.HandInJournalTest 7
+dev.nstut.questweft.HopperDeltaTest 4
+dev.nstut.questweft.KubeEventsTest 1
+dev.nstut.questweft.MetricFailureTest 2
+dev.nstut.questweft.ObservationTest 6
+dev.nstut.questweft.OperationLedgerTest 3
+dev.nstut.questweft.PersonalOrderTest 2
+dev.nstut.questweft.PhysicalBackingTest 3
+   staleOwnedBackingIsUnknownAndRestorationAllowsReading()
+   foreignAndUnownedInventoriesAreDeniedBeforeResolution()
+   denialReplacesTheLastReadingWithoutSendingAnInventoryOrOwner()
+dev.nstut.questweft.PickerTest 3
+dev.nstut.questweft.RenewalTest 2
+dev.nstut.questweft.SelectionTest 4
+dev.nstut.questweft.StockViewsTest 2
+dev.nstut.questweft.WindowTest 20
+tests 67
+failures 0
+errors 0
+skipped 0
+BUILD SUCCESSFUL in 9s
+bash ../gradlew --max-workers=3 -Porg.gradle.java.installations.paths=/tmp/q8 --offline -PeditorTest compileJava
+BUILD SUCCESSFUL in 2s
+3ba5dc9ad24b9e038a39ca5a642ec52c16e4530420901ef1f6efb683cf575478  forge-1.16.5/build/libs/questweft-forge-1.16.5-0.0.1.jar

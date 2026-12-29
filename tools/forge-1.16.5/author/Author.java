@@ -146,6 +146,21 @@ public final class Author {
                 mark("powered");
             }
             if (powered && !active && seen("below")) {
+                UUID rival = file.getData(id("WeftA")).uuid;
+                check(!team.uuid.equals(rival), "Expected distinct reader and author teams");
+                if (!seen("proxy-denied")) {
+                    AuthorTargets.proxyPhase(server.overworld(), team.uuid, team.uuid, rival, "authorized");
+                    mark("proxy-denied");
+                    return;
+                }
+                if (!seen("denied-view")) return;
+                if (!seen("proxy-restored")) {
+                    AuthorTargets.proxyPhase(server.overworld(), team.uuid, rival, team.uuid, "foreign");
+                    mark("proxy-restored");
+                    return;
+                }
+                if (!seen("restored-view")) return;
+                AuthorTargets.proxyPhase(server.overworld(), team.uuid, team.uuid, team.uuid, "restored");
                 System.out.println("WEFT_BELOW remainingFive=0 editor=0");
                 AuthorTargets.activate(server.overworld());
                 active = true;

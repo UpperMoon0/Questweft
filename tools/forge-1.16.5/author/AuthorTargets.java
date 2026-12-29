@@ -26,22 +26,54 @@ import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.state.properties.BlockStateProperties;
+import net.minecraft.tileentity.BarrelTileEntity;
 import net.minecraft.util.Direction;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.server.ServerWorld;
 import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.items.IItemHandler;
+import net.minecraftforge.items.wrapper.InvWrapper;
 
 import java.util.UUID;
 
 /** Physical sources for the linked, sustained objectives in a disposable server world. */
 final class AuthorTargets {
     private static final BlockPos BARREL = new BlockPos(3, 90, 3);
+    private static final BlockPos PROXY = BARREL.west(2);
     private static final BlockPos MILL = BARREL.east(4), FACTORY = MILL.east(4);
     private static final BlockPos ME = BARREL.south(5), DRIVE = FACTORY.south(5);
     private static final UUID DISK = UUID.fromString("4e4be9ef-3f15-4326-9d12-b26405542ac0");
     private static boolean installed, running;
     private static int ticks;
+    private static ProxyBarrel proxy;
+
+    /** Fixture-only endpoint. Its Forge capability exposes a distinct, unlinked physical inventory. */
+    private static final class ProxyBarrel extends BarrelTileEntity {
+        private final BarrelTileEntity backing;
+        private int resolutions, reads;
+
+        ProxyBarrel(BarrelTileEntity backing) {
+            this.backing = backing;
+        }
+
+        @Override protected IItemHandler createUnSidedHandler() {
+            return new InvWrapper(backing) {
+                @Override public IInventory getInv() {
+                    resolutions++;
+                    return super.getInv();
+                }
+                @Override public int getSlots() {
+                    reads++;
+                    return super.getSlots();
+                }
+                @Override public ItemStack getStackInSlot(int slot) {
+                    reads++;
+                    return super.getStackInSlot(slot);
+                }
+            };
+        }
+    }
 
     private static void check(boolean ok, String message) {
         if (!ok) throw new AssertionError(message);
@@ -78,8 +110,14 @@ final class AuthorTargets {
         Bindings bindings = Bindings.of(world.getServer());
         check(bindings.release(world.dimension(), BARREL), "Missing chest link");
         world.setBlockAndUpdate(BARREL, Blocks.BARREL.defaultBlockState());
-        ((IInventory) world.getBlockEntity(BARREL)).setItem(0, new ItemStack(Items.BREAD, 5));
-        check(bindings.add(team, world.getBlockEntity(BARREL)), "Barrel link failed");
+        BarrelTileEntity backing = (BarrelTileEntity) world.getBlockEntity(BARREL);
+        backing.setItem(0, new ItemStack(Items.BREAD, 5));
+        bindings.placements.transfer(backing, team);
+        world.setBlockAndUpdate(PROXY, Blocks.BARREL.defaultBlockState());
+        world.removeBlockEntity(PROXY);
+        proxy = new ProxyBarrel(backing);
+        world.setBlockEntity(PROXY, proxy);
+        check(bindings.add(team, proxy), "Proxy link failed");
         place(world, ME.west(), "appliedenergistics2:creative_energy_cell");
         place(world, DRIVE.west(), "refinedstorage:creative_controller");
         DiskDriveTile drive = (DiskDriveTile) world.getBlockEntity(DRIVE);
@@ -93,6 +131,21 @@ final class AuthorTargets {
         item.setId(stack, DISK);
         check(drive.getNode().getDisks().insertItem(0, stack, false).isEmpty(), "Disk rejected");
         ticks = 0;
+    }
+
+    static void proxyPhase(ServerWorld world, UUID reader, UUID owner, UUID next, String phase) {
+        Bindings bindings = Bindings.of(world.getServer());
+        Selection linked = new Selection();
+        linked.scope = Selection.Scope.LINKED;
+        check(!running && world.getBlockEntity(PROXY) == proxy && world.getBlockEntity(BARREL) == proxy.backing
+                && bindings.accepts(reader, proxy, linked) && !bindings.accepts(owner, proxy.backing, linked)
+                && owner.equals(Placements.team(proxy.backing)), "Unexpected endpoint or backing owner");
+        check(proxy.resolutions > 0 && (reader.equals(owner) ? proxy.reads > 0 : proxy.reads == 0),
+                "Unexpected proxy access " + phase + " resolutions=" + proxy.resolutions + " reads=" + proxy.reads);
+        System.out.println("WEFT_PROXY " + phase + " endpoint=" + PROXY + " linked=" + reader
+                + " backing=" + BARREL + " owner=" + owner + " resolutions=" + proxy.resolutions + " reads=" + proxy.reads);
+        proxy.resolutions = proxy.reads = 0;
+        if (!owner.equals(next)) bindings.placements.transfer(proxy.backing, next);
     }
 
     static void activate(ServerWorld world) {

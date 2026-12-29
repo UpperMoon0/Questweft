@@ -48,6 +48,9 @@ if len(sys.argv) == 5:
     shutil.copytree(source / 'quests-first', root / 'quests-first')
     for name in ('cancelled.snbt', 'WeftA-first.log', 'server-first.log', 'saved', 'stop-first'):
         shutil.copy(source / name, root / name)
+    if (source / 'WeftA/screenshots/placement.png').is_file():
+        (root / 'WeftA/screenshots').mkdir(parents=True)
+        shutil.copy(source / 'WeftA/screenshots/placement.png', root / 'WeftA/screenshots')
     cycles = (2,)
 processes = []
 common = [java, '-XX:ActiveProcessorCount=2', '-XX:TieredStopAtLevel=1',
@@ -82,14 +85,16 @@ def client(name, stage):
     path = root / name
     path.mkdir(exist_ok=True)
     shutil.copytree(build / 'mapped', path / 'mods', dirs_exist_ok=True)
-    (path / 'options.txt').write_text('renderDistance:3\nmaxFps:25\nenableVsync:false\nguiScale:2\n')
+    # The pinned FTB context menu puts all 166 task types in one column.
+    height, scale = ('2600', 1) if stage == 'first' else ('480', 2)
+    (path / 'options.txt').write_text(f'renderDistance:3\nmaxFps:25\nenableVsync:false\nguiScale:{scale}\n')
     digest = hashlib.md5(('OfflinePlayer:' + name).encode()).digest()
     player = uuid.UUID(bytes=digest, version=3)
     return start(path, name + '-' + stage,
                  ['-Xmx2304m', '-Dweft.client=' + stage] + cfg['vm']
                  + ['-cp', cfg['cp'], cfg['main']] + cfg['args']
                  + ['--username', name, '--uuid', str(player), '--accessToken', '0', '--server', '127.0.0.1',
-                    '--port', '25689', '--width', '800', '--height', '480'], cfg['env'])
+                    '--port', '25689', '--width', '800', '--height', height], cfg['env'])
 
 
 def finish(process):

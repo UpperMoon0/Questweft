@@ -1,0 +1,763 @@
+--- WeftA-first
+[15:24:34] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:281]: AUTHOR_REJECT questweft:items numeric suffix, lone minus and minecraft:bread@invalid retained draft questweft.editor.face
+[15:24:34] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:298]: AUTHOR_SEARCH questweft:items Bread -> minecraft:bread
+[15:24:34] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:307]: AUTHOR_CANCEL questweft:items >= 10 items bread for 1200 ticks
+[15:24:34] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:openStockMenu:243]: AUTHOR_TREE_SELECT right-click x=0.0 y=0.0 entry=Items in stock menuRows=166 entryY=762
+[15:24:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:openStockMenu:217]: AUTHOR_MENU_HIT x=557 y=768 hover=true
+[15:24:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:275]: AUTHOR_MISSING absent_provider:bread retained LINKED 10 1200 Target unavailable. Check the provider and selected resource.
+[15:24:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:281]: AUTHOR_REJECT questweft:items numeric suffix, lone minus and minecraft:bread@invalid retained draft questweft.editor.face
+[15:24:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:298]: AUTHOR_SEARCH questweft:items Bread -> minecraft:bread
+[15:24:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:307]: AUTHOR_SEND questweft:items >= 10 items bread for 1200 ticks
+[15:24:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:tick:98]: AUTHOR_TREE_SYNC quest=5678A8417612CFF5 task=19E9006EC8C655DF x=0.0 y=0.0
+[15:24:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:verify:189]: AUTHOR_REOPEN first questweft:items quest=5678A8417612CFF5 task=19E9006EC8C655DF LINKED SUM MINIMUM >= 10 items bread for 1200 ticks
+[15:24:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:281]: AUTHOR_REJECT questweft_create:rpm numeric suffix, lone minus and create:millstone@north retained draft questweft.editor.unsided
+[15:24:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:298]: AUTHOR_SEARCH questweft_create:rpm Millstone -> create:millstone
+[15:24:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:307]: AUTHOR_SEND questweft_create:rpm >= 32 RPM create:millstone for 1200 ticks
+[15:24:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:verify:189]: AUTHOR_REOPEN first questweft_create:rpm quest=658CAEB84FE13C79 task=250FEFECCAF54CCB LINKED SUM MINIMUM >= 32 RPM create:millstone for 1200 ticks
+[15:24:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:281]: AUTHOR_REJECT questweft_mekanism:machine_active numeric suffix, lone minus and mekanism:basic_smelting_factory@north retained draft questweft.editor.unsided
+[15:24:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:298]: AUTHOR_SEARCH questweft_mekanism:machine_active Basic Smelting Factory -> mekanism:basic_smelting_factory
+[15:24:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:307]: AUTHOR_SEND questweft_mekanism:machine_active >= 1 active machine mekanism:basic_smelting_factory for 1200 ticks
+[15:24:35] [IO-Worker-10/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:lambda$openStockMenu$0:220]: AUTHOR_MENU_CAPTURE Saved screenshot as placement.png
+[15:24:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:verify:189]: AUTHOR_REOPEN first questweft_mekanism:machine_active quest=3D768B157D392EDB task=61966BD2D2858DC7 LINKED SUM MINIMUM >= 1 active machine mekanism:basic_smelting_factory for 1200 ticks
+[15:24:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:281]: AUTHOR_REJECT questweft_ae2:controller numeric suffix, lone minus and minecraft:bread retained draft questweft.editor.empty
+[15:24:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:307]: AUTHOR_SEND questweft_ae2:controller >= 1 for 1200 ticks
+[15:24:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:verify:189]: AUTHOR_REOPEN first questweft_ae2:controller quest=7CBC31CBA1AB67A6 task=63999A2FB3D84BA3 LINKED SUM MINIMUM >= 1 for 1200 ticks
+[15:24:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:281]: AUTHOR_REJECT questweft_refined_storage:disk_percent numeric suffix, lone minus and minecraft:bread retained draft questweft.editor.disk
+[15:24:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:298]: AUTHOR_SEARCH questweft_refined_storage:disk_percent 1k Storage Disk -> refinedstorage:1k_storage_disk
+[15:24:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:307]: AUTHOR_SEND questweft_refined_storage:disk_percent >= 50% refinedstorage:1k_storage_disk for 1200 ticks
+[15:24:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:verify:189]: AUTHOR_REOPEN first questweft_refined_storage:disk_percent quest=4D8FD30C00D9C02B task=5184180527CE32E5 LINKED SUM MINIMUM >= 50% refinedstorage:1k_storage_disk for 1200 ticks
+[15:24:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:281]: AUTHOR_REJECT questweft:infrastructure numeric suffix, lone minus and minecraft:stone retained draft questweft.editor.infrastructure
+[15:24:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:298]: AUTHOR_SEARCH questweft:infrastructure Barrel -> minecraft:barrel
+[15:24:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:307]: AUTHOR_SEND questweft:infrastructure >= 1 barrel for 1200 ticks
+[15:24:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:verify:189]: AUTHOR_REOPEN first questweft:infrastructure quest=0ED7C4B7C5BEB986 task=00F9890199A5A6A8 LINKED SUM MINIMUM >= 1 barrel for 1200 ticks
+[15:24:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:281]: AUTHOR_REJECT questweft_ae2:online numeric suffix, lone minus and minecraft:bread retained draft questweft.editor.empty
+[15:24:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:307]: AUTHOR_SEND questweft_ae2:online >= 1 network for 1200 ticks
+[15:24:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:verify:189]: AUTHOR_REOPEN first questweft_ae2:online quest=285BDEE95B952C52 task=087E5A6260BCE671 LINKED SUM MINIMUM >= 1 network for 1200 ticks
+[15:24:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:281]: AUTHOR_REJECT questweft_refined_storage:online numeric suffix, lone minus and minecraft:bread retained draft questweft.editor.empty
+[15:24:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:307]: AUTHOR_SEND questweft_refined_storage:online >= 1 network for 1200 ticks
+[15:24:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:verify:189]: AUTHOR_REOPEN first questweft_refined_storage:online quest=08A3EDBFB3C9080F task=62022C0AB8CA3DC5 LINKED SUM MINIMUM >= 1 network for 1200 ticks
+[15:24:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:281]: AUTHOR_REJECT questweft_refined_storage:controller numeric suffix, lone minus and minecraft:bread retained draft questweft.editor.empty
+[15:24:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:307]: AUTHOR_SEND questweft_refined_storage:controller >= 1 for 1200 ticks
+[15:24:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:verify:189]: AUTHOR_REOPEN first questweft_refined_storage:controller quest=447E28782A60FEEF task=5871165FFD70838B LINKED SUM MINIMUM >= 1 for 1200 ticks
+[15:24:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:mark:48]: WEFT_AUTHOR authored
+--- server-first
+[15:23:50] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:mark:48]: WEFT_AUTHOR boot1
+[15:24:30] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:116]: WEFT_ID 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 edit=true
+[15:24:30] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:mark:48]: WEFT_AUTHOR editor
+[15:24:34] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:mark:48]: WEFT_AUTHOR cancelled
+[15:24:35] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS authored 19E9006EC8C655DF questweft:items {filter:"minecraft:bread",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:10L,radius:16,dimension:""}
+[15:24:35] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS authored 250FEFECCAF54CCB questweft_create:rpm {filter:"create:millstone",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:32L,radius:16,dimension:""}
+[15:24:35] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS authored 61966BD2D2858DC7 questweft_mekanism:machine_active {filter:"mekanism:basic_smelting_factory",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:1L,radius:16,dimension:""}
+[15:24:35] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS authored 63999A2FB3D84BA3 questweft_ae2:controller {filter:"",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:1L,radius:16,dimension:""}
+[15:24:35] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS authored 5184180527CE32E5 questweft_refined_storage:disk_percent {filter:"refinedstorage:1k_storage_disk",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:50L,radius:16,dimension:""}
+[15:24:35] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS authored 00F9890199A5A6A8 questweft:infrastructure {filter:"minecraft:barrel",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:1L,radius:16,dimension:""}
+[15:24:35] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS authored 087E5A6260BCE671 questweft_ae2:online {filter:"",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:1L,radius:16,dimension:""}
+[15:24:35] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS authored 62022C0AB8CA3DC5 questweft_refined_storage:online {filter:"",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:1L,radius:16,dimension:""}
+[15:24:35] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS authored 5871165FFD70838B questweft_refined_storage:controller {filter:"",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:1L,radius:16,dimension:""}
+[15:24:36] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:mark:48]: WEFT_AUTHOR saved
+--- WeftB-restart
+[15:25:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:verify:189]: AUTHOR_REOPEN restart questweft:items quest=5678A8417612CFF5 task=19E9006EC8C655DF LINKED SUM MINIMUM >= 10 items bread for 1200 ticks
+[15:25:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:verify:189]: AUTHOR_REOPEN restart questweft_create:rpm quest=658CAEB84FE13C79 task=250FEFECCAF54CCB LINKED SUM MINIMUM >= 32 RPM create:millstone for 1200 ticks
+[15:25:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:verify:189]: AUTHOR_REOPEN restart questweft_mekanism:machine_active quest=3D768B157D392EDB task=61966BD2D2858DC7 LINKED SUM MINIMUM >= 1 active machine mekanism:basic_smelting_factory for 1200 ticks
+[15:25:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:verify:189]: AUTHOR_REOPEN restart questweft_ae2:controller quest=7CBC31CBA1AB67A6 task=63999A2FB3D84BA3 LINKED SUM MINIMUM >= 1 for 1200 ticks
+[15:25:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:verify:189]: AUTHOR_REOPEN restart questweft_refined_storage:disk_percent quest=4D8FD30C00D9C02B task=5184180527CE32E5 LINKED SUM MINIMUM >= 50% refinedstorage:1k_storage_disk for 1200 ticks
+[15:25:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:verify:189]: AUTHOR_REOPEN restart questweft:infrastructure quest=0ED7C4B7C5BEB986 task=00F9890199A5A6A8 LINKED SUM MINIMUM >= 1 barrel for 1200 ticks
+[15:25:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:verify:189]: AUTHOR_REOPEN restart questweft_ae2:online quest=285BDEE95B952C52 task=087E5A6260BCE671 LINKED SUM MINIMUM >= 1 network for 1200 ticks
+[15:25:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:verify:189]: AUTHOR_REOPEN restart questweft_refined_storage:online quest=08A3EDBFB3C9080F task=62022C0AB8CA3DC5 LINKED SUM MINIMUM >= 1 network for 1200 ticks
+[15:25:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:verify:189]: AUTHOR_REOPEN restart questweft_refined_storage:controller quest=447E28782A60FEEF task=5871165FFD70838B LINKED SUM MINIMUM >= 1 for 1200 ticks
+[15:25:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:tick:120]: AUTHOR_PERMISSION non-editor sent tenth quest request then /weft_ack
+[15:25:41] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:361]: AUTHOR_LAYOUT questweft:infrastructure width=400 panel=97+205 close=288+12 title=Loaded infrastructure
+[15:25:41] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:363]: AUTHOR_HOVER questweft:infrastructure hovered=true progress=0/1200 [Loaded infrastructure, 0:00 / 1:00 [0%], >= 1 barrel for 1200 ticks, 1200 of 1200 ticks left · Grace remaining 0 ticks, No reading. Check the target, filter and input side.]
+[15:25:41] [IO-Worker-10/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:lambda$hover$12:370]: AUTHOR_CAPTURE Saved screenshot as below-5.png
+[15:25:42] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:361]: AUTHOR_LAYOUT questweft_ae2:online width=400 panel=97+205 close=288+12 title=AE2 · ME network online
+[15:25:42] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:363]: AUTHOR_HOVER questweft_ae2:online hovered=true progress=0/1200 [AE2 · ME network online, 0:00 / 1:00 [0%], >= 1 network for 1200 ticks, 1200 of 1200 ticks left · Grace remaining 0 ticks, Network unavailable. Check power and reconnect the device.]
+[15:25:42] [IO-Worker-10/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:lambda$hover$12:370]: AUTHOR_CAPTURE Saved screenshot as below-6.png
+[15:25:43] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:361]: AUTHOR_LAYOUT questweft_refined_storage:online width=400 panel=69+261 close=316+12 title=Refined Storage · Storage network online
+[15:25:43] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:363]: AUTHOR_HOVER questweft_refined_storage:online hovered=true progress=0/1200 [Refined Storage · Storage network online, 0:00 / 1:00 [0%], >= 1 network for 1200 ticks, 1200 of 1200 ticks left · Grace remaining 0 ticks, Network unavailable. Check power and reconnect the device.]
+[15:25:43] [IO-Worker-10/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:lambda$hover$12:370]: AUTHOR_CAPTURE Saved screenshot as below-7.png
+[15:25:43] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:361]: AUTHOR_LAYOUT questweft_refined_storage:controller width=400 panel=81+237 close=304+12 title=Refined Storage · Active controllers
+[15:25:43] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:363]: AUTHOR_HOVER questweft_refined_storage:controller hovered=true progress=0/1200 [Refined Storage · Active controllers, 0:00 / 1:00 [0%], >= 1 for 1200 ticks, 1200 of 1200 ticks left · Grace remaining 0 ticks, Network unavailable. Check power and reconnect the device.]
+[15:25:43] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:mark:48]: WEFT_AUTHOR offline
+[15:25:43] [IO-Worker-10/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:lambda$hover$12:370]: AUTHOR_CAPTURE Saved screenshot as below-8.png
+[15:25:44] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:361]: AUTHOR_LAYOUT questweft:items width=400 panel=53+293 close=332+12 title=Items in stock >= 10 items bread for 1200 ticks
+[15:25:44] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:363]: AUTHOR_HOVER questweft:items hovered=true progress=0/1200 [Items in stock >= 10 items bread for 1200 ticks, 0:00 / 1:00 [0%], 1200 of 1200 ticks left · Grace remaining 0 ticks, Current 5 items · Target 10 items, Check the selected item and the input side.]
+[15:25:44] [IO-Worker-10/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:lambda$hover$12:370]: AUTHOR_CAPTURE Saved screenshot as below-0.png
+[15:25:45] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:361]: AUTHOR_LAYOUT questweft_create:rpm width=400 panel=97+205 close=288+12 title=Create • Rotation speed (RPM)
+[15:25:45] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:363]: AUTHOR_HOVER questweft_create:rpm hovered=true progress=0/1200 [Create • Rotation speed (RPM), 0:00 / 1:00 [0%], >= 32 RPM create:millstone for 1200 ticks, 1200 of 1200 ticks left · Grace remaining 0 ticks, Current 16 RPM · Target 32 RPM, Check shaft connections, speed and stress capacity.]
+[15:25:45] [IO-Worker-10/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:lambda$hover$12:370]: AUTHOR_CAPTURE Saved screenshot as below-1.png
+[15:25:45] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:tick:78]: AUTHOR_WAIT restart canEdit=false quests=9 sent=0 offline=9 powered=true hovered=2 activated=false live=0 captures=6
+[15:25:45] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:340]: AUTHOR_HOVER_WAIT questweft_mekanism:machine_active hover=true expected=Current 0 active machines · Target 1 active machine progress=0 [Mekanism machine active, 0:00 / 1:00 [0%], >= 1 active machine mekanism:basic_smelting_factory for 1200 ticks, 1200 of 1200 ticks left · Grace remaining 0 ticks, Current 0 active machines · Target 1 active machine, Check power, redstone control, recipe inputs and output space.]
+[15:25:46] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:361]: AUTHOR_LAYOUT questweft_mekanism:machine_active width=400 panel=97+205 close=288+12 title=Mekanism machine active
+[15:25:46] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:363]: AUTHOR_HOVER questweft_mekanism:machine_active hovered=true progress=0/1200 [Mekanism machine active, 0:00 / 1:00 [0%], >= 1 active machine mekanism:basic_smelting_factory for 1200 ticks, 1200 of 1200 ticks left · Grace remaining 0 ticks, Current 0 active machines · Target 1 active machine, Check power, redstone control, recipe inputs and output space.]
+[15:25:46] [IO-Worker-10/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:lambda$hover$12:370]: AUTHOR_CAPTURE Saved screenshot as below-2.png
+[15:25:46] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:361]: AUTHOR_LAYOUT questweft_ae2:controller width=400 panel=54+291 close=331+12 title=AE2 · Formed ME controller >= 1 for 1200 ticks
+[15:25:46] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:363]: AUTHOR_HOVER questweft_ae2:controller hovered=true progress=0/1200 [AE2 · Formed ME controller >= 1 for 1200 ticks, 0:00 / 1:00 [0%], 1200 of 1200 ticks left · Grace remaining 0 ticks, Current 0 · Target 1]
+[15:25:46] [IO-Worker-10/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:lambda$hover$12:370]: AUTHOR_CAPTURE Saved screenshot as below-3.png
+[15:25:47] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:361]: AUTHOR_LAYOUT questweft_refined_storage:disk_percent width=400 panel=62+275 close=323+12 title=Refined Storage · Disk utilization by type (%)
+[15:25:47] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:363]: AUTHOR_HOVER questweft_refined_storage:disk_percent hovered=true progress=0/1200 [Refined Storage · Disk utilization by type (%), 0:00 / 1:00 [0%], >= 50% refinedstorage:1k_storage_disk for 1200 ticks, 1200 of 1200 ticks left · Grace remaining 0 ticks, Current 0% · Target 50%, Check the disk type and route more resources into the drive.]
+[15:25:47] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:mark:48]: WEFT_AUTHOR below
+[15:25:47] [IO-Worker-10/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:lambda$hover$12:370]: AUTHOR_CAPTURE Saved screenshot as below-4.png
+[15:25:48] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:361]: AUTHOR_LAYOUT questweft:items width=400 panel=53+293 close=332+12 title=Items in stock >= 10 items bread for 1200 ticks
+[15:25:48] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:363]: AUTHOR_PROXY proxy-denied questweft:items hovered=true progress=0/1200 [Items in stock >= 10 items bread for 1200 ticks, 0:00 / 1:00 [0%], 1200 of 1200 ticks left · Grace remaining 0 ticks, Access blocked. Ask the team owner to check permissions.]
+[15:25:48] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:mark:48]: WEFT_AUTHOR denied-view
+[15:25:48] [IO-Worker-10/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:lambda$hover$12:370]: AUTHOR_CAPTURE Saved screenshot as proxy-denied.png
+[15:25:49] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:361]: AUTHOR_LAYOUT questweft:items width=400 panel=53+293 close=332+12 title=Items in stock >= 10 items bread for 1200 ticks
+[15:25:49] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:363]: AUTHOR_PROXY proxy-restored questweft:items hovered=true progress=0/1200 [Items in stock >= 10 items bread for 1200 ticks, 0:00 / 1:00 [0%], 1200 of 1200 ticks left · Grace remaining 0 ticks, Current 5 items · Target 10 items, Check the selected item and the input side.]
+[15:25:49] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:mark:48]: WEFT_AUTHOR restored-view
+[15:25:49] [IO-Worker-10/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:lambda$hover$12:370]: AUTHOR_CAPTURE Saved screenshot as proxy-restored.png
+[15:25:50] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:tick:78]: AUTHOR_WAIT restart canEdit=false quests=9 sent=0 offline=9 powered=true hovered=5 activated=true live=0 captures=11
+[15:25:50] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:340]: AUTHOR_HOVER_WAIT questweft:items hover=true expected=Current 12 items · Target 10 items progress=20 [Items in stock >= 10 items bread for 1200 ticks, 0:01 / 1:00 [1%], 1191 of 1200 ticks left · Grace remaining 0 ticks, Current 12 items · Target 10 items]
+[15:25:50] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:361]: AUTHOR_LAYOUT questweft:items width=400 panel=53+293 close=332+12 title=Items in stock >= 10 items bread for 1200 ticks
+[15:25:50] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:363]: AUTHOR_ABOVE questweft:items hovered=true progress=20/1200 [Items in stock >= 10 items bread for 1200 ticks, 0:01 / 1:00 [1%], 1171 of 1200 ticks left · Grace remaining 0 ticks, Current 12 items · Target 10 items]
+[15:25:50] [IO-Worker-10/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:lambda$hover$12:370]: AUTHOR_CAPTURE Saved screenshot as above-0.png
+[15:25:51] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:361]: AUTHOR_LAYOUT questweft_create:rpm width=400 panel=97+205 close=288+12 title=Create • Rotation speed (RPM)
+[15:25:51] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:363]: AUTHOR_ABOVE questweft_create:rpm hovered=true progress=40/1200 [Create • Rotation speed (RPM), 0:02 / 1:00 [3%], >= 32 RPM create:millstone for 1200 ticks, 1165 of 1200 ticks left · Grace remaining 0 ticks, Current 64 RPM · Target 32 RPM]
+[15:25:51] [IO-Worker-10/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:lambda$hover$12:370]: AUTHOR_CAPTURE Saved screenshot as above-1.png
+[15:25:52] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:361]: AUTHOR_LAYOUT questweft_mekanism:machine_active width=400 panel=97+205 close=288+12 title=Mekanism machine active
+[15:25:52] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:363]: AUTHOR_ABOVE questweft_mekanism:machine_active hovered=true progress=40/1200 [Mekanism machine active, 0:02 / 1:00 [3%], >= 1 active machine mekanism:basic_smelting_factory for 1200 ticks, 1152 of 1200 ticks left · Grace remaining 0 ticks, Current 1 active machine · Target 1 active machine]
+[15:25:52] [IO-Worker-10/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:lambda$hover$12:370]: AUTHOR_CAPTURE Saved screenshot as above-2.png
+[15:25:52] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:361]: AUTHOR_LAYOUT questweft_ae2:controller width=400 panel=54+291 close=331+12 title=AE2 · Formed ME controller >= 1 for 1200 ticks
+[15:25:52] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:363]: AUTHOR_ABOVE questweft_ae2:controller hovered=true progress=60/1200 [AE2 · Formed ME controller >= 1 for 1200 ticks, 0:03 / 1:00 [5%], 1139 of 1200 ticks left · Grace remaining 0 ticks, Current 1 · Target 1]
+[15:25:52] [IO-Worker-10/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:lambda$hover$12:370]: AUTHOR_CAPTURE Saved screenshot as above-3.png
+[15:25:53] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:361]: AUTHOR_LAYOUT questweft_refined_storage:disk_percent width=400 panel=62+275 close=323+12 title=Refined Storage · Disk utilization by type (%)
+[15:25:53] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:363]: AUTHOR_ABOVE questweft_refined_storage:disk_percent hovered=true progress=80/1200 [Refined Storage · Disk utilization by type (%), 0:04 / 1:00 [6%], >= 50% refinedstorage:1k_storage_disk for 1200 ticks, 1125 of 1200 ticks left · Grace remaining 0 ticks, Current 75% · Target 50%]
+[15:25:53] [IO-Worker-10/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:lambda$hover$12:370]: AUTHOR_CAPTURE Saved screenshot as above-4.png
+[15:25:54] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:361]: AUTHOR_LAYOUT questweft:infrastructure width=400 panel=97+205 close=288+12 title=Loaded infrastructure
+[15:25:54] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:363]: AUTHOR_ABOVE questweft:infrastructure hovered=true progress=200/1200 [Loaded infrastructure, 0:10 / 1:00 [16%], >= 1 barrel for 1200 ticks, 1004 of 1200 ticks left · Grace remaining 0 ticks, Current 1 · Target 1]
+[15:25:54] [IO-Worker-10/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:lambda$hover$12:370]: AUTHOR_CAPTURE Saved screenshot as above-5.png
+[15:25:54] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:361]: AUTHOR_LAYOUT questweft_ae2:online width=400 panel=97+205 close=288+12 title=AE2 · ME network online
+[15:25:54] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:363]: AUTHOR_ABOVE questweft_ae2:online hovered=true progress=180/1200 [AE2 · ME network online, 0:09 / 1:00 [15%], >= 1 network for 1200 ticks, 1022 of 1200 ticks left · Grace remaining 0 ticks, Current 1 network · Target 1 network]
+[15:25:55] [IO-Worker-10/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:lambda$hover$12:370]: AUTHOR_CAPTURE Saved screenshot as above-6.png
+[15:25:55] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:tick:78]: AUTHOR_WAIT restart canEdit=false quests=9 sent=0 offline=9 powered=true hovered=5 activated=true live=7 captures=18
+[15:25:55] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:340]: AUTHOR_HOVER_WAIT questweft_refined_storage:online hover=true expected=Current 1 network · Target 1 network progress=220 [Refined Storage · Storage network online, 0:11 / 1:00 [18%], >= 1 network for 1200 ticks, 976 of 1200 ticks left · Grace remaining 0 ticks, Current 1 network · Target 1 network]
+[15:25:55] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:361]: AUTHOR_LAYOUT questweft_refined_storage:online width=400 panel=69+261 close=316+12 title=Refined Storage · Storage network online
+[15:25:55] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:363]: AUTHOR_ABOVE questweft_refined_storage:online hovered=true progress=220/1200 [Refined Storage · Storage network online, 0:11 / 1:00 [18%], >= 1 network for 1200 ticks, 976 of 1200 ticks left · Grace remaining 0 ticks, Current 1 network · Target 1 network]
+[15:25:55] [IO-Worker-10/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:lambda$hover$12:370]: AUTHOR_CAPTURE Saved screenshot as above-7.png
+[15:25:56] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:361]: AUTHOR_LAYOUT questweft_refined_storage:controller width=400 panel=81+237 close=304+12 title=Refined Storage · Active controllers
+[15:25:56] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:hover:363]: AUTHOR_ABOVE questweft_refined_storage:controller hovered=true progress=240/1200 [Refined Storage · Active controllers, 0:12 / 1:00 [20%], >= 1 for 1200 ticks, 963 of 1200 ticks left · Grace remaining 0 ticks, Current 1 · Target 1]
+[15:25:56] [IO-Worker-10/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:lambda$hover$12:370]: AUTHOR_CAPTURE Saved screenshot as above-8.png
+[15:26:00] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:tick:78]: AUTHOR_WAIT restart canEdit=false quests=9 sent=0 offline=9 powered=true hovered=5 activated=true live=9 captures=20
+[15:26:00] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:tick:157]: AUTHOR_COMPLETION_WAIT questweft:items progress=220 completed=false
+[15:26:05] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:tick:78]: AUTHOR_WAIT restart canEdit=false quests=9 sent=0 offline=9 powered=true hovered=5 activated=true live=9 captures=20
+[15:26:05] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:tick:157]: AUTHOR_COMPLETION_WAIT questweft:items progress=320 completed=false
+[15:26:10] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:tick:78]: AUTHOR_WAIT restart canEdit=false quests=9 sent=0 offline=9 powered=true hovered=5 activated=true live=9 captures=20
+[15:26:10] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:tick:157]: AUTHOR_COMPLETION_WAIT questweft:items progress=420 completed=false
+[15:26:15] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:tick:78]: AUTHOR_WAIT restart canEdit=false quests=9 sent=0 offline=9 powered=true hovered=5 activated=true live=9 captures=20
+[15:26:15] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:tick:157]: AUTHOR_COMPLETION_WAIT questweft:items progress=520 completed=false
+[15:26:20] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:tick:78]: AUTHOR_WAIT restart canEdit=false quests=9 sent=0 offline=9 powered=true hovered=5 activated=true live=9 captures=20
+[15:26:20] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:tick:157]: AUTHOR_COMPLETION_WAIT questweft:items progress=620 completed=false
+[15:26:25] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:tick:78]: AUTHOR_WAIT restart canEdit=false quests=9 sent=0 offline=9 powered=true hovered=5 activated=true live=9 captures=20
+[15:26:25] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:tick:157]: AUTHOR_COMPLETION_WAIT questweft:items progress=720 completed=false
+[15:26:30] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:tick:78]: AUTHOR_WAIT restart canEdit=false quests=9 sent=0 offline=9 powered=true hovered=5 activated=true live=9 captures=20
+[15:26:30] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:tick:157]: AUTHOR_COMPLETION_WAIT questweft:items progress=820 completed=false
+[15:26:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:tick:78]: AUTHOR_WAIT restart canEdit=false quests=9 sent=0 offline=9 powered=true hovered=5 activated=true live=9 captures=20
+[15:26:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:tick:157]: AUTHOR_COMPLETION_WAIT questweft:items progress=920 completed=false
+[15:26:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:tick:78]: AUTHOR_WAIT restart canEdit=false quests=9 sent=0 offline=9 powered=true hovered=5 activated=true live=9 captures=20
+[15:26:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:tick:157]: AUTHOR_COMPLETION_WAIT questweft:items progress=1020 completed=false
+[15:26:45] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:tick:78]: AUTHOR_WAIT restart canEdit=false quests=9 sent=0 offline=9 powered=true hovered=5 activated=true live=9 captures=20
+[15:26:45] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:tick:157]: AUTHOR_COMPLETION_WAIT questweft:items progress=1120 completed=false
+[15:26:49] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:tick:163]: AUTHOR_COMPLETE all nine restored tasks reached 1200/1200
+[15:26:49] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:mark:48]: WEFT_AUTHOR above
+--- server-restart
+[15:24:59] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS reloaded 19E9006EC8C655DF questweft:items {filter:"minecraft:bread",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:10L,radius:16,dimension:""}
+[15:24:59] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS reloaded 250FEFECCAF54CCB questweft_create:rpm {filter:"create:millstone",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:32L,radius:16,dimension:""}
+[15:24:59] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS reloaded 61966BD2D2858DC7 questweft_mekanism:machine_active {filter:"mekanism:basic_smelting_factory",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:1L,radius:16,dimension:""}
+[15:24:59] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS reloaded 63999A2FB3D84BA3 questweft_ae2:controller {filter:"",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:1L,radius:16,dimension:""}
+[15:24:59] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS reloaded 5184180527CE32E5 questweft_refined_storage:disk_percent {filter:"refinedstorage:1k_storage_disk",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:50L,radius:16,dimension:""}
+[15:24:59] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS reloaded 00F9890199A5A6A8 questweft:infrastructure {filter:"minecraft:barrel",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:1L,radius:16,dimension:""}
+[15:24:59] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS reloaded 087E5A6260BCE671 questweft_ae2:online {filter:"",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:1L,radius:16,dimension:""}
+[15:24:59] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS reloaded 62022C0AB8CA3DC5 questweft_refined_storage:online {filter:"",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:1L,radius:16,dimension:""}
+[15:24:59] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS reloaded 5871165FFD70838B questweft_refined_storage:controller {filter:"",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:1L,radius:16,dimension:""}
+[15:24:59] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:mark:48]: WEFT_AUTHOR boot2
+[15:25:38] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:116]: WEFT_ID 825aeb94-1e3d-361c-9365-6e51a5ac3ebb team=825aeb94-1e3d-361c-9365-6e51a5ac3ebb edit=false
+[15:25:38] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:mark:48]: WEFT_AUTHOR reader
+[15:25:39] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorTargets:report:188]: WEFT_TARGETS tick=40 bread=0 rpm=16.0 machine=false controller=-1 disk=absent
+[15:25:40] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS after-denial 19E9006EC8C655DF questweft:items {filter:"minecraft:bread",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:10L,radius:16,dimension:""}
+[15:25:40] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS after-denial 250FEFECCAF54CCB questweft_create:rpm {filter:"create:millstone",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:32L,radius:16,dimension:""}
+[15:25:40] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS after-denial 61966BD2D2858DC7 questweft_mekanism:machine_active {filter:"mekanism:basic_smelting_factory",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:1L,radius:16,dimension:""}
+[15:25:40] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS after-denial 63999A2FB3D84BA3 questweft_ae2:controller {filter:"",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:1L,radius:16,dimension:""}
+[15:25:40] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS after-denial 5184180527CE32E5 questweft_refined_storage:disk_percent {filter:"refinedstorage:1k_storage_disk",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:50L,radius:16,dimension:""}
+[15:25:40] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS after-denial 00F9890199A5A6A8 questweft:infrastructure {filter:"minecraft:barrel",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:1L,radius:16,dimension:""}
+[15:25:40] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS after-denial 087E5A6260BCE671 questweft_ae2:online {filter:"",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:1L,radius:16,dimension:""}
+[15:25:40] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS after-denial 62022C0AB8CA3DC5 questweft_refined_storage:online {filter:"",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:1L,radius:16,dimension:""}
+[15:25:40] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS after-denial 5871165FFD70838B questweft_refined_storage:controller {filter:"",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:1L,radius:16,dimension:""}
+[15:25:43] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:142]: WEFT_OFFLINE all=0 editor=0
+[15:25:43] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:mark:48]: WEFT_AUTHOR powered
+[15:25:44] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=20 progress=20
+[15:25:44] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=20 progress=0
+[15:25:44] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=20 progress=20
+[15:25:44] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=20 progress=20
+[15:25:45] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorTargets:report:188]: WEFT_TARGETS tick=40 bread=5 rpm=16.0 machine=false controller=0 disk=0/1000
+[15:25:45] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=40 progress=40
+[15:25:45] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=40 progress=1
+[15:25:45] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=40 progress=40
+[15:25:45] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=40 progress=40
+[15:25:46] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=60 progress=60
+[15:25:46] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=60 progress=20
+[15:25:46] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=60 progress=60
+[15:25:46] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=60 progress=60
+[15:25:47] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorTargets:proxyPhase:145]: WEFT_PROXY authorized endpoint=BlockPos{x=1, y=90, z=3} linked=825aeb94-1e3d-361c-9365-6e51a5ac3ebb backing=BlockPos{x=3, y=90, z=3} owner=825aeb94-1e3d-361c-9365-6e51a5ac3ebb resolutions=4144 reads=4070
+[15:25:47] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:mark:48]: WEFT_AUTHOR proxy-denied
+[15:25:47] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=80 progress=80
+[15:25:47] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=80 progress=40
+[15:25:47] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=80 progress=80
+[15:25:47] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=80 progress=80
+[15:25:48] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorTargets:proxyPhase:145]: WEFT_PROXY foreign endpoint=BlockPos{x=1, y=90, z=3} linked=825aeb94-1e3d-361c-9365-6e51a5ac3ebb backing=BlockPos{x=3, y=90, z=3} owner=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 resolutions=13 reads=0
+[15:25:48] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:mark:48]: WEFT_AUTHOR proxy-restored
+[15:25:48] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=100 progress=100
+[15:25:48] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=100 progress=60
+[15:25:48] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=100 progress=100
+[15:25:48] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=100 progress=100
+[15:25:49] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorTargets:proxyPhase:145]: WEFT_PROXY restored endpoint=BlockPos{x=1, y=90, z=3} linked=825aeb94-1e3d-361c-9365-6e51a5ac3ebb backing=BlockPos{x=3, y=90, z=3} owner=825aeb94-1e3d-361c-9365-6e51a5ac3ebb resolutions=1120 reads=1100
+[15:25:49] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:164]: WEFT_BELOW remainingFive=0 editor=0
+[15:25:49] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorTargets:report:188]: WEFT_TARGETS tick=107 bread=5 rpm=16.0 machine=false controller=0 disk=0/1000
+[15:25:49] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:mark:48]: WEFT_AUTHOR activated
+[15:25:49] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=120 progress=120
+[15:25:49] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=120 progress=80
+[15:25:49] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=120 progress=120
+[15:25:49] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=120 progress=120
+[15:25:50] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=20 progress=20
+[15:25:50] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=20 progress=20
+[15:25:50] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=20 progress=20
+[15:25:50] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=20 progress=1
+[15:25:50] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=20 progress=20
+[15:25:50] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=140 progress=140
+[15:25:50] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=140 progress=100
+[15:25:50] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=140 progress=140
+[15:25:50] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=140 progress=140
+[15:25:51] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorTargets:report:188]: WEFT_TARGETS tick=40 bread=12 rpm=64.0 machine=true controller=1 disk=750/1000
+[15:25:51] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=40 progress=40
+[15:25:51] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=40 progress=40
+[15:25:51] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=40 progress=40
+[15:25:51] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=40 progress=20
+[15:25:51] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=40 progress=40
+[15:25:51] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=160 progress=160
+[15:25:51] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=160 progress=120
+[15:25:51] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=160 progress=160
+[15:25:51] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=160 progress=160
+[15:25:52] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=60 progress=60
+[15:25:52] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=60 progress=60
+[15:25:52] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=60 progress=60
+[15:25:52] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=60 progress=40
+[15:25:52] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=60 progress=60
+[15:25:52] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=180 progress=180
+[15:25:52] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=180 progress=140
+[15:25:52] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=180 progress=180
+[15:25:52] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=180 progress=180
+[15:25:53] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=80 progress=80
+[15:25:53] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=80 progress=80
+[15:25:53] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=80 progress=80
+[15:25:53] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=80 progress=60
+[15:25:53] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=80 progress=80
+[15:25:53] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=200 progress=200
+[15:25:53] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=200 progress=160
+[15:25:53] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=200 progress=200
+[15:25:53] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=200 progress=200
+[15:25:54] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=100 progress=100
+[15:25:54] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=100 progress=100
+[15:25:54] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=100 progress=100
+[15:25:54] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=100 progress=80
+[15:25:54] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=100 progress=100
+[15:25:54] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=220 progress=220
+[15:25:54] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=220 progress=180
+[15:25:54] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=220 progress=220
+[15:25:54] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=220 progress=220
+[15:25:55] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=120 progress=120
+[15:25:55] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=120 progress=120
+[15:25:55] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=120 progress=120
+[15:25:55] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=120 progress=100
+[15:25:55] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=120 progress=120
+[15:25:55] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=240 progress=240
+[15:25:55] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=240 progress=200
+[15:25:55] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=240 progress=240
+[15:25:55] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=240 progress=240
+[15:25:56] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=140 progress=140
+[15:25:56] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=140 progress=140
+[15:25:56] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=140 progress=140
+[15:25:56] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=140 progress=120
+[15:25:56] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=140 progress=140
+[15:25:56] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=260 progress=260
+[15:25:56] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=260 progress=220
+[15:25:56] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=260 progress=260
+[15:25:56] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=260 progress=260
+[15:25:57] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=160 progress=160
+[15:25:57] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=160 progress=160
+[15:25:57] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=160 progress=160
+[15:25:57] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=160 progress=140
+[15:25:57] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=160 progress=160
+[15:25:57] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=280 progress=280
+[15:25:57] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=280 progress=240
+[15:25:57] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=280 progress=280
+[15:25:57] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=280 progress=280
+[15:25:58] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=180 progress=180
+[15:25:58] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=180 progress=180
+[15:25:58] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=180 progress=180
+[15:25:58] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=180 progress=160
+[15:25:58] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=180 progress=180
+[15:25:58] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=300 progress=300
+[15:25:58] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=300 progress=260
+[15:25:58] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=300 progress=300
+[15:25:58] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=300 progress=300
+[15:25:59] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorTargets:report:188]: WEFT_TARGETS tick=200 bread=12 rpm=64.0 machine=true controller=1 disk=750/1000
+[15:25:59] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=200 progress=200
+[15:25:59] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=200 progress=200
+[15:25:59] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=200 progress=200
+[15:25:59] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=200 progress=180
+[15:25:59] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=200 progress=200
+[15:25:59] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=320 progress=320
+[15:25:59] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=320 progress=280
+[15:25:59] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=320 progress=320
+[15:25:59] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=320 progress=320
+[15:26:00] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=220 progress=220
+[15:26:00] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=220 progress=220
+[15:26:00] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=220 progress=220
+[15:26:00] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=220 progress=200
+[15:26:00] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=220 progress=220
+[15:26:00] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=340 progress=340
+[15:26:00] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=340 progress=300
+[15:26:00] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=340 progress=340
+[15:26:00] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=340 progress=340
+[15:26:01] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=240 progress=240
+[15:26:01] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=240 progress=240
+[15:26:01] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=240 progress=240
+[15:26:01] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=240 progress=220
+[15:26:01] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=240 progress=240
+[15:26:01] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=360 progress=360
+[15:26:01] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=360 progress=320
+[15:26:01] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=360 progress=360
+[15:26:01] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=360 progress=360
+[15:26:02] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=260 progress=260
+[15:26:02] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=260 progress=260
+[15:26:02] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=260 progress=260
+[15:26:02] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=260 progress=240
+[15:26:02] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=260 progress=260
+[15:26:02] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=380 progress=380
+[15:26:02] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=380 progress=340
+[15:26:02] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=380 progress=380
+[15:26:02] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=380 progress=380
+[15:26:03] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=280 progress=280
+[15:26:03] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=280 progress=280
+[15:26:03] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=280 progress=280
+[15:26:03] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=280 progress=260
+[15:26:03] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=280 progress=280
+[15:26:03] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=400 progress=400
+[15:26:03] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=400 progress=360
+[15:26:03] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=400 progress=400
+[15:26:03] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=400 progress=400
+[15:26:04] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=300 progress=300
+[15:26:04] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=300 progress=300
+[15:26:04] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=300 progress=300
+[15:26:04] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=300 progress=280
+[15:26:04] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=300 progress=300
+[15:26:04] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=420 progress=420
+[15:26:04] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=420 progress=380
+[15:26:04] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=420 progress=420
+[15:26:04] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=420 progress=420
+[15:26:05] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=320 progress=320
+[15:26:05] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=320 progress=320
+[15:26:05] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=320 progress=320
+[15:26:05] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=320 progress=300
+[15:26:05] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=320 progress=320
+[15:26:05] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=440 progress=440
+[15:26:05] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=440 progress=400
+[15:26:05] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=440 progress=440
+[15:26:05] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=440 progress=440
+[15:26:06] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=340 progress=340
+[15:26:06] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=340 progress=340
+[15:26:06] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=340 progress=340
+[15:26:06] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=340 progress=320
+[15:26:06] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=340 progress=340
+[15:26:06] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=460 progress=460
+[15:26:06] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=460 progress=420
+[15:26:06] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=460 progress=460
+[15:26:06] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=460 progress=460
+[15:26:07] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=360 progress=360
+[15:26:07] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=360 progress=360
+[15:26:07] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=360 progress=360
+[15:26:07] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=360 progress=340
+[15:26:07] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=360 progress=360
+[15:26:07] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=480 progress=480
+[15:26:07] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=480 progress=440
+[15:26:07] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=480 progress=480
+[15:26:07] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=480 progress=480
+[15:26:08] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=380 progress=380
+[15:26:08] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=380 progress=380
+[15:26:08] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=380 progress=380
+[15:26:08] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=380 progress=360
+[15:26:08] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=380 progress=380
+[15:26:08] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=500 progress=500
+[15:26:08] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=500 progress=460
+[15:26:08] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=500 progress=500
+[15:26:08] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=500 progress=500
+[15:26:09] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorTargets:report:188]: WEFT_TARGETS tick=400 bread=12 rpm=64.0 machine=true controller=1 disk=750/1000
+[15:26:09] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=400 progress=400
+[15:26:09] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=400 progress=400
+[15:26:09] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=400 progress=400
+[15:26:09] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=400 progress=380
+[15:26:09] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=400 progress=400
+[15:26:09] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=520 progress=520
+[15:26:09] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=520 progress=480
+[15:26:09] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=520 progress=520
+[15:26:09] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=520 progress=520
+[15:26:10] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=420 progress=420
+[15:26:10] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=420 progress=420
+[15:26:10] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=420 progress=420
+[15:26:10] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=420 progress=400
+[15:26:10] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=420 progress=420
+[15:26:10] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=540 progress=540
+[15:26:10] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=540 progress=500
+[15:26:10] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=540 progress=540
+[15:26:10] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=540 progress=540
+[15:26:11] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=440 progress=440
+[15:26:11] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=440 progress=440
+[15:26:11] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=440 progress=440
+[15:26:11] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=440 progress=420
+[15:26:11] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=440 progress=440
+[15:26:11] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=560 progress=560
+[15:26:11] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=560 progress=520
+[15:26:11] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=560 progress=560
+[15:26:11] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=560 progress=560
+[15:26:12] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=460 progress=460
+[15:26:12] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=460 progress=460
+[15:26:12] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=460 progress=460
+[15:26:12] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=460 progress=440
+[15:26:12] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=460 progress=460
+[15:26:12] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=580 progress=580
+[15:26:12] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=580 progress=540
+[15:26:12] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=580 progress=580
+[15:26:12] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=580 progress=580
+[15:26:13] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=480 progress=480
+[15:26:13] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=480 progress=480
+[15:26:13] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=480 progress=480
+[15:26:13] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=480 progress=460
+[15:26:13] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=480 progress=480
+[15:26:13] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=600 progress=600
+[15:26:13] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=600 progress=560
+[15:26:13] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=600 progress=600
+[15:26:13] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=600 progress=600
+[15:26:14] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=500 progress=500
+[15:26:14] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=500 progress=500
+[15:26:14] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=500 progress=500
+[15:26:14] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=500 progress=480
+[15:26:14] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=500 progress=500
+[15:26:14] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=620 progress=620
+[15:26:14] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=620 progress=580
+[15:26:14] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=620 progress=620
+[15:26:14] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=620 progress=620
+[15:26:15] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=520 progress=520
+[15:26:15] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=520 progress=520
+[15:26:15] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=520 progress=520
+[15:26:15] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=520 progress=500
+[15:26:15] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=520 progress=520
+[15:26:15] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=640 progress=640
+[15:26:15] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=640 progress=600
+[15:26:15] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=640 progress=640
+[15:26:15] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=640 progress=640
+[15:26:16] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=540 progress=540
+[15:26:16] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=540 progress=540
+[15:26:16] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=540 progress=540
+[15:26:16] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=540 progress=520
+[15:26:16] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=540 progress=540
+[15:26:16] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=660 progress=660
+[15:26:16] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=660 progress=620
+[15:26:16] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=660 progress=660
+[15:26:16] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=660 progress=660
+[15:26:17] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=560 progress=560
+[15:26:17] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=560 progress=560
+[15:26:17] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=560 progress=560
+[15:26:17] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=560 progress=540
+[15:26:17] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=560 progress=560
+[15:26:17] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=680 progress=680
+[15:26:17] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=680 progress=640
+[15:26:17] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=680 progress=680
+[15:26:17] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=680 progress=680
+[15:26:18] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=580 progress=580
+[15:26:18] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=580 progress=580
+[15:26:18] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=580 progress=580
+[15:26:18] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=580 progress=560
+[15:26:18] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=580 progress=580
+[15:26:18] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=700 progress=700
+[15:26:18] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=700 progress=660
+[15:26:18] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=700 progress=700
+[15:26:18] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=700 progress=700
+[15:26:19] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorTargets:report:188]: WEFT_TARGETS tick=600 bread=12 rpm=64.0 machine=true controller=1 disk=750/1000
+[15:26:19] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=600 progress=600
+[15:26:19] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=600 progress=600
+[15:26:19] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=600 progress=600
+[15:26:19] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=600 progress=580
+[15:26:19] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=600 progress=600
+[15:26:19] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=720 progress=720
+[15:26:19] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=720 progress=680
+[15:26:19] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=720 progress=720
+[15:26:19] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=720 progress=720
+[15:26:20] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=620 progress=620
+[15:26:20] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=620 progress=620
+[15:26:20] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=620 progress=620
+[15:26:20] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=620 progress=600
+[15:26:20] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=620 progress=620
+[15:26:20] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=740 progress=740
+[15:26:20] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=740 progress=700
+[15:26:20] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=740 progress=740
+[15:26:20] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=740 progress=740
+[15:26:21] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=640 progress=640
+[15:26:21] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=640 progress=640
+[15:26:21] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=640 progress=640
+[15:26:21] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=640 progress=620
+[15:26:21] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=640 progress=640
+[15:26:21] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=760 progress=760
+[15:26:21] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=760 progress=720
+[15:26:21] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=760 progress=760
+[15:26:21] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=760 progress=760
+[15:26:22] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=660 progress=660
+[15:26:22] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=660 progress=660
+[15:26:22] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=660 progress=660
+[15:26:22] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=660 progress=640
+[15:26:22] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=660 progress=660
+[15:26:22] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=780 progress=780
+[15:26:22] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=780 progress=740
+[15:26:22] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=780 progress=780
+[15:26:22] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=780 progress=780
+[15:26:23] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=680 progress=680
+[15:26:23] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=680 progress=680
+[15:26:23] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=680 progress=680
+[15:26:23] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=680 progress=660
+[15:26:23] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=680 progress=680
+[15:26:23] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=800 progress=800
+[15:26:23] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=800 progress=760
+[15:26:23] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=800 progress=800
+[15:26:23] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=800 progress=800
+[15:26:24] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=700 progress=700
+[15:26:24] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=700 progress=700
+[15:26:24] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=700 progress=700
+[15:26:24] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=700 progress=680
+[15:26:24] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=700 progress=700
+[15:26:24] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=820 progress=820
+[15:26:24] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=820 progress=780
+[15:26:24] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=820 progress=820
+[15:26:24] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=820 progress=820
+[15:26:25] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=720 progress=720
+[15:26:25] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=720 progress=720
+[15:26:25] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=720 progress=720
+[15:26:25] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=720 progress=700
+[15:26:25] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=720 progress=720
+[15:26:25] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=840 progress=840
+[15:26:25] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=840 progress=800
+[15:26:25] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=840 progress=840
+[15:26:25] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=840 progress=840
+[15:26:26] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=740 progress=740
+[15:26:26] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=740 progress=740
+[15:26:26] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=740 progress=740
+[15:26:26] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=740 progress=720
+[15:26:26] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=740 progress=740
+[15:26:26] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=860 progress=860
+[15:26:26] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=860 progress=820
+[15:26:26] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=860 progress=860
+[15:26:26] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=860 progress=860
+[15:26:27] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=760 progress=760
+[15:26:27] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=760 progress=760
+[15:26:27] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=760 progress=760
+[15:26:27] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=760 progress=740
+[15:26:27] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=760 progress=760
+[15:26:27] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=880 progress=880
+[15:26:27] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=880 progress=840
+[15:26:27] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=880 progress=880
+[15:26:27] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=880 progress=880
+[15:26:28] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=780 progress=780
+[15:26:28] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=780 progress=780
+[15:26:28] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=780 progress=780
+[15:26:28] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=780 progress=760
+[15:26:28] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=780 progress=780
+[15:26:28] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=900 progress=900
+[15:26:28] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=900 progress=860
+[15:26:28] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=900 progress=900
+[15:26:28] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=900 progress=900
+[15:26:29] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorTargets:report:188]: WEFT_TARGETS tick=800 bread=12 rpm=64.0 machine=true controller=1 disk=750/1000
+[15:26:29] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=800 progress=800
+[15:26:29] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=800 progress=800
+[15:26:29] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=800 progress=800
+[15:26:29] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=800 progress=780
+[15:26:29] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=800 progress=800
+[15:26:29] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=920 progress=920
+[15:26:29] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=920 progress=880
+[15:26:29] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=920 progress=920
+[15:26:29] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=920 progress=920
+[15:26:30] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=820 progress=820
+[15:26:30] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=820 progress=820
+[15:26:30] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=820 progress=820
+[15:26:30] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=820 progress=800
+[15:26:30] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=820 progress=820
+[15:26:30] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=940 progress=940
+[15:26:30] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=940 progress=900
+[15:26:30] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=940 progress=940
+[15:26:30] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=940 progress=940
+[15:26:31] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=840 progress=840
+[15:26:31] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=840 progress=840
+[15:26:31] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=840 progress=840
+[15:26:31] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=840 progress=820
+[15:26:31] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=840 progress=840
+[15:26:31] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=960 progress=960
+[15:26:31] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=960 progress=920
+[15:26:31] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=960 progress=960
+[15:26:31] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=960 progress=960
+[15:26:32] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=860 progress=860
+[15:26:32] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=860 progress=860
+[15:26:32] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=860 progress=860
+[15:26:32] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=860 progress=840
+[15:26:32] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=860 progress=860
+[15:26:32] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=980 progress=980
+[15:26:32] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=980 progress=940
+[15:26:32] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=980 progress=980
+[15:26:32] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=980 progress=980
+[15:26:33] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=880 progress=880
+[15:26:33] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=880 progress=880
+[15:26:33] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=880 progress=880
+[15:26:33] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=880 progress=860
+[15:26:33] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=880 progress=880
+[15:26:33] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=1000 progress=1000
+[15:26:33] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=1000 progress=960
+[15:26:33] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=1000 progress=1000
+[15:26:33] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=1000 progress=1000
+[15:26:34] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=900 progress=900
+[15:26:34] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=900 progress=900
+[15:26:34] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=900 progress=900
+[15:26:34] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=900 progress=880
+[15:26:34] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=900 progress=900
+[15:26:34] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=1020 progress=1020
+[15:26:34] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=1020 progress=980
+[15:26:34] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=1020 progress=1020
+[15:26:34] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=1020 progress=1020
+[15:26:35] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=920 progress=920
+[15:26:35] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=920 progress=920
+[15:26:35] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=920 progress=920
+[15:26:35] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=920 progress=900
+[15:26:35] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=920 progress=920
+[15:26:35] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=1040 progress=1040
+[15:26:35] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=1040 progress=1000
+[15:26:35] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=1040 progress=1040
+[15:26:35] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=1040 progress=1040
+[15:26:36] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=940 progress=940
+[15:26:36] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=940 progress=940
+[15:26:36] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=940 progress=940
+[15:26:36] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=940 progress=920
+[15:26:36] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=940 progress=940
+[15:26:36] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=1060 progress=1060
+[15:26:36] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=1060 progress=1020
+[15:26:36] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=1060 progress=1060
+[15:26:36] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=1060 progress=1060
+[15:26:37] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=960 progress=960
+[15:26:37] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=960 progress=960
+[15:26:37] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=960 progress=960
+[15:26:37] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=960 progress=940
+[15:26:37] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=960 progress=960
+[15:26:37] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=1080 progress=1080
+[15:26:37] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=1080 progress=1040
+[15:26:37] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=1080 progress=1080
+[15:26:37] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=1080 progress=1080
+[15:26:38] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=980 progress=980
+[15:26:38] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=980 progress=980
+[15:26:38] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=980 progress=980
+[15:26:38] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=980 progress=960
+[15:26:38] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=980 progress=980
+[15:26:38] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=1100 progress=1100
+[15:26:38] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=1100 progress=1060
+[15:26:38] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=1100 progress=1100
+[15:26:38] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=1100 progress=1100
+[15:26:39] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorTargets:report:188]: WEFT_TARGETS tick=1000 bread=12 rpm=64.0 machine=true controller=1 disk=750/1000
+[15:26:39] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=1000 progress=1000
+[15:26:39] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=1000 progress=1000
+[15:26:39] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=1000 progress=1000
+[15:26:39] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=1000 progress=980
+[15:26:39] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=1000 progress=1000
+[15:26:39] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=1120 progress=1120
+[15:26:39] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=1120 progress=1080
+[15:26:39] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=1120 progress=1120
+[15:26:39] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=1120 progress=1120
+[15:26:40] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=1020 progress=1020
+[15:26:40] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=1020 progress=1020
+[15:26:40] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=1020 progress=1020
+[15:26:40] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=1020 progress=1000
+[15:26:40] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=1020 progress=1020
+[15:26:40] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=1140 progress=1140
+[15:26:40] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=1140 progress=1100
+[15:26:40] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=1140 progress=1140
+[15:26:40] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=1140 progress=1140
+[15:26:41] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=1040 progress=1040
+[15:26:41] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=1040 progress=1040
+[15:26:41] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=1040 progress=1040
+[15:26:41] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=1040 progress=1020
+[15:26:41] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=1040 progress=1040
+[15:26:41] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=1160 progress=1160
+[15:26:41] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=1160 progress=1120
+[15:26:41] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=1160 progress=1160
+[15:26:41] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=1160 progress=1160
+[15:26:42] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=1060 progress=1060
+[15:26:42] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=1060 progress=1060
+[15:26:42] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=1060 progress=1060
+[15:26:42] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=1060 progress=1040
+[15:26:42] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=1060 progress=1060
+[15:26:42] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=1180 progress=1180
+[15:26:42] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=1180 progress=1140
+[15:26:42] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=1180 progress=1180
+[15:26:42] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=1180 progress=1180
+[15:26:43] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=1080 progress=1080
+[15:26:43] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=1080 progress=1080
+[15:26:43] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=1080 progress=1080
+[15:26:43] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=1080 progress=1060
+[15:26:43] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=1080 progress=1080
+[15:26:43] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 00F9890199A5A6A8 elapsed=1200 progress=1200
+[15:26:43] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:138]: WEFT_COMPLETE questweft:infrastructure elapsed=1200 progress=1200
+[15:26:43] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=1200 progress=1160
+[15:26:43] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 62022C0AB8CA3DC5 elapsed=1200 progress=1200
+[15:26:43] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:138]: WEFT_COMPLETE questweft_refined_storage:online elapsed=1200 progress=1200
+[15:26:43] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5871165FFD70838B elapsed=1200 progress=1200
+[15:26:43] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:138]: WEFT_COMPLETE questweft_refined_storage:controller elapsed=1200 progress=1200
+[15:26:44] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=1100 progress=1100
+[15:26:44] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=1100 progress=1100
+[15:26:44] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=1100 progress=1100
+[15:26:44] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=1100 progress=1080
+[15:26:44] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=1100 progress=1100
+[15:26:44] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=1220 progress=1180
+[15:26:45] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=1120 progress=1120
+[15:26:45] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=1120 progress=1120
+[15:26:45] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=1120 progress=1120
+[15:26:45] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=1120 progress=1100
+[15:26:45] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=1120 progress=1120
+[15:26:45] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 087E5A6260BCE671 elapsed=1232 progress=1200
+[15:26:45] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:138]: WEFT_COMPLETE questweft_ae2:online elapsed=1232 progress=1200
+[15:26:46] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=1140 progress=1140
+[15:26:46] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=1140 progress=1140
+[15:26:46] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=1140 progress=1140
+[15:26:46] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=1140 progress=1120
+[15:26:46] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=1140 progress=1140
+[15:26:47] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=1160 progress=1160
+[15:26:47] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=1160 progress=1160
+[15:26:47] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=1160 progress=1160
+[15:26:47] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=1160 progress=1140
+[15:26:47] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=1160 progress=1160
+[15:26:48] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=1180 progress=1180
+[15:26:48] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=1180 progress=1180
+[15:26:48] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=1180 progress=1180
+[15:26:48] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=1180 progress=1160
+[15:26:48] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=1180 progress=1180
+[15:26:49] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorTargets:report:188]: WEFT_TARGETS tick=1200 bread=12 rpm=64.0 machine=true controller=1 disk=750/1000
+[15:26:49] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 19E9006EC8C655DF elapsed=1200 progress=1200
+[15:26:49] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:138]: WEFT_COMPLETE questweft:items elapsed=1200 progress=1200
+[15:26:49] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 250FEFECCAF54CCB elapsed=1200 progress=1200
+[15:26:49] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:138]: WEFT_COMPLETE questweft_create:rpm elapsed=1200 progress=1200
+[15:26:49] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 61966BD2D2858DC7 elapsed=1200 progress=1200
+[15:26:49] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:138]: WEFT_COMPLETE questweft_mekanism:machine_active elapsed=1200 progress=1200
+[15:26:49] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=1200 progress=1180
+[15:26:49] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 5184180527CE32E5 elapsed=1200 progress=1200
+[15:26:49] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:138]: WEFT_COMPLETE questweft_refined_storage:disk_percent elapsed=1200 progress=1200
+[15:26:49] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:134]: WEFT_PROGRESS 63999A2FB3D84BA3 elapsed=1201 progress=1200
+[15:26:49] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:138]: WEFT_COMPLETE questweft_ae2:controller elapsed=1201 progress=1200
+[15:26:49] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS completed 19E9006EC8C655DF questweft:items {filter:"minecraft:bread",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:10L,radius:16,dimension:""}
+[15:26:49] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS completed 250FEFECCAF54CCB questweft_create:rpm {filter:"create:millstone",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:32L,radius:16,dimension:""}
+[15:26:49] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS completed 61966BD2D2858DC7 questweft_mekanism:machine_active {filter:"mekanism:basic_smelting_factory",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:1L,radius:16,dimension:""}
+[15:26:49] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS completed 63999A2FB3D84BA3 questweft_ae2:controller {filter:"",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:1L,radius:16,dimension:""}
+[15:26:49] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS completed 5184180527CE32E5 questweft_refined_storage:disk_percent {filter:"refinedstorage:1k_storage_disk",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:50L,radius:16,dimension:""}
+[15:26:49] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS completed 00F9890199A5A6A8 questweft:infrastructure {filter:"minecraft:barrel",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:1L,radius:16,dimension:""}
+[15:26:49] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS completed 087E5A6260BCE671 questweft_ae2:online {filter:"",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:1L,radius:16,dimension:""}
+[15:26:49] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS completed 62022C0AB8CA3DC5 questweft_refined_storage:online {filter:"",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:1L,radius:16,dimension:""}
+[15:26:49] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS completed 5871165FFD70838B questweft_refined_storage:controller {filter:"",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:1L,radius:16,dimension:""}
+[15:26:49] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:mark:48]: WEFT_AUTHOR verified

@@ -63,6 +63,9 @@ public final class AuthorClient {
     private static final java.util.concurrent.atomic.AtomicInteger captures = new java.util.concurrent.atomic.AtomicInteger();
     private static long showing;
     private static boolean cancelled, probed, done;
+    private static int treeTicks, menuTicks;
+    private static ContextMenu.CButton stockEntry;
+    private static double treeX, treeY;
 
     @SubscribeEvent public static void tick(TickEvent.ClientTickEvent event) throws Exception {
         if (event.phase != TickEvent.Phase.END || STAGE.isEmpty()) return;
@@ -90,9 +93,15 @@ public final class AuthorClient {
             if (sent > 0) {
                 Task synced = find(chapter, sent - 1);
                 if (synced == null) return;
+                if (sent == 1) {
+                    check(synced.quest.x == treeX && synced.quest.y == treeY, "Wrong native placement");
+                    System.out.println("AUTHOR_TREE_SYNC quest=" + synced.quest.getCodeString()
+                            + " task=" + synced.getCodeString() + " x=" + treeX + " y=" + treeY);
+                }
                 verify(synced, sent - 1);
             }
             if (sent < METRIC.length) {
+                if (sent == 0 && !openStockMenu(mc, file, chapter)) return;
                 create(chapter, sent, false);
                 sent++;
             } else {
@@ -121,6 +130,16 @@ public final class AuthorClient {
             if (hover(mc, file, find(chapter, hovered), hovered, false) && ++hovered == OFFLINE_START) mark("below");
             return;
         }
+        if (!seen("denied-view")) {
+            if (seen("proxy-denied") && hover(mc, file, find(chapter, 0), 0, false, "proxy-denied"))
+                mark("denied-view");
+            return;
+        }
+        if (!seen("restored-view")) {
+            if (seen("proxy-restored") && hover(mc, file, find(chapter, 0), 0, false, "proxy-restored"))
+                mark("restored-view");
+            return;
+        }
         if (!seen("activated")) return;
         if (live < METRIC.length) {
             Task task = find(chapter, live);
@@ -140,7 +159,7 @@ public final class AuthorClient {
                 return;
             }
         }
-        if (captures.get() != METRIC.length * 2) return;
+        if (captures.get() != METRIC.length * 2 + 2) return;
         System.out.println("AUTHOR_COMPLETE all nine restored tasks reached 1200/1200");
         mark("above");
         done = true;
@@ -165,16 +184,73 @@ public final class AuthorClient {
                 && draft.mode.value == Condition.Comparison.MINIMUM && FILTER[i].equals(draft.resource())
                 && value(fields, "scope").value == Selection.Scope.LINKED
                 && value(fields, "aggregation").value == Selection.Aggregate.SUM
-                && task.getAltTitle().getString().endsWith(terms) && "1:00".equals(task.formatMaxProgress()),
+                && ((MeasurementTask) task).fullObjective().getString().endsWith(terms) && "1:00".equals(task.formatMaxProgress()),
                 "Reopened terms " + METRIC[i] + " " + terms);
         System.out.println("AUTHOR_REOPEN " + STAGE + " " + METRIC[i] + " quest=" + task.quest.getCodeString()
                 + " task=" + task.getCodeString() + " LINKED SUM MINIMUM " + terms);
     }
 
+    // Only the first accepted task uses the quest tree. FTB owns the placement
+    // coordinates, the creation callback and the outbound CreateTaskAtMessage.
+    private static boolean openStockMenu(Minecraft mc, ClientQuestFile file, Chapter chapter) throws Exception {
+        if (treeTicks++ == 0) {
+            file.openQuestGui();
+            file.questScreen.selectChapter(chapter);
+            return false;
+        }
+        dev.ftb.mods.ftbquests.gui.quests.QuestPanel panel = file.questScreen.questPanel;
+        check(chapter.quests.isEmpty() && file.questScreen.selectedChapter == chapter, "Expected blank selected chapter");
+        java.lang.reflect.Method move = mc.mouseHandler.getClass().getDeclaredMethod(
+                "onMove", long.class, double.class, double.class);
+        move.setAccessible(true);
+        if (stockEntry != null) {
+            int x = stockEntry.getX() + stockEntry.width / 2;
+            int y = stockEntry.getY() + stockEntry.height / 2;
+            check(x > 0 && x < mc.getWindow().getGuiScaledWidth() && y > 0 && y < mc.getWindow().getGuiScaledHeight(),
+                    "Offscreen stock entry " + x + " " + y);
+            double scale = mc.getWindow().getGuiScale();
+            move.invoke(mc.mouseHandler, mc.getWindow().getWindow(), x * scale, y * scale);
+            if (++menuTicks < 12 || !stockEntry.isMouseOver()) {
+                if (menuTicks % 50 == 0) System.out.println("AUTHOR_MENU_WAIT " + x + " " + y);
+                return false;
+            }
+            System.out.println("AUTHOR_MENU_HIT x=" + x + " y=" + y + " hover=true");
+            net.minecraft.util.ScreenShotHelper.grab(mc.gameDirectory, "placement.png",
+                    mc.getWindow().getWidth(), mc.getWindow().getHeight(), mc.getMainRenderTarget(),
+                    message -> System.out.println("AUTHOR_MENU_CAPTURE " + message.getString()));
+            mc.screen.mouseClicked(x, y, 0);
+            check(screen() instanceof EditConfigScreen,
+                    "Task menu click did not open native editor");
+            return true;
+        }
+        move.invoke(mc.mouseHandler, mc.getWindow().getWindow(), mc.getWindow().getWidth() / 2.0,
+                mc.getWindow().getHeight() / 2.0);
+        if (treeTicks < 6 || !panel.isMouseOver()) {
+            if (treeTicks % 100 == 0) System.out.println("AUTHOR_TREE_WAIT hovered=" + panel.isMouseOver());
+            return false;
+        }
+        treeX = panel.questX;
+        treeY = panel.questY;
+        check(panel.mouseOverQuest == null, "Expected blank space");
+        // ScreenWrapper returns vanilla's result after dispatching to FTB. Check the resulting UI.
+        mc.screen.mouseClicked(mc.getWindow().getGuiScaledWidth() / 2.0, mc.getWindow().getGuiScaledHeight() / 2.0, 1);
+        check(file.questScreen.contextMenu instanceof ContextMenu, "No native blank-space context menu");
+        String title = TaskTypes.TYPES.get(new ResourceLocation(METRIC[0])).getDisplayName().getString();
+        ContextMenu menu = (ContextMenu) file.questScreen.contextMenu;
+        ContextMenu.CButton entry = menu.widgets.stream().filter(ContextMenu.CButton.class::isInstance)
+                .map(ContextMenu.CButton.class::cast).filter(b -> title.equals(b.getTitle().getString()))
+                .findFirst().orElseThrow(() -> new AssertionError("No menu entry " + title));
+        System.out.println("AUTHOR_TREE_SELECT right-click x=" + treeX + " y=" + treeY
+                + " entry=" + title + " menuRows=" + menu.widgets.size() + " entryY=" + entry.getY());
+        stockEntry = entry;
+        return false;
+    }
+
     private static void create(Chapter chapter, int i, boolean cancel) throws Exception {
         TaskType type = TaskTypes.TYPES.get(new ResourceLocation(METRIC[i]));
         int[] callbacks = {0};
-        type.getGuiProvider().openCreationGui(() -> {}, new Quest(chapter), task -> {
+        boolean fromTree = i == 0 && !cancel;
+        if (!fromTree) type.getGuiProvider().openCreationGui(() -> {}, new Quest(chapter), task -> {
             check(!cancel && ++callbacks[0] == 1, "Unexpected create callback");
             new CreateTaskAtMessage(chapter, i * 2, 0, task).sendToServer();
         });
@@ -226,11 +302,16 @@ public final class AuthorClient {
         String terms = preview.fullPreview().getString();
         if (cancel) field(editor, "buttonCancel", Button.class).onClicked(MouseButton.LEFT);
         else save.onClicked(MouseButton.LEFT);
-        check(callbacks[0] == (cancel ? 0 : 1), "Callback count " + METRIC[i]);
+        if (fromTree) check(ClientQuestFile.INSTANCE.questScreen.selectedChapter == chapter, "Lost placement chapter");
+        else check(callbacks[0] == (cancel ? 0 : 1), "Callback count " + METRIC[i]);
         System.out.println((cancel ? "AUTHOR_CANCEL " : "AUTHOR_SEND ") + METRIC[i] + " " + terms);
     }
 
     private static boolean hover(Minecraft mc, ClientQuestFile file, Task task, int i, boolean above) throws Exception {
+        return hover(mc, file, task, i, above, null);
+    }
+
+    private static boolean hover(Minecraft mc, ClientQuestFile file, Task task, int i, boolean above, String proxy) throws Exception {
         long progress = file.self.getProgress(task);
         check(!file.self.isCompleted(task) && (above ? progress >= 20 && progress < DURATION : progress == 0),
                 "Unexpected progress while reading " + METRIC[i] + " above=" + above + " progress=" + progress);
@@ -254,7 +335,8 @@ public final class AuthorClient {
             button.addMouseOverText(new TooltipList() {
                 @Override public void add(ITextComponent text) { lines.add(text.getString()); }
             });
-            String expected = above ? ABOVE[i] : BELOW[i];
+            boolean denied = "proxy-denied".equals(proxy);
+            String expected = denied ? "Access blocked. Ask the team owner to check permissions." : above ? ABOVE[i] : BELOW[i];
             if (ticks % 100 == 0) System.out.println("AUTHOR_HOVER_WAIT " + METRIC[i] + " hover="
                     + button.isMouseOver() + " expected=" + expected + " progress=" + progress + " " + lines);
             if (!button.isMouseOver() || !lines.contains(expected)) {
@@ -263,10 +345,24 @@ public final class AuthorClient {
             }
             if (!above && i >= OFFLINE_START) check(lines.stream().noneMatch(line -> line.startsWith("Current ")),
                     "Unexpected current reading on missing or offline target " + lines);
-            if (++stable < 5) return false;
-            System.out.println((above ? "AUTHOR_ABOVE " : "AUTHOR_HOVER ") + METRIC[i]
+            if (++stable < 12) return false;
+            stable = 0;
+            dev.ftb.mods.ftbquests.gui.quests.ViewQuestPanel panel = file.questScreen.viewQuestPanel;
+            int width = mc.getWindow().getGuiScaledWidth();
+            check(panel.getX() >= 0 && panel.getX() + panel.width <= width && panel.buttonClose.getX() >= 0
+                    && panel.buttonClose.getX() + panel.buttonClose.width <= width, "Clipped panel " + METRIC[i]);
+            String full = ((MeasurementTask) task).fullObjective().getString();
+            String heading = task.quest.getTitle().getString();
+            check(lines.contains(full) || lines.stream().anyMatch(line -> (heading + " " + line).equals(full)),
+                    "Incomplete objective " + lines);
+            if (denied) check(lines.size() == 4 && lines.get(0).equals(full) && lines.get(1).equals("0:00 / 1:00 [0%]")
+                    && lines.get(2).equals("1200 of 1200 ticks left · Grace remaining 0 ticks")
+                    && lines.get(3).equals(expected), "Denial disclosed extra data " + lines);
+            System.out.println("AUTHOR_LAYOUT " + METRIC[i] + " width=" + width + " panel=" + panel.getX() + "+"
+                    + panel.width + " close=" + panel.buttonClose.getX() + "+" + panel.buttonClose.width + " title=" + heading);
+            System.out.println((proxy != null ? "AUTHOR_PROXY " + proxy + " " : above ? "AUTHOR_ABOVE " : "AUTHOR_HOVER ") + METRIC[i]
                     + " hovered=true progress=" + progress + "/" + DURATION + " " + lines);
-            String name = (above ? "above-" : "below-") + i + ".png";
+            String name = (proxy != null ? proxy : (above ? "above-" : "below-") + i) + ".png";
             net.minecraft.util.ScreenShotHelper.grab(mc.gameDirectory, name,
                     mc.getWindow().getWidth(), mc.getWindow().getHeight(), mc.getMainRenderTarget(),
                     message -> {

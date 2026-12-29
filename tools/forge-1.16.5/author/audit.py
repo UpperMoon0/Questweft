@@ -22,6 +22,8 @@ if len(sys.argv) == 3:
     shutil.copy(root / 'cancelled.snbt', out)
     for ledger in (root / 'server/world/ftbquests').glob('*.snbt'):
         shutil.copy(ledger, out)
+    if (root / 'WeftA/screenshots/placement.png').is_file():
+        shutil.copy(root / 'WeftA/screenshots/placement.png', out)
     for frame in (root / 'WeftB/screenshots').glob('*.png'):
         shutil.copy(frame, out)
     with (out / 'events.txt').open('w') as events:
@@ -40,12 +42,13 @@ assert chapter[:-5] in empty and re.search(r'quests: \[\s*\]', empty) and 'tasks
 saved = (root / 'first.snbt').read_bytes()
 assert saved == (root / 'restart.snbt').read_bytes()
 events = (root / 'events.txt').read_text()
+proxy = 'WEFT_PROXY ' in events
 extended = 'WEFT_OFFLINE all=0 editor=0' in events
 size = 9 if extended else 5
 duration = 1200 if extended else 60
 below = 'WEFT_BELOW remainingFive=0 editor=0' if extended else 'WEFT_BELOW all=0 editor=0'
 for key, count in [('AUTHOR_CANCEL ', 1), ('AUTHOR_SEND ', size), ('AUTHOR_REJECT ', size + 1),
-                   ('AUTHOR_MISSING ', 1), ('AUTHOR_PERMISSION ', 1), ('AUTHOR_CAPTURE ', size * 2),
+                   ('AUTHOR_MISSING ', 1), ('AUTHOR_PERMISSION ', 1), ('AUTHOR_CAPTURE ', size * 2 + 2 * proxy),
                    (below, 1), ('AUTHOR_COMPLETE ', 1), ('WEFT_AUTHOR verified', 1)]:
     assert events.count(key) == count, key
 assert 'bread=5 rpm=16.0 machine=false controller=0 disk=0/1000' in events
@@ -100,4 +103,34 @@ for i, (metric, target, amount) in enumerate(expected):
         data = (root / f'{stage}-{i}.png').read_bytes()
         assert data[:8] == b'\x89PNG\r\n\x1a\n' and struct.unpack('>II', data[16:24]) == (800, 480)
     print(metric, code, f'{duration}/{duration} after', elapsed, 'ticks')
-print(f'PASS blank cancel, {size} network tasks, restart, denial, two ledgers, {size * 2} frames')
+if proxy:
+    for phase in ('authorized', 'foreign', 'restored'):
+        info = events.split('WEFT_PROXY ' + phase + ' ')[1].splitlines()[0]
+        assert int(re.search(r'resolutions=(\d+)', info)[1]) > 0
+        assert (int(re.search(r'reads=(\d+)', info)[1]) == 0) == (phase == 'foreign')
+        same_team = re.search(r'linked=([\w-]+)', info)[1] == re.search(r'owner=([\w-]+)', info)[1]
+        assert same_team == (phase != 'foreign')
+    denial = events.split('AUTHOR_PROXY proxy-denied questweft:items hovered=true progress=0/1200 ')[1].splitlines()[0]
+    assert denial == ('[Items in stock >= 10 items bread for 1200 ticks, 0:00 / 1:00 [0%], '
+                      '1200 of 1200 ticks left · Grace remaining 0 ticks, Access blocked. Ask the team owner to check permissions.]')
+    assert inactive[0] in events.split('AUTHOR_PROXY proxy-restored questweft:items hovered=true progress=0/1200 ')[1].splitlines()[0]
+    for frame in ('proxy-denied.png', 'proxy-restored.png'):
+        assert struct.unpack('>II', (root / frame).read_bytes()[16:24]) == (800, 480)
+    layouts = re.findall(r'AUTHOR_LAYOUT (\S+) width=400 panel=(\d+)\+(\d+) close=(\d+)\+(\d+) title=(.*)', events)
+    assert len(layouts) == 20
+    for kind, left, width, close, button, title in layouts:
+        assert 0 <= int(left) <= int(close) < int(close) + int(button) <= int(left) + int(width) <= 400
+        if kind == expected[2][0]:
+            assert title == 'Mekanism machine active'
+    assert '>= 1 active machine mekanism:basic_smelting_factory for 1200 ticks' in events.split(
+        'AUTHOR_ABOVE questweft_mekanism:machine_active ')[1].splitlines()[0]
+    sx, sy = re.search(r'AUTHOR_TREE_SELECT right-click x=(\S+) y=(\S+) entry=Items in stock ', events).groups()
+    first_quest = re.findall(r'id: "([A-F0-9]{16})"', rows[0])[-1]
+    first_task = re.search(r'id: "([A-F0-9]{16})"', rows[1])[1]
+    assert f'AUTHOR_TREE_SYNC quest={first_quest} task={first_task} x={sx} y={sy}' in events
+    assert f'x: {sx}d' in rows[0] and f'y: {sy}d' in rows[0]
+    x, y = map(int, re.search(r'AUTHOR_MENU_HIT x=(\d+) y=(\d+) hover=true', events).groups())
+    w, h = struct.unpack('>II', (root / 'placement.png').read_bytes()[16:24])
+    assert 0 < x < w and 0 < y < h
+    print('PASS native menu placement, backing denial and repair, 20 panel bounds')
+print(f'PASS blank cancel, {size} network tasks, restart, denial, two ledgers, {size * 2} objective frames')
