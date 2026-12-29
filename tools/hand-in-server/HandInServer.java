@@ -308,8 +308,9 @@ public final class HandInServer {
             for (int amount : new int[]{1, 2}) {
                 for (var player : players) {
                     var op = id(player.getUUID() + "-partial-" + amount);
-                    file.withPlayerContext(player, () -> check(first.payPersonal(team, server, player, amount, op),
-                            "Personal payment denied"));
+                    server.getCommands().performPrefixedCommand(player.createCommandSourceStack(),
+                            "questweft personal " + Long.toHexString(AUTO) + " " + amount + " " + op);
+                    check(file.getCurrentPlayer() == null, "Leaked command player context");
                     var entry = journal.read(op);
                     System.out.println("HAND_IN_PARTIAL " + entry);
                     if (player == owner && amount == 2) {
@@ -349,7 +350,9 @@ public final class HandInServer {
             System.out.println("HAND_IN_MOVE old=" + team.getTeamId() + " new=" + current.getTeamId() + " pending=true");
             party.join(null, payer.getGameProfile());
             check(file.getTeamData(payer).orElseThrow().getTeamId().equals(team.getTeamId()), "Rejoin failed");
-            check(HandIns.resume(server, payer, team, OP) && journal.read(OP).stage() == HandInJournal.Stage.SETTLED,
+            server.getCommands().performPrefixedCommand(payer.createCommandSourceStack(),
+                    "questweft personal " + Long.toHexString(MOVE) + " 3 " + OP);
+            check(file.getCurrentPlayer() == null && journal.read(OP).stage() == HandInJournal.Stage.SETTLED,
                     "Original party recovery failed");
             snapshot(payer, transfer, team, 6, 3, 3, 0);
             manager.saveNow();
