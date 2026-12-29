@@ -207,3 +207,7 @@ NeoForge 26.1.2 supports core and Refined Storage only. The four-integration com
 The [Forge 1.20.1 bakery](evidence/1.20.1/examples/README.md) loaded a separate chapter from disk and exercised two barrels, a compound and an API debit. The typed provider test observed seven items and 125 mB. These results do not establish import of the workshop fixtures.
 
 The [Forge 1.12.2 relay](evidence/1.12.2/traffic/README.md) recorded 33 request and reply pairs, 2,475 framed bytes, with one client. The separate accounting simulation exceeded 50 ms on four ticks in its first run and none in its repeat. Neither test establishes a live multiplayer capacity limit.
+
+## NeoForge workshop imports
+
+The [1.21.1 run](../tools/workshop-1.21.1/results.txt) and [26.1.2 run](../tools/workshop-26.1.2/results.txt) imported the five-quest chapter and the optional Java condition. Both worlds first ran without KubeJS or Rhino and then reopened with both. Owner progress remained 40, 40, 1, 2, 4 and 1. Rival progress stayed zero. The fixture submitted server-side measurements for deterministic player identities and paid through the surrender API. A real furnace produced the ingot. The script's unit checks ran, but its recipe callback was not exercised. See [installation and play](../examples/README.md#play-five-quests-on-neoforge).

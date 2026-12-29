@@ -63,6 +63,8 @@ QuestweftEvents.consumed(machine, operation, 1000)
 
 Use the same operation object for every notification about this transaction during the tick. Creating a new token on a retry defeats duplicate detection. For a new transaction, create another token. Use the actual block entity, registry identifier and Minecraft stacks expected by the Java API. Pass amounts as nonnegative safe integers. Never trust a packet from a client to declare production.
 
+On NeoForge 1.21.1 and 26.1.2 the binding also offers `ticks` for whole seconds, `producedBatch` for an array of actual result stacks, and `itemOutput` and `fluidOutput` for registered output tasks. Use positive quantities and one stable token for callbacks about the same completion. A job reports exactly one unit. The [1.21.1](../tools/workshop-1.21.1/workshop.js) and [26.1.2](../tools/workshop-26.1.2/workshop.js) server scripts show the conversion and a post-commit helper. Installing a script alone produces no events.
+
 The binding exposes `produced`, `fluidProduced`, `generated`, `consumed`, `converted`, `transferred` and `delivered` with the same parameter order as ResourceEvents. The [smoke test](../tools/kube-check.js) checks binding discovery, identity and amount validation on modern server scripts. For 1.12.2, place the file directly in the kubejs directory and replace console.info with log.info. Remove it after testing. A passing smoke test does not prove that a pack script observes the right operation.
 
 ### Older startup bridge

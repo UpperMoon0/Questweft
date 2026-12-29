@@ -1,6 +1,6 @@
 # Questweft workshop
 
-Use a disposable world with the [matching dependencies](../README.md). These chapters are preview fixtures awaiting in-game import checks. The loose SNBT files beside this guide are task fragments for manual editing.
+Use a disposable world with the [matching dependencies](../README.md). The pantry and smelting chapter below awaits in-game import checks. For separate examples tested on dedicated servers, see [NeoForge](#play-five-quests-on-neoforge) and [Forge 1.20.1](#more-on-forge-1201). The loose SNBT files beside this guide are task fragments for manual editing.
 
 ## Install one chapter
 
@@ -33,3 +33,11 @@ The first task uses legacy `uid` **61100011** and modern `id` **6110000000000011
 ## More on Forge 1.20.1
 
 The [village bakery](../docs/evidence/1.20.1/examples/README.md) is a separate import tested with the FTB disk loader. It combines two linked barrels, a compound milestone and a four-apple hand-in. The server trial used the surrender API for payment.
+
+## Play five quests on NeoForge
+
+Use the [1.21.1 SNBT guide](../tools/workshop-1.21.1/README.md) or [26.1.2 JSON5 guide](../tools/workshop-26.1.2/README.md). Follow the matching guide's dependency list and check for collisions in the 051AD, 051AE and 051AF ranges. Copy only the main chapter from that guide into the stopped instance's `config/ftbquests/quests/chapters/` directory.
+
+Link the barrel first, then the furnace. Keep four bread stocked for 40 ticks with five ticks of grace. Smelt raw iron with coal. The lit goal needs 40 burning ticks and the production goal needs an actual ingot. In survival, hold two bread and run `/questweft deliver 2`. The order consumes both loaves. The compound checks all four milestones.
+
+The optional sixth quest needs the separate example Java mod on both sides. It detects a nonempty linked barrel. The optional KubeJS script checks units and tokens without awarding progress. Keep test classes out of the pack. See the [dedicated results and limits](../docs/validation.md#neoforge-workshop-imports).
