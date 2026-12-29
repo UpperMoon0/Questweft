@@ -50,6 +50,8 @@ client WeftA owner
 if [[ -f "$work/reopen" ]]; then
     grep -q 'DIAG_OK reopened-13' "$work/owner.log"
 else
+    test -f "$work/live-replayed"
+    grep -q 'DIAG_OK live-replayed' "$work/owner.log"
     grep -q 'DIAG_OK repair-13' "$work/owner.log"
 fi
 test -f "$work/paid"

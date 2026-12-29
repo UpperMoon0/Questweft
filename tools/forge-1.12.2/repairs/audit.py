@@ -28,6 +28,26 @@ first = 13 if prefix == "reopened" else 0
 require(len(rows) == 14 - first, rows)
 if first:
     require("DIAG_REPLAY nonoperator=denied" in server, root)
+else:
+    owner = "7bbdb0b1-1967-335b-be5d-3c1a10fe3328"
+    operation = "11330000-0000-4000-8000-000000000001"
+    connections = re.findall(r"WeftA\[/127\.0\.0\.1:(\d+)\] logged in with entity id (\d+)", server)
+    require(len(connections) == 2 and connections[0] != connections[1], connections)
+    print("TCP_LOGINS ports and entity IDs", connections)
+    wire = re.findall(r"DIAG_WIRE command=(\d+) player=(\S+) operation=(\S+)", server)
+    require(wire == [(str(i), owner, operation) for i in range(1, 4)], wire)
+    markers = ["DIAG_READY", "DIAG_WIRE command=1", "DIAG_WIRE command=2", "DIAG_PAYMENT xp=7 bread=5",
+               "DIAG_DISCONNECTED players=0 subscriptions=0", "DIAG_WIRE command=3",
+               "DIAG_LIVE_REPLAY xp=7 bread=5 progress=3 open=0 receipt=SETTLED", "DIAG_IDLE_OK"]
+    offsets = [server.index(marker) for marker in markers]
+    require(offsets == sorted(offsets) and server.count("DIAG_READY") == 1, offsets)
+    require(re.findall(r"DIAG_SEND (\d+) /questweft deliver 3 (\S+)", client)
+            == [(str(i), operation) for i in range(1, 4)], "client deliveries")
+    require(re.findall(r"DIAG_DUPLICATE_ACK (\d+)", client) == ["1", "2"], "server acks")
+    require("DIAG_OK live-replayed xp=7 bread=5" in client and (root / "live-replayed").exists(), root)
+    for line in client.splitlines():
+        if any(token in line for token in ("DIAG_SEND", "DIAG_DUPLICATE_ACK", "DIAG_OK live-replayed")):
+            print(line[line.index("DIAG_"):])
 for i, expected in enumerate(("Current: 63 items", "Current: 65 items", "Grid offline",
                               "Current: 1 online", "Check the frame", "Current: 1", "Current: 0 RPM", "Current: 16 RPM",
                               "Current: 0 active", "Current: 1 active", "Current: 0 items", "Current: 192 items",
@@ -36,6 +56,9 @@ for i, expected in enumerate(("Current: 63 items", "Current: 65 items", "Grid of
         continue
     label, progress, text = rows[i - first]
     require(int(label) == i and expected in text and bool(i % 2) == (int(progress) > 0), rows[i - first])
+    hints = {6: "rotational power", 8: "recipe inputs", 10: "ME storage", 12: "matching disks"}
+    if i in hints:
+        require(hints[i] in text and "input side" not in text, text)
     print(label, progress, text)
     png = tools / f"editor-run/screenshots/{prefix}-{i}.png"
     require(png.stat().st_mtime > (root / "repairs").stat().st_mtime, png)

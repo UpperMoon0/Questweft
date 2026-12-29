@@ -46,6 +46,29 @@ public final class RepairServer {
     static final int ID = 0x654003;
     static int stage = -1, idle;
     static BlockPos pos;
+    static final UUID OP = UUID.fromString("11330000-0000-4000-8000-000000000001");
+    static final UUID OWNER = UUID.fromString("7bbdb0b1-1967-335b-be5d-3c1a10fe3328");
+    static int deliveries, offline;
+    static EntityPlayerMP firstPlayer;
+
+    @SubscribeEvent public static void delivery(net.minecraftforge.event.CommandEvent event) {
+        if (firstPlayer == null || !"questweft".equals(event.getCommand().getName())
+                || !java.util.Arrays.equals(event.getParameters(), new String[]{"deliver", "3", OP.toString()})) return;
+        EntityPlayerMP sender = (EntityPlayerMP) event.getSender();
+        check(sender.getUniqueID().equals(OWNER) && !sender.canUseCommand(2, "questweft"));
+        check(deliveries < 2 ? sender == firstPlayer : deliveries == 2 && offline > 20 && sender != firstPlayer);
+        System.out.println("DIAG_WIRE command=" + (++deliveries) + " player=" + OWNER + " operation=" + OP);
+    }
+
+    static void verifyPaid(MinecraftServer server, EntityPlayerMP player, QuestData team) throws Exception {
+        HandInJournal.Entry receipt = HandIns.journal(server).read(OP);
+        check(player.getHeldItemMainhand().getItem() == Items.BREAD
+                && player.getHeldItemMainhand().getCount() == 5 && player.experienceTotal == 7
+                && team.getTaskData(ServerQuestFile.INSTANCE.getTask(ID + 8)).progress == 3
+                && HandIns.journal(server).open().isEmpty()
+                && receipt.stage() == HandInJournal.Stage.SETTLED
+                && receipt.request().player().equals(OWNER) && receipt.request().amount() == 3);
+    }
     static void check(boolean success) {
         if (!success) throw new AssertionError("Repair stage " + stage);
     }
@@ -126,11 +149,16 @@ public final class RepairServer {
             }
             return;
         }
+        if (stage == 14 && firstPlayer != null && server.getPlayerList().getPlayers().isEmpty() && ++offline == 21) {
+            check(state.subscriptions.size() == 0);
+            System.out.println("DIAG_DISCONNECTED players=0 subscriptions=0");
+            new File("disconnected").createNewFile();
+        }
         BlockPos mill = pos.north(3), crusher = pos.north(6), drive = pos.south(3);
         BlockPos disks = pos.east(5);
         if (stage == 7) ((TileEntityHandCrank)world.getTileEntity(mill.down())).resetTimer();
         for (EntityPlayerMP player : server.getPlayerList().getPlayers()) {
-            if (player.ticksExisted < 10 || stage >= 0 && !new File("step-" + stage).isFile()) continue;
+            if (player.ticksExisted < 10 || stage >= 0 && stage != 14 && !new File("step-" + stage).isFile()) continue;
             QuestData team = file.getData(player);
             short uid = team.getTeamUID();
             check(uid == (reader ? 32 : 31) && !player.canUseCommand(2,"questweft"));
@@ -176,17 +204,16 @@ public final class RepairServer {
                     break;
                 case 5:
                     if (!reader) {
-                        check(state.bind(uid, world.getTileEntity(pos), true));
-                        UUID op = UUID.fromString("11330000-0000-4000-8000-000000000001");
-                        player.setHeldItem(EnumHand.MAIN_HAND, new ItemStack(Items.BREAD, 8));
-                        check(player.experienceTotal == 0);
-                        String command = "questweft deliver 3 " + op;
-                        check(server.getCommandManager().executeCommand(player, command) == 1);
-                        check(server.getCommandManager().executeCommand(player, command) == 1);
-                        System.out.println("DIAG_PAYMENT xp=" + player.experienceTotal + " bread=" + player.getHeldItemMainhand().getCount()
-                                + " progress=" + team.getTaskData(file.getTask(ID+8)).progress + " open=" + HandIns.journal(server).open().size());
-                        check(player.experienceTotal == 7 && player.getHeldItemMainhand().getCount() == 5
-                                && team.getTaskData(file.getTask(ID+8)).progress == 3 && HandIns.journal(server).open().isEmpty());
+                        if (firstPlayer == null) {
+                            check(state.bind(uid, world.getTileEntity(pos), true));
+                            check(player.getUniqueID().equals(OWNER) && player.experienceTotal == 0);
+                            firstPlayer = player;
+                            player.setHeldItem(EnumHand.MAIN_HAND, new ItemStack(Items.BREAD, 8));
+                            new File("pay-now").createNewFile();
+                        }
+                        if (deliveries != 2) continue;
+                        verifyPaid(server, player, team);
+                        System.out.println("DIAG_PAYMENT xp=7 bread=5 progress=3 open=0");
                         new File("paid").createNewFile();
                     }
                     world.setBlockState(mill, ModBlocks.MILLSTONE.getDefaultState());
@@ -250,6 +277,12 @@ public final class RepairServer {
                         new File("paid").createNewFile();
                     }
                     new File("complete").createNewFile();
+                    break;
+                case 14:
+                    if (firstPlayer == null || deliveries != 3) continue;
+                    verifyPaid(server, player, team);
+                    System.out.println("DIAG_LIVE_REPLAY xp=7 bread=5 progress=3 open=0 receipt=SETTLED");
+                    new File("live-replayed").createNewFile();
                     break;
                 default: return;
             }

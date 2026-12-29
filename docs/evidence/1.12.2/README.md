@@ -4,13 +4,13 @@ This directory covers [Questweft #10](https://github.com/UpperMoon0/Questweft/is
 
 | Project | Production revision | Tests passed |
 | --- | --- | ---: |
-| [Core](https://github.com/UpperMoon0/Questweft/commit/e4759cbfc5147ba433e67ddd2de7b39424a381d0) | e4759cb | 63 |
-| [Create](https://github.com/UpperMoon0/Questweft-Create/commit/694f2dbe0f27a7232f9b9e393a55cb714ad57760) | 694f2db | 11 |
-| [Mekanism](https://github.com/UpperMoon0/Questweft-Mekanism/commit/cc90d673d10e0a7edd136eccfcb38770eb11ed01) | cc90d67 | 8 |
+| [Core](https://github.com/UpperMoon0/Questweft/commit/a58a10b9b610ac41bec967f5ec55277e2f0632c5) | a58a10b | 65 |
+| [Create](https://github.com/UpperMoon0/Questweft-Create/commit/85dc89c4e8775b43b16507e44f4be2953eeaf9cd) | 85dc89c | 13 |
+| [Mekanism](https://github.com/UpperMoon0/Questweft-Mekanism/commit/4ca1f594362aabbc3409ea19b099397626a07613) | 4ca1f59 | 10 |
 | [AE2](https://github.com/UpperMoon0/Questweft-AE2/commit/78516996a249aaf2f2b84b6cf4ba2c3c570fb230) | 7851699 | 18 |
 | [Refined Storage](https://github.com/UpperMoon0/Questweft-Refined-Storage/commit/2351279d5e168735caa393eb5162b3e3be61387e) | 2351279 | 15 |
 
-The five Gradle XML result sets contained 115 tests and zero failed, errored or skipped cases. Build core first and stage it in a disposable local Maven repository. The adapters were built against 95ba62d. Later core changes affect only the client editor. The final adapter editors call the new Objective.flag method.
+The five Gradle XML result sets contained [121 tests](corrections/builds.txt) and zero failed, errored or skipped cases. Build core first and stage it in a disposable local Maven repository. All four adapters were built against a58a10b. The new Create and Mekanism editors require its Objective.blockFilter method.
 
 ```bash
 # From the directory containing the five independent checkouts, with Java 8 and dependencies cached
@@ -22,6 +22,8 @@ done
 ```
 
 ## Issue evidence
+
+[Review follow-up](corrections/README.md) covers rejected stone and chest filters, four device-specific zero readings and replay after a TCP reconnect.
 
 | Issue | Observed | Boundary |
 | --- | --- | --- |

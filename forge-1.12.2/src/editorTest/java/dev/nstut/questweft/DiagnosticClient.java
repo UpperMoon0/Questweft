@@ -23,6 +23,20 @@ public final class DiagnosticClient {
     private static File root;
     private static int ticks, stage, stable;
     private static GuiQuestTree tree;
+    private static int deliveries, duplicates;
+    private static final String DELIVERY = "/questweft deliver 3 11330000-0000-4000-8000-000000000001";
+
+    @SubscribeEvent public static void message(net.minecraftforge.client.event.ClientChatReceivedEvent event) {
+        if (root != null && deliveries > 0 && event.getMessage().getUnformattedText()
+                .equals("Existing operation. No new payment attempted.")) {
+            System.out.println("DIAG_DUPLICATE_ACK " + (++duplicates));
+        }
+    }
+
+    private static void deliver(Minecraft mc) {
+        mc.player.sendChatMessage(DELIVERY);
+        System.out.println("DIAG_SEND " + (++deliveries) + " " + DELIVERY);
+    }
     private static final String[] EXPECT = {"Finish prerequisite", "Use your linker", "Visit the target", "Current: 0 items", "Access denied",
             "Current: 3 items", "Current: 8 items", "Current: 1 item", "Current: 8 items", "Last 20 ticks"};
 
@@ -39,12 +53,44 @@ public final class DiagnosticClient {
         if (root == null || event.phase != TickEvent.Phase.END) return;
         Minecraft mc = Minecraft.getMinecraft();
         if (++ticks > 1300) throw new AssertionError("Timed out at " + stage);
+        if (stage == 15 && deliveries == 2) {
+            if (new File(root, "disconnected").isFile()) {
+                stage = 16;
+                mc.displayGuiScreen(new GuiConnecting(mc.currentScreen, mc, "127.0.0.1", 25585));
+            }
+            return;
+        }
         if (mc.player == null || !ClientQuestFile.existsWithTeam()) return;
         ClientQuestFile file = ClientQuestFile.INSTANCE;
         Task task = file.getTask(0x654003);
         if (task == null) return;
         boolean repairs = new File(root, "repairs").isFile();
         if (repairs) {
+            if (stage == 6 && deliveries == 0 && new File(root, "pay-now").isFile()) {
+                if (mc.player.getHeldItemMainhand().getCount() != 8) return;
+                deliver(mc);
+                deliver(mc);
+            }
+            if (stage == 16) {
+                if (deliveries == 2) deliver(mc);
+                if (new File(root, "live-replayed").isFile() && duplicates == 2
+                        && mc.player.getHeldItemMainhand().getCount() == 5 && mc.player.experienceTotal == 7) {
+                    System.out.println("DIAG_OK live-replayed xp=7 bread=5");
+                    root = null;
+                    mc.shutdown();
+                }
+                return;
+            }
+            if (stage == 14 && deliveries == 2) {
+                if (new File(root, "complete").isFile() && duplicates == 1) {
+                    stage = 15;
+                    tree = null;
+                    mc.world.sendQuittingDisconnectingPacket();
+                    mc.loadWorld(null);
+                    mc.displayGuiScreen(new net.minecraft.client.gui.GuiMainMenu());
+                }
+                return;
+            }
             if (stage == 14) {
                 if (new File(root, "complete").isFile()) {
                     root = null;

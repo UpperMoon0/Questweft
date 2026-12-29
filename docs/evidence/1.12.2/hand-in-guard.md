@@ -1,5 +1,7 @@
 # Forge 1.12.2 hand-in faults and replay
 
+[Current checks](corrections/README.md) cover native block rejection, device-specific zero readings and payment replay across two TCP connections. The earlier run below used the fixture revision recorded there.
+
 [Issue #11](https://github.com/UpperMoon0/Questweft/issues/11) · [Server and disk extracts](hand-in-guard.txt) · [Earlier interruptions and setup](hand-in-results.md)
 
 ## Reproduction

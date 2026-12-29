@@ -1,5 +1,7 @@
 # Live editor objectives and repairs on Forge 1.12.2
 
+[Current checks](../corrections/README.md) cover native block rejection, device-specific zero readings and payment replay across two TCP connections. The earlier run below used the fixture revision recorded there.
+
 [Native authoring follow-up](../authoring/README.md) starts with an empty chapter and uses the FTB network save path.
 
 [Audit and input hashes](audit.txt) · [Server fixture](../../../../tools/forge-1.12.2/repairs/RepairServer.java) · [Editor](../editor/README.md) · [Two-team diagnostics](../diagnostics/README.md)

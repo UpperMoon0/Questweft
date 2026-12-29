@@ -1,5 +1,7 @@
 # From a blank chapter to five completed holds
 
+[Current checks](../corrections/README.md) cover native block rejection, device-specific zero readings and payment replay across two TCP connections. The earlier run below used the fixture revision recorded there.
+
 [Issue #13](https://github.com/UpperMoon0/Questweft/issues/13) · [Server, client and disk audit](audit.txt) · [Earlier two-scale editor checks](../editor/README.md) · [Driver](../../../../tools/forge-1.12.2/authoring/run.sh)
 
 Minecraft 1.12.2, Forge 14.23.5.2864, MCP stable 39, Zulu 8u514 and Questweft 0.0.1. See the [revision table](../README.md) for all five modules and the [client setup](../editor/README.md) for dependency pins. The audit includes SHA-256 for each server mod. These were three separate server JVMs and three mapped Forge clients, one pair at a time on loopback.

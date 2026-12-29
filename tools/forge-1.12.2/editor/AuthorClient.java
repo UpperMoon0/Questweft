@@ -124,10 +124,33 @@ public final class AuthorClient {
                     next(9);
                     break;
                 }
-                row(test[1]);
-                query = test[2].toLowerCase(Locale.ROOT);
-                type(query);
-                next(4);
+                if (goal == 1 || goal == 2) {
+                    row("filter");
+                    type("minecraft:stone");
+                    next(12);
+                    break;
+                }
+                chooseTarget();
+                break;
+            case 12:
+            case 13:
+                String invalid = phase == 12 ? "minecraft:stone" : "minecraft:chest";
+                String reason = FieldHint.message(screen());
+                check(reason.contains(goal == 1 ? "Create" : "Mekanism"), reason);
+                shot("blocked-" + goal + "-" + phase);
+                screen().keyPressed(Keyboard.KEY_RETURN, '\r');
+                check(fields.getValue("filter").getString().equals(invalid), invalid);
+                button("buttonAccept");
+                editor.onClosedByKey(Keyboard.KEY_ESCAPE);
+                check(screen() == editor && !EditorDraft.valid(fields) && editor.getTitle().contains(reason),
+                        "Accepted incompatible " + invalid);
+                System.out.println("AUTHOR_INCOMPATIBLE " + test[0] + " " + invalid + " " + reason);
+                if (phase == 12) {
+                    row("filter");
+                    for (int i = 0; i < invalid.length(); i++) screen().keyPressed(Keyboard.KEY_BACK, '\b');
+                    type("minecraft:chest");
+                    next(13);
+                } else chooseTarget();
                 break;
             case 9:
                 hint("duration", "whole ticks");
@@ -195,6 +218,13 @@ public final class AuthorClient {
         }
     }
 
+    static void chooseTarget() throws Exception {
+        row(test[1]);
+        query = test[2].toLowerCase(Locale.ROOT);
+        type(query);
+        next(4);
+    }
+
     static void hint(String field, String expected) {
         String message = FieldHint.message(screen());
         check(message.contains(expected), field + " explanation: " + message);
@@ -228,6 +258,10 @@ public final class AuthorClient {
             String text = TextFormatting.getTextWithoutFormattingCodes(String.join(" | ", lines));
             if (ticks % 40 == 0) System.out.println("AUTHOR_POLL " + text);
             if (!text.contains("Current: " + (phase == 0 ? lows : highs)[goal])) { stable = 0; return; }
+            if (phase == 0 && goal > 0) {
+                String[] hints = {"", "rotational power", "recipe inputs", "ME storage", "matching disks"};
+                check(text.contains(hints[goal]) && !text.contains("input side"), text);
+            }
             if (++stable < 12) return;
             if (phase == 1 && progress == 0) return;
             check((phase == 0 ? progress == 0 : progress > 0 && progress < 100), text);

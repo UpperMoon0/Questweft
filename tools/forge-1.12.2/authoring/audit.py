@@ -54,6 +54,9 @@ def logs(run, mode):
 ws, wc = logs(writer, "writer")
 check("AUTHOR_CANCEL packets=0 quests=0" in ws and "AUTHOR_EXIT packets=5 quests=5" in ws, ws[-250:])
 check(re.findall(r"AUTHOR_PACKET MessageCreateTaskAt (\d+)", ws) == list("12345"), writer)
+for goal in ("questweft_create:rpm", "questweft_mekanism:machine_active"):
+    for rejected in ("minecraft:stone", "minecraft:chest"):
+        check(wc.count(f"AUTHOR_INCOMPATIBLE {goal} {rejected} ") == 1, (goal, rejected))
 chapter = files(writer)
 check(len(chapter) == 6 and "chapter.snbt" in chapter, list(chapter))
 ids = {}
