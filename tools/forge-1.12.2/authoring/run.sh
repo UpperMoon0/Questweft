@@ -42,7 +42,7 @@ case "$mode" in
         fi ;;
     *) exit 2 ;;
 esac
-printf '%s\n' server-ip=127.0.0.1 server-port=25585 online-mode=false level-name=world \
+printf '%s\n' server-ip=127.0.0.1 server-port=25594 online-mode=false level-name=world \
     level-type=FLAT level-seed=1122 view-distance=3 generate-structures=false difficulty=0 \
     snooper-enabled=false > "$work/server.properties"
 (cd "$work" && exec timeout 300 "$JAVA_HOME/bin/java" -XX:ActiveProcessorCount=2 -Xmx1g \

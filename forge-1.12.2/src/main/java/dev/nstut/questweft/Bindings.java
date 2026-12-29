@@ -245,7 +245,12 @@ public final class Bindings extends WorldSavedData {
         Target(int dimension, BlockPos pos, String block) {
             this.dimension = dimension;
             this.pos = pos;
-            this.block = block;
+            // Vanilla swaps block IDs while retaining the same furnace tile.
+            this.block = canonical(block);
+        }
+
+        private static String canonical(String block) {
+            return "minecraft:lit_furnace".equals(block) ? "minecraft:furnace" : block;
         }
 
         static Target of(TileEntity tile) {
@@ -257,7 +262,7 @@ public final class Bindings extends WorldSavedData {
             WorldServer world = DimensionManager.getWorld(dimension);
             if (world == null || !world.isBlockLoaded(pos, false)) return null;
             TileEntity tile = world.getTileEntity(pos);
-            return tile != null && !tile.isInvalid() && block.equals(String.valueOf(tile.getBlockType().getRegistryName())) ? tile : null;
+            return tile != null && !tile.isInvalid() && block.equals(canonical(String.valueOf(tile.getBlockType().getRegistryName()))) ? tile : null;
         }
     }
 }

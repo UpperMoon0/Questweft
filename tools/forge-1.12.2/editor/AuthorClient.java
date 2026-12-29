@@ -36,6 +36,13 @@ public final class AuthorClient {
     static boolean reader, missing, cancelled;
     static int ticks, goal, phase, since, stable;
     static final String[] targets = {"64","16","1","128","2"};
+    static int extra;
+    static final String[][] searches = {
+        {"questweft:fluid", "choose_fluid", "water", "Water", "filter", "water"},
+        {"questweft_mekanism:chemical_consumption", "choose_filter", "oxygen", "[oxygen]", "output", "oxygen"},
+        {"questweft_ae2:assembly", "choose_recipe", "stick", "[minecraft:stick]", "recipe", "minecraft:stick"},
+        {"questweft:compound", "choose_member", "", "items", "members", ""}
+    };
     static final int[] steps = {0,6,8,10,12};
     static final String[] lows = {"63 items","0 RPM","0 active","0 items","0 disks"};
     static final String[] highs = {"65 items","16 RPM","1 active","192 items","3 disks"};
@@ -47,7 +54,7 @@ public final class AuthorClient {
         Minecraft mc = Minecraft.getMinecraft();
         mc.gameSettings.guiScale = reader ? 2 : 1;
         mc.gameSettings.pauseOnLostFocus = false;
-        mc.displayGuiScreen(new GuiConnecting(mc.currentScreen, mc, "127.0.0.1", 25585));
+        mc.displayGuiScreen(new GuiConnecting(mc.currentScreen, mc, "127.0.0.1", 25594));
     }
     static boolean flag(String name) { return new File(root, name).isFile(); }
     static void mark(String name) throws Exception { new File(root, name).createNewFile(); }
@@ -61,6 +68,54 @@ public final class AuthorClient {
         System.out.println("AUTHOR_SUCCESS " + outcome);
         root = null;
         Minecraft.getMinecraft().shutdown();
+    }
+
+    private static void search(int elapsed) throws Exception {
+        String[] args = searches[extra];
+        switch (phase) {
+            case 0:
+                AuthorClicks.open(tree, args[0], goal);
+                next(1);
+                break;
+            case 1:
+                AuthorClicks.choose(tree, args[0], goal);
+                next(2);
+                break;
+            case 2:
+                editor = (GuiEditConfig)screen();
+                fields = ((ConfigGroup)field(editor, "group")).getValueTree().get(0).getGroup();
+                row(args[1]);
+                next(3);
+                break;
+            case 3:
+                type(args[2]);
+                next(4);
+                break;
+            case 4:
+                if (elapsed < 15) return;
+                java.lang.reflect.Field panel = com.feed_the_beast.ftblib.lib.gui.misc.GuiButtonListBase.class.getDeclaredField("panelButtons");
+                panel.setAccessible(true);
+                Panel list = (Panel)panel.get(screen());
+                shot("search-" + extra);
+                for (Widget row : list.widgets) {
+                    String label = ((SimpleTextButton)row).getTitle();
+                    System.out.println("AUTHOR_MATCH " + label);
+                    if (extra == 3 || label.contains(args[3])) {
+                        click(row);
+                        next(5);
+                        return;
+                    }
+                }
+                throw new AssertionError("Missing choice " + args[3]);
+            case 5:
+                String selected = fields.getValue(args[4]).getString();
+                check(!selected.isEmpty() && (extra == 3 || selected.equals(args[5])) && EditorDraft.valid(fields), selected);
+                System.out.println("AUTHOR_SELECTED " + args[0] + " " + selected + " " + editor.getTitle());
+                shot("selection-" + extra);
+                button("buttonCancel");
+                extra++;
+                next(0);
+        }
     }
 
     static Task find() {
@@ -99,6 +154,10 @@ public final class AuthorClient {
         int elapsed = ticks - since;
         if (reader) { observe(mc, file); return; }
         if (elapsed < 5) return;
+        if (!missing && cancelled && extra < searches.length && (extra != 3 || goal > 0)) {
+            search(elapsed);
+            return;
+        }
         switch (phase) {
             case 0:
                 if (!cancelled && !missing) shot("blank");

@@ -9,6 +9,7 @@ import com.feed_the_beast.ftbquests.quest.task.Task;
 import com.feed_the_beast.ftbquests.quest.task.TaskData;
 import com.feed_the_beast.ftbquests.quest.task.TaskType;
 import java.util.*;
+import dev.nstut.questweft.api.Objective;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -61,6 +62,40 @@ public final class ProcessingTask extends Task {
                 || sustain < 0 || sustain > 0 && (window < 1 || window > Window.LIMIT || consecutive || peak());
     }
 
+    String problem() {
+        String invalid = selection.problem(false);
+        if (!invalid.isEmpty()) return invalid;
+        if (Window.target(count, batches) == 0) return "Check amount and batch product";
+        if (invalidSustain() || window < 0 || window > Window.LIMIT
+                || consecutive && (window < 1 || window > Window.LIMIT / 2))
+            return "Choose a valid interval and one rate mode";
+        if (exclusive && (selection.scope != Selection.Scope.SINGLE && selection.scope != Selection.Scope.LINKED
+                || window != 0 || sustain != 0 || best || consecutive))
+            return "Payments require single or linked scope without a window";
+        if (personal() && quest.canRepeat) return "Personal payments are once per player";
+        if (exclusive && output.isEmpty()) return "Choose a payment item";
+        if (!recipe.isEmpty() && (!allowsRecipe() || !recipe.matches("[a-z0-9_.-]+:[a-z0-9_./-]+")))
+            return "Check recipe ID";
+        if (craftingRecipe() && !recipe.isEmpty()
+                && !net.minecraftforge.fml.common.registry.ForgeRegistries.RECIPES.containsKey(new ResourceLocation(recipe)))
+            return "Choose a registered crafting recipe";
+        if (!input.isEmpty() && (!allowsInput() || !validItem(input)))
+            return "Choose a registered input item";
+        if (output.isEmpty()) return "";
+        if (chemical()) {
+            Objective gas = Objective.get("questweft_mekanism:gas_stored");
+            return !gas.hasChoices() || gas.options().containsKey(output) ? "" : "Choose a registered gas";
+        }
+        if (kind().equals("questweft:fluid_production"))
+            return net.minecraftforge.fluids.FluidRegistry.isFluidRegistered(output) ? "" : "Choose a registered fluid";
+        return !power() && validItem(output) ? "" : "Check output item";
+    }
+
+    private static boolean validItem(String id) {
+        return id.matches("[a-z0-9_.-]+:[a-z0-9_./-]+") && !id.equals("minecraft:air")
+                && net.minecraftforge.fml.common.registry.ForgeRegistries.ITEMS.containsKey(new ResourceLocation(id));
+    }
+
     private void applyEditor(WindowEditor edit) {
         consecutive = edit.fixed();
         sustain = edit.duration();
@@ -83,7 +118,38 @@ public final class ProcessingTask extends Task {
     @Override public TaskType getType() { return type; }
     @Override public long getMaxProgress() { return sustain > 0 ? sustain + 1L : Math.max(1, Window.target(count, batches)); }
     @Override public int autoSubmitOnPlayerTick() { return window > 0 ? 1 : 0; }
-    @Override public TaskData createData(QuestData data) { return new Data(this, data); }
+    private String accepted;
+    private long acceptedMax;
+
+    private void rememberSettings() {
+        accepted = orderKey("") + "/" + sustain + "/" + consecutive + "/" + best;
+        acceptedMax = getMaxProgress();
+    }
+
+    @Override public TaskData createData(QuestData data) {
+        if (accepted == null && !exclusive) rememberSettings();
+        return new Data(this, data);
+    }
+
+    // Debit-backed orders have separate persisted terms. Never erase a payment by editing a quest.
+    private void applyEdit() {
+        if (accepted == null || exclusive) return;
+        String previous = accepted;
+        long oldMax = acceptedMax;
+        rememberSettings();
+        if (accepted.equals(previous) || quest.chapter.file.isLoading() || quest.chapter.file.getTask(id) != this) return;
+        for (QuestData team : quest.chapter.file.getAllData()) {
+            TaskData entry = team.taskData.get(id);
+            if (!(entry instanceof Data) || entry.task != this) continue;
+            ((Data)entry).hover = new Observation.Hover();
+            long next = MeasurementTask.progressAfterEdit(entry.progress, oldMax, acceptedMax);
+            if (next != entry.progress) {
+                entry.readProgress(next);
+                team.markDirty();
+            }
+        }
+        quest.chapter.file.clearCachedProgress();
+    }
 
     boolean observable(QuestData team) {
         return window > 0 && window <= Window.LIMIT && !consecutive && !exclusive && !invalidSustain()
@@ -130,6 +196,7 @@ public final class ProcessingTask extends Task {
                 Window.target(count, batches)).getFormattedText());
         if (reply.problem != null && reply.problem != dev.nstut.questweft.api.Objective.Problem.WAITING)
             lines.add(new TextComponentTranslation("questweft.status." + reply.problem.name()).getFormattedText());
+        ((Data)data).hover.history(lines);
         if (best) lines.add("Best: " + reply.streak);
         if (sustain > 0) lines.add(Math.max(0, sustain - Math.max(0, reply.streak - 1)) + " ticks left");
         if (reply.value == 0 && reply.problem == dev.nstut.questweft.api.Objective.Problem.WAITING)
@@ -137,7 +204,7 @@ public final class ProcessingTask extends Task {
     }
 
     private static final class Data extends TaskData<ProcessingTask> {
-        final Observation.Hover hover = new Observation.Hover();
+        Observation.Hover hover = new Observation.Hover();
         Data(ProcessingTask task, QuestData data) { super(task, data); }
         void update(MinecraftServer server, long amount, Object operation) {
             if (isComplete() || !task.quest.canStartTasks(data)) return;
@@ -202,7 +269,7 @@ public final class ProcessingTask extends Task {
 
     boolean payPersonal(QuestData data, net.minecraft.server.MinecraftServer server,
             net.minecraft.entity.player.EntityPlayerMP player, int amount, UUID operation) {
-        if (!personal() || IN_PAYMENT.get() != null || !player.isEntityAlive() || player.isSpectator() || player.isCreative()
+        if (!personal() || quest.canRepeat || IN_PAYMENT.get() != null || !player.isEntityAlive() || player.isSpectator() || player.isCreative()
                 || window != 0 || sustain != 0 || best || consecutive || output.isEmpty() || !input.isEmpty()
                 || !recipe.isEmpty() || (selection.scope != Selection.Scope.SINGLE && selection.scope != Selection.Scope.LINKED)
                 || !quest.canStartTasks(data)) return false;
@@ -271,7 +338,25 @@ public final class ProcessingTask extends Task {
     private String kind() { return String.valueOf(type.getRegistryName()); }
     private boolean peak() { return kind().equals("questweft:efficiency"); }
     private boolean power() { return peak() || kind().startsWith("questweft:energy_"); }
+    private boolean chemical() {
+        return kind().equals("questweft_mekanism:chemical_production")
+                || kind().equals("questweft_mekanism:chemical_consumption");
+    }
+    private boolean craftingRecipe() {
+        return kind().equals("questweft_ae2:assembly") || kind().equals("questweft_ae2:requested_assembly");
+    }
+    private boolean allowsInput() {
+        return processing() && !kind().equals("questweft:fluid_production")
+                && !kind().equals("questweft_mekanism:chemical_consumption")
+                && !kind().equals("questweft_ae2:completed_job") && !kind().equals("questweft_refined_storage:completed_job");
+    }
     private boolean allowsRecipe() {
+        if (craftingRecipe()) return true;
+        String namespace = kind().split(":", 2)[0];
+        return processing() && !kind().equals("questweft:chain_production")
+                && !Arrays.asList("questweft_mekanism", "questweft_create", "questweft_ae2", "questweft_refined_storage").contains(namespace);
+    }
+    private boolean processing() {
         return !exclusive && !power() && !kind().equals("questweft:item_throughput") && !kind().equals("questweft:item_delivery");
     }
     private String countLabel() {
@@ -302,9 +387,16 @@ public final class ProcessingTask extends Task {
         return Quantity.efficiency(useful, supplied);
     }
 
+    private static final ResourceLocation CHAIN = new ResourceLocation("questweft:chain_production");
+
+    static void chain(TileEntity tile, Object operation, ItemStack input, ItemStack output) {
+        dispatch(tile, CHAIN, operation, null, input, output, null, output.getCount(), null, null, null);
+    }
+
     public static void quantity(TileEntity tile, ResourceLocation key, Object operation, ResourceLocation recipe,
                               ItemStack input, ItemStack output, String fluid, long amount) {
-        dispatch(tile, key, operation, recipe, input, output, fluid, amount, null, null);
+        if (CHAIN.equals(key)) return; // Only the two-stage handle may attest to this event.
+        dispatch(tile, key, operation, recipe, input, output, fluid, amount, null, null, null);
     }
 
     public static boolean surrender(TileEntity source, ResourceLocation key, Object operation, ItemStack offered,
@@ -315,18 +407,35 @@ public final class ProcessingTask extends Task {
     static boolean surrender(TileEntity source, ResourceLocation key, Object operation, ItemStack offered,
                              java.util.function.BooleanSupplier consume, EntityPlayerMP player) {
         if (source == null || offered == null || offered.isEmpty() || consume == null) return false;
-        return dispatch(source, key, operation, null, ItemStack.EMPTY, offered, null, offered.getCount(), consume, player);
+        return dispatch(source, key, operation, null, ItemStack.EMPTY, offered, null, offered.getCount(), consume, player, null);
+    }
+
+    public static void producedBatch(TileEntity tile, Object operation, ResourceLocation recipe,
+                                     ItemStack input, ItemStack[] results) {
+        if (tile == null || operation == null || input == null || results == null) return;
+        Map<String, Long> outputs = new HashMap<>();
+        long total = 0;
+        for (ItemStack result : results) {
+            if (result == null || result.isEmpty()) continue;
+            ResourceLocation id = result.getItem().getRegistryName();
+            if (id == null) return;
+            outputs.merge(id.toString(), (long) result.getCount(), Long::sum);
+            total += result.getCount();
+        }
+        dispatch(tile, new ResourceLocation("questweft:item_production"), operation, recipe,
+                input, ItemStack.EMPTY, null, total, null, null, outputs);
     }
 
     private static boolean dispatch(TileEntity tile, ResourceLocation key, Object operation, ResourceLocation recipe,
                                     ItemStack input, ItemStack output, String fluid, long amount,
-                                    java.util.function.BooleanSupplier consume, EntityPlayerMP player) {
+                                    java.util.function.BooleanSupplier consume, EntityPlayerMP player, Map<String, Long> outputs) {
         if (IN_PAYMENT.get() != null) return false;
         if (amount <= 0) return false;
         if (!(tile.getWorld() instanceof net.minecraft.world.WorldServer) || tile.isInvalid() || operation == null) return false;
         MinecraftServer server = tile.getWorld().getMinecraftServer();
         ServerQuestFile file = ServerQuestFile.INSTANCE;
         if (server == null || !server.isCallingFromMinecraftThread() || file == null) return false;
+        if (!tile.getWorld().isBlockLoaded(tile.getPos(), false)) return false;
         Bindings state = Bindings.of(server);
         Bindings.Target target = Bindings.Target.of(tile);
         if (target.resolve() != tile) return false;
@@ -352,6 +461,7 @@ public final class ProcessingTask extends Task {
         Bindings.Target primary = state.get(owner);
         if (primary != null && primary.dimension == target.dimension && primary.pos.equals(target.pos)) target = primary;
         List<Data> eligible = new ArrayList<>();
+        List<Long> quantities = outputs == null ? null : new ArrayList<>();
         for (ProcessingTask task : state.processing.forKey(file, key)) {
             if (task.personal() || task.exclusive != (consume != null)) continue;
             if (task.exclusive && (task.window != 0 || task.best || task.consecutive || task.sustain != 0
@@ -362,13 +472,20 @@ public final class ProcessingTask extends Task {
             if (!(entry instanceof Data) || entry.task != task) continue;
             Data data = (Data) entry;
             if (file.getTask(task.id) != task || data.isComplete()
-                    || !task.quest.canStartTasks(team) || !matches(task.input, input) || !(fluid == null ? matches(task.output, output) : task.output.isEmpty() || task.output.equals(fluid))
+                    || !task.quest.canStartTasks(team) || !matches(task.input, input)
+                    || outputs == null && !(fluid == null ? matches(task.output, output) : task.output.isEmpty() || task.output.equals(fluid))
                     || (!task.recipe.isEmpty() && (recipe == null || !task.recipe.equals(recipe.toString())))) continue;
             Selection.Scope scope = task.selection.scope;
             if ((scope == Selection.Scope.CLAIMED && claim == null)
                     || ((scope == Selection.Scope.LINKED || scope == Selection.Scope.SINGLE) && linked == null)
                     || (scope == Selection.Scope.RADIUS && primary == null)) continue;
-            if (task.selection.includes(primary, target)) eligible.add(data);
+            if (!task.selection.includes(primary, target)) continue;
+            if (outputs != null) {
+                long units = task.output.isEmpty() ? amount : outputs.getOrDefault(task.output, 0L);
+                if (units == 0) continue;
+                quantities.add(units);
+            }
+            eligible.add(data);
         }
         if (consume != null) {
             if (eligible.size() != 1) return false;
@@ -385,7 +502,8 @@ public final class ProcessingTask extends Task {
                 IN_PAYMENT.remove();
             }
         }
-        for (Data data : eligible) data.update(server, amount, operation);
+        for (int i = 0; i < eligible.size(); i++)
+            eligible.get(i).update(server, quantities == null ? amount : quantities.get(i), operation);
         return !eligible.isEmpty();
     }
 
@@ -403,8 +521,20 @@ public final class ProcessingTask extends Task {
         tag.setBoolean("consecutive", consecutive);
         tag.setBoolean("best", best);
     }
+    private boolean paidOrder() {
+        if (!exclusive || quest.chapter.file.isLoading() || quest.chapter.file.getTask(id) != this) return false;
+        for (QuestData team : quest.chapter.file.getAllData()) {
+            TaskData entry = team.taskData.get(id);
+            if (entry != null && entry.task == this && entry.progress > 0) return true;
+        }
+        return false;
+    }
+
     @Override public void readData(NBTTagCompound tag) {
         super.readData(tag);
+        // An FTB editor mutates the registered task in place. Keep terms server-side
+        // while any team has paid. The edit response echoes the authoritative values.
+        if (quest.chapter.file instanceof ServerQuestFile && paidOrder()) return;
         selection.read(tag);
         recipe = tag.getString("recipe");
         input = tag.getString("input");
@@ -416,6 +546,7 @@ public final class ProcessingTask extends Task {
         best = tag.getBoolean("best");
         batches = tag.hasKey("batches") ? tag.getInteger("batches") : 1;
         if (personal()) personalXp = tag.getInteger("personal_xp");
+        applyEdit();
     }
     @Override public void writeNetData(DataOut out) {
         super.writeNetData(out);
@@ -430,16 +561,24 @@ public final class ProcessingTask extends Task {
     @Override @SideOnly(Side.CLIENT)
     public void getConfig(ConfigGroup config) {
         super.getConfig(config);
+        if (paidOrder()) return;
+        EditorDraft.attach(config, this);
         selection.edit(config, false, false, exclusive);
-        if (allowsRecipe()) config.addString("recipe", () -> recipe, v -> recipe = v, "")
+        if (kind().equals("questweft:fluid_production"))
+            SearchPicker.fluid(config, () -> output, value -> output = value, false);
+        Objective gas = Objective.get("questweft_mekanism:gas_stored");
+        if (chemical() && gas.hasChoices()) SearchPicker.add(config, "choose_filter", gas::options, value -> output = value);
+        if (craftingRecipe())
+            SearchPicker.add(config, "choose_recipe", SearchPicker::recipes, value -> recipe = value);
+        if (allowsRecipe() || !recipe.isEmpty()) config.addString("recipe", () -> recipe, v -> recipe = v, "")
                 .setDisplayName(new TextComponentTranslation("questweft.recipe"));
-        if (allowsRecipe() && !kind().equals("questweft:fluid_production")) config.addString("input", () -> input, v -> input = v, "")
+        if (allowsInput() || !input.isEmpty()) config.addString("input", () -> input, v -> input = v, "")
                 .setDisplayName(new TextComponentTranslation("questweft.input"));
         if (!power()) config.addString("output", () -> output, v -> output = v, "")
-                .setDisplayName(new TextComponentTranslation(exclusive ? "questweft.editor.payment" : kind().equals("questweft:fluid_production") ? "questweft.editor.fluid" : "questweft.output"));
-        if (allowsRecipe() && !kind().equals("questweft:fluid_production"))
+                .setDisplayName(new TextComponentTranslation(chemical() ? "questweft.editor.gas" : exclusive ? "questweft.editor.payment" : kind().equals("questweft:fluid_production") ? "questweft.editor.fluid" : "questweft.output"));
+        if (allowsInput())
             Picker.item(config, "choose_input", false, id -> input = id);
-        if (!power() && !kind().equals("questweft:fluid_production"))
+        if (!power() && !chemical() && !kind().equals("questweft:fluid_production"))
             Picker.item(config, "choose_output", false, id -> output = id);
         config.addLong("count", () -> count, v -> count = v, 1L, 1L, peak() ? 10000L : Long.MAX_VALUE)
                 .setDisplayName(new TextComponentTranslation(countLabel()));

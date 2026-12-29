@@ -18,6 +18,14 @@ public final class ResourceEvents {
         emit(source, token, "item_production", recipe, input, result, null, result.getCount());
     }
 
+    /** Submit all committed output deltas together, including byproducts. Each array
+     * entry represents one output slot. Reuse the token for the operation counter.
+     * Do not also report individual slots with produced(). */
+    public static void producedBatch(TileEntity source, Object token, ResourceLocation recipe,
+                                     ItemStack input, ItemStack... results) {
+        ProcessingTask.producedBatch(source, token, recipe, input, results);
+    }
+
     public static void fluidProduced(TileEntity source, Object token, ResourceLocation recipe, String fluid, long millibuckets) {
         if (fluid == null || fluid.isEmpty()) return;
         emit(source, token, "fluid_production", recipe, ItemStack.EMPTY, ItemStack.EMPTY, fluid, millibuckets);

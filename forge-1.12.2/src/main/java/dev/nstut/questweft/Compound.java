@@ -27,6 +27,19 @@ final class Compound {
         target = needed > 0 && needed <= ids.size() ? needed : 0;
     }
 
+    static String toggle(String text, String code) {
+        long candidate = Long.parseUnsignedLong(code, 16);
+        Compound parsed = new Compound(text, 0, 8);
+        if (candidate == 0 || (!text.trim().isEmpty() && parsed.target == 0)) return text;
+        if (!parsed.ids.remove(candidate)) {
+            if (parsed.ids.size() >= 64) return text;
+            parsed.ids.add(candidate);
+        }
+        java.util.StringJoiner result = new java.util.StringJoiner(" ");
+        for (long id : parsed.ids) result.add(Long.toHexString(id));
+        return result.toString();
+    }
+
     int progress(LongToIntFunction status) {
         if (target == 0) return 0;
         int count = 0;

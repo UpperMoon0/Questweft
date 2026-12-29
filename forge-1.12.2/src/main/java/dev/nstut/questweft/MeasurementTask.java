@@ -32,6 +32,8 @@ public final class MeasurementTask extends Task {
     private String filter = "";
     private long threshold = 1;
     private int duration;
+    private int interval = 20;
+    static int interval(int ticks) { return ticks >= 1 && ticks <= 20 ? ticks : 20; }
     int grace;
     private Condition comparison = Condition.MINIMUM;
 
@@ -49,12 +51,66 @@ public final class MeasurementTask extends Task {
 
     @Override public TaskType getType() { return type; }
     @Override public long getMaxProgress() { return comparison.maximum(threshold, duration); }
-    @Override public int autoSubmitOnPlayerTick() { return duration > 0 ? 1 : 20; }
-    @Override public TaskData createData(QuestData data) { return new Data(this, data); }
+    @Override public int autoSubmitOnPlayerTick() { return duration > 0 ? 1 : interval; }
+    // Keep the last accepted configuration separate from fields mutated in place by the GUI.
+    private NBTTagCompound accepted;
+    private long acceptedMax;
+
+    @Override public TaskData createData(QuestData data) {
+        if (accepted == null) rememberSettings();
+        return new Data(this, data);
+    }
+
+    static NBTTagCompound settings(Selection selection, String filter, Condition comparison,
+                                    long threshold, int duration, int grace, int interval) {
+        NBTTagCompound tag = selection.write(new NBTTagCompound());
+        tag.setString("filter", filter);
+        tag.setString("comparison", comparison.name());
+        tag.setLong("threshold", threshold);
+        tag.setInteger("duration", duration);
+        tag.setInteger("grace", grace);
+        tag.setInteger("interval", interval);
+        return tag;
+    }
+
+    private void rememberSettings() {
+        accepted = settings(selection, filter, comparison, threshold, duration, grace, interval);
+        acceptedMax = getMaxProgress();
+    }
+
+    static long progressAfterEdit(long progress, long oldMax, long newMax) {
+        return oldMax > 0 && progress >= oldMax ? newMax : 0;
+    }
+
+    private void applyEdit() {
+        if (accepted == null) return; // Initial load, before any team has data.
+        NBTTagCompound previous = accepted;
+        long oldMax = acceptedMax;
+        rememberSettings();
+        if (accepted.equals(previous)) return;
+        com.feed_the_beast.ftbquests.quest.QuestFile file = quest.chapter.file;
+        if (file.isLoading() || file.getTask(id) != this) return;
+        // Both MessageEditObject and its client response use readData. Migrate in place
+        // on both sides. setProgress would fire completion events and repeat payouts.
+        for (QuestData team : file.getAllData()) {
+            TaskData entry = team.taskData.get(id);
+            if (!(entry instanceof Data) || entry.task != this) continue;
+            Data data = (Data)entry;
+            data.forgetSample();
+            data.hover = new Observation.Hover();
+            long next = progressAfterEdit(data.progress, oldMax, acceptedMax);
+            if (next != data.progress) {
+                data.readProgress(next);
+                team.markDirty();
+            }
+        }
+        file.clearCachedProgress();
+    }
 
     @Override public void writeData(NBTTagCompound tag) {
         super.writeData(tag);
         selection.write(tag);
+        if (interval != 20) tag.setInteger("interval", interval);
         tag.setString("filter", filter);
         tag.setString("comparison", comparison.name());
         tag.setLong("threshold", threshold);
@@ -65,16 +121,20 @@ public final class MeasurementTask extends Task {
     @Override public void readData(NBTTagCompound tag) {
         super.readData(tag);
         selection.read(tag);
+        interval = interval(tag.getInteger("interval"));
         filter = tag.getString("filter");
         comparison = tag.hasKey("comparison") ? Condition.parse(tag.getString("comparison")) : Condition.MINIMUM;
         threshold = tag.hasKey("threshold") ? Math.max(0, tag.getLong("threshold")) : 1;
         duration = Math.max(0, tag.getInteger("duration"));
         grace = Math.max(0, tag.getInteger("grace"));
+        applyEdit();
     }
 
     @Override public void writeNetData(DataOut data) {
         super.writeNetData(data);
-        data.writeNBT(selection.write(new NBTTagCompound()));
+        NBTTagCompound settings = selection.write(new NBTTagCompound());
+        if (interval != 20) settings.setInteger("interval", interval);
+        data.writeNBT(settings);
         data.writeString(filter);
         data.writeString(comparison.name());
         data.writeVarLong(threshold);
@@ -84,12 +144,15 @@ public final class MeasurementTask extends Task {
 
     @Override public void readNetData(DataIn data) {
         super.readNetData(data);
-        selection.read(data.readNBT());
+        NBTTagCompound settings = data.readNBT();
+        selection.read(settings);
+        interval = interval(settings.getInteger("interval"));
         filter = data.readString();
         comparison = Condition.parse(data.readString());
         threshold = Math.max(0, data.readVarLong());
         duration = Math.max(0, data.readVarInt());
         grace = Math.max(0, data.readVarInt());
+        applyEdit();
     }
 
     @Override @SideOnly(Side.CLIENT)
@@ -107,6 +170,11 @@ public final class MeasurementTask extends Task {
             Picker.item(config, "choose_block", true, false, () -> filter, id -> filter = id);
         if (picker == Objective.Picker.DISK)
             Picker.item(config, "choose_disk", false, true, () -> filter, id -> filter = id);
+        if (objective().hasChoices())
+            SearchPicker.add(config, "choose_filter", objective()::options, value -> filter = value);
+        String kind = type.getRegistryName().toString();
+        if (kind.equals("questweft:fluid") || kind.endsWith(":fluid_stock"))
+            SearchPicker.fluid(config, () -> filter, value -> filter = value, kind.equals("questweft:fluid"));
         config.addEnum("comparison", () -> comparison, v -> comparison = v,
                 NameMap.create(Condition.MINIMUM, Condition.MINIMUM, Condition.MAXIMUM, Condition.EXACT))
                 .setDisplayName(new TextComponentTranslation("questweft.comparison"));
@@ -114,6 +182,8 @@ public final class MeasurementTask extends Task {
                 .setDisplayName(new TextComponentTranslation("questweft.threshold").appendText(unit()));
         config.addInt("duration", () -> duration, v -> duration = v, 0, 0, Integer.MAX_VALUE)
                 .setDisplayName(new TextComponentTranslation("questweft.duration"));
+        config.addInt("interval", () -> interval, v -> interval = interval(v), 20, 1, 20)
+                .setDisplayName(new TextComponentTranslation("questweft.interval"));
         config.addInt("grace", () -> grace, v -> grace = v, 0, 0, Window.LIMIT)
                 .setDisplayName(new TextComponentTranslation("questweft.editor.grace"));
     }
@@ -174,10 +244,12 @@ public final class MeasurementTask extends Task {
         if (reply.value < 0) {
             lines.add(new TextComponentTranslation("questweft.status." + reply.problem.name()).getFormattedText());
         } else {
-            lines.add("Current: " + reply.value + (reply.value == 1 && unit().equals(" items") ? " item" : unit()));
+            lines.add("Current: " + objective().display(reply.value, reply.value
+                    + (reply.value == 1 && unit().equals(" items") ? " item" : unit())));
             lines.add(comparison.name() + " " + threshold + unit());
             if (duration > 0) lines.add(Math.max(0, duration - reply.streak) + " / " + duration + " ticks left");
-            else lines.add("One reading every 20 ticks");
+            else lines.add("Snapshot interval: " + interval + " ticks");
+            d.hover.history(lines);
             String hint = ZeroHint.forReading(type.getRegistryName().toString(), reply.value, threshold, comparison);
             if (!hint.isEmpty()) lines.add(hint);
             if (reply.misses > 0) lines.add("Grace left: " + Math.max(0, grace - reply.misses) + " ticks");
@@ -186,7 +258,7 @@ public final class MeasurementTask extends Task {
 
     private static final class Data extends TaskData<MeasurementTask> {
         private Problem problem;
-        private final Observation.Hover hover = new Observation.Hover();
+        private Observation.Hover hover = new Observation.Hover();
         private final Runnable cleanup = this::forgetSample;
 
         private void forgetSample() {

@@ -36,6 +36,22 @@ public final class Metrics {
         event.getRegistry().register(provider.type);
     }
 
+    /** A custom condition evaluated for a loaded machine, network or formed structure.
+     * The identity function must return the same live object for all equivalent views.
+     * A null identity or ineligible tile gives no reading, never a measured zero. */
+    public static void condition(RegistryEvent.Register<TaskType> event, String id, String icon,
+                                 java.util.function.Predicate<TileEntity> eligible,
+                                 java.util.function.BiPredicate<TileEntity, String> condition,
+                                 Function<TileEntity, Object> identity, Objective.Picker picker) {
+        Objects.requireNonNull(eligible);
+        Objects.requireNonNull(condition);
+        Objects.requireNonNull(identity);
+        register(event, id, icon, (tile, filter) -> !eligible.test(tile) ? -1
+                : condition.test(tile, filter) ? 1 : 0, identity);
+        Objective.register(id, picker, "active", t -> Objective.Problem.FILTER);
+        Objective.flag(id);
+    }
+
     private static final class Provider implements TaskType.Provider {
         final TaskType type = new TaskType(this);
         final Probe probe;

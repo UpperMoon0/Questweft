@@ -45,6 +45,10 @@ public final class Questweft {
     @SubscribeEvent
     public static void register(RegistryEvent.Register<TaskType> event) {
         CompoundTask.register(event);
+        Metrics.register(event, "questweft:furnace_active", "minecraft:blocks/furnace_front_on",
+                (tile, filter) -> filter.isEmpty() && tile instanceof net.minecraft.tileentity.TileEntityFurnace
+                        ? (((net.minecraft.tileentity.TileEntityFurnace)tile).isBurning() ? 1 : 0) : -1);
+        dev.nstut.questweft.api.Processing.register(event, "questweft:chain_production", "minecraft:items/repeater");
         dev.nstut.questweft.api.Processing.register(event, "questweft:item_production", "minecraft:items/iron_ingot");
         dev.nstut.questweft.api.Processing.register(event, "questweft:fluid_production", "minecraft:items/water_bucket");
         dev.nstut.questweft.api.Processing.register(event, "questweft:energy_generation", "minecraft:items/redstone");

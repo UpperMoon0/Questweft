@@ -1,0 +1,269 @@
+package dev.nstut.questweft;
+
+import com.feed_the_beast.ftblib.lib.config.EnumTristate;
+import com.feed_the_beast.ftblib.lib.util.NBTUtils;
+import com.feed_the_beast.ftbquests.quest.*;
+import com.feed_the_beast.ftbquests.quest.reward.*;
+import com.feed_the_beast.ftbquests.quest.task.TaskType;
+import com.feed_the_beast.ftbquests.util.ServerQuestData;
+import com.mojang.authlib.GameProfile;
+import dev.nstut.questweft.api.Processing;
+import java.io.File;
+import java.nio.charset.StandardCharsets;
+import java.util.Locale;
+import java.util.UUID;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.server.management.PlayerInteractionManager;
+import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.util.EnumHand;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.WorldServer;
+import net.minecraftforge.common.util.FakePlayer;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.fml.common.FMLCommonHandler;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.common.event.FMLServerAboutToStartEvent;
+import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.common.gameevent.TickEvent;
+
+import com.feed_the_beast.ftbquests.quest.task.TaskData;
+import dev.nstut.questweft.api.*;
+import net.minecraft.tileentity.*;
+import net.minecraft.block.BlockHopper;
+import net.minecraft.util.EnumFacing;
+
+@Mod(modid="bakerytest", version="0.0.1", dependencies="required-after:questweft")
+@Mod.EventBusSubscriber(modid="bakerytest")
+public class Bakery {
+    static boolean enabled, reload, alias = true;
+    static int tick;
+    static FakePlayer a, c;
+    static TileEntityChest left, right;
+    static TileEntityFurnace oven;
+    static TileEntityHopper first, second;
+    static ServerQuestData team, rival;
+    static final short TEAM = 31;
+    static final BlockPos ORIGIN = new BlockPos(4, 99, 4);
+
+    @Mod.EventHandler public void prepare(FMLServerAboutToStartEvent event) {
+        MinecraftServer server = event.getServer();
+        if (!new File("disposable-bakery").isFile() || !server.isDedicatedServer()
+                || server.isServerInOnlineMode() || !"world".equals(server.getFolderName())) return;
+        reload = new File("world/level.dat").exists();
+        if (!reload) {
+            seed("alpha", TEAM, "WeftA");
+            seed("alpha", TEAM, "WeftC");
+            seed("rival", 32, "WeftB");
+        }
+        StockIdentity.register(TileEntityChest.class, (tile, view) -> alias && tile == right ? left : tile);
+        enabled = true;
+    }
+
+    private static UUID id(String key) {
+        return UUID.nameUUIDFromBytes(key.getBytes(StandardCharsets.UTF_8));
+    }
+    private static void check(boolean ok, String reason) {
+        if (!ok) throw new AssertionError(reason);
+    }
+    private static void seed(String team, int number, String name) {
+        File root = new File("world/data/ftb_lib");
+        new File(root, "teams").mkdirs();
+        new File(root, "players").mkdirs();
+        NBTTagCompound group = new NBTTagCompound();
+        group.setString("ID", team);
+        group.setShort("UID", (short) number);
+        group.setString("Type", "server");
+        NBTUtils.writeNBT(new File(root, "teams/" + team + ".dat"), group);
+        NBTTagCompound member = new NBTTagCompound();
+        member.setString("Name", name);
+        member.setString("UUID", id("OfflinePlayer:" + name).toString());
+        member.setString("TeamID", team);
+        NBTUtils.writeNBT(new File(root, "players/" + name.toLowerCase(Locale.ROOT) + ".dat"), member);
+    }
+    static TaskData<?> data(ServerQuestData owner, int i) {
+        return owner.getTaskData(ServerQuestFile.INSTANCE.getTask(0x771200 + i));
+    }
+
+    static FakePlayer baker(WorldServer world, String name) {
+        return new FakePlayer(world, new GameProfile(id("OfflinePlayer:" + name), name));
+    }
+
+    static void setup(MinecraftServer server) {
+        WorldServer world = server.getWorld(0);
+        world.getChunk(ORIGIN);
+        ServerQuestFile file = ServerQuestFile.INSTANCE;
+        team = file.getData("alpha");
+        rival = file.getData("rival");
+        a = baker(world, "WeftA");
+        c = baker(world, "WeftC");
+        check(file.getData(a) == team && file.getData(c) == team && file.getData(baker(world, "WeftB")) == rival, "teams");
+        if (reload) return;
+        world.setBlockState(ORIGIN, Blocks.CHEST.getDefaultState());
+        world.setBlockState(ORIGIN.east(3), Blocks.CHEST.getDefaultState());
+        world.setBlockState(ORIGIN.east(6), Blocks.FURNACE.getDefaultState());
+        left = (TileEntityChest)world.getTileEntity(ORIGIN);
+        right = (TileEntityChest)world.getTileEntity(ORIGIN.east(3));
+        oven = (TileEntityFurnace)world.getTileEntity(ORIGIN.east(6));
+        Bindings links = Bindings.of(server);
+        check(links.bind(TEAM, left, true) && !links.bind(TEAM, left, false)
+                && !links.bind((short)32, left, false) && links.bind(TEAM, right, false)
+                && links.bind(TEAM, oven, false), "links");
+        left.setInventorySlotContents(0, new ItemStack(Items.BREAD, 3));
+        right.setInventorySlotContents(0, new ItemStack(Items.BREAD, 3));
+        oven.setInventorySlotContents(0, new ItemStack(Blocks.IRON_ORE));
+        oven.setInventorySlotContents(1, new ItemStack(Items.COAL));
+        ProcessingTask order = (ProcessingTask)data(team, 4).task;
+        for (FakePlayer player : new FakePlayer[]{a,c}) {
+            player.setHeldItem(EnumHand.MAIN_HAND, new ItemStack(Items.BREAD, 5));
+            HandIns.savePlayer(server, player);
+        }
+        order.quest.canRepeat = true;
+        check(!order.payPersonal(team, server, a, 1, id("invalid")) && a.getHeldItemMainhand().getCount() == 5, "repeat debit");
+        order.quest.canRepeat = false;
+        check(order.payPersonal(team, server, a, 1, id("a1")) && order.payPersonal(team, server, c, 2, id("c2"))
+                && data(team,4).progress == 2 && a.experienceTotal + c.experienceTotal == 0, "partials");
+        NBTTagCompound edit = new NBTTagCompound();
+        order.writeData(edit);
+        edit.setString("output", "minecraft:diamond");
+        order.readData(edit);
+        check(order.payPersonal(team, server, a, 2, id("a2")) && order.payPersonal(team, server, c, 1, id("c1"))
+                && !order.payPersonal(team, server, a, 1, id("a3")), "completion");
+        verifyPayments(order);
+    }
+
+    static void verifyPayments(ProcessingTask order) {
+        for (FakePlayer player : new FakePlayer[]{a,c})
+            check(player.experienceTotal == 7 && player.getHeldItemMainhand().getCount() == 2
+                    && order.personalProgress(player) == 3, "player receipt " + player.getName());
+    }
+
+    static void batches() {
+        ItemStack cocoa = new ItemStack(Items.DYE, 1, 3);
+        ItemStack sugar = new ItemStack(Items.SUGAR);
+        ItemStack[] results = {new ItemStack(Items.COOKIE, 3), sugar, new ItemStack(Items.COOKIE)};
+        check(!data(team,10).task.quest.canStartTasks(team) && !data(team,14).task.quest.canStartTasks(team), "locked");
+        for (int round = 1; round <= 2; round++) {
+            Object token = new Object();
+            // Reverse callback order for the second operation in the very same tick.
+            if (round == 1) Processing.record(left, "bakerytest:mix", token, null, cocoa, sugar);
+            ResourceEvents.producedBatch(left, token, null, cocoa, results);
+            ResourceEvents.producedBatch(left, token, null, cocoa, results);
+            ResourceEvents.produced(left, token, null, cocoa, sugar);
+            Processing.record(left, "bakerytest:mix", token, null, cocoa, sugar);
+            check(data(team,9).progress == 1 && data(team,10).progress == (round-1)*4
+                    && data(team,11).progress == round*4 && data(team,12).progress == round*5
+                    && data(team,13).progress == round && data(team,14).progress == 0, "mixed output " + round);
+            System.out.println("BAKERY batch=" + round + " newlyUnlocked=" + data(team,10).progress
+                    + " openCookies=" + data(team,11).progress + " all=" + data(team,12).progress
+                    + " sugar=" + data(team,13).progress + " reverse=" + data(team,14).progress);
+        }
+        Processing.record(left, "bakerytest:mix", new Object(), null, cocoa, sugar);
+        check(data(team,14).progress == 1, "next operation");
+    }
+
+    static CommittedChain expired;
+    static void chains() {
+        ItemStack input = new ItemStack(Items.WHEAT, 3);
+        ItemStack middle = new ItemStack(Items.SUGAR);
+        ItemStack loaf = new ItemStack(Items.BREAD);
+        if (tick == 31) {
+            expired = CommittedChain.begin(left, new Object(), input, middle);
+            return;
+        }
+        check(!expired.finish(right, middle, loaf), "expired stage");
+        check(!CommittedChain.begin(left, new Object(), input, middle).finish(left, middle, loaf), "same tile");
+        CommittedChain mismatch = CommittedChain.begin(left, new Object(), input, middle);
+        check(!mismatch.finish(right, new ItemStack(Items.SUGAR, 2), loaf)
+                && !mismatch.finish(right, middle, loaf), "partial stage");
+        Processing.record(right, "questweft:chain_production", new Object(), null, input, loaf);
+        check(data(team,8).progress == 0, "unrelated credit");
+        for (int i=1; i<=2; i++) {
+            // Two controlled fixture stations perform a synchronous test recipe.
+            Object token = new Object();
+            left.setInventorySlotContents(1, input.copy());
+            ItemStack taken = left.removeStackFromSlot(1);
+            left.setInventorySlotContents(1, middle.copy());
+            CommittedChain chain = CommittedChain.begin(left, token, taken, left.getStackInSlot(1));
+            check(CommittedChain.begin(left, token, taken, middle) == null, "duplicate begin");
+            right.setInventorySlotContents(1, left.removeStackFromSlot(1));
+            ItemStack used = right.removeStackFromSlot(1);
+            right.setInventorySlotContents(i+1, loaf.copy());
+            check(chain.finish(right, used, right.getStackInSlot(i+1))
+                    && !chain.finish(right, used, loaf) && data(team,8).progress == i, "chain amount");
+        }
+    }
+
+    static void cycle(MinecraftServer server) {
+        WorldServer world = server.getWorld(0);
+        BlockPos p = ORIGIN.south(3);
+        world.setBlockState(p, Blocks.HOPPER.getDefaultState().withProperty(BlockHopper.FACING, EnumFacing.EAST));
+        world.setBlockState(p.east(), Blocks.HOPPER.getDefaultState().withProperty(BlockHopper.FACING, EnumFacing.WEST));
+        first = (TileEntityHopper)world.getTileEntity(p);
+        second = (TileEntityHopper)world.getTileEntity(p.east());
+        check(Bindings.of(server).bind(TEAM, first, false) && Bindings.of(server).bind(TEAM, second, false), "hopper links");
+        first.setInventorySlotContents(0, new ItemStack(Items.BREAD));
+    }
+
+    @SubscribeEvent(priority=net.minecraftforge.fml.common.eventhandler.EventPriority.HIGHEST) public static void run(TickEvent.ServerTickEvent event) {
+        if (!enabled || event.phase != TickEvent.Phase.END) return;
+        MinecraftServer server = FMLCommonHandler.instance().getMinecraftServerInstance();
+        try {
+            if (++tick == 1) setup(server);
+            if (reload) {
+                server.getPlayerList().readPlayerDataFromFile(a);
+                server.getPlayerList().readPlayerDataFromFile(c);
+                verifyPayments((ProcessingTask)data(team,4).task);
+            } else {
+                for (int i : new int[]{1,2,5,7}) data(team,i).submitTask(a, ItemStack.EMPTY);
+                if (tick == 33) batches();
+                if (tick == 31 || tick == 32) chains();
+                if (tick == 45) {
+                    for (int i : new int[]{2,6}) {
+                        TaskData<?> entry = data(team,i);
+                        check(entry.progress > 0 && !entry.isComplete(), "expected partial goal " + i);
+                        long before = entry.progress;
+                        NBTTagCompound tag = new NBTTagCompound();
+                        entry.task.writeData(tag);
+                        entry.task.readData(tag);
+                        check(entry.progress == before, "unchanged");
+                        tag.setString("dimension", "0");
+                        entry.task.readData(tag);
+                        check(entry.progress == 0, "changed terms " + i);
+                    }
+                    System.out.println("BAKERY EDIT furnace hold and hopper reset on new dimension");
+                }
+                if (tick == 10) {
+                    check(data(team,1).progress == 3, "alias "+data(team,1).progress);
+                    right.setInventorySlotContents(0, new ItemStack(Items.BREAD, 4));
+                }
+                if (tick == 20) {
+                    check(data(team,1).progress == 0, "ambiguous "+data(team,1).progress);
+                    right.setInventorySlotContents(0, new ItemStack(Items.BREAD, 3));
+                    alias = false;
+                }
+                if (tick == 30) {
+                    check(data(team,1).isComplete(), "independent");
+                    cycle(server);
+                }
+                if (tick % 40 == 0) System.out.println("BAKERY tick="+tick+" active="+data(team,2).progress+" ingots="+data(team,3).progress+" gross="+data(team,6).progress+" fire="+oven.isBurning()+" links="+Bindings.of(server).all(TEAM).size());
+                if (tick < 220) return;
+                check(first.getStackInSlot(0).getCount()+second.getStackInSlot(0).getCount() == 1, "circulating bread");
+                check(oven.getStackInSlot(2).getItem() == Items.IRON_INGOT, "physical output");
+            }
+            for (int i=1; i<=14; i++) {
+                System.out.println("BAKERY goal="+i+" progress="+data(team,i).progress+" rival="+data(rival,i).progress);
+                check(data(team,i).isComplete() && data(rival,i).progress == 0, "goal "+i);
+            }
+            System.out.println("BAKERY PASS "+(reload?"reload":"play")+" players=2 bread=2,2 xp=7,7");
+            enabled = false;
+            server.initiateShutdown();
+        } catch (Throwable error) {
+            error.printStackTrace();
+            FMLCommonHandler.instance().exitJava(72,true);
+        }
+    }
+}

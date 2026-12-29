@@ -9,6 +9,15 @@ import net.minecraft.util.ResourceLocation;
 public final class KubeEvents {
     public Object token() { return new Object(); }
 
+    public ResourceLocation recipe(String id) {
+        if (id == null || !id.matches("[a-z0-9_.-]+:[a-z0-9_./-]+")) throw new IllegalArgumentException("Expected mod:id");
+        return new ResourceLocation(id);
+    }
+
+    public long basisPoints(double useful, double supplied) {
+        return ProcessingTask.basisPoints(units(useful), units(supplied));
+    }
+
     public long units(double value) {
         if (!(value >= 0 && value <= 9007199254740991D) || Math.floor(value) != value)
             throw new IllegalArgumentException("Expected an exact nonnegative JavaScript integer");

@@ -53,6 +53,14 @@ public final class Observation {
     static final class Hover {
         private long requested, received, generation;
         private Reply latest;
+        private final java.util.ArrayDeque<Long> readings = new java.util.ArrayDeque<>();
+
+        void history(java.util.List<String> lines) {
+            if (readings.size() < 2) return;
+            java.util.StringJoiner values = new java.util.StringJoiner(" → ");
+            for (long reading : readings) values.add(Long.toString(reading));
+            lines.add(new net.minecraft.util.text.TextComponentTranslation("questweft.recent", values.toString()).getFormattedText());
+        }
 
         @SideOnly(Side.CLIENT)
         Reply current(int id, short team) {
@@ -70,8 +78,15 @@ public final class Observation {
 
         void receive(Reply reply) {
             if (generation == 0 || generation != reply.generation) return;
+            long now = System.nanoTime();
+            if (latest == null || latest.team != reply.team || latest.id != reply.id || reply.value < 0
+                    || now - received > 2_000_000_000L) readings.clear();
+            if (reply.value >= 0 && (readings.isEmpty() || readings.peekLast() != reply.value)) {
+                if (readings.size() == 6) readings.removeFirst();
+                readings.addLast(reply.value);
+            }
             latest = reply;
-            received = System.nanoTime();
+            received = now;
         }
     }
 

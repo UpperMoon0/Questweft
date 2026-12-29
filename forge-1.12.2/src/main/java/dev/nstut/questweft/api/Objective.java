@@ -14,6 +14,33 @@ public final class Objective {
     public enum Problem { UNKNOWN, LINK, CLAIM, UNLOADED, REPLACED, OFFLINE, STRUCTURE, LOCKED, FILTER, WAITING, DIMENSION }
 
     private boolean flag;
+    private java.util.function.Supplier<Map<String, String>> choices;
+    private java.util.function.LongFunction<String> presentation;
+
+    /** Register on both sides after register(). Evaluated only when the client opens the picker.
+     * Return stable filter IDs mapped to translated search labels. Raw IDs remain editable. */
+    public static void choices(String id, java.util.function.Supplier<Map<String, String>> options) {
+        Objective rule = Objects.requireNonNull(RULES.get(id), id);
+        if (rule.choices != null) throw new IllegalStateException("Duplicate choices " + id);
+        rule.choices = Objects.requireNonNull(options);
+    }
+
+    public boolean hasChoices() { return choices != null; }
+
+    public Map<String, String> options() {
+        return choices == null ? java.util.Collections.emptyMap() : choices.get();
+    }
+
+    /** Format an authorized current reading on the client. Use the registered base unit for thresholds. */
+    public static void presentation(String id, java.util.function.LongFunction<String> format) {
+        Objective rule = Objects.requireNonNull(RULES.get(id), id);
+        if (rule.presentation != null) throw new IllegalStateException("Duplicate presentation " + id);
+        rule.presentation = Objects.requireNonNull(format);
+    }
+
+    public String display(long reading, String fallback) {
+        return presentation == null ? fallback : presentation.apply(reading);
+    }
     private Predicate<Block> compatible;
     private String incompatible;
 
@@ -74,6 +101,8 @@ public final class Objective {
         register("questweft:items", Picker.ITEM, "items", tile -> Problem.UNKNOWN);
         register("questweft:infrastructure", Picker.BLOCK, "blocks", tile -> Problem.UNKNOWN);
         flag("questweft:infrastructure");
+        register("questweft:furnace_active", Picker.NONE, "active", tile -> Problem.FILTER);
+        flag("questweft:furnace_active");
         register("questweft:energy", Picker.TEXT, "FE", tile -> Problem.UNKNOWN);
         register("questweft:fluid", Picker.TEXT, "mB", tile -> Problem.UNKNOWN);
     }

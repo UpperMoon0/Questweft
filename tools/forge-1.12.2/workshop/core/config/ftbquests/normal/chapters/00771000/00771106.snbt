@@ -1,0 +1,8 @@
+{
+  title:"Move four loaves by linked hopper",
+  x:2.0d, y:1.0d,
+  tasks:[{
+    uid:"00771206",type:"questweft:item_throughput",
+    scope:"LINKED",output:"minecraft:bread",count:4L
+  }]
+}

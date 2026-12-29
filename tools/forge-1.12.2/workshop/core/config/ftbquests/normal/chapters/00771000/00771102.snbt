@@ -1,0 +1,8 @@
+{
+  title:"Keep a linked furnace burning for five seconds",
+  x:0.0d, y:-1.0d,
+  tasks:[{
+    uid:"00771202",type:"questweft:furnace_active",
+    scope:"LINKED",threshold:1L,duration:100
+  }]
+}

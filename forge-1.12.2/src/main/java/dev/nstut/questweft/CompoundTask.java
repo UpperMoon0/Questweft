@@ -26,6 +26,14 @@ public final class CompoundTask extends Task {
         condition = new Compound(ids, minimum, 8);
     }
 
+    String problem() {
+        if (condition.target == 0) return "Choose distinct tasks and a valid minimum";
+        return condition.progress(id -> {
+            Task member = quest.chapter.file.getTask((int) id);
+            return member == null || member instanceof CompoundTask || member.quest == quest ? -1 : 1;
+        }) == 0 ? "Choose existing tasks from other quests" : "";
+    }
+
     @Override public long getMaxProgress() { return Math.max(1, condition.target); }
     @Override public int autoSubmitOnPlayerTick() { return 20; }
 
@@ -57,8 +65,18 @@ public final class CompoundTask extends Task {
     @Override @SideOnly(Side.CLIENT)
     public void getConfig(ConfigGroup config) {
         super.getConfig(config);
+        EditorDraft.attach(config, this);
         config.addString("members", () -> members, v -> configure(v, required), "")
                 .setDisplayName(new TextComponentTranslation("questweft.members"));
+        SearchPicker.add(config, "choose_member", () -> {
+            java.util.Map<String, String> options = new java.util.TreeMap<>();
+            for (Object object : quest.chapter.file.getAllObjects()) {
+                if (!(object instanceof Task) || object instanceof CompoundTask) continue;
+                Task member = (Task)object;
+                if (member.quest != quest) options.put(member.getCodeString(), member.getUnformattedTitle());
+            }
+            return options;
+        }, code -> configure(Compound.toggle(members, code), required));
         config.addInt("required", () -> required, v -> configure(members, v), 0, 0, 64)
                 .setDisplayName(new TextComponentTranslation("questweft.required"));
     }
