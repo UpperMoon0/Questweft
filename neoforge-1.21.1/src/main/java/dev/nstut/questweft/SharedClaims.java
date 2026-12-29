@@ -124,7 +124,7 @@ public final class SharedClaims {
                     && (reset ? snbt.getCompound("completion_count").getInt(quest.getCodeString()) == before + 1
                     : when > 0 && snbt.getCompound("claimed_rewards").getLong(
                             QuestKey.forReward(player.getUUID(), reward).toString()) == when)) {
-                journal.resolve(operation, true, true);
+                if (journal.resolve(operation, true, true)) HandIns.verifiedReward(team, reward.id);
             } else HandIns.review(player, operation);
         } catch (IOException failure) {
             HandIns.review(player, operation);

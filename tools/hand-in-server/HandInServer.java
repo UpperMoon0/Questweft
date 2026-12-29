@@ -312,11 +312,10 @@ public final class HandInServer {
                             "Personal payment denied"));
                     var entry = journal.read(op);
                     System.out.println("HAND_IN_PARTIAL " + entry);
-                    if (player == owner && amount == 2 && entry.stage() == HandInJournal.Stage.CREDITED) {
+                    if (player == owner && amount == 2) {
                         check(owner.totalExperience == 7 && team.isRewardClaimed(owner.getUUID(), reward)
-                                && journal.open().size() == 1, "Unconfirmed automatic payout");
-                        check(journal.resolve(op, true, true), "First acknowledgement failed");
-                        System.out.println("HAND_IN_OPERATOR acknowledged first auto-claim payment");
+                                && journal.open().isEmpty(), "Exact auto payout failed to settle");
+                        System.out.println("HAND_IN_AUTO verified seven XP and one flag, zero operator actions");
                     }
                     check(journal.read(op).stage() == HandInJournal.Stage.SETTLED, "Payment stuck");
                 }

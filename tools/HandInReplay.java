@@ -88,6 +88,7 @@ public final class HandInReplay {
             check(new Entry(request, expected).equals(journal.read(op)), "terminal state changed");
         }
         check(journal.begin(order("new", PLAYER, CREDIT.task())), "fresh payment blocked");
+        check(journal.resolve(id("new"), true, false), "fresh payment unresolved before damage test");
         var next = order("next", null, PROVIDER.task());
         check(journal.begin(next) && journal.advance(next.operation(), PENDING, DEBITED)
                 && journal.advance(next.operation(), DEBITED, CREDITED), "fresh provider blocked");
@@ -102,6 +103,12 @@ public final class HandInReplay {
         var swapped = Files.readAllBytes(directory.resolve(DEBIT.operation() + ".receipt"));
         for (byte[] bad : new byte[][] { new byte[0], badChecksum, swapped }) {
             Files.write(file, bad);
+            var restarted = new HandInJournal(directory);
+            check(restarted.conflict(CREDIT).equals(CREDIT.operation()), "missing damaged scope fence");
+            check(restarted.conflict(CREDIT.task(), OTHER, PLAYER).equals(CREDIT.operation()), "payer not fenced");
+            check(restarted.conflict(CREDIT.task(), TEAM, OTHER).equals(CREDIT.operation()), "team not fenced");
+            for (int i = 0; i < 1000; ++i)
+                check(restarted.conflict(0x999L, TEAM, PLAYER) == null, "unrelated reward blocked");
             try {
                 journal.begin(CREDIT);
                 throw new AssertionError("damaged receipt treated as valid or absent");
