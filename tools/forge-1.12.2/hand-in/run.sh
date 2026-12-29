@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Usage: JAVA_HOME=/path/to/jdk8 bash hand-in/run.sh [removed before credited claim split party provider]
+# Usage: JAVA_HOME=/path/to/jdk8 bash hand-in/run.sh [removed before credited claim split party provider damaged orphan cancel]
 set -euo pipefail
 cd "$(dirname "$0")/.."
 root=$PWD
@@ -22,13 +22,16 @@ for step in "$@"; do
             expected=0
             [[ $phase != crash ]] || expected=71
             code=0
-            timeout 140 "$JAVA_HOME/bin/java" -XX:ActiveProcessorCount=2 -Xmx1g \
+            timeout 140 "$JAVA_HOME/bin/java" -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -Xmx1g \
                 -DhandIn.step="$step" -DhandIn.phase="$phase" -jar forge-*.jar nogui > "$phase.log" 2>&1 || code=$?
             if [[ $code != "$expected" ]] || ! grep -E "HAND_IN_(HALT $step |PASS $step $phase)" "$phase.log"; then
                 tail -60 "$phase.log"
                 exit 1
             fi
             python3 "$root/hand-in/audit.py" "$step" "$phase" | tee "$phase.audit"
+            if [[ "$phase" == crash && ( "$step" == damaged || "$step" == orphan ) ]]; then
+                python3 "$root/hand-in/damage.py" "$step"
+            fi
         done
     )
 done

@@ -46,3 +46,5 @@ The fixture uses synthetic server players and direct calls to production payment
 ## Guard regression
 
 [Second series](hand-in-guard-events.txt) uses the same test steps after adding separate guards, damaged-operation reporting and automatic XP callback checks. The runner now copies the production JAR directly from the module build. Its SHA-256 was `b3853146b6f803161eb9dce3736b107459672aa5c50508de4f0e3b4668782cc2`. All seven forced halts and fourteen subsequent clean exits met the same ledger checks. The [multiplayer repair fixture](repairs/README.md) separately checks a synchronous automatic grant.
+
+[Further fault injection and replay](hand-in-guard.md) covers damaged receipts, orphan guards, automatic XP refusal, declined provider payments and operator permissions.

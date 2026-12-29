@@ -53,7 +53,7 @@ def audit(world, step, phase):
     paid = payer.get("ForgeData", {}).get("PlayerPersisted", {}).get("questweft:v1:751003", {}).get("units", 0)
     actual = stack["Count"], paid, alpha, payer["XpTotal"], claims, team
 
-    shared = step in ("claim", "split")
+    shared = step in ("claim", "split", "cancel")
     crash = phase == "crash"
     baseline = crash and step == "before"
     moved = step == "party" and phase == "recover"
@@ -65,6 +65,19 @@ def audit(world, step, phase):
         [0x751004] if shared and not crash else [],
         "rival" if moved else "alpha",
     )
+    if step in ("damaged", "orphan"):
+        expected = (5 if crash else 4, 3, 0, 0, [], "alpha")
+        control = payer["ForgeData"]["PlayerPersisted"].get("questweft:v1:751005", {}).get("units", 0)
+        for owner in ("alpha", "rival"):
+            file = ftb / f"teams/ftbquests/{owner}.dat"
+            data = read(file) if file.exists() else {}
+            if data.get("Tasks", {}).get("00751005", 0) != (1 if owner == "alpha" and not crash else 0):
+                raise ValueError("control team mismatch")
+        if control != (0 if crash else 1):
+            raise ValueError("control payer mismatch")
+        print(f"HAND_IN_CONTROL alpha={control}")
+    elif step == "cancel":
+        expected = (5, 0, 3, 0, [0x751004], "alpha")
     if actual != expected:
         raise ValueError(f"{step} {phase} expected {expected} got {actual}")
     print(f"HAND_IN_DISK {step} {phase} bread={actual[0]} personal={paid} progress={alpha} "
