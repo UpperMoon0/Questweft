@@ -75,6 +75,12 @@ final class Bindings extends SavedData {
 
 
     void releaseSamples() {
+        // With no sample, the next observation cannot continue a streak. Drop task
+        // references even if the last team disconnected and sample() never runs again.
+        if (tick != server.getTickCount() && (!current.isEmpty() || !previous.isEmpty())) {
+            previous = Collections.emptyMap();
+            current = new HashMap<>();
+        }
         if (server.getTickCount() % 20 == 0) windows.prune(server.overworld().getGameTime());
         readings.clear();
         searches.clear();
