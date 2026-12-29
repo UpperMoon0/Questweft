@@ -10,6 +10,42 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 public final class Metrics {
     private Metrics() {}
 
+    /** Public reasons only. Never include inventories, positions or provider state in diagnostics. */
+    public enum Failure { UNKNOWN, NETWORK, STRUCTURE, FILTER }
+    public record Result<T>(T value, Failure reason) {}
+
+    private static final class Scope {
+        Failure reason = Failure.UNKNOWN;
+    }
+    private static final ThreadLocal<Scope> scope = new ThreadLocal<>();
+
+    /** Capture one identity resolution or probe read, including nested reads and exceptional exits. */
+    public static <T> Result<T> inspect(java.util.function.Supplier<T> operation) {
+        Scope outer = scope.get();
+        Scope current = new Scope();
+        scope.set(current);
+        try {
+            T value = operation.get();
+            return new Result<>(value, current.reason);
+        } finally {
+            if (outer == null) scope.remove();
+            else scope.set(outer);
+        }
+    }
+
+    /** Report a missing identity to a surrounding inspection. Ordinary callers still receive null. */
+    public static <T> T absent(Failure reason) {
+        Scope current = scope.get();
+        if (current != null) current.reason = java.util.Objects.requireNonNull(reason);
+        return null;
+    }
+
+    /** Report a failed read while preserving the original probe contract. */
+    public static long unavailable(Failure reason) {
+        absent(reason);
+        return -1;
+    }
+
     @FunctionalInterface
     public interface Probe {
         /** Read a server snapshot without mutating the world. Return -1 when unavailable. */
