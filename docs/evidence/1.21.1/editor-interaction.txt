@@ -4,22 +4,31 @@ No server dispatch. This exercises the native FTB task creation callback and loc
 
 Questweft editor opaque text and shorthand stock checks passed
 Questweft editor low advice only for MINIMUM
-[13:53:56] [Render thread/INFO] [FTB Library/]: Done updating item list in 111045μs!
+Questweft editor blocked incompatible best modes and overflowing batch total
+Questweft editor checked PLAYER/TEAM faces, DIMENSION ID and AREA coordinates
+Questweft editor rejected absent_provider:bread and retained filter, target and duration
+[14:29:51] [Render thread/INFO] [FTB Library/]: Done updating item list in 774991μs!
 Questweft creation questweft:items rejected minecraft:bread@invalid, callback=1, reopened Items in stock ≥ 33 items bread for 1200 ticks
-[13:53:56] [Render thread/INFO] [FTB Library/]: Done updating item list in 15497μs!
-Questweft creation questweft:infrastructure rejected minecraft:stone@north, callback=1, reopened Loaded infrastructure ≥ 33 stone for 1200 ticks
-Questweft creation questweft_ae2:online rejected minecraft:bread, callback=1, reopened AE2 · ME network online ≥ 33 networks  for 1200 ticks
-[13:53:56] [Render thread/INFO] [FTB Library/]: Done updating item list in 38341μs!
+Questweft editor questweft:infrastructure rejected single threshold 33 and accepted linked sum
+[14:29:52] [Render thread/INFO] [FTB Library/]: Done updating item list in 233881μs!
+Questweft creation questweft:infrastructure rejected minecraft:stone, callback=1, reopened Loaded infrastructure ≥ 1 barrel for 1200 ticks
+Questweft editor questweft_ae2:online rejected single threshold 33 and accepted linked sum
+Questweft creation questweft_ae2:online rejected minecraft:bread, callback=1, reopened AE2 · ME network online ≥ 1 network for 1200 ticks
+Questweft editor questweft_refined_storage:online rejected single threshold 33 and accepted linked sum
+Questweft creation questweft_refined_storage:online rejected minecraft:bread, callback=1, reopened Refined Storage · Storage network online ≥ 1 network for 1200 ticks
+[14:29:53] [Render thread/INFO] [FTB Library/]: Done updating item list in 177121μs!
 Questweft creation questweft_refined_storage:disk_percent rejected minecraft:bread, callback=1, reopened Refined Storage · Disk utilization by type (%) ≥ 33% refinedstorage:1k_storage_disk for 1200 ticks
-[13:53:56] [Render thread/INFO] [FTB Library/]: Done updating item list in 21620μs!
+[14:29:53] [Render thread/INFO] [FTB Library/]: Done updating item list in 121424μs!
 Questweft creation questweft_create:rpm rejected create:millstone@north, callback=1, reopened Create • Rotation speed (RPM) ≥ 33 RPM create:millstone for 1200 ticks
-[13:53:56] [Render thread/INFO] [FTB Library/]: Done updating item list in 19312μs!
-Questweft creation questweft_mekanism:machine_active rejected mekanism:basic_smelting_factory@north, callback=1, reopened Mekanism machine active ≥ 33 mekanism:basic_smelting_factory for 1200 ticks
+Questweft editor questweft_mekanism:machine_active rejected single threshold 33 and accepted linked sum
+[14:29:54] [Render thread/INFO] [FTB Library/]: Done updating item list in 290902μs!
+Questweft creation questweft_mekanism:machine_active rejected mekanism:basic_smelting_factory@north, callback=1, reopened Mekanism machine active ≥ 1 mekanism:basic_smelting_factory for 1200 ticks
 Questweft sustained editor cancel, save and reload passed
 Questweft editor cancel, save and reload passed with 40 ticks of grace
 Questweft layout Saved screenshot as objective-2.png
 Questweft layout Saved screenshot as objective-3.png
-BUILD SUCCESSFUL in 5m 18s
+Questweft numeric error Saved screenshot as invalid-number-3.png
+BUILD SUCCESSFUL in 7m 5s
 
 Loaded adapter artifacts and runtime dependencies, SHA-256
 b0d02064d44af822a25df3c95a9bef976ce31594f1cbc030e8e923dbaf544af0  Mekanism-1.21.1-10.7.20.86.jar
@@ -29,21 +38,28 @@ f0652bee27460f2d26a748f537cb5d687981441378d3a526d17ffaab5a1072bb  create-1.21.1-
 31dda15c205eb596d3b3449ef03f6af7363a6cd35b3da4bfe916b304f9e5337e  flywheel-neoforge-1.21.1-1.0.6.jar
 8803bcfb02241e34217e189841c305e43cb38ccf229af803801fbe8df72e7711  guideme-21.1.1.jar
 0cf4611ad853042b689ac386184c5bbe02950efcffddb49e5f604e82baddb0dc  ponder-neoforge-1.0.82+mc1.21.1.jar
-4094b10af6ba3f5216c006fc4a64d6e355d10ff3bc1a4bded471428218188f41  questweft_ae2-neoforge-1.21.1-0.0.1.jar
-9f0bc3e3b7324332d1a4a8d1b62e457a1206bc1cf80b51a810df6c915f427a2d  questweft_create-neoforge-1.21.1-0.0.1.jar
-8c8af40d7f25511f718c1084e7585650ca494d2d28223f4aeb9f27629be6eaf6  questweft_mekanism-neoforge-1.21.1-0.0.1.jar
-4707621aabe19dc0caaa5a34830a393ad7c0bd9f5ba715b7092decb7403b66c7  questweft_refined_storage-neoforge-1.21.1-0.0.1.jar
+056dca08a6da88c49d0be043760a95c77bb38abe753b2788c12bcbb29dc5cd75  questweft_ae2-neoforge-1.21.1-0.0.1.jar
+73d903525e2c046ae3ddf38e888ac3d17969d3effb425078248ef98ca96c07f8  questweft_create-neoforge-1.21.1-0.0.1.jar
+6d2e4f63b264ce7d7944d2b7bf9bf08e608baeea1f6f8a590be67903ef5d5ba9  questweft_mekanism-neoforge-1.21.1-0.0.1.jar
+38c32889424ddf617281afea9c73c0854a33510b9cc3d9f919b2a7e68538ed8e  questweft_refined_storage-neoforge-1.21.1-0.0.1.jar
 08ae6fc387eb58b76e71b2d3da98968ff95cb2ee044e4e972c3febea50734fc0  refined-storage-sHHQkypn.jar
 
 Editor source files at test time, SHA-256
-f4da652b9ee88209c4190d12bd0a3cb0c150361c47f97c55db362ed6f7c5f1a7  src/editorTest/java/dev/nstut/questweft/EditorFixture.java
-0eee34dfb4b8a7f451d7615e2c0d46d110d4db853d37d77e5d8c585dc21159b7  src/editorTest/java/dev/nstut/questweft/EditorInteraction.java
-0dc59764c35c43374643c379db1a4dec86800215c09d71347962f8d3def4815f  src/main/java/dev/nstut/questweft/Picker.java
-bf9850c1394ea4d313c1bf5320211ae6bc8dcd0c1381677727a67caa86f9a05d  src/main/java/dev/nstut/questweft/MeasurementTask.java
-f3c322bb655a52bee0ae0da5cd0952fe9dee1352be91e82f83c27dde6b64f386  src/main/java/dev/nstut/questweft/ProcessingTask.java
-6fae3e5006d8a90c609b8be43a8808ef5a352abd3fcd7226cee9338d22a32c2f  src/main/java/dev/nstut/questweft/Selection.java
+c5783b1a31a77fb745b8f95708daedf44c9d44ae2e919ea316dcfb63b6d9a215  src/editorTest/java/dev/nstut/questweft/EditorFixture.java
+6d04669dcd2f65c8bd90f7e8562107912b9e6dd8cdce41fed9fbc72a130c3228  src/editorTest/java/dev/nstut/questweft/EditorInteraction.java
+cac1e3ccc766f7d365faad458c3be3f8358a82c7960e2c0123734b1b831cca35  src/main/java/dev/nstut/questweft/Picker.java
+079d8b9c4ee5c1ef638f5da57e30c2cc1252b496571a1845b4ee32999e0fc977  src/main/java/dev/nstut/questweft/MeasurementTask.java
+73b05a5ab3c73942d2e27c8bae06b280e626e98d5484dc247a61e8e35faece62  src/main/java/dev/nstut/questweft/ProcessingTask.java
+599cee45eda1e179accaf4df70ce93b1251ffae3a579c19fc49d7eca2f62d221  src/main/java/dev/nstut/questweft/Selection.java
 4d1bbd3cb481363dcee1b8e87e03f879911bf1d9a83263d50e7b7fdc0aedd339  src/main/java/dev/nstut/questweft/CompoundTask.java
-235c1c1216391dd32454636186441b8b9c72ed5fb05b0c9b740907e59b2b04c0  src/main/java/dev/nstut/questweft/api/EditorRules.java
+479d6fa3977982dff0bc66d22e06e64c0b2830ad4915d0510ed6ddfa98812838  src/main/java/dev/nstut/questweft/api/EditorRules.java
 6f84d68c9e7bc88d1a788cd2d3f4231af4fe68feb54027b18ff30619b441551b  src/main/java/dev/nstut/questweft/mixin/ValidateEditor.java
-276a2d4433a5a482d4cbba8011861ab61e48537b2e25b87c5a3f962229cc1b96  src/main/resources/questweft.mixins.json
-c77c135af66e8decf5cf177ce9a30fab41aa9136f5e86488bc9c75876088f952  src/main/resources/assets/questweft/lang/en_us.json
+219d8a737328a69ad1c7f15e12dce1a6dd216e1a09cb2594f9b6f594684a11de  src/main/resources/questweft.mixins.json
+98b03e7a3b5d26a2483a96a7d3d1c4d01b7f3121bafd57215fc1416ffe911b27  src/main/resources/assets/questweft/lang/en_us.json
+
+The client run preceded further changes to processing diagnostics and inventory dimension validation.
+
+Screen captures, SHA-256
+1112143e0e168f304497bc2c156f4f184a0a98094edad07b2fd18a462b16b3b2  invalid-number-3.png
+2db487c58ebf467803b9de78d48e728f8ee04a9b688b36d00adb78568dbcade3  objective-2.png
+95d8256139c7ecd736cefe046868cfa7b42a06a8502b00d999f8d2db370a0789  objective-3.png

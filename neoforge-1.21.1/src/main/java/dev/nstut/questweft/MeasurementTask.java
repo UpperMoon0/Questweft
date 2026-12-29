@@ -111,10 +111,12 @@ public final class MeasurementTask extends Task {
     }
 
     private Component terms(Comparison comparison, long threshold, String filter, int duration) {
+        String resource = filter.startsWith("minecraft:") ? filter.substring(10) : filter;
         return Component.translatable("questweft.terms",
                 switch (comparison) { case MINIMUM -> "≥"; case MAXIMUM -> "≤"; case EXACT -> "="; case INVALID -> "⚠"; },
-                quantity(threshold), filter.startsWith("minecraft:") ? filter.substring(10) : filter,
-                duration == 0 ? Component.translatable("questweft.once") : Component.translatable("questweft.duration", duration));
+                quantity(threshold), resource.isEmpty() ? "" : " " + resource,
+                duration == 0 ? Component.translatable("questweft.once")
+                        : Component.translatable(duration == 1 ? "questweft.duration.one" : "questweft.duration", duration));
     }
 
     private String label(String suffix) {
@@ -122,12 +124,14 @@ public final class MeasurementTask extends Task {
     }
 
     private Component quantity(long amount) {
-        return Component.literal(Long.toString(amount)).append(Component.translatableWithFallback(label("unit"), ""));
+        var unit = Component.translatableWithFallback(label("unit"), "");
+        if (amount == 1) unit = Component.translatableWithFallback(label("unit.one"), unit.getString());
+        return Component.literal(Long.toString(amount)).append(unit);
     }
 
     @Override public void fillConfigGroup(ConfigGroup group) {
         super.fillConfigGroup(group);
-        selection.edit(group, key.toString().equals("questweft:items"), true);
+        var draft = selection.edit(group, key.toString().equals("questweft:items"), true);
         var rule = dev.nstut.questweft.api.EditorRules.forMetric(key);
         var target = group.addString("filter", filter, v -> filter = v, "", null);
         ConfigValue<ItemStack> picked = switch (rule.kind()) {
@@ -163,7 +167,13 @@ public final class MeasurementTask extends Task {
             }
 
             @Override String problem() {
+                String problem = draft.problem();
+                if (!problem.isEmpty()) return problem;
+                if (mode.getValue() == Comparison.INVALID) return "questweft.editor.bad_comparison";
+                if (amount.getValue() > 1 && !draft.sumsMany() && dev.nstut.questweft.api.EditorRules.isFlag(key))
+                    return "questweft.editor.flag";
                 var resource = resource();
+                if (draft.inventory() && resource != null && resource.contains("@")) return "questweft.editor.inventory_side";
                 return resource == null ? "questweft.editor.block" : rule.problem(resource);
             }
 

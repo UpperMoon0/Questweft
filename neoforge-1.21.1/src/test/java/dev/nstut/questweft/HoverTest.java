@@ -8,6 +8,29 @@ import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.*;
 
 class HoverTest {
+    @Test void watchesFollowThePlayerAndExpireIndependently() {
+        var observations = new Observation();
+        var team = UUID.randomUUID();
+        var other = UUID.randomUUID();
+        var a = UUID.randomUUID();
+        var b = UUID.randomUUID();
+        assertTrue(observations.allowRate(a, 10));
+        assertFalse(observations.allowRate(a, 10));
+        assertTrue(observations.allowRate(b, 10));
+        assertTrue(observations.allowRate(a, 11));
+        observations.watch(a, new Observation.Watch(team, 7, 10, 1));
+        observations.watch(b, new Observation.Watch(team, 7, 11, 2));
+        observations.watch(a, new Observation.Watch(other, 8, 12, 3));
+        assertTrue(observations.requested(team, 7));
+        assertFalse(observations.requested(other, 7));
+        assertFalse(observations.requested(team, 8));
+        observations.expire(37);
+        assertFalse(observations.requested(team, 7));
+        assertTrue(observations.requested(other, 8));
+        observations.expire(38);
+        assertFalse(observations.requested(other, 8));
+    }
+
     @Test void editRejectsDelayedReplyAndTeamChange() {
         var hover = new Observation.Hover();
         var team = UUID.randomUUID();

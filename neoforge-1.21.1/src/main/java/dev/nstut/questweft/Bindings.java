@@ -342,12 +342,17 @@ final class Bindings extends SavedData {
                 || previous.keySet().stream().anyMatch(s -> s.team.equals(team));
     }
 
-    Observation.Status unavailable(UUID team, Selection sel, Metrics.Failure reason) {
+    Observation.Status targetStatus(UUID team, Selection sel) {
         if (sel.scope == Selection.Scope.SINGLE || sel.scope == Selection.Scope.LINKED || sel.scope == Selection.Scope.RADIUS) {
             var links = bindings.get(team);
             if (links == null || links.isEmpty()) return Observation.Status.LINK;
+            boolean matched = false;
             for (var link : links.values()) {
-                if (!sel.dimensionMatches(link.dimension.location())) continue;
+                if (!sel.dimensionMatches(link.dimension.location())) {
+                    if (sel.scope != Selection.Scope.LINKED) return Observation.Status.DIMENSION;
+                    continue;
+                }
+                matched = true;
                 var level = server.getLevel(link.dimension);
                 if (level == null || level.getChunkSource().getChunkNow(link.pos.getX() >> 4, link.pos.getZ() >> 4) == null)
                     return Observation.Status.UNLOADED;
@@ -356,7 +361,14 @@ final class Bindings extends SavedData {
                 if (!team.equals(attributed(entity))) return Observation.Status.DENIED;
                 if (sel.scope != Selection.Scope.LINKED) break;
             }
+            if (!matched) return Observation.Status.DIMENSION;
         }
+        return Observation.Status.VALUE;
+    }
+
+    Observation.Status unavailable(UUID team, Selection sel, Metrics.Failure reason) {
+        var status = targetStatus(team, sel);
+        if (status != Observation.Status.VALUE) return status;
         return switch (reason) {
             case NETWORK -> Observation.Status.NETWORK;
             case STRUCTURE -> Observation.Status.STRUCTURE;
@@ -381,7 +393,7 @@ final class Bindings extends SavedData {
         if (current.containsKey(sub)) return;
         Set<Object> seen = Collections.newSetFromMap(new IdentityHashMap<>());
         long reading = -1;
-        boolean diagnose = observations.requested();
+        boolean diagnose = observations.requested(sub.team, task.id);
         Metrics.Failure failureReason = Metrics.Failure.UNKNOWN;
         if (sel.inventory() && key.toString().equals("questweft:items")) {
             var item = ResourceLocation.tryParse(filter);
@@ -495,7 +507,7 @@ final class Bindings extends SavedData {
         var reason = failureReason;
         if (condition.duration() == 0 && !sel.inventory()) {
             long next = condition.progress(reading, 0, false);
-            if (diagnose) observations.report(data, task, reading, next, 0, () -> unavailable(sub.team, sel, reason));
+            if (diagnose) observations.report(server, data, task, reading, next, 0, () -> unavailable(sub.team, sel, reason));
             current.put(sub, new Streak(List.of(), next, next, 0));
             if (data.getProgress(task) != next) data.setProgress(task, next);
             return;
@@ -507,7 +519,7 @@ final class Bindings extends SavedData {
         int misses = Grace.pause(condition.duration(), task.grace, consecutive, reading,
                 consecutive ? before.progress : 0, next, consecutive ? before.misses : 0);
         if (misses > 0) next = before.progress;
-        if (diagnose && !sel.inventory()) observations.report(data, task, reading, next, misses, () -> unavailable(sub.team, sel, reason));
+        if (diagnose && !sel.inventory()) observations.report(server, data, task, reading, next, misses, () -> unavailable(sub.team, sel, reason));
         boolean publish = condition.duration() == 0 || next <= 1 || next % 20 == 0 || next == condition.maximum();
         current.put(sub, new Streak(seen.stream().map(WeakReference::new).toList(), next, publish ? next : old, misses));
         if (publish && old != next) data.setProgress(task, next);

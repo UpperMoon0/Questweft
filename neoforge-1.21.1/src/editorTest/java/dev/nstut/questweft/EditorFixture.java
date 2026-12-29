@@ -29,7 +29,12 @@ public final class EditorFixture {
                 net.minecraft.client.Screenshot.grab(mc.gameDirectory, name, mc.getMainRenderTarget(),
                         message -> System.out.println("Questweft layout " + message.getString()));
             }
-            if (capture == 170) mc.stop();
+            if (capture == 145) EditorInteraction.showInvalidNumber(mc);
+            if (capture == 160) {
+                net.minecraft.client.Screenshot.grab(mc.gameDirectory, "invalid-number-3.png", mc.getMainRenderTarget(),
+                        message -> System.out.println("Questweft numeric error " + message.getString()));
+            }
+            if (capture == 180) mc.stop();
             return;
         }
         if (!(mc.screen instanceof TitleScreen) || mc.getOverlay() != null || ++ticks != 30) return;

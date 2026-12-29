@@ -106,6 +106,15 @@ public class QuestweftGameTest {
                 == Observation.Status.UNLOADED, "Missing unloaded diagnostic");
         test.assertTrue(chunks.getChunkNow(far.getX() >> 4, far.getZ() >> 4) == null, "Diagnostic loaded distant chunk");
         test.assertTrue(bindings.bind(data.getTeamId(), barrel), "Initial binding failed");
+        var mismatch = new Selection();
+        mismatch.dimension = "minecraft:the_nether";
+        test.assertTrue(bindings.add(data.getTeamId(), unloaded), "Secondary target missing");
+        for (var scope : java.util.List.of(Selection.Scope.SINGLE, Selection.Scope.RADIUS)) {
+            mismatch.scope = scope;
+            test.assertTrue(bindings.targetStatus(data.getTeamId(), mismatch) == Observation.Status.DIMENSION,
+                    "Primary dimension mismatch ignored for " + scope);
+        }
+        bindings.bind(data.getTeamId(), barrel);
         barrel.getPersistentData().putUUID("questweft:team", other.getTeamId());
         test.assertTrue(bindings.unavailable(data.getTeamId(), task.selection, dev.nstut.questweft.api.Metrics.Failure.UNKNOWN)
                 == Observation.Status.DENIED, "Placement conflict was not denied");
@@ -234,6 +243,15 @@ public class QuestweftGameTest {
             compound.evaluate(data);
             test.assertTrue(data.isCompleted(compound), "Compound did not complete");
             test.assertTrue(data.getProgress(contract) == 2, "Incorrect rolling event count");
+            state.bind(data.getTeamId(), null);
+            var detached = ((ProcessingTask) contract).observation(data, level.getServer(), 1);
+            test.assertTrue(detached.status() == Observation.Status.LINK && detached.value() == 2,
+                    "Missing target erased genuine rolling output");
+            test.assertTrue(state.bind(data.getTeamId(), machine), "Rebind failed");
+            var repaired = ((ProcessingTask) contract).observation(data, level.getServer(), 2);
+            test.assertTrue(repaired.status() == Observation.Status.VALUE && repaired.value() == 2,
+                    "Repaired target retained stale diagnosis");
+            System.out.println("Questweft unlinked and restored target preserved rolling output of two");
             var restored = new TeamData(data.getTeamId(), file);
             // Exercise the actual world save separately from the FTB team snapshot.
             long now = level.getServer().overworld().getGameTime();

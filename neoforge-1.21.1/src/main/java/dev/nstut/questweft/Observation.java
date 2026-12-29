@@ -17,7 +17,7 @@ import java.util.function.Supplier;
 
 /** Answer on the next normal sample. Looking at a tooltip never starts a probe. */
 final class Observation {
-    enum Status { VALUE, LINK, UNLOADED, DENIED, NETWORK, STRUCTURE, FILTER, UNKNOWN }
+    enum Status { VALUE, LINK, UNLOADED, DENIED, NETWORK, STRUCTURE, FILTER, UNKNOWN, DIMENSION }
     record Ask(long task, long generation) implements CustomPacketPayload {
         static final Type<Ask> TYPE = new Type<>(ResourceLocation.parse("questweft:observe"));
         static final StreamCodec<RegistryFriendlyByteBuf, Ask> CODEC = StreamCodec.of(
@@ -45,12 +45,14 @@ final class Observation {
     }
 
     static void register(RegisterPayloadHandlersEvent event) {
-        var channel = event.registrar("3");
+        var channel = event.registrar("4");
         channel.playToServer(Ask.TYPE, Ask.CODEC, (msg, context) -> {
             if (!(context.player() instanceof ServerPlayer player)) return;
             var file = ServerQuestFile.INSTANCE;
             if (file == null || player.isSpectator()) return;
             if (file.getTask(msg.task) instanceof ProcessingTask order) {
+                var currentServer = player.serverLevel().getServer();
+                if (!Bindings.of(currentServer).observations.allowRate(player.getUUID(), currentServer.getTickCount())) return;
                 file.getTeamData(player).ifPresent(team -> {
                     if (order.observable(team)) PacketDistributor.sendToPlayer(player,
                             order.observation(team, player.serverLevel().getServer(), msg.generation));
@@ -61,7 +63,7 @@ final class Observation {
             file.getTeamData(player).ifPresent(team -> {
                 if (!task.observable(team) || player.isSpectator()) return;
                 var server = player.serverLevel().getServer();
-                Bindings.of(server).observations.waiting.put(player.getUUID(),
+                Bindings.of(server).observations.watch(player.getUUID(),
                         new Watch(team.getTeamId(), msg.task, server.getTickCount(), msg.generation));
             });
         });
@@ -122,22 +124,58 @@ final class Observation {
         return net.minecraft.network.chat.Component.translatable("questweft.observe." + reason);
     }
 
-    private record Watch(UUID team, long task, int tick, long generation) {}
+    record Watch(UUID team, long task, int tick, long generation) {}
+    private record Target(UUID team, long task) {}
     private final Map<UUID, Watch> waiting = new HashMap<>();
+    private final Map<Target, java.util.Set<UUID>> viewers = new HashMap<>();
 
-    boolean requested() { return !waiting.isEmpty(); }
+    private final java.util.Set<UUID> rateViewers = new java.util.HashSet<>();
+    private int rateTick;
 
-    void expire(int now) {
-        if (!waiting.isEmpty()) waiting.values().removeIf(w -> now - w.tick > 25);
+    boolean allowRate(UUID viewer, int tick) {
+        if (tick != rateTick) {
+            rateViewers.clear();
+            rateTick = tick;
+        }
+        return rateViewers.add(viewer);
     }
 
-    void report(TeamData data, MeasurementTask task, long value, long progress, int misses, Supplier<Status> unavailable) {
+    void watch(UUID player, Watch watch) {
+        var old = waiting.put(player, watch);
+        if (old != null) unlink(player, old);
+        viewers.computeIfAbsent(new Target(watch.team, watch.task), k -> new java.util.HashSet<>()).add(player);
+    }
+
+    private void unlink(UUID player, Watch watch) {
+        var key = new Target(watch.team, watch.task);
+        var group = viewers.get(key);
+        group.remove(player);
+        if (group.isEmpty()) viewers.remove(key);
+    }
+
+    boolean requested(UUID team, long task) {
+        return !viewers.isEmpty() && viewers.containsKey(new Target(team, task));
+    }
+
+    void expire(int now) {
         if (waiting.isEmpty()) return;
-        for (var player : data.getOnlineMembers()) {
-            var watch = waiting.get(player.getUUID());
-            if (watch == null || watch.task != task.id || !watch.team.equals(data.getTeamId())) continue;
-            waiting.remove(player.getUUID());
-            if (player.isSpectator() || !task.observable(data)) continue;
+        waiting.entrySet().removeIf(entry -> {
+            if (now - entry.getValue().tick <= 25) return false;
+            unlink(entry.getKey(), entry.getValue());
+            return true;
+        });
+    }
+
+    void report(net.minecraft.server.MinecraftServer server, TeamData data, MeasurementTask task,
+                long value, long progress, int misses, Supplier<Status> unavailable) {
+        var group = viewers.remove(new Target(data.getTeamId(), task.id));
+        if (group == null) return;
+        var file = ServerQuestFile.INSTANCE;
+        for (var id : group) {
+            var watch = waiting.remove(id);
+            var player = server.getPlayerList().getPlayer(id);
+            if (player == null || player.isSpectator() || file == null || file.getTeamData(player).orElse(null) != data
+                    || !task.observable(data)) continue;
             PacketDistributor.sendToPlayer(player, new Reply(task.id, watch.team,
                     value < 0 ? unavailable.get() : Status.VALUE, value, progress, misses, watch.generation));
         }
