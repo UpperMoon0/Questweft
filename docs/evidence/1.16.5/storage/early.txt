@@ -1,0 +1,6 @@
+WEFT_UNLOADED crash
+WEFT_STORAGE before {"mode":"both","aeBusy":true,"rsBusy":true,"sticks":0,"nuggets":0,"aeCredit":0,"rsCredit":0,"rival":0,"aeUptime":100,"rsUptime":101,"deliveredAE":0,"deliveredRS":0,"tick":149}
+WEFT_UNLOADED resume
+WEFT_STORAGE resume {"mode":"both","aeBusy":false,"rsBusy":true,"sticks":0,"nuggets":9,"aeCredit":0,"rsCredit":0,"rival":0,"aeUptime":1,"rsUptime":1,"deliveredAE":0,"deliveredRS":0,"tick":42}
+WEFT_IDLE availableLogs=0
+java.lang.AssertionError: Upstream orders absent {"mode":"both","aeBusy":false,"rsBusy":false,"sticks":0,"nuggets":81,"aeCredit":0,"rsCredit":1,"rival":0,"aeUptime":1601,"rsUptime":1601,"deliveredAE":0,"deliveredRS":0,"tick":1642}

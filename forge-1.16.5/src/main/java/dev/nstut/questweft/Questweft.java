@@ -136,6 +136,19 @@ public final class Questweft {
             throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         CommandSource source = context.getSource();
         net.minecraft.entity.player.ServerPlayerEntity player = source.getPlayerOrException();
+        ServerQuestFile file = ServerQuestFile.INSTANCE;
+        net.minecraft.entity.player.ServerPlayerEntity previous = file.currentPlayer;
+        file.currentPlayer = player;
+        try {
+            return applyPayment(context, personal, operation, player);
+        } finally {
+            file.currentPlayer = previous;
+        }
+    }
+
+    private static int applyPayment(CommandContext<CommandSource> context, boolean personal, UUID operation,
+                                    net.minecraft.entity.player.ServerPlayerEntity player) {
+        CommandSource source = context.getSource();
         dev.ftb.mods.ftbquests.quest.TeamData team = ServerQuestFile.INSTANCE.getData(player);
         if (team == null) return 0;
         int amount = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(context, "amount");
@@ -168,7 +181,7 @@ public final class Questweft {
             line.accept("refused", new Object[0]);
             return 0;
         }
-        order.personalStatus(source.getPlayerOrException(), line);
+        order.personalStatus(player, line);
         return 1;
     }
 
@@ -195,7 +208,10 @@ public final class Questweft {
                         return 0;
                     }
                     Object task = ServerQuestFile.INSTANCE.getTask(id);
-                    if (!(task instanceof ProcessingTask)) {
+                    if (!(task instanceof ProcessingTask) || source.getPlayerOrException().isSpectator()
+                            || team.get().isLocked() || ((ProcessingTask) task).quest.chapter.alwaysInvisible
+                            || !((ProcessingTask) task).quest.isVisible(team.get())
+                            || !team.get().canStartTasks(((ProcessingTask) task).quest)) {
                         line.accept("missing", new Object[0]);
                         return 0;
                     }

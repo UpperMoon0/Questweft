@@ -262,7 +262,12 @@ public final class HandInServer {
         check(byId.putIfAbsent(payer.getUUID(), payer) == null, "Unexpected online payer");
         try {
             check(team.getOnlineMembers().contains(payer), "FTB cannot see recipient");
-            check(Questweft.deliver(server, payer, team.uuid, 3, payment), "Automatic payment refused");
+            ServerQuestFile file = ServerQuestFile.INSTANCE;
+            check(file.currentPlayer == null, "Unexpected command context");
+            check(server.getCommands().performCommand(payer.createCommandSourceStack(),
+                    "questweft deliver 3 " + payment) == 1, "Automatic payment refused");
+            check(file.currentPlayer == null, "Leaked payer context");
+            System.out.println("HAND_IN_COMMAND paid and restored context " + payment);
             HandInJournal journal = HandIns.journal(server);
             HandInJournal.Entry entry = journal.read(payment);
             check(entry != null && entry.stage() == HandInJournal.Stage.SETTLED && journal.open().isEmpty(),
