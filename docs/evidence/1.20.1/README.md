@@ -60,3 +60,5 @@ The rebuilt adapter revisions were [AE2 b21d2a7](https://github.com/UpperMoon0/Q
 The [restart check](multiplayer.txt) used a copy of the completed two-client world. A fresh server found the saved 96-item objective and a new WeftB client showed 95/96 incomplete. Raising physical stock to 97 completed the task at 96/96.
 
 See the [14 non-operator diagnostic captures and recorded transitions](diagnostics/README.md) for #14.
+
+The [combined server checks](combined-game.txt) passed all eight required tests, including recovery from a lost primary link without erasing rolling output. The timing update through 20d309e uses matching clocks or tick units on both sides of the progress bar and omits the processing start marker. The server asserted that internal progress 8 of 10 displays as 7t of 9t, and progress 601 of 1201 as 0:30 of 1:00. The revised core passed 53 JVM tests and the packaged replays.

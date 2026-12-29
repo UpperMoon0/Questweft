@@ -75,7 +75,7 @@ public class QuestweftGameTest {
         test.assertTrue(stockRule.problem("minecraft:bread@north").isEmpty()
                 && stockRule.problem("minecraft:bread@sideways").equals("questweft.editor.face")
                 && stockRule.problem("minecraft:air").equals("questweft.editor.item")
-                && stockRule.problem("absent_mod:no_item").equals("questweft.editor.item"),
+                && stockRule.problem("absent_mod:no_item").equals("questweft.editor.missing_resource"),
                 "Invalid stock editor targets accepted or valid target rejected");
         test.assertTrue(EditorRules.forMetric(ResourceLocation.parse("questweft:energy"))
                 .problem("minecraft:bread").equals("questweft.editor.empty"), "Energy accepted an item");
@@ -108,6 +108,15 @@ public class QuestweftGameTest {
                 == Observation.Status.UNLOADED, "Missing unloaded diagnostic");
         test.assertTrue(chunks.getChunkNow(far.getX() >> 4, far.getZ() >> 4) == null, "Diagnostic loaded distant chunk");
         test.assertTrue(bindings.bind(data.getTeamId(), barrel), "Initial binding failed");
+        var mismatch = new Selection();
+        mismatch.dimension = "minecraft:the_nether";
+        test.assertTrue(bindings.add(data.getTeamId(), unloaded), "Secondary target missing");
+        for (var scope : java.util.List.of(Selection.Scope.SINGLE, Selection.Scope.RADIUS)) {
+            mismatch.scope = scope;
+            test.assertTrue(bindings.targetStatus(data.getTeamId(), mismatch) == Observation.Status.DIMENSION,
+                    "Primary dimension mismatch ignored for " + scope);
+        }
+        bindings.bind(data.getTeamId(), barrel);
         barrel.getPersistentData().putUUID("questweft:team", other.getTeamId());
         test.assertTrue(bindings.unavailable(data.getTeamId(), task.selection, dev.nstut.questweft.api.Metrics.Failure.UNKNOWN)
                 == Observation.Status.DENIED, "Placement conflict was not denied");
@@ -270,6 +279,16 @@ public class QuestweftGameTest {
         settings.putInt("batches", 2);
         settings.putInt("window", 20);
         settings.putString("output", "minecraft:bread");
+        var timed = TaskTypes.TYPES.get(key).createTask(0, contractQuest);
+        var duration = settings.copy();
+        duration.putInt("sustain", 9);
+        timed.readData(duration);
+        test.assertTrue(timed.getMaxProgress() == 10 && "7t".equals(timed.formatProgress(null, 8))
+                && "9t".equals(timed.formatMaxProgress()), "Sustained task leaked its internal start marker");
+        duration.putInt("sustain", 1200);
+        timed.readData(duration);
+        test.assertTrue("0:30".equals(timed.formatProgress(null, 601))
+                && "1:00".equals(timed.formatMaxProgress()), "Mismatched sustained clock units");
         contract.readData(settings);
         CompoundTag saved = new CompoundTag();
         contract.writeData(saved);
@@ -305,6 +324,15 @@ public class QuestweftGameTest {
             compound.evaluate(data);
             test.assertTrue(data.isCompleted(compound), "Compound did not complete");
             test.assertTrue(data.getProgress(contract) == 2, "Incorrect rolling event count");
+            state.bind(data.getTeamId(), null);
+            var detached = ((ProcessingTask) contract).observation(data, level.getServer(), 1);
+            test.assertTrue(detached.status() == Observation.Status.LINK && detached.value() == 2,
+                    "Missing target erased genuine rolling output");
+            test.assertTrue(state.bind(data.getTeamId(), machine), "Rebind failed");
+            var repaired = ((ProcessingTask) contract).observation(data, level.getServer(), 2);
+            test.assertTrue(repaired.status() == Observation.Status.VALUE && repaired.value() == 2,
+                    "Repaired target retained stale diagnosis");
+            System.out.println("Questweft unlinked and restored target preserved rolling output of two");
             var restored = new TeamData(data.getTeamId(), file);
             // Exercise the actual world save separately from the FTB team snapshot.
             long now = level.getServer().overworld().getGameTime();

@@ -97,11 +97,11 @@ public final class MeasurementTask extends Task {
     }
 
     @Override public String formatMaxProgress() {
-        return duration > 0 ? Picker.clock(duration) : super.formatMaxProgress();
+        return duration > 0 ? Picker.elapsed(duration, duration) : super.formatMaxProgress();
     }
 
     @Override public String formatProgress(TeamData team, long progress) {
-        return duration > 0 ? Picker.clock(progress) : super.formatProgress(team, progress);
+        return duration > 0 ? Picker.elapsed(progress, duration) : super.formatProgress(team, progress);
     }
 
     @Override public Component getAltTitle() {
