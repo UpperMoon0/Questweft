@@ -62,3 +62,7 @@ The [scope examples](../examples/scopes.snbt) give four task fragments for the m
 | Keep 32 carrots in the farm for 30 seconds | Enter the farm's inclusive corners and dimension | A qualifying container must be loaded and attributable to the team |
 
 For a quest to feed villagers, avoid using stock alone as proof of delivery. The bread example only verifies a reserve. Likewise, placing items into a storage network never establishes that a recipe ran.
+
+## Find a linked block on NeoForge
+
+Use `/questweft links` to get the team list, then `/questweft highlight 1` to locate the primary link. Substitute the number of another link to locate it. Stand less than 30 blocks away in the same dimension. The target must be loaded and accessible to your team. The command does not load a remote chunk.

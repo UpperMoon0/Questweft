@@ -31,6 +31,7 @@ This index lists English task labels from the preview source trees. Optional dep
 
 | Task ID | Label on latest listed build | 1.12.2 | 1.16.5 | 1.20.1 | 1.21.1 | 26.1.2 |
 |---|---|---|---|---|---|---|
+| `questweft_create:assembly_output` | Final sequenced assembly items produced | — | — | Yes | — | N/A |
 | `questweft_create:attached_engines` | Create • Attached steam engines | — | — | Yes | Yes | N/A |
 | `questweft_create:bearing` | Create • Turning assembled bearing | Yes | Yes | Yes | Yes | N/A |
 | `questweft_create:belt_pressing` | Create • Belt press operations | — | Yes | Yes | Yes | N/A |
@@ -40,10 +41,12 @@ This index lists English task labels from the preview source trees. Optional dep
 | `questweft_create:capacity` | Create • Network capacity (SU) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_create:compacting` | Create • Basin compactions | — | Yes | Yes | Yes | N/A |
 | `questweft_create:consumed_su` | Create • Local stress impact (SU) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_create:consumers` | Loaded kinetic network stress consumers | — | — | Yes | — | N/A |
 | `questweft_create:cooking` | Create • Fan cooking on depots | Yes | — | — | — | N/A |
 | `questweft_create:crank_workers` | Create • Occupied slots on a generating crank | — | — | Yes | Yes | N/A |
 | `questweft_create:crushing` | Create • Crushing batches | — | Yes | Yes | Yes | N/A |
 | `questweft_create:cutting` | Create • Mechanical saw batches | Yes | Yes | Yes | Yes | N/A |
+| `questweft_create:cutting_output` | Mechanical Saw primary items produced | — | — | Yes | — | N/A |
 | `questweft_create:deploying` | Create • Deployer belt operations | — | Yes | Yes | Yes | N/A |
 | `questweft_create:depot_pressing` | Create • Depot press operations | Yes | — | — | — | N/A |
 | `questweft_create:docked_carriages` | Create • Carriages at station | — | — | Yes | Yes | N/A |
@@ -60,6 +63,8 @@ This index lists English task labels from the preview source trees. Optional dep
 | `questweft_create:mechanical_crafting` | Create • Mechanical crafter operations | — | Yes | Yes | Yes | N/A |
 | `questweft_create:members` | Create • Network members | Yes | Yes | Yes | Yes | N/A |
 | `questweft_create:milling` | Create • Millstone operations | Yes | Yes | Yes | Yes | N/A |
+| `questweft_create:milling_extra` | Millstone second distinct stored product (items) | — | — | Yes | — | N/A |
+| `questweft_create:milling_output` | Millstone first stored product (items) | — | — | Yes | — | N/A |
 | `questweft_create:mixing` | Create • Mixer operations | — | Yes | Yes | Yes | N/A |
 | `questweft_create:moving_blocks` | Create • Blocks on a turning bearing | — | Yes | Yes | Yes | N/A |
 | `questweft_create:negative_rpm` | Create • Negative rotation (RPM) | Yes | Yes | Yes | Yes | N/A |
@@ -68,6 +73,7 @@ This index lists English task labels from the preview source trees. Optional dep
 | `questweft_create:positive_rpm` | Create • Positive rotation (RPM) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_create:press_motion` | Mechanical press stroke | Yes | — | — | — | N/A |
 | `questweft_create:pressurized_faces` | Create • Pressurized fluid connections | — | — | Yes | Yes | N/A |
+| `questweft_create:pumped_fluid` | Water or fluid pumped directly between tanks (mB) | — | — | Yes | — | N/A |
 | `questweft_create:queued_batches` | Create • Outgoing package batches in queue | — | — | Yes | Yes | N/A |
 | `questweft_create:rail_delivery` | Create • Rail order (consumes addressed parcels) | — | — | Yes | Yes | N/A |
 | `questweft_create:rail_items` | Create • Rail freight items held at destination | — | — | Yes | Yes | N/A |
@@ -76,6 +82,7 @@ This index lists English task labels from the preview source trees. Optional dep
 | `questweft_create:satisfied_panels` | Create • Satisfied factory panels | — | — | Yes | Yes | N/A |
 | `questweft_create:sequenced_assembly` | Create • Finished sequenced assemblies | — | Yes | Yes | Yes | N/A |
 | `questweft_create:smoking` | Create • Fan smoking | — | Yes | Yes | Yes | N/A |
+| `questweft_create:sources` | Loaded kinetic network sources | — | — | Yes | — | N/A |
 | `questweft_create:spare_capacity` | Create • Spare capacity (SU) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_create:steam_rpm` | Create • Steam shaft speed (RPM) | — | — | Yes | Yes | N/A |
 | `questweft_create:stock_link` | Create • Enabled stock link with packager | — | — | Yes | Yes | N/A |
@@ -177,6 +184,7 @@ This index lists English task labels from the preview source trees. Optional dep
 | `questweft_mekanism:sps_polonium_consumed` | SPS polonium consumed (total mB) | — | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:sps_production` | SPS antimatter produced (mB per 20 ticks) | — | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:transporter_delivery` | Items delivered by transporter | — | — | Yes | Yes | N/A |
+| `questweft_mekanism:transporter_insertions` | Logistical transporter items inserted (last 20 ticks) | Yes | — | — | — | N/A |
 | `questweft_mekanism:transporter_nodes` | Logistical transporter count | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:tube_capacity` | Tube network capacity (mB) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:tube_chemical` | Tube network buffer (mB) | Yes | Yes | Yes | Yes | N/A |
@@ -300,8 +308,8 @@ This index lists English task labels from the preview source trees. Optional dep
 
 ## Catalog totals
 
-- forge-1.12.2 — 154 task labels
+- forge-1.12.2 — 155 task labels
 - forge-1.16.5 — 199 task labels
-- forge-1.20.1 — 234 task labels
+- forge-1.20.1 — 241 task labels
 - neoforge-1.21.1 — 211 task labels
 - neoforge-26.1.2 — 50 task labels
