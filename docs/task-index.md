@@ -275,12 +275,12 @@ This index lists English task labels from the preview source trees. Optional dep
 | `questweft_refined_storage:processing_order` | Refined Storage · Completed processing orders | — | — | Yes | — | — |
 | `questweft_refined_storage:wireless` | Refined Storage · Active wireless transmitters | Yes | Yes | Yes | Yes | Yes |
 | `questweft_refined_storage:wireless_clients` | Refined Storage · Open wireless sessions | — | — | Yes | — | — |
-| `questweft_refined_storage:wireless_users` | Refined Storage · Wireless users | — | Yes | — | — | — |
+| `questweft_refined_storage:wireless_users` | Refined Storage · Connected wireless grid users | — | Yes | — | Yes | Yes |
 
 ## Catalog totals
 
 - forge-1.12.2 — 154 task labels
 - forge-1.16.5 — 190 task labels
 - forge-1.20.1 — 209 task labels
-- neoforge-1.21.1 — 209 task labels
-- neoforge-26.1.2 — 48 task labels
+- neoforge-1.21.1 — 210 task labels
+- neoforge-26.1.2 — 49 task labels
