@@ -9,6 +9,9 @@ import sys
 import time
 from zipfile import ZipFile
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from flat import seed_world, verify_world
+
 if not __debug__:
     raise SystemExit('Assertions required')
 parser = argparse.ArgumentParser()
@@ -27,6 +30,7 @@ assert not (template/'world').exists()
 out.mkdir()
 server = out/'server'
 server.mkdir()
+seed_world(server/"world")
 for name in ('eula.txt','forge-1.16.5-36.2.42.jar','minecraft_server.1.16.5.jar'):
     shutil.copy(template/name,server)
 (server/'libraries').symlink_to((template/'libraries').resolve(strict=True),target_is_directory=True)
@@ -36,7 +40,7 @@ online-mode=false
 enable-rcon=false
 enable-query=false
 view-distance=3
-level-type=flat
+level-type=default
 generate-structures=false
 level-seed=1048576
 spawn-protection=0
@@ -103,6 +107,10 @@ for stage in ('initial','restart'):
                 process.kill()
                 process.wait()
     logs = log.read_text().splitlines()
+    assert not any('/ERROR]' in line or '/FATAL]' in line for line in logs), log
+    linesummary = verify_world(server/'world')
+    print(stage, linesummary)
+    (evidence/(stage+'-world.txt')).write_text(linesummary+'\n')
     lines = [line for line in logs if any(word in line for word in
              ('Reloading ResourceManager','/ERROR]','/FATAL]','Loaded 1 chapter groups','Done (','open hand-in receipts','Saved the game','Stopping server',
               'prepared hand-in history','Starting minecraft server version','Starting Minecraft server on'))]

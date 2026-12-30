@@ -1,0 +1,14 @@
+Ownership transfer with no recipient in the UUID lookup
+java.lang.NullPointerException
+	at dev.ftb.mods.ftbchunks.data.FTBChunksTeamData.updateLimits(FTBChunksTeamData.java:135)
+	at dev.ftb.mods.ftbchunks.FTBChunks.teamOwnershipTransferred(FTBChunks.java:448)
+	at dev.ftb.mods.ftbteams.data.PartyTeam.transferOwnership(PartyTeam.java:226)
+
+Party leave with no player in the UUID lookup
+java.lang.NullPointerException
+	at dev.ftb.mods.ftbteams.data.TeamManager.getPlayerTeam(TeamManager.java:114)
+	at dev.ftb.mods.ftbteams.FTBTeamsAPI.getPlayerTeam(FTBTeamsAPI.java:43)
+	at dev.ftb.mods.ftbchunks.data.ClaimedChunkManager.getData(ClaimedChunkManager.java:122)
+	at dev.ftb.mods.ftbchunks.FTBChunks.playerLeftParty(FTBChunks.java:392)
+	at dev.ftb.mods.ftbteams.data.Team.changedTeam(Team.java:84)
+	at dev.ftb.mods.ftbteams.data.PartyTeam.leave(PartyTeam.java:287)

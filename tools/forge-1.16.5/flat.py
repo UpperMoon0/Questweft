@@ -72,9 +72,9 @@ def seed_world(world, seed=1048576):
     return target
 
 
-def verify_world(world, seed=1048576):
-    """Read back the actual saved generator. Only for trusted disposable fixture saves."""
-    with gzip.open(Path(world)/"level.dat", "rb") as stream:
+def read_nbt(path):
+    """Read trusted fixture saves. Skip array contents that these tests never inspect."""
+    with gzip.open(path, "rb") as stream:
         def scalar(code):
             fmt = Struct(">" + code)
             return fmt.unpack(stream.read(fmt.size))[0]
@@ -104,7 +104,12 @@ def verify_world(world, seed=1048576):
 
         if scalar("B") != 10 or text() != "":
             raise ValueError("Missing level root")
-        data = payload(10)["Data"]
+        return payload(10)
+
+
+def verify_world(world, seed=1048576):
+    """Read back the actual saved generator. Only for trusted disposable fixture saves."""
+    data = read_nbt(Path(world)/"level.dat")["Data"]
     settings = data["WorldGenSettings"]
     dims = settings["dimensions"]
     generator = dims["minecraft:overworld"]["generator"]

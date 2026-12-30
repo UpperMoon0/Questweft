@@ -2,6 +2,14 @@
 
 Use [the regular import instructions](../../../../forge-1.16.5/examples/README.md) for a pack. The [test runner](../../../../tools/forge-1.16.5/installed/run.py) creates a fresh, offline, loopback-only server with a flat world. It copies the five reobfuscated MIT 0.0.1 JARs into an empty mods folder together with ten upstream mods. It checks the manifest versions, licenses and exclusion of the test classes. There are no instrumentation mods, acceptance classes on the classpath, scripts in the server, or injected server hooks for this test.
 
+## Fresh flat-world rerun
+
+The [next five builds](flat/mods.sha256) passed a [first boot](flat/initial.txt) and [restart](flat/restart.txt) without an ERROR or FATAL line. The server loaded six chapters and 26 quests. All 28 tasks retained their IDs, types and explicit settings. After both clean shutdowns the [saved generator](flat/restart-world.txt) matched the four requested layers and seed 1048576. The AE2 spatial storage dimension was present alongside all three vanilla dimensions. See [why these runners seed level.dat](flat-preset.md).
+
+The [file digests](flat/saved.sha256) cover both saves and the input chapters. Each matched its earlier counterpart byte for byte, so the archive stores those files once. Recheck this run from the repository root with `python3 -B tools/forge-1.16.5/installed/audit.py docs/evidence/1.16.5/installed/flat`. The audit verifies the digests before reusing the earlier SNBT.
+
+## Earlier candidate
+
 The [mod hashes](mods.sha256) identify the installed binaries. The server used Corretto 8u514 with a 2 GiB heap, Minecraft 1.16.5 and Forge 36.2.42. See the [pinned dependency versions](../editor.md). The upstream integrations used Create 0.3.2g, Mekanism 10.1.2.457, AE2 8.4.7 and Refined Storage 1.9.18. Optional Mekanism Generators and KubeJS were absent.
 
 ## What the check covers

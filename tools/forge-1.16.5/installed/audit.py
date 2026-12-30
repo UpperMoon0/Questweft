@@ -11,7 +11,6 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'absence'))
 from audit import snbt
 
 root = Path(sys.argv[1])
-sources = {p.name:p for p in (root/'sources').glob('*.snbt')}
 
 def hashes(path):
     result = {}
@@ -21,12 +20,22 @@ def hashes(path):
         result[name] = digest
     return result
 
+saved = root
+if (root/'saved.sha256').exists():
+    # Reuse the identical historical SNBT only after checking every file.
+    saved = root.parent
+    expected = hashes(root/'saved.sha256')
+    paths = [saved/name for name in ('initial-data.snbt','restart-data.snbt','sources.sha256')]
+    for folder in ('sources','initial','restart'):
+        paths.extend((saved/folder).glob('*.snbt'))
+    assert expected == {str(p.relative_to(saved)):sha256(p.read_bytes()).hexdigest() for p in paths}
+sources = {p.name:p for p in (saved/'sources').glob('*.snbt')}
 mods = hashes(root/'mods.sha256')
 assert len(mods)==15
 assert {name for name in mods if name.startswith('questweft')} == {
         'questweft'+suffix+'-forge-1.16.5-0.0.1.jar'
         for suffix in ('','-create','-mekanism','-ae2','-refined-storage')}
-assert hashes(root/'sources.sha256') == {name: sha256(path.read_bytes()).hexdigest() for name,path in sources.items()}
+assert hashes(saved/'sources.sha256') == {name: sha256(path.read_bytes()).hexdigest() for name,path in sources.items()}
 assert len(sources) == 6
 
 def index(paths):
@@ -52,22 +61,30 @@ for stage in ('initial','restart'):
     assert all(name in events for name in mods)
     assert 'Starting Minecraft server on 127.0.0.1:' in events
     assert '/FATAL]' not in events
-    assert all('[minecraft/DimensionGeneratorSettings]' in line
-               for line in events.splitlines() if '/ERROR]' in line)
+    if (root/'initial-world.txt').exists():
+        assert '/ERROR]' not in events
+        settings = (root/(stage+'-world.txt')).read_text()
+        assert settings == (root/'initial-world.txt').read_text()
+        assert settings.startswith('flat seed=1048576 layers=bedrock/1,dirt/2,grass_block/1 dimensions=')
+        assert all(key in settings for key in ('minecraft:overworld','minecraft:the_end','minecraft:the_nether'))
+    else:
+        # Earlier historical evidence used the vanilla flat preset fallback.
+        assert all('[minecraft/DimensionGeneratorSettings]' in line
+                   for line in events.splitlines() if '/ERROR]' in line)
     positions = [events.index(text) for text in ('Done (','Loaded 1 chapter groups, 6 chapters, 26 quests, 0 reward tables',
                  '0 open hand-in receipts','Saved the game','Stopping server')]
     assert positions==sorted(positions)
-    assert 'version: 13' in (root/(stage+'-data.snbt')).read_text()
-    files = sorted((root/stage).glob('*.snbt'))
+    assert 'version: 13' in (saved/(stage+'-data.snbt')).read_text()
+    files = sorted((saved/stage).glob('*.snbt'))
     assert {path.name for path in files} == set(sources)
-    saved = index(files)
-    assert saved.keys()==original.keys()
+    rewritten = index(files)
+    assert rewritten.keys()==original.keys()
     for task_id, (chapter,quest,task) in original.items():
-        actual = saved[task_id]
+        actual = rewritten[task_id]
         assert actual[:2]==(chapter,quest)
         assert task.items() <= actual[2].items(), (task_id,task,actual[2])
     assert all(path.read_bytes()!=sources[path.name].read_bytes() for path in files)
     for path in files:
-        assert path.read_bytes()==(root/'initial'/path.name).read_bytes()
+        assert path.read_bytes()==(saved/'initial'/path.name).read_bytes()
 print('PASS two boots, 6 chapters, 26 quests, 28 tasks, same IDs, explicit settings and types')
 print(Counter(t['type'].split(':')[0].strip('"') for c,q,t in original.values()))
