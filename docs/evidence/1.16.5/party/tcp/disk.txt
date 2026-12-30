@@ -1,0 +1,5 @@
+flat seed=1048576 layers=bedrock/1,dirt/2,grass_block/1 dimensions=minecraft:overworld,minecraft:the_end,minecraft:the_nether
+PASS saved FTB progress 3/3 for both tasks and one team claim
+PASS 7 settled receipts and matching guards for one party
+PASS WeftA 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 bread=5 paid=3 xp=7 player.dat e38cde06fee2d6a84b0c7b80992a34b1b944c34617795008ba02e1a5dcf5863e
+PASS WeftB 825aeb94-1e3d-361c-9365-6e51a5ac3ebb bread=2 paid=3 xp=18 player.dat 1142eb1f13b9e458d42cb197bbaef8342e0be8d4af5af2ae0048b189ad783fd7

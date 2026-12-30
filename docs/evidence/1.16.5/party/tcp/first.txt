@@ -1,0 +1,26 @@
+[04:41:02] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25763
+[04:41:41] [Server thread/INFO] [minecraft/DedicatedServer]: Done (38.365s)! For help, type "help"
+[04:41:42] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Loopback:mark:46]: PARTY_TCP boot1
+[04:43:42] [Server thread/INFO] [minecraft/DedicatedServer]: WeftB joined the game
+[04:44:13] [Server thread/INFO] [minecraft/DedicatedServer]: WeftA joined the game
+[04:44:13] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Loopback:mark:46]: PARTY_TCP joined
+[04:44:14] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Loopback:mark:46]: PARTY_TCP part-WeftB
+[04:44:28] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Loopback:mark:46]: PARTY_TCP part-WeftA
+[04:44:28] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Loopback:tick:154]: PARTY_TCP partial=1/2 team=2 shared=1 XP=0/0 bread=7/5 owner=WeftB
+[04:44:28] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Loopback:mark:46]: PARTY_TCP accepted
+[04:44:32] [Server thread/INFO] [minecraft/DedicatedServer]: WeftA left the game
+[04:44:32] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Loopback:mark:46]: PARTY_TCP gone
+[04:44:32] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Loopback:mark:46]: PARTY_TCP away-WeftB
+[04:47:29] [Server thread/INFO] [minecraft/DedicatedServer]: WeftA joined the game
+[04:47:29] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Loopback:mark:46]: PARTY_TCP resumed
+[04:47:29] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Loopback:mark:46]: PARTY_TCP race-WeftB
+[04:47:48] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Loopback:mark:46]: PARTY_TCP race-WeftA
+[04:47:48] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Loopback:tick:171]: PARTY_TCP four shared offers, one two-bread debit, remaining=5/2
+[04:47:48] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Loopback:mark:46]: PARTY_TCP claimable
+[04:47:49] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Loopback:mark:46]: PARTY_TCP claim-WeftB
+[04:47:50] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Loopback:mark:46]: PARTY_TCP claim-WeftA
+[04:47:50] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Loopback:tick:187]: PARTY_TCP returned XP=7/18 bread=5/2 open=0
+[04:47:50] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Loopback:mark:46]: PARTY_TCP returned
+[04:47:50] [Server thread/INFO] [minecraft/DedicatedServer]: WeftB left the game
+[04:47:50] [Server thread/INFO] [minecraft/DedicatedServer]: WeftA left the game
+[04:47:55] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server

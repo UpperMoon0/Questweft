@@ -1,0 +1,7 @@
+WEFT_LOOP boot1
+WEFT_LOOP accepted
+WEFT_LOOP gone
+WEFT_LOOP returned
+WEFT_LOOP boot2
+WEFT_LOOP restored
+WEFT_TWO_CLIENT_PASS

@@ -34,3 +34,25 @@ See the [events](events.txt), [mod hashes](mods.sha256) and [post-shutdown disk 
 * Two members paid one and two bread against their respective targets of three. The shared display read two. Replay and rival submissions failed. The party promoted and demoted the second member, then later transferred ownership to that member.
 * The departing member could no longer spend via the old party. The new owner paid the remaining single item and gained seven XP. After rejoining, the original owner paid the remaining two and gained seven XP. The rival kept all five bread and received zero XP.
 * After both members left, the old party and its terminal were gone. A new party with a different ID had no terminal until it claimed and linked one. Neither payer could receive a second personal payout. On disk, each payer retained two bread, three credited units and seven XP. The four settled receipts and four original guards all passed checksum validation.
+
+## Two connected clients and a restart
+
+This is a separate instrumented test with ordinary client connections, using native FTB Teams, chat command packets and FTB reward messages. See the [server fixture](../../../../tools/forge-1.16.5/party/Loopback.java), [client fixture](../../../../tools/forge-1.16.5/party/LoopbackClient.java), [server mod hashes](tcp/mods.sha256) and [compiled Java source hashes](tcp/source.sha256). It used the development snapshot before the later automatic reward preflight fix. Its native team reward uses manual claiming. FTB Chunks is absent from this connection test. The three-player fixture above covers claims.
+
+The [first server process](tcp/first.txt) created the party and linked a barrel. WeftA and WeftB were non-operators with eight bread each. Both clients submitted personal offers twice with the same operation IDs. WeftB also submitted the first shared payment twice. The resulting personal balances were one and two. The team displayed two, shared progress was one and neither player had XP. WeftB became officer then owner with the orders outstanding.
+
+Only WeftA disconnected during the first boot. WeftB finished the personal payment in WeftA's absence. WeftA returned, retried the first operation and completed the personal payment. Each client submitted the remaining two-bread shared balance twice, then each sent two native team claims. One shared debit and one team claim succeeded. This is a competing retry test. The server recorded the two delivery acknowledgements 19 seconds apart because WeftA was still loading. It does not establish same-tick delivery or claim ordering.
+
+After a [fresh JVM](tcp/restart.txt), both clients rejoined with the same deterministic offline UUIDs and retried payment and claim packets. The saved [FTB team](tcp/team.snbt) had both tasks at three and one team reward timestamp. The [disk audit](tcp/disk.txt) validated four personal payments, two shared payments, one team XP receipt and all seven guards, including checksums. WeftA kept five bread and seven XP. WeftB kept two bread and 18 XP, including the 11-point team reward. No payments remained open. The server logs showed no ERROR or FATAL lines. Each of the five client launches logged unavailable offline authentication and a missing window icon. External asset objects were absent. No real token or login was used.
+
+Run with the same Java setup as above, cached client dependencies, Xvfb and a new working directory. The [standard runner](../../../../tools/forge-1.16.5/loopback/run.py) defaults to port 25689. For this run a temporary copy changed both client and server to 25763. The [process transcript](tcp/process.txt) records both clean exits.
+
+```sh
+tools=tools/forge-1.16.5
+work=$(mktemp -d)
+bash "$tools/party/build-party.sh" "$work/build" -Porg.gradle.java.installations.paths="$JAVA8" --offline
+sed 's/25689/25763/g' "$tools/loopback/run.py" >"$work/run.py"
+PYTHONPATH="$PWD/$tools" xvfb-run -a -s '-screen 0 1600x1000x24 -nolisten tcp' \
+  python3 -Bu "$work/run.py" "$SERVER" "$work/build/forge-1.16.5" "$work/results"
+python3 -B "$tools/party/audit.py" "$work/results"
+```
