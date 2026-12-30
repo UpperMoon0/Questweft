@@ -216,6 +216,19 @@ final class Bindings extends WorldSavedData {
         if (operations.advance(server.getTickCount())) lockedAtCommit.clear();
     }
 
+    Object explicitLink(TileEntity entity) {
+        if (entity.isRemoved() || entity.getLevel() == null || entity.getLevel().getServer() != server) return null;
+        Position pos = new Position(location(entity));
+        UUID owner = owners.get(pos);
+        if (owner == null) return null;
+        Binding link = bindings.get(owner).get(pos);
+        return resolve(link) == entity && owner.equals(attributed(entity)) ? link : null;
+    }
+
+    boolean sameOwner(UUID owner, TileEntity entity) {
+        return explicitLink(entity) != null && owner.equals(owners.get(new Position(location(entity))));
+    }
+
     UUID owner(TileEntity entity, ResourceLocation key, Object operation, boolean exclusive) {
         UUID id = attributed(entity);
         if (id == null || resolve(location(entity)) != entity) return null;
@@ -354,6 +367,25 @@ final class Bindings extends WorldSavedData {
         bindings.put(team, reordered);
         changed(team);
         return true;
+    }
+
+    // One short burst per visible link, sent only to the requesting player.
+    int highlight(UUID team, net.minecraft.entity.player.ServerPlayerEntity player) {
+        LinkedHashMap<Position, Binding> links = bindings.get(team);
+        if (links == null || !player.isAlive() || player.isSpectator()) return 0;
+        net.minecraft.world.server.ServerWorld level = player.getLevel();
+        int shown = 0;
+        for (Binding target : links.values()) {
+            BlockPos pos = target.pos;
+            if (target.dimension != level.dimension()
+                    || player.distanceToSqr(pos.getX()+0.5, pos.getY()+0.5, pos.getZ()+0.5) > 32*32) continue;
+            TileEntity entity = resolve(target);
+            if (entity == null || !team.equals(attributed(entity)) || !level.mayInteract(player, pos)) continue;
+            if (level.sendParticles(player, net.minecraft.particles.ParticleTypes.HAPPY_VILLAGER, false,
+                    pos.getX()+0.5, pos.getY()+1.1, pos.getZ()+0.5, 12, 0.3, 0.15, 0.3, 0.0)) shown++;
+            if (shown == 32) break;
+        }
+        return shown;
     }
 
     void list(UUID team, java.util.function.Consumer<String> output) {
@@ -559,6 +591,8 @@ final class Bindings extends WorldSavedData {
         } else if (!sel.inventory()) {
             Set<TileEntity> candidates = searches.computeIfAbsent(new Search(sub.team, sel.region()), k -> candidates(sub.team, sel));
             StockViews views = new StockViews();
+            Set<Object> parts = probe instanceof Metrics.MultiProbe && sel.aggregation == Selection.Aggregate.SUM
+                    ? new HashSet<>() : null;
             for (net.minecraft.tileentity.TileEntity entity : candidates) {
                 if (entity.isRemoved()) {
                     // A cached search may outlive a link within this tick. Never use a partial linked total.
@@ -575,6 +609,24 @@ final class Bindings extends WorldSavedData {
                     identity = resolved.value();
                     if (identity == null && resolved.reason() != Metrics.Failure.UNKNOWN) reason = resolved.reason();
                     if (identity == null || (!(probe instanceof StockProbe) && seen.contains(identity))) continue;
+                    // Unique totals depend on earlier contributors, so never cache them as raw readings.
+                    if (parts != null) {
+                        Metrics.Result<Long> result = Metrics.inspect(() ->
+                                ((Metrics.MultiProbe)probe).readUnique(entity, filter, parts));
+                        if (result.value() >= 0) {
+                            seen.add(identity);
+                            reading = sel.combine(reading, result.value());
+                        } else if (result.reason() == Metrics.Failure.STRUCTURE) {
+                            // An aggregated network cannot subtract a shared physical endpoint.
+                            // Discard all previous contributors regardless of traversal order.
+                            reason = result.reason();
+                            reading = -1;
+                            break;
+                        } else if (result.value() != -2 && result.reason() != Metrics.Failure.UNKNOWN) {
+                            reason = result.reason();
+                        }
+                        continue;
+                    }
                     Reading request = new Reading(entity, key, filter);
                     snapshot = readings.get(request);
                     Object backing;

@@ -12,6 +12,20 @@ class PolicyTest {
         @Override public String problem(String filter) { return "even".equals(filter) ? "" : "example.invalid"; }
     };
 
+    @Test void partialOverlapUsesEqualityAndNeverRetainsAnotherEvaluation() {
+        Metrics.MultiProbe parts = (entity, filter, seen) -> {
+            long units = 0;
+            for (String key : filter.split(",")) if (seen.add(new String(key))) units += 12;
+            return units == 0 ? -2 : units;
+        };
+        java.util.Set<Object> seen = new java.util.HashSet<>();
+        assertEquals(24, parts.readUnique(null, "A,B", seen));
+        assertEquals(12, parts.readUnique(null, "B,C", seen));
+        assertEquals(-2, parts.readUnique(null, "C,A", seen));
+        assertEquals(24, parts.read(null, "C,A"));
+        assertEquals(24, parts.read(null, "C,A"));
+    }
+
     @Test void rejectionNeverSatisfiesAnUpperBoundOrAnExactZero() {
         Condition upper = new Condition(20, MAXIMUM, 0);
         assertEquals(0, upper.progress(19, 0, false, EVEN, "even"));

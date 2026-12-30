@@ -64,6 +64,21 @@ public final class Metrics {
         long read(TileEntity target, String filter);
     }
 
+    /**
+     * Deduplicate partial overlaps within a sum. Use immutable equality keys scoped to
+     * one world. Insert keys for measured parts only. A duplicate view returns -2.
+     * Return -1 for an unavailable source. If overlap makes a composite reading
+     * ambiguous, return Metrics.unavailable(Failure.STRUCTURE) to invalidate
+     * the entire sum. Do not retain the evaluation set.
+     */
+    public interface MultiProbe extends Probe {
+        long readUnique(TileEntity target, String filter, java.util.Set<Object> seen);
+
+        @Override default long read(TileEntity target, String filter) {
+            return readUnique(target, filter, new java.util.HashSet<>());
+        }
+    }
+
     public static void register(String id, String icon, Probe probe) {
         register(id, icon, probe, entity -> entity);
     }
