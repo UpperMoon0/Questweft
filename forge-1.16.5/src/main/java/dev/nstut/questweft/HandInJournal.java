@@ -216,6 +216,12 @@ final class HandInJournal {
 
     private Path guard(UUID operation) { return directory.resolve(operation + ".guard"); }
 
+    Entry recovery(UUID operation) throws IOException {
+        // A task without rewards may bypass payoutClear's conflict checks.
+        prepare();
+        return read(operation);
+    }
+
     Entry read(UUID operation) throws IOException {
         Entry entry = read(operation, file(operation));
         if (entry == null && !Files.notExists(guard(operation))) throw new IOException("Missing receipt " + operation);

@@ -204,7 +204,7 @@ final class HandIns {
     static boolean resume(MinecraftServer server, ServerPlayerEntity player, TeamData team, UUID operation) {
         HandInJournal journal = journal(server);
         try {
-            HandInJournal.Entry entry = journal.read(operation);
+            HandInJournal.Entry entry = journal.recovery(operation);
             if (entry == null) return false;
             HandInJournal.Request r = entry.request();
             if (!player.getUUID().equals(r.player()) || !entry.pending()) return true;

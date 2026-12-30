@@ -170,6 +170,8 @@ class HandInJournalTest {
     }
 
     @Test void midFieldEofIsExplicitBeforeAnyClaimAndCannotBeClearedByRetry() throws IOException {
+        Request pending = offer("legitimate", OTHER, RIVAL);
+        assertTrue(new HandInJournal(world).begin(pending));
         Request original = offer("torn", PAYER, TEAM);
         Path file = world.resolve(original.operation() + ".receipt");
         Files.write(file, new byte[]{0,0,0,1,0,36,65,66,67,68});
@@ -179,6 +181,8 @@ class HandInJournalTest {
         assertTrue(failure.getCause().getMessage().contains(original.operation().toString()));
         assertTrue(failure.getCause().getCause() instanceof java.io.EOFException);
         assertSame(failure, assertThrows(IOException.class, () -> journal.conflict(1L, RIVAL, OTHER)));
+        assertSame(failure, assertThrows(IOException.class, () -> journal.recovery(pending.operation())));
+        assertEquals(PENDING, journal.read(pending.operation()).stage());
         assertSame(failure, assertThrows(IOException.class, () -> journal.begin(offer("next", OTHER, RIVAL))));
     }
 
