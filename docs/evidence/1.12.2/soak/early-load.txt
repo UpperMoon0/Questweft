@@ -1,0 +1,7 @@
+[04:14:02] [Server thread/INFO] [minecraft/DedicatedServer]: WeftA joined the game
+[04:14:19] [Server thread/INFO] [minecraft/DedicatedServer]: WeftB joined the game
+java.lang.AssertionError: Storage offline
+java.lang.AssertionError: Storage offline
+java.lang.NullPointerException: null
+	at dev.nstut.questweft.PackBench.loadTick(PackBench.java:268) ~[PackBench.class:0.0.1]
+	at dev.nstut.questweft.PackBench.tick(PackBench.java:438) ~[PackBench.class:0.0.1]
