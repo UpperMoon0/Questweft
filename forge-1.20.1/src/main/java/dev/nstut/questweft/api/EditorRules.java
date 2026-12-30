@@ -29,6 +29,28 @@ public final class EditorRules {
         WITHOUT_INPUT.add(ResourceLocation.parse(id));
     }
 
+    private static final java.util.Set<ResourceLocation> RECIPE_ONLY = new java.util.HashSet<>();
+    private static final Map<ResourceLocation, Predicate<String>> CHEMICALS = new HashMap<>();
+
+    /** Only a committed recipe ID is observable. Never present item selectors. */
+    public static void recipeOnly(String id) {
+        noInput(id);
+        RECIPE_ONLY.add(ResourceLocation.parse(id));
+    }
+
+    public static boolean outputSupported(ResourceLocation key) { return !RECIPE_ONLY.contains(key); }
+
+    /** Validate a chemical ID in the provider's registry, independently of the item registry. */
+    public static void chemicalOutput(String id, Predicate<String> accepts) {
+        if (CHEMICALS.putIfAbsent(ResourceLocation.parse(id), Objects.requireNonNull(accepts)) != null)
+            throw new IllegalStateException("Duplicate chemical validator " + id);
+    }
+
+    public static boolean validChemical(ResourceLocation key, String id) {
+        var validator = CHEMICALS.get(key);
+        return validator != null && id != null && !id.isBlank() && validator.test(id);
+    }
+
     public static boolean recipeSupported(ResourceLocation id) { return !WITHOUT_RECIPE.containsKey(id); }
     public static boolean inputSupported(ResourceLocation id) { return !WITHOUT_INPUT.contains(id) && WITHOUT_RECIPE.getOrDefault(id, true); }
 

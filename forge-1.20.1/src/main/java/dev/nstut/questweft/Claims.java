@@ -10,6 +10,15 @@ import java.util.function.Consumer;
 
 // Only loaded when FTB Chunks is present.
 final class Claims {
+    static void listen() {
+        dev.ftb.mods.ftbchunks.api.event.ClaimedChunkEvent.After changed = (source, claim) -> {
+            var server = source.getServer();
+            if (server.isSameThread()) Bindings.of(server).claimsChanged();
+        };
+        dev.ftb.mods.ftbchunks.api.event.ClaimedChunkEvent.AFTER_CLAIM.register(changed);
+        dev.ftb.mods.ftbchunks.api.event.ClaimedChunkEvent.AFTER_UNCLAIM.register(changed);
+    }
+
     static UUID owner(BlockEntity entity) {
         var api = FTBChunksAPI.api();
         if (!api.isManagerLoaded()) return new UUID(0,0);

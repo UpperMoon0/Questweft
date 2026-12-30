@@ -58,6 +58,7 @@ public final class Questweft {
 
     private void setup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
+            if (net.minecraftforge.fml.ModList.get().isLoaded("ftbchunks")) Claims.listen();
             dev.ftb.mods.ftbteams.api.event.TeamEvent.DELETED.register(deletion -> {
                 var teams = dev.ftb.mods.ftbteams.api.FTBTeamsAPI.api();
                 if (teams.isManagerLoaded()) {
@@ -221,15 +222,11 @@ public final class Questweft {
                     order.status(team.get(), source.getServer(), line);
                     return 1;
                 })))
-                .then(literal("links").executes(context -> {
-                    var source = context.getSource();
-                    var team = java.util.Optional.ofNullable(ServerQuestFile.INSTANCE.getOrCreateTeamData(source.getPlayerOrException()));
-                    if (team.isEmpty()) return 0;
-                    source.sendSuccess(() -> Component.translatable("questweft.links"), false);
-                    Bindings.of(source.getServer()).list(team.get().getTeamId(),
-                            text -> source.sendSuccess(() -> Component.literal(text), false));
-                    return 1;
-                }))
+                .then(literal("links").executes(context -> links(context.getSource(), ""))
+                        .then(argument("search", com.mojang.brigadier.arguments.StringArgumentType.greedyString())
+                                .executes(context -> links(context.getSource(), context.getArgument("search", String.class)))))
+                .then(literal("highlight").then(argument("index", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 256))
+                        .executes(context -> highlight(context.getSource(), context.getArgument("index", Integer.class)))))
                 .then(literal("add").requires(source -> source.hasPermission(2))
                         .then(argument("player", EntityArgument.player()).then(argument("pos", BlockPosArgument.blockPos()).executes(context -> {
                             var source = context.getSource();
@@ -267,6 +264,40 @@ public final class Questweft {
                 })))
                 .then(literal("unbind").requires(source -> source.hasPermission(2)).then(argument("player", EntityArgument.player())
                         .executes(context -> bind(context, null)))));
+    }
+
+    private static int links(CommandSourceStack source, String search)
+            throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        var team = ServerQuestFile.INSTANCE.getOrCreateTeamData(source.getPlayerOrException());
+        if (team == null || team.isLocked()) return 0;
+        source.sendSuccess(() -> Component.translatable("questweft.links"), false);
+        Bindings.of(source.getServer()).list(team.getTeamId(), search, (index, text) -> {
+            var row = Component.literal(index + ". ");
+            if (text == null) row.append(Component.translatable("questweft.highlight.unavailable"));
+            else row.append(Component.literal(text).withStyle(style -> style.withUnderlined(true).withClickEvent(
+                    new net.minecraft.network.chat.ClickEvent(net.minecraft.network.chat.ClickEvent.Action.RUN_COMMAND,
+                            "/questweft highlight " + index))));
+            source.sendSuccess(() -> row, false);
+        });
+        return 1;
+    }
+
+    private static int highlight(CommandSourceStack source, int index)
+            throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        var player = source.getPlayerOrException();
+        var team = ServerQuestFile.INSTANCE.getOrCreateTeamData(player);
+        if (team == null || team.isLocked()) return 0;
+        var target = Bindings.of(player.serverLevel().getServer()).link(team.getTeamId(), index);
+        if (target == null || target.getLevel() != player.serverLevel()
+                || !target.getBlockPos().closerToCenterThan(player.position(), 96)) {
+            source.sendFailure(Component.translatable("questweft.highlight.unavailable"));
+            return 0;
+        }
+        var pos = target.getBlockPos();
+        player.serverLevel().sendParticles(player, net.minecraft.core.particles.ParticleTypes.END_ROD, true,
+                pos.getX() + .5, pos.getY() + 1.15, pos.getZ() + .5, 24, .3, .2, .3, .01);
+        source.sendSuccess(() -> Component.translatable("questweft.highlight", pos.toShortString()), false);
+        return 1;
     }
 
     private int bind(CommandContext<CommandSourceStack> context, BlockEntity target)

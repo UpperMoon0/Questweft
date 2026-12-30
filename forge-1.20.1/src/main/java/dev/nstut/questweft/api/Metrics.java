@@ -56,6 +56,8 @@ public final class Metrics {
      * Return -2 for a duplicate view and -1 for unknown. Add keys only for measured parts. */
     public interface MultiProbe extends Probe {
         long readUnique(BlockEntity target, String filter, java.util.Set<Object> seen);
+        /** Finish one SUM evaluation, for example by dividing unique used and capacity totals. */
+        default long finish(java.util.Set<Object> seen, long sum) { return sum; }
         @Override default long read(BlockEntity target, String filter) {
             return readUnique(target, filter, new java.util.HashSet<>());
         }

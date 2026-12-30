@@ -72,6 +72,37 @@ public final class Processing {
                 resource.toString(), millibuckets);
     }
 
+    private static final java.util.Set<ResourceLocation> CHEMICALS = new java.util.HashSet<>();
+
+    /** Pair with EditorRules.chemicalOutput for the chemical registry and optional choices. */
+    public static void registerChemical(String id, String icon) {
+        registerResource(id, icon);
+        CHEMICALS.add(ResourceLocation.parse(id));
+    }
+
+    public static boolean isChemical(ResourceLocation key) { return CHEMICALS.contains(key); }
+
+    public static void recordChemical(BlockEntity source, String id, Object operation, String chemicalId, long amount) {
+        recordChemical(source, id, operation, chemicalId, amount, ItemStack.EMPTY);
+    }
+
+    public static void recordChemical(BlockEntity source, String id, Object operation, String chemicalId,
+                                      long amount, ItemStack input) {
+        var key = ResourceLocation.parse(id);
+        if (isChemical(key) && input != null)
+            ProcessingTask.quantity(source, key, operation, null, input, ItemStack.EMPTY, chemicalId, amount);
+    }
+
+    /** All committed stacks from one transaction use one eligibility snapshot. */
+    public static void recordBatch(BlockEntity source, String id, Object operation, java.util.List<ItemStack> moved) {
+        if (source == null || operation == null || moved == null || moved.isEmpty()) return;
+        var key = ResourceLocation.parse(id);
+        var rule = output(key);
+        if (!isUnits(key) && (rule == null || rule.fluid || rule.jobs)) return;
+        var amounts = ResourceEvents.quantities(moved);
+        if (!amounts.isEmpty()) ProcessingTask.outputBatch(source, key, operation, amounts);
+    }
+
     /** Output filters are independent of counting units. One job can deliver many items or mB. */
     public record Output(boolean fluid, boolean jobs) {
         public String unit() {

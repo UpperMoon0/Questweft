@@ -1,0 +1,6 @@
+Questweft same-tick FTB Chunks linked/claimed/rival 7/7/0 to 0/0/7 to 7/0/0, duplicate link refused
+Questweft linked shared parts sum 6 high 5 low 5 rival 0 and item filter syntax passed
+Questweft 20 tick streaks after scope, filter, threshold and reset 1/1/0/1
+[04:48:23] [Server thread/INFO] [minecraft/GameTestServer]: All 4 required tests passed :)
+BUILD SUCCESSFUL in 2m 30s
+d72c431ff247435db35e205641239a31003d15cc5bfe8238181b9d3b24c03a42  ftb-chunks-forge-2001.3.9_mapped_official_1.20.1.jar

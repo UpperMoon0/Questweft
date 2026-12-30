@@ -1,5 +1,6 @@
 package dev.nstut.questweft;
 
+import dev.nstut.questweft.api.EditorRules;
 import dev.ftb.mods.ftblibrary.config.ConfigGroup;
 import dev.ftb.mods.ftbquests.quest.Quest;
 import dev.ftb.mods.ftbquests.quest.TeamData;
@@ -278,6 +279,7 @@ public final class ProcessingTask extends Task {
     private dev.nstut.questweft.api.Processing.Output outputRule() {
         return dev.nstut.questweft.api.Processing.output(key);
     }
+    private boolean chemicalTask() { return dev.nstut.questweft.api.Processing.isChemical(key); }
     private boolean fluidTask() {
         if (outputRule() != null) return outputRule().fluid();
         return kind().equals("questweft:fluid_production") || dev.nstut.questweft.api.Processing.isFluid(key);
@@ -290,7 +292,8 @@ public final class ProcessingTask extends Task {
 
     private void clearUnsupportedFilters() {
         if (!dev.nstut.questweft.api.EditorRules.recipeSupported(key)) recipe = "";
-        if (!dev.nstut.questweft.api.EditorRules.inputSupported(key)) input = "";
+        if (!EditorRules.inputSupported(key)) input = "";
+        if (!EditorRules.outputSupported(key)) output = "";
     }
 
     private boolean allowsRecipe() {
@@ -299,6 +302,7 @@ public final class ProcessingTask extends Task {
         return !exclusive && !power() && !kind().equals("questweft:item_throughput") && !kind().equals("questweft:item_delivery");
     }
     private String countLabel() {
+        if (chemicalTask()) return "questweft.editor.mb";
         if (dev.nstut.questweft.api.Processing.isFluidJob(key)) return "questweft.editor.jobs";
         var rule = outputRule();
         if (rule != null) return rule.jobs() ? "questweft.editor.jobs"
@@ -383,9 +387,16 @@ public final class ProcessingTask extends Task {
 
     public static void quantity(BlockEntity source, ResourceLocation key, Object operation, @org.jetbrains.annotations.Nullable ResourceLocation recipe,
                               ItemStack input, ItemStack output, String fluid, long amount) {
-        if (amount <= 0) return;
+        if (amount <= 0 || dev.nstut.questweft.api.Processing.isChemical(key) && !EditorRules.validChemical(key, fluid)) return;
         distribute(source, key, operation, recipe, input,
                 filter -> (fluid == null ? matches(filter, output) : filter.isEmpty() || filter.equals(fluid)) ? amount : 0);
+    }
+
+    public static void outputBatch(BlockEntity source, ResourceLocation key, Object operation,
+                                   java.util.Map<String, Long> amounts) {
+        var rule = dev.nstut.questweft.api.Processing.output(key);
+        if (!dev.nstut.questweft.api.Processing.isUnits(key) && (rule == null || rule.fluid() || rule.jobs())) return;
+        distribute(source, key, operation, null, ItemStack.EMPTY, filter -> amounts.getOrDefault(filter, 0L));
     }
 
     public static void batch(BlockEntity source, Object operation, ResourceLocation recipe, ItemStack input,
@@ -434,12 +445,12 @@ public final class ProcessingTask extends Task {
         var draft = selection.edit(group, false, false, exclusive);
         if (allowsRecipe()) group.add("recipe", SearchField.recipes(), recipe, v -> recipe = v, "").setNameKey("questweft.editor.recipe");
         if (allowsItemInput()) group.addString("input", input, v -> input = v, "", null).setNameKey("questweft.editor.input");
-        var typedOutput = power() ? null : group.add("output", new SearchField(() ->
+        var typedOutput = power() || !EditorRules.outputSupported(key) ? null : group.add("output", new SearchField(() ->
                 dev.nstut.questweft.api.EditorRules.choicesFor(key).stream()
-                        .map(id -> new SearchField.Choice(id, id)).toList(), false), output, v -> output = v, "").setNameKey(exclusive ? "questweft.editor.payment" : fluidTask() ? "questweft.editor.fluid" : "questweft.editor.output");
+                        .map(id -> new SearchField.Choice(id, id)).toList(), false), output, v -> output = v, "").setNameKey(exclusive ? "questweft.editor.payment" : chemicalTask() ? "questweft.editor.chemical" : fluidTask() ? "questweft.editor.fluid" : "questweft.editor.output");
         if (allowsItemInput())
             Picker.item(group, "choose_input", false, id -> input = id);
-        var pickedOutput = !power() && !fluidTask()
+        var pickedOutput = typedOutput != null && !chemicalTask() && !fluidTask()
                 ? Picker.item(group, "choose_output", false, id -> output = id) : null;
         if (fluidTask()) Picker.fluid(group, id -> output = id);
         WindowEditor edit = new WindowEditor(window, sustain, consecutive);
@@ -454,6 +465,8 @@ public final class ProcessingTask extends Task {
             @Override String problem() {
                 String problem = draft.problem();
                 if (!problem.isEmpty()) return problem;
+                if (chemicalTask() && !typedOutput.getValue().isEmpty() && !EditorRules.validChemical(key, typedOutput.getValue()))
+                    return "questweft.editor.invalid_chemical";
                 if (exclusive && !validPayment(typedOutput.getValue(), pickedOutput.getValue()))
                     return "questweft.editor.payment_required";
                 if (keepBest != null && keepBest.getValue() &&

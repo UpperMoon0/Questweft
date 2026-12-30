@@ -55,6 +55,7 @@ public class QuestweftGameTest {
 
     @GameTest(template = "empty")
     public static void monitorBarrel(GameTestHelper test) {
+        if (net.minecraftforge.fml.ModList.get().isLoaded("ftbchunks")) ClaimTransitions.run(test);
         var level = test.getLevel();
         var pos = new BlockPos(1, 1, 1);
         test.setBlock(pos, Blocks.BARREL);
@@ -465,6 +466,46 @@ public class QuestweftGameTest {
             Processing.recordFluid(source, fluid, event, null, "minecraft:water", 125);
         }
         test.assertTrue(data.getProgress(units) == 7 && data.getProgress(volume) == 125, "Duplicate or lost quantity");
+        String chemical = "fixture:chemical", basin = "fixture:recipe";
+        if (!TaskTypes.TYPES.containsKey(ResourceLocation.parse(chemical))) {
+            Processing.registerChemical(chemical, "minecraft:item/quartz");
+            EditorRules.noRecipe(chemical, false);
+            EditorRules.chemicalOutput(chemical, "fixture:gas"::equals);
+            Processing.register(basin, "minecraft:item/bowl");
+            EditorRules.recipeOnly(basin);
+        }
+        var gas = TaskTypes.TYPES.get(ResourceLocation.parse(chemical)).createTask(31806, quest);
+        var cycle = TaskTypes.TYPES.get(ResourceLocation.parse(basin)).createTask(31807, quest);
+        var terms = new CompoundTag();
+        terms.putLong("count", 1000);
+        terms.putString("output", "fixture:gas");
+        gas.readData(terms);
+        gas.onCreated();
+        terms.putString("input", "minecraft:bread");
+        terms.putString("output", "minecraft:apple");
+        terms.putString("recipe", "fixture:press");
+        cycle.readData(terms);
+        cycle.onCreated();
+        var saved = new CompoundTag();
+        cycle.writeData(saved);
+        test.assertTrue(saved.getString("input").isEmpty() && saved.getString("output").isEmpty()
+                && saved.getString("recipe").equals("fixture:press"), "Stale basin filter");
+        file.refreshIDMap();
+        var op = new Object();
+        Processing.record(source, chemical, op, null, ItemStack.EMPTY, bread);
+        Processing.recordBatch(source, chemical, op, java.util.List.of(bread));
+        ProcessingTask.outputBatch(source, ResourceLocation.parse(chemical), op, java.util.Map.of("fixture:gas", 9L));
+        Processing.recordChemical(source, chemical, op, "minecraft:iron_nugget", 1);
+        test.assertTrue(data.getProgress(gas) == 0, "Item evidence reached a chemical task");
+        Processing.recordChemical(source, chemical, op, "fixture:gas", 64);
+        Processing.recordChemical(source, chemical, op, "fixture:gas", 64);
+        Processing.record(source, basin, new Object(), ResourceLocation.parse("fixture:press"), ItemStack.EMPTY, ItemStack.EMPTY);
+        test.assertTrue(data.getProgress(gas) == 64 && data.getProgress(cycle) == 1, "Typed evidence not counted exactly once");
+        var mined = new Object();
+        for (int repeat = 0; repeat < 2; repeat++)
+            Processing.recordBatch(source, item, mined, java.util.List.of(bread, new ItemStack(Items.BREAD, 2)));
+        test.assertTrue(data.getProgress(units) == 16, "Duplicate or lost item batch");
+        System.out.println("Questweft invalid item reports 0, same token chemical 64, recipe-only 1, accepted item batch 9");
         var a = ResourceLocation.parse("fixture:grain");
         var b = ResourceLocation.parse("fixture:bake");
         String route = "fixture:bakery";

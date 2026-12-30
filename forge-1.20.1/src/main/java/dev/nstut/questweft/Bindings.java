@@ -225,12 +225,39 @@ final class Bindings extends SavedData {
         return add(team, entity) ? "questweft.linked" : "questweft.limit";
     }
 
-    void list(UUID team, java.util.function.Consumer<String> output) {
+    BlockEntity link(UUID team, int number) {
+        var links = bindings.get(team);
+        if (links == null || number < 1 || number > links.size()) return null;
+        var it = links.values().iterator();
+        while (--number > 0) it.next();
+        var entity = resolve(it.next());
+        return entity != null && team.equals(attributed(entity)) ? entity : null;
+    }
+
+    void list(UUID team, String search, java.util.function.BiConsumer<Integer, String> output) {
         var links = bindings.get(team);
         if (links == null) return;
         int n = 0;
-        for (var target : links.values()) output.accept(++n + ". " + target.block + " · " + target.dimension.location()
-                + " " + target.pos.toShortString() + (resolve(target) == null ? " ✗" : " ✓"));
+        var query = search.toLowerCase(Locale.ROOT);
+        for (var target : links.values()) {
+            n++;
+            var entity = resolve(target);
+            if (entity == null || !team.equals(attributed(entity))) {
+                if (query.isEmpty()) output.accept(n, null);
+                continue;
+            }
+            var text = target.block + " · " + target.dimension.location() + " " + target.pos.toShortString();
+            if (text.contains(query)) output.accept(n, text);
+        }
+    }
+
+    // A claim can change access to a remote backing reached through another chunk.
+    // Rebuild per-tick views, keeping history for unaffected subscriptions.
+    void claimsChanged() {
+        searches.clear();
+        totals.clear();
+        readings.clear();
+        current.entrySet().removeIf(entry -> entry.getKey().condition.duration() == 0);
     }
 
     private void changed(UUID team) {
@@ -522,6 +549,13 @@ final class Bindings extends SavedData {
                     if (result == StockViews.Result.DUPLICATE) continue;
                     seen.add(identity);
                     reading = sel.combine(reading, value);
+                }
+                if (parts != null && reading >= 0 && probe instanceof Metrics.MultiProbe multi) {
+                    try {
+                        reading = multi.finish(parts, reading);
+                    } catch (RuntimeException failure) {
+                        reading = -1;
+                    }
                 }
                 if (query != null && cacheable) totals.put(query, reading);
             }

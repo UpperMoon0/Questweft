@@ -1,4 +1,6 @@
 {
+  "questweft.editor.chemical": "Chemical ID",
+  "questweft.editor.invalid_chemical": "Choose a supported chemical or leave the filter blank.",
   "questweft.editor.payment_required": "Choose an item to consume or enter its full registered ID, for example minecraft:bread. Air cannot be paid.",
   "questweft.observe.best": "Best window %s%s",
   "questweft.observe.recent": "Recent readings %s",
@@ -107,7 +109,9 @@
   "questweft.unlinked": "Unlinked %s from your team.",
   "questweft.denied": "Link a block placed by your team or in its claim. Ask an operator for older builds.",
   "questweft.limit": "Your team has reached its link limit. Unlink another machine first.",
-  "questweft.links": "Team links · First is primary. Use a Quest Linker on a block to toggle it.",
+  "questweft.links": "Team links · First is primary. Click a row to highlight. Filter with /questweft links <text>. Toggle with the Quest Linker.",
+  "questweft.highlight": "Marked %s with particles.",
+  "questweft.highlight.unavailable": "Target unavailable. Check access, dimension and distance.",
   "questweft.add_failed": "Position already linked or 256 links reached.",
   "questweft.scope.SINGLE": "Primary link",
   "questweft.scope.LINKED": "All team links",
