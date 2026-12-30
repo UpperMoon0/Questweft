@@ -1,0 +1,30 @@
+59548ac39f355a75b4e93fc3f084bed89c1cf6b7fad5d49d6334ac5ecc450b8a  classes/example/Workshop.class
+e21a598432714a4964d71669d7e883c2f654828c272ef89cec3b3b94d646519e  mods/ftb-library-neoforge-26.1.2.13.jar
+bc4901beef6d016e00beb9c1ca4915098866c8cab035901534c36439360d9da4  mods/ftb-quests-neoforge-26.1.2.10.jar
+7df9f8c3f38a7e307d8706514c1780bc7bee274097805c7e6de199d48db102eb  mods/ftb-teams-neoforge-26.1.2.5.jar
+21153f36d14ecbb89e4160665d597e0548103ac2ca1a7dbef13452ff6cd7087c  mods/questweft-neoforge-26.1.2-0.0.1.jar
+d6cd850201f283dd5852f091d8e383e6c7e6f93fedb753a2415679034b77de69  mods/test-workshop.jar
+cb04ca5df0e2a34a032fcf874b778a03a12f194fb617a4d7291e1711802b0c2e  mods/kubejs-neoforge-26.1.2-8.0.3.jar
+26b388fc1fd89d3512215a2dac99397f34b9a37faa140812e571a94080fc04d0  mods/rhino-2101.2.7-build.85.jar
+WORKSHOP 1 owner=40 rival=0
+WORKSHOP 2 owner=40 rival=0
+WORKSHOP 3 owner=1 rival=0
+WORKSHOP 4 owner=2 rival=0
+WORKSHOP 5 owner=4 rival=0
+WORKSHOP 6 owner=1 rival=0
+WORKSHOP_PASS restart=false
+[04:47:09] [Server thread/INFO] [KubeJS Server/]: WORKSHOP_KUBE ticks=40 mB=250
+WORKSHOP 1 owner=40 rival=0
+WORKSHOP 2 owner=40 rival=0
+WORKSHOP 3 owner=1 rival=0
+WORKSHOP 4 owner=2 rival=0
+WORKSHOP 5 owner=4 rival=0
+WORKSHOP 6 owner=1 rival=0
+WORKSHOP_PASS restart=true
+WORKSHOP_TRANSFER source=2 target=2 owner=2 rival=0 callbacks=2
+WORKSHOP_CALLBACK 0 owner=4 rival=0
+WORKSHOP_CALLBACK 1 owner=1000 rival=0
+WORKSHOP_CALLBACK 2 owner=100 rival=0
+WORKSHOP_CALLBACK 3 owner=100 rival=0
+WORKSHOP_CALLBACK 4 owner=8000 rival=0
+WORKSHOP_CALLBACK 5 owner=2 rival=0

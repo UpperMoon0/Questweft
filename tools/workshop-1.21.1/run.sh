@@ -18,7 +18,13 @@ cp "$base"/mods/architectury*.jar mods/
 cp=$(find -L libraries mods -name "*.jar" | paste -sd:)
 cp "$here"/provider/neoforge.mods.toml classes/META-INF/
 cp "$here"/provider/en_us.json classes/assets/weftworkshop/lang/
-javac -proc:none -cp "$cp" -d classes "$here/provider/Workshop.java"
+if [[ -n ${OLD_PROVIDER:-} ]]; then
+    mkdir -p classes/example
+    unzip -p "$OLD_PROVIDER" example/Workshop.class > classes/example/Workshop.class
+    sha256sum classes/example/Workshop.class > provider.sha256
+else
+    javac -proc:none -cp "$cp" -d classes "$here/provider/Workshop.java"
+fi
 javac -proc:none -cp "$cp" -d classes "$here/Check.java"
 jar --create --file mods/test-workshop.jar -C classes .
 sha256sum mods/*.jar > inputs.sha256
@@ -36,3 +42,6 @@ for check in false true; do
 done
 grep -q 'WORKSHOP_KUBE ticks=40 mB=250' check-true.log
 grep -q '^WORKSHOP_TRANSFER source=2 target=2 owner=2 rival=0 callbacks=2' check-true.log
+grep -q '^WORKSHOP_CALLBACK 5 owner=2 rival=0' check-true.log
+test "$(grep -c '^WORKSHOP_CALLBACK ' check-true.log)" = 6
+! grep -q 'Exception caught during firing event' check-true.log

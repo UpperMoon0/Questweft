@@ -105,3 +105,5 @@ A plain storage job completion cannot prove the manufacturing recipe.
 ## Editor checks after the review
 
 [Connected run](editor-sync.txt) and [menu capture](menu.png) record an author and a separate reader after restart. Reproduce using tools/editor-network-1.21.1 or tools/client-26.1.2 for the matching port. The hashes at the top are the connected adapter pack. The separate title-screen migration checks used the newer registration builds in the import manifest. On 26.1.2 the title screen cannot construct FTB FluidStack before binding world components, so its fluid case checks stored terms only.
+
+The [follow-up reader](fluid-reader.txt) checked completed_fluid_job in a connected world. It verified cancellation and saving water in an unsent draft with no input or recipe controls. The four author-created objectives were reread from the earlier saved chapter.

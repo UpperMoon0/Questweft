@@ -49,6 +49,7 @@ final class AuthorClient {
                         throw new AssertionError("Preview mismatch " + expected + " vs " + title);
                     System.out.println("EDIT_RECEIVED " + mc.getUser().getName() + " " + METRICS[i] + " " + title);
                 }
+                if (OBSERVER) checkStorageFluid(chapter);
                 Files.createFile(ROOT.resolve("synced"));
             }
             if (OBSERVER) observe(file, chapter);
@@ -309,6 +310,27 @@ final class AuthorClient {
         } catch (ReflectiveOperationException e) {
             throw new AssertionError("Unexpected FTB editor layout", e);
         }
+    }
+
+    private static void checkStorageFluid(Chapter chapter) {
+        var type = TaskTypes.TYPES.get(Identifier.parse("questweft_refined_storage:completed_fluid_job"));
+        var task = type.create(0x7FFA98, chapter.getQuests().getFirst());
+        var draft = new EditableConfigGroup("ftbquests");
+        var fields = task.createSubGroup(draft);
+        task.fillConfigGroup(fields);
+        fields.getValues().removeIf(v -> v.getPath().endsWith(".title"));
+        if (fields.getValues().stream().anyMatch(v -> java.util.Set.of(
+                "input", "choose_input", "recipe", "choose_recipe", "choose_output").contains(v.id)))
+            throw new AssertionError("Unsupported fluid job selector");
+        var water = new dev.ftb.mods.ftblibrary.platform.fluid.FluidStack(net.minecraft.world.level.material.Fluids.WATER, 1000);
+        var selector = (EditableConfigValue<dev.ftb.mods.ftblibrary.platform.fluid.FluidStack>) field(fields, "choose_fluid");
+        selector.updateValue(water);
+        draft.save(false);
+        if (task.getAltTitle().getString().contains("minecraft:water")) throw new AssertionError("Cancelled fluid");
+        selector.updateValue(water);
+        draft.save(true);
+        if (!task.getAltTitle().getString().contains("minecraft:water")) throw new AssertionError("Missing fluid");
+        System.out.println("EDIT_FLUID completed_fluid_job cancel=empty save=minecraft:water unsupported=0");
     }
 
     private static EditableConfigValue<?> field(EditableConfigGroup group, String key) {

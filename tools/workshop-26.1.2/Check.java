@@ -25,6 +25,32 @@ public final class Check {
         handler = callback;
     }
 
+    public record Commit(BlockEntity machine, ItemStack input, ItemStack[] results, ItemStack surrendered,
+                         int water, int supplied, int useful) {}
+    private static java.util.function.Consumer<Commit> recipe;
+    public static void whenProcessed(java.util.function.Consumer<Commit> callback) { recipe = callback; }
+
+    private static void process(ServerQuestFile file, BarrelBlockEntity source, BarrelBlockEntity destination) {
+        require(recipe != null, "Missing recipe callback");
+        // Test-only saw. Commit one log and a water bucket, two result stacks and a final delivery.
+        source.setItem(1, new ItemStack(Items.OAK_LOG));
+        source.setItem(2, new ItemStack(Items.WATER_BUCKET));
+        var log = source.removeItem(1, 1);
+        require(log.is(Items.OAK_LOG) && source.removeItem(2, 1).is(Items.WATER_BUCKET), "Input");
+        source.setItem(2, new ItemStack(Items.BUCKET));
+        for (int i = 3; i < 5; i++) source.setItem(i, new ItemStack(Items.OAK_PLANKS, 2));
+        var paid = destination.removeItem(0, 2);
+        require(paid.is(Items.BREAD) && paid.getCount() == 2 && destination.getItem(0).isEmpty(), "Delivery");
+        var outputs = new ItemStack[]{source.getItem(3).copy(), source.getItem(4).copy()};
+        recipe.accept(new Commit(source, log, outputs, paid, 1000, 100, 80));
+        int[] values = {4,1000,100,100,8000,2};
+        for (int i = 0; i < values.length; i++) {
+            var task = file.getTask(0x51AD008L + i);
+            System.out.println("WORKSHOP_CALLBACK " + i + " owner=" + owner.getProgress(task) + " rival=" + other.getProgress(task));
+            require(owner.getProgress(task) == values[i] && other.getProgress(task) == 0, "Script result " + i);
+        }
+    }
+
     private static TeamData owner, other;
     private static FakePlayer player;
     private static void require(boolean ok, String why) { if (!ok) throw new AssertionError(why); }
@@ -62,10 +88,12 @@ public final class Check {
                 handler.accept(source, moved);
                 require(owner.getProgress(transfer) == 2 && other.getProgress(transfer) == 0, "Incorrect script credit");
                 System.out.println("WORKSHOP_TRANSFER source=2 target=2 owner=2 rival=0 callbacks=2");
+                process(file, source, target);
                 server.halt(false);
                 tick = 281;
                 return;
             }
+            for (int i = 8; i <= 13; i++) require(recipe == null && owner.getProgress(file.getTask(0x51AD000L+i)) == 0, "Unscripted progress");
             require(handler == null && owner.getProgress(file.getTask(0x51AD007L)) == 0, "Unexpected script");
             level.setBlockAndUpdate(POS, Blocks.BARREL.defaultBlockState());
             level.setBlockAndUpdate(POS.east(), Blocks.FURNACE.defaultBlockState());

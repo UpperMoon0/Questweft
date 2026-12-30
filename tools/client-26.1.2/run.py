@@ -23,6 +23,7 @@ json5 = next((Path.home() / '.gradle/caches/modules-2/files-2.1/de.marhali/json5
 subprocess.run(['javac', '-J-XX:ActiveProcessorCount=1', '-J-XX:TieredStopAtLevel=1', '-J-Xmx256m',
                 '-proc:none', '-cp', cp[cp.index('-cp') + 1] + ':' + str(json5), '-d', classes,
                 source / '../../neoforge-26.1.2/src/main/java/dev/nstut/questweft/Bindings.java', source / '../../neoforge-26.1.2/src/main/java/dev/nstut/questweft/ProcessingTask.java',
+                source / '../../neoforge-26.1.2/src/main/java/dev/nstut/questweft/api/Metrics.java',
                 *source.glob('*.java')], check=True)
 children = {}
 player = 'WeftB' if mode == 'observer' else 'WeftA'

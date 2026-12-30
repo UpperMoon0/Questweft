@@ -1,0 +1,50 @@
+{
+  "id": "00000000051AF008"
+  "filename": "optional_processing"
+  "group": ""
+  "order_index": 9
+  "quests": [
+    {
+      "id": "00000000051AE008"
+      "x": 0.0
+      "y": 0.0
+      "tasks": [
+        {
+          "id": "00000000051AD008"
+          "type": "questweft:item_production"
+          "count": 8
+          "input": "minecraft:oak_log"
+          "output": "minecraft:oak_planks"
+          "recipe": "weftworkshop:saw"
+        }
+        {
+          "id": "00000000051AD009"
+          "type": "questweft:fluid_production"
+          "count": 2000
+          "output": "minecraft:water"
+        }
+        {
+          "id": "00000000051AD00A"
+          "type": "questweft:energy_generation"
+          "count": 200
+        }
+        {
+          "id": "00000000051AD00B"
+          "type": "questweft:energy_consumption"
+          "count": 200
+        }
+        {
+          "id": "00000000051AD00C"
+          "type": "questweft:efficiency"
+          "count": 9000
+        }
+        {
+          "id": "00000000051AD00D"
+          "type": "questweft:item_delivery"
+          "count": 4
+          "output": "minecraft:bread"
+        }
+      ]
+    }
+  ]
+}

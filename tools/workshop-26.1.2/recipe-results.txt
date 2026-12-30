@@ -1,0 +1,29 @@
+WORKSHOP 1 owner=40 rival=0
+WORKSHOP 2 owner=40 rival=0
+WORKSHOP 3 owner=1 rival=0
+WORKSHOP 4 owner=2 rival=0
+WORKSHOP 5 owner=4 rival=0
+WORKSHOP 6 owner=1 rival=0
+WORKSHOP_PASS restart=false
+[04:39:25] [Server thread/INFO] [KubeJS Server/]: WORKSHOP_KUBE ticks=40 mB=250
+WORKSHOP 1 owner=40 rival=0
+WORKSHOP 2 owner=40 rival=0
+WORKSHOP 3 owner=1 rival=0
+WORKSHOP 4 owner=2 rival=0
+WORKSHOP 5 owner=4 rival=0
+WORKSHOP 6 owner=1 rival=0
+WORKSHOP_PASS restart=true
+WORKSHOP_TRANSFER source=2 target=2 owner=2 rival=0 callbacks=2
+WORKSHOP_CALLBACK 0 owner=4 rival=0
+WORKSHOP_CALLBACK 1 owner=1000 rival=0
+WORKSHOP_CALLBACK 2 owner=100 rival=0
+WORKSHOP_CALLBACK 3 owner=100 rival=0
+WORKSHOP_CALLBACK 4 owner=8000 rival=0
+WORKSHOP_CALLBACK 5 owner=2 rival=0
+e21a598432714a4964d71669d7e883c2f654828c272ef89cec3b3b94d646519e  mods/ftb-library-neoforge-26.1.2.13.jar
+bc4901beef6d016e00beb9c1ca4915098866c8cab035901534c36439360d9da4  mods/ftb-quests-neoforge-26.1.2.10.jar
+7df9f8c3f38a7e307d8706514c1780bc7bee274097805c7e6de199d48db102eb  mods/ftb-teams-neoforge-26.1.2.5.jar
+a1565a530cc415007366d6c9070f106ff9162fca626a388ff1f2f9142ca48c1c  mods/questweft-neoforge-26.1.2-0.0.1.jar
+c3e3d9889234444a10af959fb888052a58b2cf538e7dc683cf7ff80e9cc4683a  mods/test-workshop.jar
+cb04ca5df0e2a34a032fcf874b778a03a12f194fb617a4d7291e1711802b0c2e  mods/kubejs-neoforge-26.1.2-8.0.3.jar
+26b388fc1fd89d3512215a2dac99397f34b9a37faa140812e571a94080fc04d0  mods/rhino-2101.2.7-build.85.jar
