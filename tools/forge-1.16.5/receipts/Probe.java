@@ -51,6 +51,10 @@ public final class Probe {
         check(Bindings.of(server).add(id,source),"link");
         Task fluid = file.getTask(0x72B111);
         Object token = new Object();
+        for (String badType : new String[]{null, "BAD:TYPE", "questweft:fluid_production"}) {
+            dev.nstut.questweft.api.Processing.record(source,badType,token,null,ItemStack.EMPTY,new ItemStack(Items.BREAD));
+            check(team.getProgress(fluid)==0,"recipe event changed fluid quantity");
+        }
         for (String bad : new String[]{null,"","water",":water","BAD:ID","minecraft:empty","questweft:missing"}) {
             ResourceEvents.fluidProduced(source,token,null,bad,100);
             check(team.getProgress(fluid)==0,"accepted invalid fluid "+bad);
@@ -74,6 +78,19 @@ public final class Probe {
         long payUs = (System.nanoTime()-start)/1000;
         check(paid!=damaged && team.getProgress(payment)==(paid ? 1 : 0),"payment");
         check(player.getMainHandItem().getCount()==(paid ? 2 : 3),"debit");
+        net.minecraft.command.CommandSource admin = server.createCommandSourceStack();
+        String list = "questweft receipts";
+        start = System.nanoTime();
+        int rows = server.getCommands().performCommand(admin,list);
+        long pageUs = (System.nanoTime()-start)/1000;
+        check(rows == (damaged ? 0 : 10), "operator listing");
+        if (!damaged) {
+            String next = list+" after "+new UUID(0,100);
+            check(server.getCommands().performCommand(admin,next)==10, "second page");
+            check(server.getCommands().performCommand(player.createCommandSourceStack().withPermission(0),next)==0,
+                    "unauthorized list");
+        }
+        System.out.println("RECEIPT_PAGE firstUs="+pageUs+" rows="+rows);
         System.out.println("RECEIPT_PROBE corrected=100 replay=0 next=100 firstRewardUs="+rewardUs+
                 " firstHandInUs="+payUs+" xp="+player.totalExperience+" paid="+paid+" warning="+warned);
         server.halt(false);

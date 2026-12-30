@@ -35,3 +35,28 @@ A recovery attempt now checks the same startup suspension before reading a playe
 * **Automatic team payout** left five bread, three team units, one claim and seven XP on the first disk check. A distinct payment after restart renewed the order. The final two bread and 14 XP survived verification, with two settled payments, two settled XP grants and no pending records.
 
 The pinned FTB Quests 1605.3.7-build.199 binary has a CanRepeatQuestLabel class. Its addMouseOverText method translates ftbquests.quest.can_repeat and draw renders the refresh icon. A case-insensitive check of all 331 class files for repeat or cooldown found that class and the emergency-item cooldown in QuestFile and EmergencyItemsScreen. The pinned Quest, QuestObject and TeamData bytecode contains no native repeat setting. Inspect with `javap -p -c` using the JAR identified in the log. This fixture therefore uses [Questweft renewal](../../../../forge-1.16.5/src/main/java/dev/nstut/questweft/Renewal.java) after every team reward on a single-task order is paid. It does not demonstrate a timed native FTB cooldown.
+
+## Indexed operator pages
+
+Run the same probe command above for the [second review](pagination.txt). These three boots used Java 8 with 1,050 MiB, two active processors, preseeded flat worlds and concurrent factory tests. The first two histories had 1,000 and 10,000 open entries. The third had one truncated receipt without a guard.
+
+| History | Prepare before gameplay | First XP | First hand-in | First operator page |
+| ---: | ---: | ---: | ---: | ---: |
+| 10,000 | 708.278 ms | 6.820 ms | 42.128 ms | 6.897 ms |
+| 100,000 | 3953.042 ms | 1.615 ms | 41.341 ms | 3.994 ms |
+
+Operators with permission level 2 use `/questweft receipts` and then `/questweft receipts after <operation-uuid>`. Each page shows up to ten entries, the live total and a continuation when more exist. The cursor is exclusive in Java UUID order. Restart from the first page to see new entries before the cursor. Settlement and void commands still read the receipt from disk. Never edit a live history. Stop the server and restore a consistent backup if the history is untrusted.
+
+Both native command runs returned operations 10 through 100, then 110 through 200 in increments of ten. An unprivileged source obtained no page. A unit test settles the last entry of page one and moves the entire directory away before requesting pages two and three. Listings use the in-memory pending index, with one ordered seek and at most ten rows. A damaged unguarded history blocks listing, payment and XP with an explicit log. These single observations include disk synchronization on payment and give no worst-case latency guarantee.
+
+The probe also sends null, malformed and fluid task IDs through the generic recipe event before correcting the same token with a registered fluid. None of the rejected events advances the unfiltered task or reserves its token.
+
+## Legacy team cooldown
+
+Enable renewal on a single-task order and add the task tag `questweft_cooldown_10` in FTB's tags field for a ten-second wait after team quest completion. One positive decimal number of seconds up to 999999999 is supported. Omitting the tag keeps immediate renewal after all team rewards are claimed. Conflicting tags, malformed durations, missing completion timestamps and a server clock earlier than completion block configured renewals. Personal XP hand-ins remain one-time. Use `/questweft status <task-id>` to inspect an outstanding wait.
+
+[Three boots](cooldown.txt) used the automatic XP fixture. An immediate second operation consumed nothing and wrote no receipt. After the forced exit and elapsed interval, the same second UUID succeeded. Disk checks at the crash, recovery and verification boundaries found 5, 2 and 2 loaves and 7, 14 and 14 XP. A deterministic unit test compares every millisecond around a two-second delay, rollback and malformed configurations.
+
+## Provider evidence
+
+`Processing.record` represents one committed recipe operation. Use ResourceEvents or the dedicated quantity reporter for unit counts, fluids, energy and chemical measurements. A committed item operation that exposes no recipe ID can register through `Processing.registerWithoutRecipe`. Existing registration remains available. The editor hides unsupported empty fields and exposes stale values for clearing. A stale unsupported filter blocks the operation until corrected. This includes chemical recipes, chemical inputs except production, and Create basin item filters. An RS pattern identifier can still be used as a recipe condition.

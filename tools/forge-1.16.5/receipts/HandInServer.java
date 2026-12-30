@@ -123,6 +123,11 @@ public final class HandInServer {
             config.putString("output", "minecraft:bread");
             config.putBoolean("renew", MISMATCH || AUTO);
             if (!SHARED && !PROVIDER) config.putInt("personal_xp", 7);
+            if (AUTO) {
+                net.minecraft.nbt.ListNBT tags = new net.minecraft.nbt.ListNBT();
+                tags.add(net.minecraft.nbt.StringNBT.valueOf("questweft_cooldown_10"));
+                config.put("tags", tags);
+            }
             task.readData(config);
             task.onCreated();
             if (SHARED) {
@@ -281,6 +286,7 @@ public final class HandInServer {
     private static void shared(MinecraftServer server, Payer payer, Payer other, ProcessingTask task,
                                TeamData team, TeamData rival) throws Exception {
         ServerQuestFile file = ServerQuestFile.INSTANCE;
+        if (AUTO) check(task.getTags().contains("questweft_cooldown_10"), "Missing saved cooldown");
         Reward reward = file.getReward(REWARD);
         check(reward instanceof dev.ftb.mods.ftbquests.quest.reward.XPReward && reward.isTeamReward(), "Shared XP reward missing");
         if (PHASE.equals("crash")) {
@@ -292,6 +298,9 @@ public final class HandInServer {
             snapshot(payer, task, team, 8, 0, 0, 0);
             if (AUTO) {
                 automatic(server, team, payer, OP);
+                check(!Questweft.deliver(server, payer, team.uuid, 3, id("renew"))
+                        && HandIns.journal(server).read(id("renew")) == null, "Early repeat");
+                System.out.println("HAND_IN_COOLDOWN immediate repeat refused without receipt");
                 snapshot(payer, task, team, 5, 0, 3, 7);
                 armed = true;
                 interrupt("auto");

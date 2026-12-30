@@ -202,4 +202,66 @@ class HandInJournalTest {
         assertTrue(loaded.resolve(b.operation(), true, true));
         assertNull(loaded.conflict(a.task(), RIVAL, OTHER));
     }
+
+    @Test void listingIsBoundedIndexedAndUsesExclusiveStableCursors() throws IOException {
+        Path dir = world.resolve("history");
+        HandInJournal journal = new HandInJournal(dir);
+        java.util.TreeSet<UUID> expected = new java.util.TreeSet<>();
+        for (int i = 0; i < 23; i++) {
+            Request request = offer("payment"+i, id("player"+i), id("team"+i));
+            assertTrue(journal.begin(request));
+            expected.add(request.operation());
+        }
+        journal = new HandInJournal(dir);
+        HandInJournal.Page page = journal.page(null);
+        assertEquals(23, page.total);
+        assertEquals(10, page.rows.size());
+        assertTrue(journal.resolve(page.next, true, false));
+        Files.move(dir, world.resolve("offline"));
+        for (Entry entry : page.rows) assertEquals(expected.pollFirst(), entry.request().operation());
+        page = journal.page(page.next);
+        assertEquals(22, page.total);
+        assertEquals(10, page.rows.size());
+        for (Entry entry : page.rows) assertEquals(expected.pollFirst(), entry.request().operation());
+        page = journal.page(page.next);
+        assertEquals(3, page.rows.size());
+        for (Entry entry : page.rows) assertEquals(expected.pollFirst(), entry.request().operation());
+        assertNull(page.next);
+        assertTrue(expected.isEmpty());
+    }
+
+    @Test void selectorsExposeOnlyEmittedFields() {
+        for (String path : "washing smoking blasting filling draining".split(" ")) {
+            String key = "questweft_create:" + path;
+            assertFalse(EvidenceTypes.recipe(key));
+            assertTrue(EvidenceTypes.input(key) && EvidenceTypes.output(key));
+        }
+        for (String path : "mixing compacting".split(" ")) {
+            String key = "questweft_create:" + path;
+            assertTrue(EvidenceTypes.recipe(key));
+            assertFalse(EvidenceTypes.input(key) || EvidenceTypes.output(key));
+        }
+        assertFalse(EvidenceTypes.input("questweft_create:mechanical_crafting"));
+        assertTrue(EvidenceTypes.recipe("questweft_refined_storage:fluid_job"));
+        assertFalse(EvidenceTypes.input("questweft_refined_storage:fluid_job"));
+        assertTrue(EvidenceTypes.input("questweft_refined_storage:internal_craft"));
+        assertFalse(EvidenceTypes.recipe("questweft_ae2:completed_job"));
+    }
+
+    @Test void quantitiesCannotBeReportedAsRecipeEvents() {
+        for (String key : ("questweft:item_production questweft:item_throughput questweft:item_delivery " +
+                "questweft:fluid_production questweft:energy_generation questweft:energy_consumption " +
+                "questweft:efficiency questweft_create:fluid_throughput questweft_ae2:accepted_output " +
+                "questweft_refined_storage:fluid_job questweft_mekanism:chemical_production " +
+                "questweft_mekanism:chemical_consumption questweft_mekanism:sps_antimatter_produced " +
+                "questweft_mekanism:sps_polonium_consumed").split(" ")) {
+            assertTrue(EvidenceTypes.quantity(key), key);
+            if (EvidenceTypes.chemical(key)) {
+                assertTrue(EvidenceTypes.unsupported(key, "minecraft:test", ""));
+                assertEquals(!key.endsWith(":chemical_production"), EvidenceTypes.unsupported(key, "", "minecraft:iron"));
+                assertFalse(EvidenceTypes.unsupported(key, "", ""));
+            }
+        }
+        assertFalse(EvidenceTypes.quantity("example:process"));
+    }
 }

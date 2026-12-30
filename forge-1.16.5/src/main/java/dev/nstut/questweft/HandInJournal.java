@@ -84,7 +84,9 @@ final class HandInJournal {
     }
 
     private final Path directory;
-    // Built once per server from disk. Operator listings always re-read the receipts.
+    // Built once per server from disk. Operator cursors visit pending entries only.
+    static final int PAGE_SIZE = 10;
+    private final java.util.NavigableMap<UUID, Entry> pending = new java.util.TreeMap<>();
     private boolean prepared;
     private final Index teams = new Index(), players = new Index();
 
@@ -117,6 +119,8 @@ final class HandInJournal {
 
     private void index(Entry entry) {
         Request request = entry.request();
+        if (entry.pending()) pending.put(request.operation(), entry);
+        else pending.remove(request.operation());
         teams.update(request.team(), request, blocks(entry));
         players.update(request.player(), request, blocks(entry));
     }
@@ -140,7 +144,7 @@ final class HandInJournal {
         if (indexFailure != null) throw indexFailure;
         if (prepared) return;
         try {
-            scan(true);
+            scan();
             prepared = true;
         } catch (IOException | DirectoryIteratorException failure) {
             indexFailure = new IOException("Untrusted hand-in history in " + directory
@@ -177,11 +181,27 @@ final class HandInJournal {
         return true;
     }
 
-    List<Entry> open() throws IOException { return scan(false); }
+    List<Entry> open() throws IOException { return page(null).rows; }
 
-    private List<Entry> scan(boolean indexing) throws IOException {
-        List<Entry> open = new ArrayList<>();
-        if (Files.notExists(directory)) return open;
+    static final class Page {
+        final List<Entry> rows = new ArrayList<>(PAGE_SIZE);
+        final int total;
+        final UUID next;
+
+        Page(java.util.Iterator<Entry> cursor, int total) {
+            this.total = total;
+            while (rows.size() < PAGE_SIZE && cursor.hasNext()) rows.add(cursor.next());
+            next = cursor.hasNext() ? rows.get(rows.size() - 1).request().operation() : null;
+        }
+    }
+
+    Page page(UUID after) throws IOException {
+        prepare();
+        return new Page((after == null ? pending : pending.tailMap(after, false)).values().iterator(), pending.size());
+    }
+
+    private void scan() throws IOException {
+        if (Files.notExists(directory)) return;
         try (DirectoryStream<Path> files = Files.newDirectoryStream(directory, "*.{receipt,guard}")) {
             for (Path file : files) {
                 String name = file.getFileName().toString();
@@ -201,15 +221,13 @@ final class HandInJournal {
                     java.util.logging.Logger.getLogger(HandInJournal.class.getName()).log(
                             java.util.logging.Level.SEVERE, "Damaged hand-in " + id + ", preserving payment fence", damage);
                 }
-                if (indexing && Files.notExists(guard(id)))
+                if (Files.notExists(guard(id)))
                     write(new Entry(entry.request(), Stage.PENDING), guard(id));
-                if (indexing) index(entry);
-                else if (entry.pending()) open.add(entry);
+                index(entry);
             }
         } catch (IllegalArgumentException e) {
             throw new IOException("Invalid receipt filename", e);
         }
-        return open;
     }
 
     private Path file(UUID operation) { return directory.resolve(operation + ".receipt"); }

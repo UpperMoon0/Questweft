@@ -239,20 +239,21 @@ final class HandIns {
                 "Do not retry payment. Ask an operator to review hand-in " + operation), false);
     }
 
-    static int receipts(CommandContext<CommandSource> context) {
+    static int receipts(CommandContext<CommandSource> context, UUID after) {
         CommandSource source = context.getSource();
         if (!source.hasPermission(2)) return 0;
         try {
-            java.util.List<HandInJournal.Entry> open = journal(source.getServer()).open();
-            for (HandInJournal.Entry entry : open) {
+            HandInJournal.Page page = journal(source.getServer()).page(after);
+            for (HandInJournal.Entry entry : page.rows) {
                 HandInJournal.Request r = entry.request();
                 source.sendSuccess(new StringTextComponent(entry.stage() + " " + r.operation()
                         + " player=" + (r.player() == null ? "provider" : r.player()) + " team=" + r.team()
                         + " quest=" + Long.toHexString(r.quest()) + " task=" + Long.toHexString(r.task())
                         + " offer=" + r.amount() + " " + r.item() + " teamBefore=" + r.before()), false);
             }
-            source.sendSuccess(new StringTextComponent(open.size() + " open hand-in receipts"), false);
-            return open.size();
+            source.sendSuccess(new StringTextComponent(page.total + " open hand-in receipts"
+                    + (page.next == null ? "" : ". Next page /questweft receipts after " + page.next)), false);
+            return page.rows.size();
         } catch (IOException failure) {
             LOG.error("Could not list hand-ins", failure);
             source.sendFailure(new StringTextComponent("Could not read receipts. Check the server log."));

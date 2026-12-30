@@ -99,15 +99,20 @@ public final class ProcessingTask extends Task {
             next = Bindings.of(server).windows.measure(orderKey(data.uuid), server.overworld().getGameTime(),
                     window, target, progress, amount, count, consecutive, sustain, best);
         }
-        if (operation != null && next == getMaxProgress())
-            Bindings.of(server).beforeCompletion(data.uuid, operation,
+        if (operation != null && next > progress && (progress == 0 || next == getMaxProgress()))
+            Bindings.of(server).beforeUnlock(data.uuid, operation,
                     candidate -> !data.canStartTasks(candidate.quest));
         if (next != progress) data.setProgress(this, next);
     }
 
+    private long cooldown(TeamData data) {
+        return Renewal.remaining(getTags(), data.getCompletedTime(quest.id), System.currentTimeMillis());
+    }
+
     private boolean paidOrder(TeamData data) {
         return Renewal.allowed(renew, data.isCompleted(quest), quest.tasks.size(), quest.rewards,
-                reward -> reward.isTeamReward() && data.isRewardClaimed(new java.util.UUID(0L, 0L), reward));
+                reward -> reward.isTeamReward() && data.isRewardClaimed(new java.util.UUID(0L, 0L), reward))
+                && cooldown(data) == 0;
     }
 
     private int personalXp;
@@ -243,6 +248,10 @@ public final class ProcessingTask extends Task {
         }
         String unit;
         switch (kind()) {
+            case "questweft_mekanism:chemical_production":
+            case "questweft_mekanism:chemical_consumption":
+            case "questweft_mekanism:sps_polonium_consumed":
+            case "questweft_mekanism:sps_antimatter_produced":
             case "questweft_create:fluid_throughput":
             case "questweft:fluid_production": unit = "questweft.metric.questweft.fluid.unit"; break;
             case "questweft:energy_generation":
@@ -266,7 +275,10 @@ public final class ProcessingTask extends Task {
                 java.util.function.BiConsumer<String, Object[]> line) {
         long progress = data.getProgress(this);
         if (progress >= getMaxProgress()) {
-            line.accept("done", new Object[0]);
+            long wait = renew ? cooldown(data) : 0;
+            if (wait < 0) line.accept("cooldown_invalid", new Object[0]);
+            else if (wait > 0) line.accept("cooldown", new Object[]{(wait + 999) / 1000});
+            else line.accept("done", new Object[0]);
             return;
         }
         if (data.isLocked() || !data.canStartTasks(quest)) {
@@ -297,21 +309,21 @@ public final class ProcessingTask extends Task {
         return fluidOnly() || kind().equals("questweft:fluid_production");
     }
     private boolean allowsRecipe() {
-        if (exclusive || power() || fluidOnly()) return false;
-        switch (kind()) {
-            case "questweft:item_throughput":
-            case "questweft:item_delivery":
-                return false;
-            case "questweft_ae2:accepted_output":
-            case "questweft_ae2:completed_job":
-            case "questweft_refined_storage:completed_job":
-            case "questweft_refined_storage:processing_job":
-                // These jobs expose only the final stack. Allow stale legacy filters to be cleared.
-                return !recipe.isEmpty() || !input.isEmpty();
-            default: return true;
-        }
+        return !exclusive && !power() && EvidenceTypes.recipe(kind())
+                && !dev.nstut.questweft.api.Processing.withoutRecipe(key);
     }
+    private boolean allowsInput() {
+        return !exclusive && !power() && EvidenceTypes.input(kind());
+    }
+    private boolean allowsOutput() { return !power() && EvidenceTypes.output(kind()); }
+
+    private boolean unsupported(String recipe, String input, String output) {
+        return !recipe.isEmpty() && !allowsRecipe() || !input.isEmpty() && !allowsInput()
+                || !output.isEmpty() && !allowsOutput();
+    }
+
     private String countLabel() {
+        if (EvidenceTypes.chemical(kind())) return "questweft.editor.millibuckets";
         if (peak()) return "questweft.editor.bp";
         if (kind().equals("questweft_ae2:accepted_output")) return "questweft.editor.accepted_items";
         if (kind().equals("questweft_create:fluid_throughput")) return "questweft.editor.millibuckets";
@@ -338,6 +350,7 @@ public final class ProcessingTask extends Task {
 
     public static void record(TileEntity source, ResourceLocation key, Object operation, ResourceLocation recipe,
                               ItemStack input, ItemStack output) {
+        if (key == null || EvidenceTypes.quantity(key.toString())) return;
         quantity(source, key, operation, recipe, input, output, null, 1);
     }
 
@@ -365,7 +378,7 @@ public final class ProcessingTask extends Task {
                                     ItemStack input, ItemStack output, String fluid, long amount,
                                     java.util.function.BooleanSupplier consume, ServerPlayerEntity player) {
         if (IN_PAYMENT.get() != null) return false;
-        if (amount <= 0) return false;
+        if (amount <= 0 || source == null || key == null || input == null || output == null) return false;
         if (!(source.getLevel() instanceof ServerWorld) || !source.getLevel().getServer().isSameThread()
                 || source.isRemoved() || operation == null) return false;
         Bindings state = Bindings.of(source.getLevel().getServer());
@@ -383,7 +396,7 @@ public final class ProcessingTask extends Task {
             if (task.exclusive && (task.window != 0 || task.best || task.consecutive || task.sustain != 0
                     || task.output.isEmpty() || !task.input.isEmpty() || !task.recipe.isEmpty()
                     || (task.selection.scope != Selection.Scope.SINGLE && task.selection.scope != Selection.Scope.LINKED))) continue;
-            if (state.wasLocked(team, completion, task)) continue;
+            if (state.wasLocked(team, completion, task) || task.unsupported(task.recipe, task.input, task.output)) continue;
             if (!state.accepts(team, source, task.selection) || file.getTask(task.id) != task || (!task.recipe.isEmpty() && (recipe == null || !task.recipe.equals(recipe.toString())))
                     || !matches(task.input, input) || !(fluid == null ? matches(task.output, output) : task.output.isEmpty() || task.output.equals(fluid))
                     || !data.canStartTasks(task.quest)) continue;
@@ -434,14 +447,19 @@ public final class ProcessingTask extends Task {
         super.getConfig(group);
         Selection.Draft draft = selection.edit(group, false, false, exclusive);
         if (!personal()) group.addBool("renew", renew, v -> renew = v, false).setNameKey("questweft.editor.renew");
-        if (allowsRecipe()) group.addString("recipe", recipe, v -> recipe = v, "", null).setNameKey("questweft.editor.recipe");
-        if (allowsRecipe() && !fluidFilter()) group.addString("input", input, v -> input = v, "", null).setNameKey("questweft.editor.input");
-        ConfigValue<String> typed = power() ? null : group.addString("output", output, v -> output = v, "", null);
+        boolean chemical = EvidenceTypes.chemical(kind());
+        ConfigValue<String> recipeField = allowsRecipe() || !recipe.isEmpty()
+                ? group.addString("recipe", recipe, v -> recipe = v, "", null) : null;
+        if (recipeField != null) recipeField.setNameKey("questweft.editor.recipe");
+        ConfigValue<String> inputField = allowsInput() || !input.isEmpty()
+                ? group.addString("input", input, v -> input = v, "", null) : null;
+        if (inputField != null) inputField.setNameKey("questweft.editor.input");
+        ConfigValue<String> typed = !allowsOutput() && output.isEmpty() ? null : group.addString("output", output, v -> output = v, "", null);
         if (typed != null) typed.setNameKey(exclusive ? "questweft.editor.payment"
-                : fluidFilter() ? "questweft.editor.fluid" : "questweft.editor.output");
-        if (allowsRecipe() && !fluidFilter())
+                : chemical ? "questweft.editor.chemical" : fluidFilter() ? "questweft.editor.fluid" : "questweft.editor.output");
+        if (allowsInput())
             Picker.item(group, "choose_input", false, id -> input = id);
-        ConfigValue<ItemStack> picked = power() || fluidFilter() ? null
+        ConfigValue<ItemStack> picked = !allowsOutput() || chemical || fluidFilter() ? null
                 : Picker.item(group, "choose_output", false, id -> output = id);
         if (fluidFilter()) group.add("choose_fluid",
                 new dev.ftb.mods.ftblibrary.config.FluidConfig(true), net.minecraft.fluid.Fluids.EMPTY, fluid -> {
@@ -460,6 +478,10 @@ public final class ProcessingTask extends Task {
             @Override String problem() {
                 String issue = draft.problem();
                 if (!issue.isEmpty()) return issue;
+                if (EvidenceTypes.unsupported(kind(), recipeField == null ? "" : recipeField.value,
+                        inputField == null ? "" : inputField.value)) return "questweft.editor.stale_chemical";
+                if (unsupported(recipeField == null ? "" : recipeField.value, inputField == null ? "" : inputField.value,
+                        typed == null ? "" : typed.value)) return "questweft.editor.stale_filter";
                 if (exclusive) {
                     // The picker setter follows the text setter in the native save order.
                     String payment = picked.value.isEmpty() ? typed.value : Registry.ITEM.getKey(picked.value.getItem()).toString();

@@ -1,10 +1,12 @@
 """Isolated 1.16.5 build and three offline server boots. Run at repository root."""
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from flat import seed_world
 import os, time
 from seed import seed
 import shutil
 import subprocess
-import sys
 
 template, out = [Path(x).resolve() for x in sys.argv[1:]]
 assert 'eula=true' in (template/'eula.txt').read_text().splitlines()
@@ -42,11 +44,12 @@ for count in (10000,100000,0):
         if p.name.startswith(('ftb-','architectury-','item-filters-')):
             shutil.copy(p,mods)
     shutil.copy(build/'build/libs/questweft-forge-1.16.5-0.0.1.jar',mods/'disposable.jar')
+    seed_world(server / 'world')
     (server/'server.properties').write_text("""server-ip=127.0.0.1
 server-port=25738
     online-mode=false
     view-distance=3
-    level-type=flat
+    level-type=default
     generate-structures=false
     spawn-protection=0
     level-seed=1048576
@@ -67,17 +70,20 @@ server-port=25738
     start = time.monotonic()
     with log.open('wb') as stream:
         subprocess.run([java,'-Ddamaged='+str(count==0).lower(),
-                        '-XX:ActiveProcessorCount=2','-XX:TieredStopAtLevel=1','-Xmx1600m',
+                        '-XX:ActiveProcessorCount=2','-XX:TieredStopAtLevel=1','-Xmx1050m',
                         '-Dhttps.proxyHost=127.0.0.1','-Dhttps.proxyPort=1',
                         '-jar','forge-1.16.5-36.2.42.jar','nogui'],cwd=server,timeout=320,
                        stdout=stream,stderr=subprocess.STDOUT,stdin=subprocess.DEVNULL,check=True)
     text = log.read_text()
     print('history',count,'boot through shutdown seconds',round(time.monotonic()-start,3))
     for line in text.splitlines():
-        if any(word in line for word in ('prepared hand-in','RECEIPT_PROBE','Truncated receipt','Untrusted hand-in','Done (')):
+        if any(word in line for word in ('prepared hand-in','RECEIPT_PAGE','RECEIPT_PROBE','Truncated receipt','Untrusted hand-in','Done (')):
             print(line)
     assert text.count('RECEIPT_PROBE')==1
     if count:
+        import re, uuid
+        ids = re.findall(r'DEBITED ([0-9a-f-]{36}) player=', text)
+        assert ids == [str(uuid.UUID(int=i)) for i in range(10,201,10)], ids
         assert text.index('prepared hand-in') < text.index('Done (') < text.index('RECEIPT_PROBE')
     else:
         assert 'Truncated receipt' in text and 'Untrusted hand-in' in text and 'warning=true' in text

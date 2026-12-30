@@ -194,7 +194,9 @@ public final class Questweft {
     private void commands(RegisterCommandsEvent event) {
         event.getDispatcher().register(literal("questweft")
                 .then(literal("receipts").requires(source -> source.hasPermission(2))
-                        .executes(HandIns::receipts)
+                        .executes(context -> HandIns.receipts(context, null))
+                        .then(literal("after").then(argument("cursor", UUIDArgument.uuid())
+                                .executes(context -> HandIns.receipts(context, UUIDArgument.getUuid(context, "cursor")))))
                         .then(argument("operation", UUIDArgument.uuid())
                                 .then(literal("settled").executes(context -> HandIns.resolve(context, true)))
                                 .then(literal("void").executes(context -> HandIns.resolve(context, false)))))

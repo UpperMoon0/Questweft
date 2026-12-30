@@ -11,6 +11,16 @@ import net.minecraft.tileentity.TileEntity;
 public final class Processing {
     private Processing() {}
 
+    private static final java.util.Set<ResourceLocation> NO_RECIPE = new java.util.HashSet<>();
+
+    /** Register a committed operation with input and output but no observable recipe ID. */
+    public static void registerWithoutRecipe(String id, String icon) {
+        register(id, icon);
+        NO_RECIPE.add(new ResourceLocation(id));
+    }
+
+    public static boolean withoutRecipe(ResourceLocation id) { return NO_RECIPE.contains(id); }
+
     public static void register(String id, String icon) {
         ResourceLocation key = new ResourceLocation(id);
         if (TaskTypes.TYPES.containsKey(key)) throw new IllegalStateException("Duplicate task " + id);
@@ -51,6 +61,10 @@ public final class Processing {
     /** Use the same operation object for all notifications of one completion in this server tick. */
     public static void record(TileEntity source, String id, Object operation, ResourceLocation recipe,
                               ItemStack input, ItemStack output) {
-        ProcessingTask.record(source, new ResourceLocation(id), operation, recipe, input, output);
+        if (id == null) return;
+        ResourceLocation key;
+        try { key = new ResourceLocation(id); }
+        catch (net.minecraft.util.ResourceLocationException invalid) { return; }
+        ProcessingTask.record(source, key, operation, recipe, input, output);
     }
 }

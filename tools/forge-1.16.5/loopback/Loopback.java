@@ -12,7 +12,6 @@ import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.Hand;
 import net.minecraft.tileentity.TileEntity;
-import dev.nstut.questweft.api.Processing;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.server.ServerWorld;
 import net.minecraftforge.event.TickEvent;
@@ -111,7 +110,7 @@ public final class Loopback {
         check(state.bind(owner.uuid, primary) && state.bind(rival.uuid, secondary), "Restore independent links");
         ProcessingTask rolling = (ProcessingTask) file.getTask(ROLLING);
         for (int i = 0; i < 2; i++) {
-            Processing.record(primary, PRODUCTION, new Object(), null, ItemStack.EMPTY, new ItemStack(Items.BREAD));
+            dev.nstut.questweft.api.ResourceEvents.produced(primary, new Object(), null, ItemStack.EMPTY, new ItemStack(Items.BREAD));
         }
         check(owner.getProgress(rolling) == 2 && rival.getProgress(rolling) == 0, "Wrong production credit");
         check(state.bind(owner.uuid, null), "Detach primary");
