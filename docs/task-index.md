@@ -233,7 +233,7 @@ This index lists English task labels from the preview source trees. Optional dep
 | `questweft_ae2:exported_fluids` | AE2 · Fluid exported (last 20 ticks) | — | Yes | — | — | N/A |
 | `questweft_ae2:exported_items` | AE2 · Items exported over last 20 ticks | Yes | Yes | Yes | Yes | N/A |
 | `questweft_ae2:exporters` | AE2 · Active export buses | Yes | Yes | Yes | Yes | N/A |
-| `questweft_ae2:external_targets` | AE2 · Distinct storage bus targets | — | — | Yes | — | N/A |
+| `questweft_ae2:external_targets` | AE2 · Distinct storage bus targets | — | Yes | Yes | — | N/A |
 | `questweft_ae2:fluid_jobs` | AE2 · Completed CPU fluid jobs | — | — | Yes | — | N/A |
 | `questweft_ae2:fluid_stock` | AE2 · Stored fluid (mB) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_ae2:imported_fluid` | AE2 · Fluid imported over last 20 ticks | Yes | — | Yes | Yes | N/A |
@@ -309,7 +309,7 @@ This index lists English task labels from the preview source trees. Optional dep
 ## Catalog totals
 
 - forge-1.12.2 — 157 task labels
-- forge-1.16.5 — 199 task labels
+- forge-1.16.5 — 200 task labels
 - forge-1.20.1 — 241 task labels
 - neoforge-1.21.1 — 211 task labels
 - neoforge-26.1.2 — 50 task labels

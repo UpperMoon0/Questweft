@@ -16,6 +16,8 @@ The English language files in the JARs matched their source files byte for byte.
 | NeoForge 1.21.1 | 17 | 49 | 76 | 36 | 33 | 211 |
 | NeoForge 26.1.2 | 17 | — | — | — | 33 | 50 |
 
+The later [AE2 Forge 1.16.5 update](https://github.com/UpperMoon0/Questweft-AE2/commit/a6a0811) added `external_targets`. The source catalog therefore shows 35 AE2 labels on that port. The JAR identified below contains 34.
+
 The 32 Forge 1.12.2 AE2 labels include both fluid bus directions. The Forge 1.20.1 AE2 total includes `peak_channel_percent`. The Create total on that port includes seven additional output, pumping and kinetic network labels. The Forge 1.12.2 Mekanism count includes `transporter_insertions`.
 
 ## Source snapshot

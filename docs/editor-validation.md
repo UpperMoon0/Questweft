@@ -12,6 +12,10 @@ Each recorded game run below uses the inputs named in its own evidence. The [pac
 | NeoForge 1.21.1 | [Menu and second-client checks](../tools/editor-network-1.21.1/README.md#evidence-and-checks) and [filter corrections](#recorded-run) | [Workshop results](../tools/workshop-1.21.1/results.txt) include a separate Java condition. | Other scales, locales and provider-specific selectors |
 | NeoForge 26.1.2 | [Menu and four placements](../tools/client-26.1.2/README.md#editor-evidence) | [Workshop results](../tools/workshop-26.1.2/results.txt) cover the JSON5 chapter and optional condition. | Remaining Core and Refined Storage operation editors |
 
+### Connected NeoForge checks
+
+The follow-up runs recorded an author and a separate reader after restart. Compare the [1.21.1 menu](evidence/1.21.1/review/menu.png) with the [event log](evidence/1.21.1/review/editor-sync.txt) and the [26.1.2 menu](evidence/26.1.2/review/menu.png) with its [event log](evidence/26.1.2/review/editor-sync.txt). The connected packs and isolated migration checks had different inputs. On 26.1.2 the [title-screen fluid case](evidence/26.1.2/review/README.md#editor-checks-after-the-review) checked saved terms only. FTB needs world components to construct that fluid stack.
+
 ### Fluid selection
 
 On Forge 1.12.2 use the [native fluid chooser](../forge-1.12.2/src/main/java/dev/nstut/questweft/SearchPicker.java). Water saves as `water`. The [legacy capture sequence](evidence/1.12.2/workshop/README.md#offline-client) covers selecting and cancelling drafts. On Forge 1.16.5 the [measurement draft](../forge-1.16.5/src/main/java/dev/nstut/questweft/EditorDraft.java) uses FTB Library’s FluidConfig. Selecting water writes `minecraft:water` while retaining the stock face. [Processing output](../forge-1.16.5/src/main/java/dev/nstut/questweft/ProcessingTask.java) also offers a fluid chooser when the provider supports it. An available control in source alone does not establish a successful interactive save.

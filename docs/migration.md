@@ -18,6 +18,17 @@ Run `python3 -B tools/read-chapters.py` from Core with the five sibling checkout
 
 All 34 file reads passed. The separate structural checker verifies the stock tasks, thresholds, filters, aggregation, smelting contract and compound references. These checks do not register tasks in a running game. The [recorded client and server runs](editor-validation.md#coverage-by-port) use different chapters. A live import of the shared pantry and adapter examples against the packaged matrix remains unverified.
 
+### Separate NeoForge adapter imports
+
+Run `python3 -B tools/check-imports.py` to regenerate each combined adapter chapter in memory, compare the file, and check task IDs and types against the recorded server import. The check also verifies a binary hash entry for each expected module. Use the recorded manifests to identify those builds. The results do not imply that every task was completed.
+
+| Version | Chapter | Recorded tasks | Binaries |
+|---|---|---:|---|
+| 1.21.1 | [SNBT](../tools/workshop-1.21.1/adapters/adapter_workshop.snbt) | [23](evidence/1.21.1/review/import.txt) | [Five modules](evidence/1.21.1/review/import.sha256) |
+| 26.1.2 | [JSON5](../tools/workshop-26.1.2/adapters/adapter_workshop.json5) | [7](evidence/26.1.2/review/import.txt) | [Core and Refined Storage](evidence/26.1.2/review/import.sha256) |
+
+Before upgrading either NeoForge port, review [selector migration](evidence/1.21.1/review/README.md#migration). Output-only tasks can drop obsolete recipe and input filters while preserving progress. An impossible objective might then start earning credit. Narrow the output or disable the quest before upgrade if those restrictions matter. A recipe-less operation may still retain an observed input.
+
 ## Rebuild the pantry and smelting contract
 
 1. Stop the server. Archive the world, player files, quest definitions, scripts and matching client and server JARs. Record SHA-256 digests. Preview builds share the same version. Use a fresh destination instance for a cross-version port.
