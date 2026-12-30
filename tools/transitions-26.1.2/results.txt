@@ -1,0 +1,25 @@
+Minecraft 26.1.2 / NeoForge 26.1.2.76 / JDK 25.0.5.1 / run.sh exit 0
+Input SHA-256 before adding subscriber
+f0826009801a4610db88ae4eb831c691dd971b36db0a7fbafdb1c40a48ea7e99  mods/core.jar
+ea857d1125e13252f8ccf0130fc6b68ed471369d5186c1d2d5ff88f070999a73  mods/ftb-chunks-neoforge-26.1.2.11.jar
+e21a598432714a4964d71669d7e883c2f654828c272ef89cec3b3b94d646519e  mods/ftb-library-neoforge-26.1.2.13.jar
+bc4901beef6d016e00beb9c1ca4915098866c8cab035901534c36439360d9da4  mods/ftb-quests-neoforge-26.1.2.10.jar
+7df9f8c3f38a7e307d8706514c1780bc7bee274097805c7e6de199d48db102eb  mods/ftb-teams-neoforge-26.1.2.5.jar
+b96fef5559e1e860cbf089c02fc7b6b8f778c4c5aaf27d2938d0e55073ab9aee  Transition.java
+f9da7ab79fc8be4663b76eb8dfb5984659734a1ee5bb4090742d5425f6c5a355  config/ftbquests/quests/chapters/0000000000751001.json5
+00df865d868fa834e8df8da6c1c92aaca09444f2db636cf9e58a7d8b6194e40d  config/ftbquests/quests/chapters/0000000000752001.json5
+cc44f23da962e50f59fd00114686a78fc7837d9376b21d05dd88b667aeb6de15  config/ftbquests/quests/data.json5
+
+TRANSITION_OWNER team=18c22d1c-1220-4ba0-9784-18751af3c4cc owner=A->B claim=party->rival->party staleDebits=0 personal=1 shared=1
+TRANSITION_PASS step=0
+TRANSITION_OFFLINE team=18c22d1c-1220-4ba0-9784-18751af3c4cc C=left/rejoined personal=1 shared=2
+TRANSITION_DISBAND old=18c22d1c-1220-4ba0-9784-18751af3c4cc new=bd81aeaa-1554-4f6c-9b71-73f84c6399f2 members=4 personalTeam=0 shared=0
+TRANSITION_PASS step=1
+TRANSITION_RACE step=2 team=bd81aeaa-1554-4f6c-9b71-73f84c6399f2 shared=3 sharedXP=7 personalC=3 personalB=1 rival=0
+TRANSITION_PASS step=2
+TRANSITION_RACE step=3 team=bd81aeaa-1554-4f6c-9b71-73f84c6399f2 shared=3 sharedXP=7 personalC=3 personalB=3 rival=0
+TRANSITION_PASS step=3
+DISK step=0 party=18c22d1c-1220-4ba0-9784-18751af3c4cc members=4 owner=B held/personal/XP=[(11, 0, 0), (12, 0, 0), (11, 1, 0), (12, 0, 0), (12, 0, 0)] settled=2
+DISK step=1 party=bd81aeaa-1554-4f6c-9b71-73f84c6399f2 members=4 owner=B held/personal/XP=[(11, 0, 0), (12, 0, 0), (11, 1, 0), (11, 0, 0), (12, 0, 0)] settled=3
+DISK step=2 party=bd81aeaa-1554-4f6c-9b71-73f84c6399f2 members=4 owner=B held/personal/XP=[(11, 0, 7), (11, 1, 0), (9, 3, 5), (8, 0, 0), (12, 0, 0)] settled=7
+DISK step=3 party=bd81aeaa-1554-4f6c-9b71-73f84c6399f2 members=4 owner=B held/personal/XP=[(11, 0, 7), (9, 3, 5), (9, 3, 5), (8, 0, 0), (12, 0, 0)] settled=8
