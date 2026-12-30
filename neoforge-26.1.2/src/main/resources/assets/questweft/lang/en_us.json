@@ -1,4 +1,9 @@
 {
+  "questweft.editor.canonical": "Use the full registered ID, such as minecraft:bread.",
+  "questweft.editor.buckets": " (%s buckets)",
+  "questweft.editor.per_fixed": " per fixed %s s",
+  "questweft.editor.per_rolling": " per rolling %s s",
+  "questweft.editor.hold_seconds": " for %s s",
   "questweft.editor.sampling": "Instant check interval (1–20 ticks, 0 uses provider default)",
   "questweft.editor.sampling_preview": " · every %s ticks",
   "questweft.editor.sampling_timed": "Set the interval to 0. Timed goals check every tick.",

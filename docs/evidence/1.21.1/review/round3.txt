@@ -15,3 +15,18 @@ Questweft editor cancel, save and reload passed with 40 ticks of grace
 BUILD SUCCESSFUL in 5m
 build tests=58 skipped=0 errors=0 failures=0
 b023a182b8019fd683c3a539c3ca776f6be8993b22104d06dd55279aa1f0284c questweft-neoforge-1.21.1-0.0.1.jar
+
+Effective filters and conversions, 1.21.1
+b516ae2520cc81f6a259368a3d14d459974333c82c14e93d0ee8e476e11f736b  questweft-neoforge-1.21.1-0.0.1.jar
+BUILD SUCCESSFUL in 17s
+[05:08:37] [Server thread/INFO] [minecraft/GameTestServer]: All 5 required tests passed :)
+BUILD SUCCESSFUL in 1m 17s
+Questweft questweft:hand_in validated effective payment item
+Questweft questweft:personal_hand_in validated effective payment item
+Questweft storage internal_craft no recipe, stale filter correction passed
+Questweft storage completed_job no recipe, stale filter correction passed
+Questweft storage completed_fluid_job no recipe, stale filter correction passed
+Questweft converted preview 1 items per rolling 60 s for 300 s unknown input rejected
+Questweft cadence preview every 7 ticks, sparse timed draft rejected
+Questweft editor cancel, save and reload passed with 40 ticks of grace
+BUILD SUCCESSFUL in 2m 29s

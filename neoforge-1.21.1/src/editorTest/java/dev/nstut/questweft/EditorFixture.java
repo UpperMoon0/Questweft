@@ -287,6 +287,17 @@ public final class EditorFixture {
         task.writeData(check, net.minecraft.core.RegistryAccess.EMPTY);
         if (check.getInt("sustain") != 0) throw new AssertionError("Cancel committed changes");
         value.setCurrentValue(6000);
+        var validator = (Picker.Preview) fields.getValues().stream().filter(v -> v.id.equals("validation"))
+                .findFirst().orElseThrow();
+        var summary = validator.getStringForGUI("").getString();
+        if (!summary.contains("rolling 60 s") || !summary.contains("for 300 s"))
+            throw new AssertionError("Stale duration preview " + summary);
+        var entered = (dev.ftb.mods.ftblibrary.config.StringConfig) fields.getValues().stream().filter(v -> v.id.equals("input")).findFirst().orElseThrow();
+        entered.setCurrentValue("missing:ore");
+        if (Picker.error(fields).isEmpty()) throw new AssertionError("Unknown ingredient");
+        entered.setCurrentValue("");
+        if (Picker.error(fields).isPresent()) throw new AssertionError("Cleared ingredient");
+        System.out.println("Questweft converted preview " + summary + " unknown input rejected");
         group.save(true);
         task.writeData(check, net.minecraft.core.RegistryAccess.EMPTY);
         var restored = type.createTask(10007, quest);

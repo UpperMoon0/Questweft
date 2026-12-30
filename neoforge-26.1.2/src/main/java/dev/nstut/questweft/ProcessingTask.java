@@ -231,12 +231,7 @@ public final class ProcessingTask extends Task {
                     + latest.status().name().toLowerCase(java.util.Locale.ROOT)));
             if (latest.value() == 0) return;
         }
-        var unit = net.minecraft.network.chat.Component.translatable(outputRule() != null ? outputRule().unit() : switch (kind()) {
-            case "questweft:fluid_production" -> "questweft.metric.questweft.fluid.unit";
-            case "questweft:energy_generation", "questweft:energy_consumption" -> "questweft.metric.questweft.energy.unit";
-            case "questweft:chain_production", "questweft:item_production", "questweft:item_delivery", "questweft:item_throughput" -> "questweft.metric.questweft.items.unit";
-            default -> "questweft.observe.units";
-        });
+        var unit = displayUnit();
         list.add(net.minecraft.network.chat.Component.translatable("questweft.observe.rolling",
                 window, latest.value(), Window.target(count, batches), unit));
         String recent = hover.recent();
@@ -274,6 +269,29 @@ public final class ProcessingTask extends Task {
     }
 
     private String kind() { return String.valueOf(key); }
+    private net.minecraft.network.chat.Component displayUnit() {
+        return net.minecraft.network.chat.Component.translatable(outputRule() != null ? outputRule().unit() : switch (kind()) {
+            case "questweft:fluid_production" -> "questweft.metric.questweft.fluid.unit";
+            case "questweft:energy_generation", "questweft:energy_consumption" -> "questweft.metric.questweft.energy.unit";
+            case "questweft:chain_production", "questweft:item_production", "questweft:item_delivery", "questweft:item_throughput" -> "questweft.metric.questweft.items.unit";
+            default -> "questweft.observe.units";
+        });
+    }
+
+    private static String decimal(long units, int scale) {
+        return java.math.BigDecimal.valueOf(units, scale).stripTrailingZeros().toPlainString();
+    }
+
+    private static String filterError(String value, boolean fluid) {
+        if (value.isEmpty()) return "";
+        var id = Identifier.tryParse(value);
+        if (id == null || !id.toString().equals(value)) return "questweft.editor.canonical";
+        boolean valid = fluid
+                ? BuiltInRegistries.FLUID.getOptional(id).filter(f -> f != net.minecraft.world.level.material.Fluids.EMPTY).isPresent()
+                : BuiltInRegistries.ITEM.getOptional(id).filter(item -> item != net.minecraft.world.item.Items.AIR).isPresent();
+        return valid ? "" : "questweft.editor.missing_resource";
+    }
+
     private boolean peak() { return kind().equals("questweft:efficiency"); }
     private boolean power() { return peak() || kind().startsWith("questweft:energy_"); }
     private dev.nstut.questweft.api.Processing.Output outputRule() {
@@ -458,12 +476,12 @@ public final class ProcessingTask extends Task {
             }, Picker.choices(RecipeChoices.labels)).setNameKey("questweft.editor.choose_recipe");
         }
         boolean acceptsInput = allowsRecipe() && !fluidOutput();
-        if (acceptsInput) group.addString("input", input, v -> input = v, "", null).setNameKey("questweft.editor.input");
+        var rawInput = acceptsInput ? group.addString("input", input, v -> input = v, "", null).setNameKey("questweft.editor.input") : null;
         var typed = power() ? null : group.addString("output", output, v -> output = v, "", null)
                 .setNameKey(exclusive ? "questweft.editor.payment" : fluidOutput() ? "questweft.editor.fluid" : "questweft.editor.output");
-        if (acceptsInput) Picker.item(group, "choose_input", false, id -> input = id);
+        var inputChoice = acceptsInput ? Picker.item(group, "choose_input", false, id -> input = id) : null;
         var picked = power() || fluidOutput() ? null : Picker.item(group, "choose_output", false, id -> output = id);
-        if (fluidOutput()) Picker.fluid(group, id -> output = id);
+        var fluidChoice = fluidOutput() ? Picker.fluid(group, id -> output = id) : null;
         WindowEditor edit = new WindowEditor(window, sustain, consecutive);
         var width = !peak() && !exclusive ? group.add("window", Picker.integer(0, Window.LIMIT), window, v -> { edit.window = v; applyEditor(edit); }, 0).setNameKey("questweft.editor.window") : null;
         var duration = !peak() && !exclusive ? group.add("sustain", Picker.integer(0, Integer.MAX_VALUE), sustain, v -> { edit.sustain = v; applyEditor(edit); }, 0).setNameKey("questweft.editor.sustain") : null;
@@ -485,6 +503,18 @@ public final class ProcessingTask extends Task {
                             .filter(item -> item != net.minecraft.world.item.Items.AIR).isEmpty())
                         return "questweft.editor.payment_item";
                 }
+                if (rawInput != null && inputChoice.getValue().isEmpty()) {
+                    problem = filterError(rawInput.getValue(), false);
+                    if (!problem.isEmpty()) return problem;
+                }
+                if (!exclusive && picked != null && picked.getValue().isEmpty()) {
+                    problem = filterError(typed.getValue(), false);
+                    if (!problem.isEmpty()) return problem;
+                }
+                if (fluidChoice != null && fluidChoice.getValue().isEmpty()) {
+                    problem = filterError(typed.getValue(), true);
+                    if (!problem.isEmpty()) return problem;
+                }
                 if (keepBest != null && keepBest.getValue() &&
                         (width.getValue() == 0 || duration.getValue() > 0 || fixed.getValue()))
                     return "questweft.editor.invalid_interval";
@@ -495,8 +525,26 @@ public final class ProcessingTask extends Task {
 
             @Override public net.minecraft.network.chat.Component getStringForGUI(String ignored) {
                 String problem = problem();
-                return problem.isEmpty() ? net.minecraft.network.chat.Component.translatable("questweft.editor.valid")
-                        : net.minecraft.network.chat.Component.translatable(problem).withStyle(net.minecraft.ChatFormatting.RED);
+                if (!problem.isEmpty()) return net.minecraft.network.chat.Component.translatable(problem)
+                        .withStyle(net.minecraft.ChatFormatting.RED);
+                long amount = units.getValue();
+                if (peak()) return net.minecraft.network.chat.Component.literal(decimal(amount, 2) + "%");
+                var preview = net.minecraft.network.chat.Component.literal(Long.toString(amount)).append(displayUnit());
+                if (fluidOutput() && (outputRule() == null || !outputRule().jobs()))
+                    preview.append(net.minecraft.network.chat.Component.translatable("questweft.editor.buckets", decimal(amount, 3)));
+                if (power()) preview.append(" (" + decimal(amount, 3) + " kFE)");
+                if (multiplier.getValue() > 1) preview.append(" × " + multiplier.getValue());
+                if (width != null) {
+                    var effective = new WindowEditor(width.getValue(), sustain, fixed.getValue());
+                    effective.sustain = duration.getValue();
+                    if (effective.width() > 0)
+                        preview.append(net.minecraft.network.chat.Component.translatable(
+                                effective.fixed() ? "questweft.editor.per_fixed" : "questweft.editor.per_rolling",
+                                decimal(5L * effective.width(), 2)));
+                    if (effective.duration() > 0) preview.append(net.minecraft.network.chat.Component.translatable(
+                            "questweft.editor.hold_seconds", decimal(5L * effective.duration(), 2)));
+                }
+                return preview;
             }
         }, "", ignored -> {}, "").setNameKey("questweft.editor.validation").setCanEdit(false);
     }
