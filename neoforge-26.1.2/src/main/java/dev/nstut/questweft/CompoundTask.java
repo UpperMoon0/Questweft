@@ -53,8 +53,46 @@ public final class CompoundTask extends Task {
 
     @Override public void fillConfigGroup(EditableConfigGroup group) {
         super.fillConfigGroup(group);
-        group.addString("members", members, v -> configure(v, required), "", null);
-        group.add("required", Picker.integer(0, 64), required, v -> configure(members, v), 0);
+        var text = group.addString("members", members, v -> configure(v, required), "", null);
+        var options = new java.util.LinkedHashMap<String, net.minecraft.network.chat.Component>();
+        for (var task : getQuestFile().collect(Task.class)) {
+            if (task instanceof CompoundTask || task instanceof UnavailableTask || task.getQuest() == getQuest()) continue;
+            options.put(task.getCodeString(), task.getTitle());
+        }
+        var chosen = new java.util.ArrayList<java.util.function.Supplier<String>>();
+        if (!options.isEmpty()) {
+            var names = Picker.choices(options);
+            for (int i = 0; i < 4; i++) {
+                var entry = group.addEnum("member_" + i, "", v -> {
+                    if (!v.isEmpty()) configure((members + " " + v).trim(), required);
+                }, names).setNameKey("questweft.editor.choose_member");
+                chosen.add(entry::getValue);
+            }
+        }
+        var minimum = group.add("required", Picker.integer(0, 64), required, v -> configure(members, v), 0);
+        group.add("validation", new Picker.Preview() {
+            private String draft() {
+                var ids = new StringBuilder(text.getValue());
+                for (var entry : chosen) if (!entry.get().isEmpty()) ids.append(' ').append(entry.get());
+                return ids.toString().trim();
+            }
+
+            @Override String problem() {
+                var plan = new Compound(draft(), minimum.getValue(), 16);
+                if (plan.target == 0 || plan.progress(id -> {
+                    var task = getQuestFile().getTask(id);
+                    return task == null || !options.containsKey(task.getCodeString()) ? -1 : 1;
+                }) != plan.target) return "questweft.editor.invalid_members";
+                return "";
+            }
+
+            @Override public net.minecraft.network.chat.Component getStringForGUI(String ignored) {
+                if (!problem().isEmpty())
+                    return net.minecraft.network.chat.Component.translatable(problem()).withStyle(net.minecraft.ChatFormatting.RED);
+                return net.minecraft.network.chat.Component.translatable("questweft.editor.members_preview",
+                        new Compound(draft(), minimum.getValue(), 16).target, new Compound(draft(), 0, 16).target);
+            }
+        }, "", ignored -> {}, "").setNameKey("questweft.editor.preview").setCanEdit(false);
     }
 
     @Override public void writeData(Json5Object tag, HolderLookup.Provider provider) {

@@ -406,12 +406,12 @@ public final class ProcessingTask extends Task {
         super.fillConfigGroup(group);
         var draft = selection.edit(group, false, false, exclusive);
         if (allowsRecipe()) group.addString("recipe", recipe, v -> recipe = v, "", null).setNameKey("questweft.editor.recipe");
-        if (allowsRecipe() && !fluidOutput()) group.addString("input", input, v -> input = v, "", null).setNameKey("questweft.editor.input");
-        if (!power()) group.addString("output", output, v -> output = v, "", null).setNameKey(exclusive ? "questweft.editor.payment" : fluidOutput() ? "questweft.editor.fluid" : "questweft.editor.output");
-        if (allowsRecipe() && !fluidOutput())
-            Picker.item(group, "choose_input", false, id -> input = id);
-        if (!power() && !fluidOutput())
-            Picker.item(group, "choose_output", false, id -> output = id);
+        boolean acceptsInput = allowsRecipe() && !fluidOutput();
+        if (acceptsInput) group.addString("input", input, v -> input = v, "", null).setNameKey("questweft.editor.input");
+        var typed = power() ? null : group.addString("output", output, v -> output = v, "", null)
+                .setNameKey(exclusive ? "questweft.editor.payment" : fluidOutput() ? "questweft.editor.fluid" : "questweft.editor.output");
+        if (acceptsInput) Picker.item(group, "choose_input", false, id -> input = id);
+        var picked = power() || fluidOutput() ? null : Picker.item(group, "choose_output", false, id -> output = id);
         if (fluidOutput()) Picker.fluid(group, id -> output = id);
         WindowEditor edit = new WindowEditor(window, sustain, consecutive);
         var width = !peak() && !exclusive ? group.add("window", Picker.integer(0, Window.LIMIT), window, v -> { edit.window = v; applyEditor(edit); }, 0).setNameKey("questweft.editor.window") : null;
@@ -425,6 +425,15 @@ public final class ProcessingTask extends Task {
             @Override String problem() {
                 String problem = draft.problem();
                 if (!problem.isEmpty()) return problem;
+                if (exclusive) {
+                    var stack = picked.getValue();
+                    var name = stack == null || stack.isEmpty() ? typed.getValue()
+                            : BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+                    var id = Identifier.tryParse(name);
+                    if (id == null || !id.toString().equals(name) || BuiltInRegistries.ITEM.getOptional(id)
+                            .filter(item -> item != net.minecraft.world.item.Items.AIR).isEmpty())
+                        return "questweft.editor.payment_item";
+                }
                 if (keepBest != null && keepBest.getValue() &&
                         (width.getValue() == 0 || duration.getValue() > 0 || fixed.getValue()))
                     return "questweft.editor.invalid_interval";

@@ -43,6 +43,7 @@ public final class EditorFixture {
         chapter.onCreated();
         if (!chapter.getQuests().isEmpty()) throw new AssertionError("Expected blank chapter");
         EditorInteraction.run(chapter);
+        checkCatalog(chapter);
         var quest = new Quest(10001, chapter);
         quest.onCreated();
         checkSustained(quest);
@@ -121,6 +122,94 @@ public final class EditorFixture {
         System.out.println("Questweft editor cancel, save and reload passed with 40 ticks of grace");
         restored.onEditButtonClicked(mc::stop, restored.getAltTitle());
         if ("1".equals(System.getenv("QUESTWEFT_CAPTURE_EDITOR"))) capture = 1;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static void checkCatalog(Chapter chapter) {
+        var parent = new Quest(10120, chapter);
+        parent.onCreated();
+        for (String id : java.util.List.of("questweft:hand_in", "questweft:personal_hand_in")) {
+            var payment = TaskTypes.TYPES.get(ResourceLocation.parse(id)).createTask(10130, parent);
+            var controls = new dev.ftb.mods.ftblibrary.config.ConfigGroup("ftbquests");
+            var draft = payment.createSubGroup(controls);
+            payment.fillConfigGroup(draft);
+            draft.getValues().removeIf(v -> v.getPath().endsWith(".title"));
+            var typed = (dev.ftb.mods.ftblibrary.config.StringConfig) draft.getValues().stream().filter(v -> v.getPath().endsWith(".output")).findFirst().orElseThrow();
+            var picker = (dev.ftb.mods.ftblibrary.config.ItemStackConfig) draft.getValues().stream().filter(v -> v.getPath().endsWith(".choose_output")).findFirst().orElseThrow();
+            for (var bad : java.util.List.of("", "minecraft:air", "bad id", "bread", "absent:test")) {
+                typed.setCurrentValue(bad);
+                if (Picker.error(controls).isEmpty()) throw new AssertionError("Accepted payment " + bad);
+            }
+            typed.setCurrentValue("minecraft:bread");
+            if (Picker.error(controls).isPresent()) throw new AssertionError("Rejected payment");
+            typed.setCurrentValue("minecraft:air");
+            picker.setCurrentValue(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BREAD));
+            if (Picker.error(controls).isPresent()) throw new AssertionError("Picker must override typed air");
+            controls.save(true);
+            if (!payment.getAltTitle().getString().contains("minecraft:bread")) throw new AssertionError("Lost selected payment");
+            System.out.println("Questweft " + id + " validated effective payment item");
+        }
+        var item = TaskTypes.TYPES.get(ResourceLocation.parse("questweft:items")).createTask(10121, parent);
+        item.onCreated();
+        var other = new Quest(10122, chapter);
+        other.onCreated();
+        var furnace = TaskTypes.TYPES.get(ResourceLocation.parse("questweft:furnace_lit")).createTask(10123, other);
+        furnace.onCreated();
+        var goal = new Quest(10124, chapter);
+        goal.onCreated();
+        var compound = TaskTypes.TYPES.get(ResourceLocation.parse("questweft:compound")).createTask(10125, goal);
+        compound.onCreated();
+        var group = new dev.ftb.mods.ftblibrary.config.ConfigGroup("ftbquests");
+        var fields = compound.createSubGroup(group);
+        compound.fillConfigGroup(fields);
+        fields.getValues().removeIf(v -> v.getPath().endsWith(".title"));
+        var entries = fields.getValues().stream().filter(v -> v.getPath().contains(".member_"))
+                .map(v -> (dev.ftb.mods.ftblibrary.config.EnumConfig<String>) v).toList();
+        if (entries.size() != 4 || Picker.error(group).isEmpty()) throw new AssertionError("Blank compound accepted");
+        entries.get(0).setCurrentValue(item.getCodeString());
+        entries.get(1).setCurrentValue(item.getCodeString());
+        if (Picker.error(group).isEmpty()) throw new AssertionError("Duplicate task");
+        entries.get(1).setCurrentValue(furnace.getCodeString());
+        if (Picker.error(group).isPresent()) throw new AssertionError("Distinct members rejected " + Picker.error(group));
+        group.save(false);
+        if (compound.getMaxProgress() != 1) throw new AssertionError("Compound cancel changed original");
+        entries.get(0).setCurrentValue(item.getCodeString());
+        entries.get(1).setCurrentValue(furnace.getCodeString());
+        group.save(true);
+        if (compound.getMaxProgress() != 2) throw new AssertionError("Compound save lost choices");
+        System.out.println("Questweft compound catalog rejected blank and duplicate, cancelled, saved two members");
+        var key = ResourceLocation.parse("questweft_mekanism:chemical_stock");
+        if (dev.nstut.questweft.api.EditorRules.choices(key) != null) {
+            var metric = TaskTypes.TYPES.get(key).createTask(10126, parent);
+            var controls = new dev.ftb.mods.ftblibrary.config.ConfigGroup("ftbquests");
+            var draft = metric.createSubGroup(controls);
+            metric.fillConfigGroup(draft);
+            draft.getValues().removeIf(v -> v.getPath().endsWith(".title"));
+            if (Picker.error(controls).isEmpty()) throw new AssertionError("Blank chemical accepted");
+            var pick = (dev.ftb.mods.ftblibrary.config.EnumConfig<String>) draft.getValues().stream().filter(v -> v.getPath().endsWith(".choose_resource")).findFirst().orElseThrow();
+            pick.setCurrentValue("mekanism:hydrogen");
+            if (Picker.error(controls).isPresent()) throw new AssertionError("Hydrogen rejected");
+            controls.save(true);
+            if (!metric.getAltTitle().getString().contains("hydrogen")) throw new AssertionError("Missing chemical");
+            System.out.println("Questweft chemical selector rejected blank, saved hydrogen");
+            for (String resource : java.util.List.of("antimatter", "polonium")) {
+                String type = resource.equals("antimatter") ? "sps_antimatter_produced" : "sps_polonium_consumed";
+                var task = TaskTypes.TYPES.get(ResourceLocation.parse("questweft_mekanism:" + type)).createTask(10127, parent);
+                var config = new dev.ftb.mods.ftblibrary.config.ConfigGroup("ftbquests");
+                var spsFields = task.createSubGroup(config);
+                task.fillConfigGroup(spsFields);
+                spsFields.getValues().removeIf(v -> v.getPath().endsWith(".title"));
+                if (spsFields.getValues().stream().anyMatch(v -> java.util.Set.of("input", "recipe", "choose_input",
+                        "choose_output").contains(v.id))) throw new AssertionError("Unexpected SPS item or recipe");
+                var choice = (dev.ftb.mods.ftblibrary.config.EnumConfig<String>) spsFields.getValues().stream()
+                        .filter(v -> v.getPath().endsWith(".choose_chemical")).findFirst().orElseThrow();
+                choice.setCurrentValue("mekanism:" + resource);
+                if (Picker.error(config).isPresent()) throw new AssertionError("Valid SPS resource rejected");
+                config.save(true);
+                if (!task.getAltTitle().getString().contains(resource)) throw new AssertionError("Lost SPS resource");
+                System.out.println("Questweft chemical SPS saved " + resource + " without recipe or item fields");
+            }
+        }
     }
 
     private static void checkSustained(Quest quest) {

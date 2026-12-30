@@ -126,6 +126,15 @@ public final class Picker {
         }, dev.architectury.fluid.FluidStack.empty(), true).setNameKey("questweft.pick.choose_fluid");
     }
 
+    static dev.ftb.mods.ftblibrary.config.NameMap<String> choices(java.util.Map<String, Component> labels) {
+        var keys = new java.util.ArrayList<>(labels.keySet());
+        keys.sort(java.util.Comparator.comparing((String id) -> labels.get(id).getString()).thenComparing(id -> id));
+        keys.addFirst("");
+        return dev.ftb.mods.ftblibrary.config.NameMap.of("", keys).id(key -> key.isEmpty() ? "none" : "id_" + key)
+                .name(key -> key.isEmpty() ? Component.translatable("questweft.editor.manual")
+                        : labels.get(key).copy().append(" [" + key + "]")).create();
+    }
+
     static String elapsed(long ticks, int duration) {
         return duration % 20 == 0 ? clock(ticks) : Math.max(0L, ticks) + "t";
     }

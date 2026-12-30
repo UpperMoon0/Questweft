@@ -1,4 +1,12 @@
 {
+  "questweft.editor.payment_item": "Choose a registered payment item or enter its full ID, such as minecraft:bread.",
+  "questweft.editor.chemical": "Chemical ID (optional)",
+  "questweft.receipts.unavailable": "Rewards and payments paused. An operator must restore damaged payment records and restart the server.",
+  "questweft.editor.choose_resource": "Choose a resource",
+  "questweft.editor.manual": "Keep typed value",
+  "questweft.editor.choose_member": "Append a task",
+  "questweft.editor.invalid_members": "Choose distinct tasks from other quests and require no more than the number selected.",
+  "questweft.editor.members_preview": "Require %s of %s tasks",
   "questweft.observe.best": "Best window: %s%s",
   "questweft.observe.recent": "Recent readings: %s",
   "ftbquests.task.questweft.furnace_lit": "Lit furnaces",
@@ -51,7 +59,7 @@
   "questweft.metric.questweft.items.low": "Check the selected item and the input side.",
   "ftbquests.task.questweft.hand_in": "Hand in items (/questweft deliver)",
   "questweft.hand_in.paid": "Handed in %s items.",
-  "questweft.hand_in.refused": "Offer unconfirmed. Use survival mode, load your primary link and check the held item, amount and matching orders.",
+  "questweft.hand_in.refused": "Offer unconfirmed. Check your inventory and ask an operator to review receipts before retrying.",
   "questweft.status.missing": "Use a processing task ID from your quest editor.",
   "questweft.status.blocked": "Task locked. Check the quest prerequisites and task sequence.",
   "questweft.status.done": "Order complete.",
@@ -183,5 +191,5 @@
   "questweft.editor.personal_xp": "XP per player on completion (once)",
   "questweft.status.personal": "Your hand-in: %s / %s. XP on completion: %s.",
   "questweft.status.changed": "Order terms changed. Ask the pack author for a new task ID.",
-  "questweft.status.refused": "Offer unconfirmed. Check the task ID, prerequisites, held item, remaining units and primary link."
+  "questweft.status.refused": "Offer unconfirmed. Check your inventory and ask an operator to review receipts before retrying."
 }

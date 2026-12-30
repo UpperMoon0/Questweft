@@ -229,7 +229,7 @@ public final class ProcessingTask extends Task {
                     + latest.status().name().toLowerCase(java.util.Locale.ROOT)));
             if (latest.value() == 0) return;
         }
-        var unit = net.minecraft.network.chat.Component.translatable(outputRule() != null ? outputRule().unit() : switch (kind()) {
+        var unit = net.minecraft.network.chat.Component.translatable(chemical() ? "questweft.metric.questweft.fluid.unit" : outputRule() != null ? outputRule().unit() : switch (kind()) {
             case "questweft:fluid_production" -> "questweft.metric.questweft.fluid.unit";
             case "questweft:energy_generation", "questweft:energy_consumption" -> "questweft.metric.questweft.energy.unit";
             case "questweft:item_production", "questweft:item_delivery", "questweft:item_throughput" -> "questweft.metric.questweft.items.unit";
@@ -280,12 +280,15 @@ public final class ProcessingTask extends Task {
     private boolean fluidOutput() {
         return outputRule() != null ? outputRule().fluid() : kind().equals("questweft:fluid_production");
     }
+    private boolean chemical() { return dev.nstut.questweft.api.Processing.chemical(key); }
     private boolean allowsRecipe() {
+        if (chemical()) return false;
         if (outputRule() != null) return false;
         return !exclusive && !power() && !kind().equals("questweft:item_throughput") && !kind().equals("questweft:item_delivery");
     }
     private String countLabel() {
         if (peak()) return "questweft.editor.bp";
+        if (chemical()) return "questweft.editor.mb";
         var rule = outputRule();
         if (rule != null) return rule.jobs() ? "questweft.editor.jobs"
                 : rule.fluid() ? "questweft.editor.mb" : "questweft.editor.items";
@@ -405,13 +408,18 @@ public final class ProcessingTask extends Task {
         super.fillConfigGroup(group);
         var draft = selection.edit(group, false, false, exclusive);
         if (allowsRecipe()) group.addString("recipe", recipe, v -> recipe = v, "", null).setNameKey("questweft.editor.recipe");
-        if (allowsRecipe() && !fluidOutput()) group.addString("input", input, v -> input = v, "", null).setNameKey("questweft.editor.input");
-        if (!power()) group.addString("output", output, v -> output = v, "", null).setNameKey(exclusive ? "questweft.editor.payment" : fluidOutput() ? "questweft.editor.fluid" : "questweft.editor.output");
-        if (allowsRecipe() && !fluidOutput())
-            Picker.item(group, "choose_input", false, id -> input = id);
-        if (!power() && !fluidOutput())
-            Picker.item(group, "choose_output", false, id -> output = id);
+        boolean acceptsInput = allowsRecipe() && !fluidOutput() || dev.nstut.questweft.api.Processing.chemicalInput(key);
+        if (acceptsInput) group.addString("input", input, v -> input = v, "", null).setNameKey("questweft.editor.input");
+        var typed = power() ? null : group.addString("output", output, v -> output = v, "", null)
+                .setNameKey(exclusive ? "questweft.editor.payment" : chemical() ? "questweft.editor.chemical" :
+                        fluidOutput() ? "questweft.editor.fluid" : "questweft.editor.output");
+        if (acceptsInput) Picker.item(group, "choose_input", false, id -> input = id);
+        var picked = power() || fluidOutput() || chemical() ? null : Picker.item(group, "choose_output", false, id -> output = id);
         if (fluidOutput()) Picker.fluid(group, id -> output = id);
+        var chemicals = chemical() ? dev.nstut.questweft.api.EditorRules.choices(key) : null;
+        var selected = chemicals == null || chemicals.isEmpty() ? null : group.addEnum("choose_chemical", "",
+                value -> { if (!value.isEmpty()) output = value; }, Picker.choices(chemicals))
+                .setNameKey("questweft.editor.choose_resource");
         WindowEditor edit = new WindowEditor(window, sustain, consecutive);
         var width = !peak() && !exclusive ? group.add("window", Picker.integer(0, Window.LIMIT), window, v -> { edit.window = v; applyEditor(edit); }, 0).setNameKey("questweft.editor.window") : null;
         var duration = !peak() && !exclusive ? group.add("sustain", Picker.integer(0, Integer.MAX_VALUE), sustain, v -> { edit.sustain = v; applyEditor(edit); }, 0).setNameKey("questweft.editor.sustain") : null;
@@ -424,6 +432,19 @@ public final class ProcessingTask extends Task {
             @Override String problem() {
                 String problem = draft.problem();
                 if (!problem.isEmpty()) return problem;
+                if (exclusive) {
+                    var stack = picked.getValue();
+                    var name = stack == null || stack.isEmpty() ? typed.getValue()
+                            : BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+                    var id = ResourceLocation.tryParse(name);
+                    if (id == null || !id.toString().equals(name) || BuiltInRegistries.ITEM.getOptional(id)
+                            .filter(item -> item != net.minecraft.world.item.Items.AIR).isEmpty())
+                        return "questweft.editor.payment_item";
+                }
+                if (chemicals != null) {
+                    var name = selected == null || selected.getValue().isEmpty() ? typed.getValue() : selected.getValue();
+                    if (!name.isEmpty() && !chemicals.containsKey(name)) return "questweft.editor.missing_resource";
+                }
                 if (keepBest != null && keepBest.getValue() &&
                         (width.getValue() == 0 || duration.getValue() > 0 || fixed.getValue()))
                     return "questweft.editor.invalid_interval";

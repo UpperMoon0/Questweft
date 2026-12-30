@@ -62,6 +62,22 @@ public final class EditorRules {
         flag("questweft:infrastructure");
     }
 
+    private static final Map<Identifier, java.util.function.Supplier<Map<String, net.minecraft.network.chat.Component>>> CHOICES = new HashMap<>();
+
+    /** Supply a fresh client catalog on editor open. Do not include a blank key or private server data. */
+    public static void choices(String id, java.util.function.Supplier<Map<String, net.minecraft.network.chat.Component>> options) {
+        if (CHOICES.putIfAbsent(Identifier.parse(id), Objects.requireNonNull(options)) != null)
+            throw new IllegalStateException("Duplicate choices for " + id);
+    }
+
+    public static Map<String, net.minecraft.network.chat.Component> choices(Identifier id) {
+        var source = CHOICES.get(id);
+        if (source == null) return null;
+        var result = Map.copyOf(source.get());
+        if (result.containsKey("")) throw new IllegalArgumentException("Blank option " + id);
+        return result;
+    }
+
     private EditorRules() {}
 
     public static void register(String key, Kind kind, boolean optional, boolean sided, String error, Predicate<Identifier> accepts) {

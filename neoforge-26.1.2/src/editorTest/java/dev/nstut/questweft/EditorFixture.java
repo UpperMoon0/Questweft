@@ -45,6 +45,7 @@ public final class EditorFixture {
         chapter.onCreated();
         if (!chapter.getQuests().isEmpty()) throw new AssertionError("Expected blank chapter");
         EditorInteraction.run(chapter);
+        checkCatalog(chapter);
         var quest = new Quest(10001, chapter);
         quest.onCreated();
         checkSustained(quest);
@@ -122,6 +123,65 @@ public final class EditorFixture {
         System.out.println("Questweft editor cancel, save and reload passed with 40 ticks of grace");
         restored.onEditButtonClicked(mc::stop, restored.getAltTitle());
         if ("1".equals(System.getenv("QUESTWEFT_CAPTURE_EDITOR"))) capture = 1;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static void checkCatalog(Chapter chapter) {
+        var parent = new Quest(10120, chapter);
+        parent.onCreated();
+        for (String id : java.util.List.of("questweft:hand_in", "questweft:personal_hand_in")) {
+            var payment = TaskTypes.TYPES.get(Identifier.parse(id)).create(10130, parent);
+            var controls = new dev.ftb.mods.ftblibrary.client.config.EditableConfigGroup("ftbquests");
+            var draft = payment.createSubGroup(controls);
+            payment.fillConfigGroup(draft);
+            draft.getValues().removeIf(v -> v.getPath().endsWith(".title"));
+            var typed = (dev.ftb.mods.ftblibrary.client.config.editable.EditableString) draft.getValues().stream().filter(v -> v.getPath().endsWith(".output")).findFirst().orElseThrow();
+            var picker = (dev.ftb.mods.ftblibrary.client.config.editable.EditableItemStack) draft.getValues().stream().filter(v -> v.getPath().endsWith(".choose_output")).findFirst().orElseThrow();
+            for (var bad : java.util.List.of("", "minecraft:air", "bad id", "bread", "absent:test")) {
+                typed.updateValue(bad);
+                if (Picker.error(controls).isEmpty()) throw new AssertionError("Accepted payment " + bad);
+            }
+            typed.updateValue("minecraft:bread");
+            if (Picker.error(controls).isPresent()) throw new AssertionError("Rejected payment");
+            typed.updateValue("minecraft:air");
+            var loaf = new net.minecraft.core.Holder.Direct<net.minecraft.world.item.Item>(
+                    net.minecraft.world.item.Items.BREAD, net.minecraft.core.component.DataComponentMap.EMPTY);
+            picker.updateValue(new net.minecraft.world.item.ItemStack(loaf, 1));
+            if (Picker.error(controls).isPresent()) throw new AssertionError("Picker must override typed air");
+            controls.save(true);
+            if (!payment.getAltTitle().getString().contains("minecraft:bread")) throw new AssertionError("Lost selected payment");
+            System.out.println("Questweft " + id + " validated effective payment item");
+        }
+        var item = TaskTypes.TYPES.get(Identifier.parse("questweft:items")).create(10121, parent);
+        item.onCreated();
+        var other = new Quest(10122, chapter);
+        other.onCreated();
+        var furnace = TaskTypes.TYPES.get(Identifier.parse("questweft:furnace_lit")).create(10123, other);
+        furnace.onCreated();
+        var goal = new Quest(10124, chapter);
+        goal.onCreated();
+        var compound = TaskTypes.TYPES.get(Identifier.parse("questweft:compound")).create(10125, goal);
+        compound.onCreated();
+        var group = new dev.ftb.mods.ftblibrary.client.config.EditableConfigGroup("ftbquests");
+        var fields = compound.createSubGroup(group);
+        compound.fillConfigGroup(fields);
+        fields.getValues().removeIf(v -> v.getPath().endsWith(".title"));
+        var entries = fields.getValues().stream().filter(v -> v.getPath().contains(".member_"))
+                .map(v -> (dev.ftb.mods.ftblibrary.client.config.editable.EditableEnum<String>) v).toList();
+        if (entries.size() != 4 || Picker.error(group).isEmpty()) throw new AssertionError("Blank compound accepted");
+        entries.get(0).updateValue(item.getCodeString());
+        entries.get(1).updateValue(item.getCodeString());
+        if (Picker.error(group).isEmpty()) throw new AssertionError("Duplicate task");
+        entries.get(1).updateValue(furnace.getCodeString());
+        if (Picker.error(group).isPresent()) throw new AssertionError("Distinct members rejected " + Picker.error(group));
+        group.save(false);
+        if (compound.getMaxProgress() != 1) throw new AssertionError("Compound cancel changed original");
+        entries.get(0).updateValue(item.getCodeString());
+        entries.get(1).updateValue(furnace.getCodeString());
+        group.save(true);
+        if (compound.getMaxProgress() != 2) throw new AssertionError("Compound save lost choices");
+        System.out.println("Questweft compound catalog rejected blank and duplicate, cancelled, saved two members");
+
     }
 
     private static void checkSustained(Quest quest) {

@@ -154,6 +154,10 @@ public final class MeasurementTask extends Task {
         var fluid = rule.kind() == dev.nstut.questweft.api.EditorRules.Kind.FLUID
                 ? Picker.fluid(group, id -> filter = Picker.withSide(filter, id)) : null;
         var amount = group.add("threshold", Picker.amount(0, Long.MAX_VALUE), threshold, v -> threshold = v, 1L);
+        var choices = dev.nstut.questweft.api.EditorRules.choices(key);
+        var choice = choices == null || choices.isEmpty() ? null
+                : group.addEnum("choose_resource", "", v -> { if (!v.isEmpty()) filter = v; }, Picker.choices(choices))
+                        .setNameKey("questweft.editor.choose_resource");
         var ticks = group.add("duration", Picker.integer(0, Integer.MAX_VALUE), duration, v -> duration = v, 0);
         ticks.setNameKey("questweft.editor.ticks");
         group.add("grace", Picker.integer(0, Window.LIMIT), grace, v -> grace = v, 0).setNameKey("questweft.editor.grace");
@@ -164,6 +168,7 @@ public final class MeasurementTask extends Task {
         // Read the editor's private draft. Saving applies the fields in insertion order.
         group.add("preview", new Picker.Preview() {
             private String resource() {
+                if (choice != null && !choice.getValue().isEmpty()) return choice.getValue();
                 String resource = target.getValue();
                 if (picked != null && !picked.getValue().isEmpty()) {
                     var item = picked.getValue().getItem();
@@ -186,6 +191,8 @@ public final class MeasurementTask extends Task {
                     return "questweft.editor.flag";
                 var resource = resource();
                 if (draft.inventory() && resource != null && resource.contains("@")) return "questweft.editor.inventory_side";
+                if (choices != null && resource != null && !resource.isEmpty() && !choices.containsKey(resource))
+                    return "questweft.editor.missing_resource";
                 return resource == null ? "questweft.editor.block" : rule.problem(resource);
             }
 

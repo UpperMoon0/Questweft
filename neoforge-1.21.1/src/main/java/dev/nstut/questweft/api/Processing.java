@@ -38,6 +38,24 @@ public final class Processing {
         OUTPUTS.put(ResourceLocation.parse(id), new Output(fluid, jobs));
     }
 
+    private static final java.util.Map<ResourceLocation, Boolean> CHEMICALS = new java.util.HashMap<>();
+
+    public static void registerChemical(String id, String icon,
+            java.util.function.Supplier<java.util.Map<String, net.minecraft.network.chat.Component>> options) {
+        registerChemical(id, icon, options, false);
+    }
+
+    /** A native chemical quantity in mB, optionally with a consumed item. */
+    public static void registerChemical(String id, String icon,
+            java.util.function.Supplier<java.util.Map<String, net.minecraft.network.chat.Component>> options, boolean input) {
+        register(id, icon);
+        CHEMICALS.put(ResourceLocation.parse(id), input);
+        EditorRules.choices(id, options);
+    }
+
+    public static boolean chemical(ResourceLocation id) { return CHEMICALS.containsKey(id); }
+    public static boolean chemicalInput(ResourceLocation id) { return CHEMICALS.getOrDefault(id, false); }
+
     /** Publish committed units only. For a job use one per completed root order. */
     public static void recordFluid(BlockEntity source, String id, Object operation, String fluidId, long amount) {
         if (source == null || fluidId == null || amount <= 0) return;

@@ -29,10 +29,20 @@ public final class UnavailableTask extends Task {
         type.setGuiProvider((panel, quest, accept) -> {});
     }
 
+    private static final java.util.Map<ResourceLocation, String> OPTIONAL = new java.util.HashMap<>();
+
+    /** Declare an optional task's upstream even when that upstream is absent. */
+    public static void optional(String id, String requiredMod) {
+        var key = ResourceLocation.parse(id);
+        if (!ADAPTERS.contains(key.getNamespace()) || requiredMod.isBlank()
+                || OPTIONAL.putIfAbsent(key, requiredMod) != null) throw new IllegalArgumentException(id);
+    }
+
     public static TaskType fallback(String id) {
         var key = ResourceLocation.tryParse(id);
         if (key == null || !ADAPTERS.contains(key.getNamespace()) || TaskTypes.TYPES.containsKey(key)
-                || ModList.get().isLoaded(key.getNamespace())) return null;
+                || ModList.get().isLoaded(key.getNamespace())
+                && ModList.get().isLoaded(OPTIONAL.getOrDefault(key, key.getNamespace()))) return null;
         return type;
     }
 
