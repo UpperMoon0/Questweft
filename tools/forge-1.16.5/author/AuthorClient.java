@@ -534,6 +534,8 @@ public final class AuthorClient {
             }
             if (!above && i >= OFFLINE_START) check(lines.stream().noneMatch(line -> line.startsWith("Current ")),
                     "Unexpected current reading on missing or offline target " + lines);
+            if (above && i == 0 && lines.stream().noneMatch(line -> line.startsWith("Recent readings ")))
+                return false;
             if (++stable < 12) return false;
             stable = 0;
             dev.ftb.mods.ftbquests.gui.quests.ViewQuestPanel panel = file.questScreen.viewQuestPanel;

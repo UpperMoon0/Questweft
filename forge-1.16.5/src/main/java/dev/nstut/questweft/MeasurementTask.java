@@ -124,6 +124,8 @@ public final class MeasurementTask extends Task {
             return;
         }
         appendReading(list, latest);
+        String history = hover.history();
+        if (!history.isEmpty()) list.add(new TranslationTextComponent("questweft.observe.history", history));
     }
 
     boolean showLowHint(long value) {

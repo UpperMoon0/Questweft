@@ -68,6 +68,7 @@
   "questweft.observe.rate_remaining": "%s sustained ticks remaining",
   "questweft.observe.waiting": "Waiting for a reading…",
   "questweft.observe.value": "Current %s · Target %s",
+  "questweft.observe.history": "Recent readings %s",
   "questweft.observe.remaining": "%s of %s ticks left · Grace remaining %s ticks",
   "questweft.observe.link": "Missing target. Use the linker on the machine.",
   "questweft.observe.unloaded": "Target unloaded. Return to the area.",

@@ -116,10 +116,24 @@ final class Observation {
         private long generation, received, requested;
         private UUID team;
         private Reply latest;
+        // Retain only an active hover's last six replies. No extra subscriptions or packets.
+        private long[] samples;
+        private int size;
+
+        String history() {
+            if (size < 2) return "";
+            StringBuilder line = new StringBuilder();
+            for (int i = 1; i < size; i++) {
+                line.append(samples[i] > samples[i-1] ? "↑" : samples[i] < samples[i-1] ? "↓" : "→");
+            }
+            return line.toString();
+        }
 
         void clear() {
             team = null;
             latest = null;
+            samples = null;
+            size = 0;
             generation = received = requested = 0;
         }
 
@@ -132,8 +146,18 @@ final class Observation {
 
         void receive(Reply reply) {
             if (generation == 0 || generation != reply.generation || !reply.team.equals(team)) return;
+            long now = System.nanoTime();
+            if (fresh(now) == null || reply.status != Status.VALUE) {
+                samples = null;
+                size = 0;
+            }
+            if (reply.status == Status.VALUE) {
+                if (samples == null) samples = new long[6];
+                if (size == samples.length) System.arraycopy(samples, 1, samples, 0, --size);
+                samples[size++] = reply.value;
+            }
             latest = reply;
-            received = System.nanoTime();
+            received = now;
         }
 
         Reply fresh(long now) {
@@ -142,7 +166,7 @@ final class Observation {
 
         Reply request(long task, UUID owner) {
             long now = System.nanoTime();
-            if (!owner.equals(team)) begin(task, owner);
+            if (!owner.equals(team) || requested != 0 && now - requested > 2_500_000_000L) begin(task, owner);
             if (requested == 0 || now - requested >= 1_000_000_000L) {
                 requested = now;
                 channel.sendToServer(new Ask(task, generation));

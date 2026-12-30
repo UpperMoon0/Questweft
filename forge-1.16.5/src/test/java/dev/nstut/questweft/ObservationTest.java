@@ -68,6 +68,21 @@ class ObservationTest {
         assertTrue(viewers.isEmpty());
     }
 
+    @Test void recentTrendIsBoundedAndCannotSurvivePermissionLossOrTeamChanges() {
+        Observation.Hover hover = new Observation.Hover();
+        long generation = hover.begin(42, team).generation;
+        for (long value : new long[]{7,0,Long.MAX_VALUE,4,4,6,8})
+            hover.receive(new Observation.Reply(42, team, Observation.Status.VALUE, value, 0, 0, generation));
+        assertEquals("↑↓→↑↑", hover.history());
+        hover.receive(new Observation.Reply(42, team, Observation.Status.DENIED, -1, 0, 0, generation));
+        assertEquals("", hover.history());
+        for (int i=0;i<2;i++)
+            hover.receive(new Observation.Reply(42, team, Observation.Status.VALUE, i, 0, 0, generation));
+        assertEquals("↑", hover.history());
+        hover.begin(42, rival);
+        assertEquals("", hover.history());
+    }
+
     @Test void editRejectsDelayedReplyAndTeamChange() {
         Observation.Hover hover = new Observation.Hover();
         UUID team = this.team;

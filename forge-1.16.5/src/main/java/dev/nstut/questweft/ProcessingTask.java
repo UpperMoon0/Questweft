@@ -258,6 +258,8 @@ public final class ProcessingTask extends Task {
         if (sustain > 0) list.add(new net.minecraft.util.text.TranslationTextComponent("questweft.observe.rate_remaining",
                 Math.max(0L, sustain - Math.max(0L, latest.progress - 1L))));
         if (latest.value == 0) list.add(new net.minecraft.util.text.TranslationTextComponent("questweft.status.hint"));
+        String history = hover.history();
+        if (!history.isEmpty()) list.add(new TranslationTextComponent("questweft.observe.history", history));
     }
 
     void status(TeamData data, net.minecraft.server.MinecraftServer server,
