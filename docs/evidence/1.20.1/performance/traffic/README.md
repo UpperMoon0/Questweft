@@ -15,3 +15,9 @@ tool=tools/forge-1.20.1/factory-server/soak.py
 WEFT_TRAFFIC=true LOOPBACK_EULA=true python3 -B "$tool" "$seed" "$out" "$coreJar" "$createJar" "$mekanismJar" "$ae2Jar" "$rsJar"
 python3 -B "$tool" docs/evidence/1.20.1/performance/traffic
 ```
+
+## Repeat with the combined second-review binaries
+
+The [second audit](current/audit.txt) uses the same fixture and [five production jars](current/mods.sha256) as the second-review server installation. Each network again exported 185 items across all five reloads. The 5,736 traffic samples, 83 progress updates, 726 packets and 14,349 encoded bytes all matched the first trial. The 5,990 ordinary ticks had a median of 5.477 ms, p95 of 38.935 ms and p99 of 307.151 ms. **220 exceeded 50 ms**. The longest reload took 7.752 seconds. Heap after GC fell from 442,082,656 to 429,770,872 bytes. Audit the current subdirectory with the same command.
+
+Both trials support the functional assertions for this one loaded factory and two embedded player connections. Neither establishes a 20 TPS operating limit. Provisioning for the median alone would miss the long pauses. Profile the intended modpack, especially synchronous saves and reloads, before increasing the number of loaded factories. These runs preceded shared-component and editor extensions.

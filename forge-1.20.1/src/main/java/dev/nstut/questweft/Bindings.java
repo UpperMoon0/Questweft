@@ -448,6 +448,7 @@ final class Bindings extends SavedData {
             } else {
                 boolean cacheable = true;
                 StockViews views = new StockViews();
+                Set<Object> parts = probe instanceof Metrics.MultiProbe && sel.aggregation == Selection.Aggregate.SUM ? new HashSet<>() : null;
                 for (var entity : candidates) {
                     if (entity.isRemoved()) {
                         // A cached search may outlive a link within this tick. Never use a partial linked total.
@@ -464,6 +465,17 @@ final class Bindings extends SavedData {
                         identity = source.value();
                         if (identity == null && source.reason() != Metrics.Failure.UNKNOWN) failureReason = source.reason();
                         if (identity == null || (!(probe instanceof StockProbe) && seen.contains(identity))) continue;
+                        if (parts != null && probe instanceof Metrics.MultiProbe multi) {
+                            var result = Metrics.inspect(() -> multi.readUnique(entity, filter, parts));
+                            if (result.value() == -2) continue;
+                            if (result.value() < 0) {
+                                if (result.reason() != Metrics.Failure.UNKNOWN) failureReason = result.reason();
+                                continue;
+                            }
+                            seen.add(identity);
+                            reading = sel.combine(reading, result.value());
+                            continue;
+                        }
                         Reading request = new Reading(entity, key, filter);
                         snapshot = readings.get(request);
                         Object backing;

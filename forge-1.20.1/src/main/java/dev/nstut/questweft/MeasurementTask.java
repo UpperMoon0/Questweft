@@ -147,7 +147,7 @@ public final class MeasurementTask extends Task {
                 dev.nstut.questweft.api.EditorRules.choicesFor(key).stream()
                         .map(id -> new SearchField.Choice(id, id)).toList(), false), filter, v -> filter = v, "");
         ConfigValue<ItemStack> picked = switch (rule.kind()) {
-            case ITEM -> Picker.item(group, "choose_item", false, id -> filter = Picker.withSide(filter, id));
+            case ITEM -> Picker.item(group, "choose_item", false, id -> filter = rule.sided() ? Picker.withSide(filter, id) : id);
             case BLOCK -> Picker.item(group, "choose_block", true, id -> filter = Picker.withSide(filter, id));
             default -> null;
         };
@@ -171,7 +171,8 @@ public final class MeasurementTask extends Task {
                         if (!(item instanceof net.minecraft.world.item.BlockItem block)) return null;
                         return Picker.withSide(resource, net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block.getBlock()).toString());
                     }
-                    return Picker.withSide(resource, net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item).toString());
+                    String id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item).toString();
+                    return rule.sided() ? Picker.withSide(resource, id) : id;
                 }
                 if (fluid != null && fluid.getValue() != null && !fluid.getValue().isEmpty())
                     return Picker.withSide(resource, net.minecraft.core.registries.BuiltInRegistries.FLUID.getKey(fluid.getValue().getFluid()).toString());

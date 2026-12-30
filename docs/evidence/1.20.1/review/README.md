@@ -84,3 +84,17 @@ python3 -B summarize.py "$CANDIDATES/all"
 ```
 
 This rerun covers server installation. The isolated client and missing-provider runs retain their original builds. The [reduced grant restart](reduced.md) tests the pending receipt fence independently.
+
+## Shared parts and edited goals
+
+The [server regression](migration.txt) ran the core-only procedure above with the earlier standalone Workshop binary (SHA-256 3f96b7fb948883d6789974e31a20eacbeee36136392f21a13edf3ca66220a4d8). Its occupied barrel still read one for the owner and zero for the rival. All four required tests passed. A second provider exposed four shared units and one private unit per barrel. The linked sum was six, highest and lowest five, rival zero. This fixture tests the aggregation API separately from actual network devices.
+
+Four parallel 20-tick streaks were edited before tick 21. Changing scope or filter while still matching restarted each at one. A higher threshold cleared the third and resetting FTB progress restarted the fourth at one. The existing unedited streak survived its measured miss. The [route test](migration.txt) uses two distinct linked machines and one provider-attested handoff. A partial, reversed, unrelated or rival handoff earns nothing.
+
+### Provider compatibility on Forge 1.20.1
+
+Register from enqueued common setup on both sides before worlds load. Preserve resource IDs, quantity units and existing filter meanings for saved quests. Existing Metrics.Probe, Rule constructors and Processing registration methods remain available. New adapters using the following additions require the matching core build even though the preview version remains 0.0.1. Deploy the five tested jars as a set. No old entry point was removed. For future incompatible semantics register a new ID and retain the old handler until existing chapters have been migrated.
+
+* A Metrics.MultiProbe receives a fresh set for each sum. Use stable equality keys for physical parts and add only successfully observed parts. Return -2 for an entirely duplicate source or -1 for unavailable. Highest and lowest consider each source independently. Never retain the set, team, level or machine references beyond the read.
+* EditorRules.itemFilter keeps the native picker. The provider validates the whole typed value including registry, allowed item and bounded tags. A side before the first tag is rejected. A literal @ inside a tag reaches the validator. EditorRules.textFilter handles a provider's own grammar. Both take the optional flag and an error translation key. Validate independently on the server because saved files may bypass the picker.
+* EditorRules.noInput preserves observable recipe keys while suppressing input. Use noRecipe with the input flag when no stable recipe key exists. Rules apply on disk and wire reads. Register presentation per metric, with localized quantity formatting and an interval in ticks. Avoid world access in validators and presentation functions.

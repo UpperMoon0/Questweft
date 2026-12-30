@@ -284,8 +284,8 @@ public final class ProcessingTask extends Task {
     }
     private boolean power() { return peak() || kind().startsWith("questweft:energy_"); }
     private boolean allowsItemInput() {
-        return !fluidTask() && (allowsRecipe() || !dev.nstut.questweft.api.EditorRules.recipeSupported(key)
-                && dev.nstut.questweft.api.EditorRules.inputSupported(key));
+        return !fluidTask() && dev.nstut.questweft.api.EditorRules.inputSupported(key)
+                && (allowsRecipe() || !dev.nstut.questweft.api.EditorRules.recipeSupported(key));
     }
 
     private void clearUnsupportedFilters() {

@@ -170,6 +170,31 @@ public class QuestweftGameTest {
         after.readData(config);
         linked.measure(data, level.getServer());
         test.assertTrue(data.getProgress(linked) == 36, "Missing linked stock");
+        // Two monitors each expose a private unit and the same four shared units.
+        var shared = ResourceLocation.parse("fixture:shared_parts");
+        if (!TaskTypes.TYPES.containsKey(shared)) {
+            dev.nstut.questweft.api.Metrics.register(shared.toString(), "minecraft:item/bread",
+                    (dev.nstut.questweft.api.Metrics.MultiProbe) (entity, filter, parts) ->
+                            (parts.add(entity.getBlockPos()) ? 1 : 0) + (parts.add("common") ? 4 : 0));
+            EditorRules.itemFilter(shared.toString(), true, "invalid", "minecraft:bread{note:'a@b'}"::equals);
+        }
+        var rule = EditorRules.forMetric(shared);
+        test.assertTrue(rule.kind() == EditorRules.Kind.ITEM && rule.problem("minecraft:bread{note:'a@b'}").isEmpty()
+                && rule.problem("minecraft:bread@north").equals("questweft.editor.unsided")
+                && rule.problem("minecraft:stone").equals("invalid"), "Provider filter parser");
+        for (var method : java.util.List.of("SUM", "HIGHEST", "LOWEST")) {
+            var target = (MeasurementTask) TaskTypes.TYPES.get(shared).createTask(10150 + Selection.Aggregate.valueOf(method).ordinal(), quest);
+            var terms = new CompoundTag();
+            terms.putLong("threshold", 10);
+            terms.putString("scope", "LINKED");
+            terms.putString("aggregation", method);
+            target.readData(terms);
+            target.measure(data, level.getServer());
+            target.measure(other, level.getServer());
+            test.assertTrue(data.getProgress(target) == (method.equals("SUM") ? 6 : 5) && other.getProgress(target) == 0,
+                    "Shared physical parts in " + method);
+        }
+        System.out.println("Questweft linked shared parts sum 6 high 5 low 5 rival 0 and item filter syntax passed");
         level.removeBlock(second.getBlockPos(), false);
         after.measure(data, level.getServer());
         test.assertTrue(data.getProgress(after) == 0, "Partial linked stock after removal");
@@ -221,10 +246,35 @@ public class QuestweftGameTest {
         goal.putInt("duration", 100);
         goal.putInt("grace", 60);
         streak.readData(goal);
+        var edits = new MeasurementTask[4];
+        for (int index = 0; index < edits.length; index++) {
+            edits[index] = (MeasurementTask) type.createTask(10160 + index, quest);
+            edits[index].readData(goal);
+        }
         for (int i = 1; i <= 41; i++) {
             int step = i;
             test.runAfterDelay(3 + step, () -> {
                 if (step == 1 || step == 41) barrel.setItem(0, new ItemStack(Items.BREAD));
+                if (step <= 21) {
+                    if (step == 21) {
+                        var scope = goal.copy();
+                        scope.putString("scope", "LINKED");
+                        edits[0].readData(scope);
+                        var filter = goal.copy();
+                        filter.putString("filter", "minecraft:bread");
+                        edits[1].readData(filter);
+                        var threshold = goal.copy();
+                        threshold.putLong("threshold", 2);
+                        edits[2].readData(threshold);
+                        data.setProgress(edits[3], 0);
+                    }
+                    for (int j = 0; j < edits.length; j++) {
+                        edits[j].measure(data, level.getServer());
+                        if (step == 20) test.assertTrue(data.getProgress(edits[j]) == 20, "Missing pre-edit streak " + j);
+                        if (step == 21) test.assertTrue(data.getProgress(edits[j]) == (j == 2 ? 0 : 1), "Migrated stale streak " + j);
+                    }
+                    if (step == 21) System.out.println("Questweft 20 tick streaks after scope, filter, threshold and reset 1/1/0/1");
+                }
                 if (step == 40) barrel.clearContent();
                 streak.measure(data, level.getServer());
                 if (step == 40) test.assertTrue(data.getProgress(streak) == 20, "Expected throttled FTB value");

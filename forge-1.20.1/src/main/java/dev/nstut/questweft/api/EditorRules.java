@@ -22,8 +22,15 @@ public final class EditorRules {
             throw new IllegalStateException("Duplicate processing rule " + id);
     }
 
+    private static final java.util.Set<ResourceLocation> WITHOUT_INPUT = new java.util.HashSet<>();
+
+    /** The provider can identify a recipe but has no unambiguous consumed item. */
+    public static void noInput(String id) {
+        WITHOUT_INPUT.add(ResourceLocation.parse(id));
+    }
+
     public static boolean recipeSupported(ResourceLocation id) { return !WITHOUT_RECIPE.containsKey(id); }
-    public static boolean inputSupported(ResourceLocation id) { return WITHOUT_RECIPE.getOrDefault(id, true); }
+    public static boolean inputSupported(ResourceLocation id) { return !WITHOUT_INPUT.contains(id) && WITHOUT_RECIPE.getOrDefault(id, true); }
 
     public enum Kind { NONE, ITEM, BLOCK, FLUID, TEXT }
 
@@ -31,7 +38,14 @@ public final class EditorRules {
         /** Returns a translation key or the empty string when the complete draft is valid. */
         public String problem(String filter) {
             // Third-party probes own their text syntax, including literal @ characters.
-            if (kind == Kind.TEXT) return filter.isEmpty() && !optional ? error : "";
+            if (kind == Kind.TEXT || TEXT_VALIDATORS.containsKey(this)) {
+                if (filter.isEmpty()) return optional ? "" : error;
+                int side = filter.indexOf('@');
+                int tag = filter.indexOf('{');
+                if (kind == Kind.ITEM && side >= 0 && (tag < 0 || side < tag)) return "questweft.editor.unsided";
+                var validator = TEXT_VALIDATORS.get(this);
+                return validator == null || validator.test(filter) ? "" : error;
+            }
             int split = filter.indexOf('@');
             if (split >= 0) {
                 if (!sided) return "questweft.editor.unsided";
@@ -88,6 +102,24 @@ public final class EditorRules {
     }
 
     private EditorRules() {}
+
+    // Keep the existing public Rule constructor and providers with unrestricted text syntax.
+    private static final Map<Rule, Predicate<String>> TEXT_VALIDATORS = new java.util.IdentityHashMap<>();
+
+    /** Validate a provider-specific filter as a whole, including any literal @ characters. */
+    public static void textFilter(String key, boolean optional, String error, Predicate<String> accepts) {
+        Objects.requireNonNull(accepts);
+        register(key, Kind.TEXT, optional, false, error, id -> true);
+        TEXT_VALIDATORS.put(forMetric(ResourceLocation.parse(key)), accepts);
+    }
+
+    /** Keep the item picker and delegate validation of the complete text, including tags.
+     * The provider must check registration, allowed items and bounds on the tag syntax. */
+    public static void itemFilter(String key, boolean optional, String error, Predicate<String> accepts) {
+        Objects.requireNonNull(accepts);
+        register(key, Kind.ITEM, optional, false, error, id -> true);
+        TEXT_VALIDATORS.put(forMetric(ResourceLocation.parse(key)), accepts);
+    }
 
     public static void register(String key, Kind kind, boolean optional, boolean sided, String error, Predicate<ResourceLocation> accepts) {
         Rule rule = new Rule(Objects.requireNonNull(kind), optional, sided, Objects.requireNonNull(error), Objects.requireNonNull(accepts));

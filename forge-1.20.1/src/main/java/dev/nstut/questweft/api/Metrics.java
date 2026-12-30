@@ -52,6 +52,15 @@ public final class Metrics {
         long read(BlockEntity target, String filter);
     }
 
+    /** Deduplicate shared physical parts across this evaluation. Use stable equality keys.
+     * Return -2 for a duplicate view and -1 for unknown. Add keys only for measured parts. */
+    public interface MultiProbe extends Probe {
+        long readUnique(BlockEntity target, String filter, java.util.Set<Object> seen);
+        @Override default long read(BlockEntity target, String filter) {
+            return readUnique(target, filter, new java.util.HashSet<>());
+        }
+    }
+
     /** Common setup only. All fields are optional extensions to the existing probe model. */
     public record Presentation(int interval, java.util.function.LongFunction<net.minecraft.network.chat.Component> quantity) {
         public Presentation {
