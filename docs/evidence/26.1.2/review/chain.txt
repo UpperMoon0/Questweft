@@ -1,0 +1,6 @@
+BUILD SUCCESSFUL in 13s
+Questweft linked chain passed 18, partial/self/unlinked/replay rejected
+[04:01:57] [Server thread/INFO] [minecraft/GameTestServer]: All 3 required tests passed :)
+BUILD SUCCESSFUL in 1m 14s
+Questweft recipe choice cancel and save passed
+BUILD SUCCESSFUL in 2m 17s

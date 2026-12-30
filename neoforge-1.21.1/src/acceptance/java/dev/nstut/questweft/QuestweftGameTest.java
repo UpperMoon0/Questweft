@@ -366,12 +366,12 @@ public class QuestweftGameTest {
         hopper.setItem(0, new ItemStack(Items.BREAD, 3));
         var tasks = new java.util.ArrayList<ProcessingTask>();
         for (String kind : java.util.List.of("item_production", "energy_generation", "energy_consumption",
-                "item_throughput", "item_delivery", "fluid_production", "efficiency")) {
+                "item_throughput", "item_delivery", "fluid_production", "efficiency", "chain_production")) {
             var key = ResourceLocation.parse("questweft:" + kind);
             var task = (ProcessingTask) TaskTypes.TYPES.get(key).createTask(51004 + tasks.size(), quest);
             CompoundTag config = new CompoundTag();
             config.putLong("count", 9000);
-            if (kind.equals("item_throughput")) config.putString("scope", "LINKED");
+            if (kind.equals("item_throughput") || kind.equals("chain_production")) config.putString("scope", "LINKED");
             if (kind.equals("item_production")) {
                 config.putString("input", "minecraft:raw_iron");
                 config.putString("output", "minecraft:iron_ingot");
@@ -453,7 +453,11 @@ public class QuestweftGameTest {
                 Processing.recordQuantity(furnace, id, commit, new ItemStack(Items.BREAD), 90);
                 if (mode == 2) Processing.recordFluid(furnace, id, commit, "minecraft:water", 1);
             }
-            test.assertTrue(data.getProgress(metric) == (mode == 0 ? 90 : mode == 1 ? 250 : 1),
+            var multi = new Object();
+            for (int repeat = 0; repeat < 2; repeat++)
+                Processing.recordBatch(furnace, id, multi, java.util.List.of(new ItemStack(Items.BREAD, 2),
+                        new ItemStack(Items.COAL), ItemStack.EMPTY, new ItemStack(Items.BREAD, 4)));
+            test.assertTrue(data.getProgress(metric) == (mode == 0 ? 96 : mode == 1 ? 250 : 1),
                     "Output registration, filter or deduplication failed for " + id);
         }
         var production = TaskTypes.TYPES.get(ResourceLocation.parse("questweft:item_production"));
@@ -567,6 +571,25 @@ public class QuestweftGameTest {
         ResourceEvents.fluidProduced(furnace, fluidToken, null, "water", 500);
         ResourceEvents.fluidProduced(furnace, fluidToken, null, "minecraft:water", 500);
         test.assertTrue(data.getProgress(tasks.get(5)) == 500, "Bad fluid reserved operation or duplicate accepted");
+        var ore = new ItemStack(Items.RAW_IRON);
+        var batchIron = new ItemStack(Items.IRON_INGOT, 2);
+        var finalItems = new ItemStack(Items.IRON_NUGGET, 18);
+        Processing.record(hopper, "questweft:chain_production", new Object(), null, ItemStack.EMPTY, finalItems);
+        test.assertTrue(data.getProgress(tasks.get(7)) == 0, "Public single-machine callback forged chain proof");
+        var chainToken = new Object();
+        var handle = dev.nstut.questweft.api.CommittedChain.begin(furnace, chainToken, ore, batchIron);
+        test.assertTrue(handle != null && dev.nstut.questweft.api.CommittedChain.begin(furnace, chainToken, ore, batchIron) == null,
+                "Repeated chain start");
+        test.assertTrue(!handle.finish(hopper, new ItemStack(Items.IRON_INGOT), finalItems)
+                && !handle.finish(hopper, batchIron, finalItems), "Partial intermediate or reused handle");
+        for (var wrong : java.util.List.of(furnace, receiver)) {
+            var invalid = dev.nstut.questweft.api.CommittedChain.begin(furnace, new Object(), ore, batchIron);
+            test.assertTrue(!invalid.finish(wrong, batchIron, finalItems), "Self or unlinked chain");
+        }
+        var valid = dev.nstut.questweft.api.CommittedChain.begin(furnace, new Object(), ore, batchIron);
+        test.assertTrue(valid.finish(hopper, batchIron, finalItems) && !valid.finish(hopper, batchIron, finalItems)
+                && data.getProgress(tasks.get(7)) == 18, "Chain provenance, quantity or replay");
+        System.out.println("Questweft linked chain passed 18, partial/self/unlinked/replay rejected");
         ResourceEvents.converted(furnace, new Object(), 4, 5);
         ResourceEvents.converted(furnace, new Object(), 1, 2);
         furnace.setItem(2, new ItemStack(Items.IRON_INGOT, 7));

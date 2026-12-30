@@ -233,7 +233,7 @@ public final class ProcessingTask extends Task {
         var unit = net.minecraft.network.chat.Component.translatable(outputRule() != null ? outputRule().unit() : switch (kind()) {
             case "questweft:fluid_production" -> "questweft.metric.questweft.fluid.unit";
             case "questweft:energy_generation", "questweft:energy_consumption" -> "questweft.metric.questweft.energy.unit";
-            case "questweft:item_production", "questweft:item_delivery", "questweft:item_throughput" -> "questweft.metric.questweft.items.unit";
+            case "questweft:chain_production", "questweft:item_production", "questweft:item_delivery", "questweft:item_throughput" -> "questweft.metric.questweft.items.unit";
             default -> "questweft.observe.units";
         });
         list.add(net.minecraft.network.chat.Component.translatable("questweft.observe.rolling",
@@ -362,11 +362,23 @@ public final class ProcessingTask extends Task {
         }
     }
 
+    static void chain(BlockEntity destination, Object operation, ItemStack input, ItemStack output) {
+        distribute(destination, ChainLinks.OUTPUT, operation, null, input,
+                filter -> matches(filter, output) ? output.getCount() : 0);
+    }
+
     public static void quantity(BlockEntity source, Identifier key, Object operation, @org.jetbrains.annotations.Nullable Identifier recipe,
                               ItemStack input, ItemStack output, String fluid, long amount) {
-        if (amount <= 0) return;
+        if (amount <= 0 || ChainLinks.OUTPUT.equals(key)) return;
         distribute(source, key, operation, recipe, input,
                 filter -> (fluid == null ? matches(filter, output) : filter.isEmpty() || filter.equals(fluid)) ? amount : 0);
+    }
+
+    public static void outputBatch(BlockEntity source, Identifier key, Object operation,
+                                   java.util.Map<String, Long> amounts) {
+        var rule = dev.nstut.questweft.api.Processing.output(key);
+        if (rule == null || rule.fluid() || rule.jobs()) return;
+        distribute(source, key, operation, null, ItemStack.EMPTY, filter -> amounts.getOrDefault(filter, 0L));
     }
 
     public static void batch(BlockEntity source, Object operation, Identifier recipe, ItemStack input,
@@ -405,7 +417,12 @@ public final class ProcessingTask extends Task {
     @Override public void fillConfigGroup(EditableConfigGroup group) {
         super.fillConfigGroup(group);
         var draft = selection.edit(group, false, false, exclusive);
-        if (allowsRecipe()) group.addString("recipe", recipe, v -> recipe = v, "", null).setNameKey("questweft.editor.recipe");
+        if (allowsRecipe() && !kind().equals("questweft:chain_production")) {
+            group.addString("recipe", recipe, v -> recipe = v, "", null).setNameKey("questweft.editor.recipe");
+            if (!RecipeChoices.labels.isEmpty()) group.addEnum("choose_recipe", "", v -> {
+                if (!v.isEmpty()) recipe = v;
+            }, Picker.choices(RecipeChoices.labels)).setNameKey("questweft.editor.choose_recipe");
+        }
         boolean acceptsInput = allowsRecipe() && !fluidOutput();
         if (acceptsInput) group.addString("input", input, v -> input = v, "", null).setNameKey("questweft.editor.input");
         var typed = power() ? null : group.addString("output", output, v -> output = v, "", null)

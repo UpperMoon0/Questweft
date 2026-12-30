@@ -68,6 +68,16 @@ public final class Processing {
         ProcessingTask.quantity(source, key, operation, null, ItemStack.EMPTY, ItemStack.EMPTY, fluid.toString(), amount);
     }
 
+    /** One committed operation with several accepted output stacks. Never report possible drops. */
+    public static void recordBatch(BlockEntity source, String id, Object operation, java.util.List<ItemStack> moved) {
+        if (source == null || operation == null || moved == null || moved.isEmpty()) return;
+        var key = ResourceLocation.parse(id);
+        var rule = output(key);
+        if (rule == null || rule.fluid || rule.jobs) return;
+        var amounts = ResourceEvents.quantities(moved);
+        if (!amounts.isEmpty()) ProcessingTask.outputBatch(source, key, operation, amounts);
+    }
+
     /** The stack identifies the resource. The committed quantity may exceed a stack. */
     public static void recordQuantity(BlockEntity source, String id, Object operation, ItemStack item, long amount) {
         if (source == null || item == null || item.isEmpty() || amount <= 0) return;

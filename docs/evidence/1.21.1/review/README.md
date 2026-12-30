@@ -17,3 +17,34 @@ These are isolated client checks. They do not establish network propagation of t
 
 The Mekanism pack also tests the hydrogen selector and both SPS tasks. The latter save
 antimatter and polonium respectively without recipe, input or item picker controls.
+
+## Two linked machines and mixed output batches
+
+[Build and runtime checks](chain.txt) use the same profiles above. The public API
+matches the CommittedChain convention on Forge 1.12.2. The trusted caller must
+carry the handle with the exact batch. Example inside a server callback after the
+first commit, followed by the actual second commit in the same tick:
+
+```java
+var chain = CommittedChain.begin(firstMachine, operation, rawInput, intermediate);
+// The caller transfers and consumes the whole intermediate before reporting the final result.
+if (chain != null && secondCommitted) chain.finish(secondMachine, consumed, finalOutput);
+```
+
+Use questweft:chain_production with the first input and final output filters.
+Bind both machines explicitly to one team and include the final machine in scope.
+The handle is single-use and expires next tick. Do not persist it, infer provenance
+from equal stacks, or combine unrelated operations. The GameTest supplies controlled
+callbacks on a real furnace and hopper. Two ingots in the intermediate gave 18
+nuggets once. A partial intermediate, self, unlinked destination, generic Processing.record
+and replay were rejected. This does not trace arbitrary automation across ticks.
+
+For a registered item quantity metric call Processing.recordBatch(source, type,
+operation, stacks) once with all accepted drops. The test adds 2 and 4 bread with
+coal and an empty slot twice under one token. Only 6 matching units are added to
+the previous 90. The fluid and job controls remain unchanged.
+
+The client selector uses synced recipe names and retains the manual ID field.
+The editor test injects one label at the title screen and checks cancel and save.
+NeoForge 21.1.240 RecipesUpdatedEvent.getRecipeManager supplies the client's recipes.
+The cache is replaced on reload and cleared at logout.

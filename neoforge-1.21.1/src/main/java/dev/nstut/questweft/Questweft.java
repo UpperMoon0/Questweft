@@ -65,6 +65,7 @@ public final class Questweft {
             });
             UnavailableTask.register();
             CompoundTask.register();
+            dev.nstut.questweft.api.Processing.register("questweft:chain_production", "minecraft:item/chain");
             dev.nstut.questweft.api.Processing.register("questweft:item_production", "minecraft:item/iron_ingot");
             dev.nstut.questweft.api.Processing.register("questweft:fluid_production", "minecraft:item/water_bucket");
             dev.nstut.questweft.api.Processing.register("questweft:energy_generation", "minecraft:item/redstone");

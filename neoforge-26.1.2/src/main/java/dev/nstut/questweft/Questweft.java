@@ -42,6 +42,11 @@ public final class Questweft {
         Linker.register(bus);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerAboutToStartEvent event) ->
                 HandIns.journal(event.getServer()).ready());
+        // ClientRecipeContainer does not expose furnace recipe IDs on this version.
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.OnDatapackSyncEvent event) ->
+                event.sendRecipes(net.minecraft.world.item.crafting.RecipeType.SMELTING,
+                        net.minecraft.world.item.crafting.RecipeType.BLASTING,
+                        net.minecraft.world.item.crafting.RecipeType.SMOKING));
         bus.addListener(Observation::register);
         bus.addListener(this::setup);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, Placements::placed);
@@ -65,6 +70,7 @@ public final class Questweft {
             });
             UnavailableTask.register();
             CompoundTask.register();
+            dev.nstut.questweft.api.Processing.register("questweft:chain_production", "minecraft:item/chain");
             dev.nstut.questweft.api.Processing.register("questweft:item_production", "minecraft:item/iron_ingot");
             dev.nstut.questweft.api.Processing.register("questweft:fluid_production", "minecraft:item/water_bucket");
             dev.nstut.questweft.api.Processing.register("questweft:energy_generation", "minecraft:item/redstone");

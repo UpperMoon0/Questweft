@@ -92,6 +92,20 @@ final class Bindings extends SavedData {
         if (operations.advance(server.getTickCount())) lockedAtCommit.clear();
     }
 
+    // Identity matters here. Removing and replacing a link invalidates an in-flight batch.
+    Object explicitLink(BlockEntity entity) {
+        if (entity.isRemoved() || entity.getLevel() == null || entity.getLevel().getServer() != server) return null;
+        var pos = new Position(location(entity));
+        var owner = owners.get(pos);
+        if (owner == null) return null;
+        var link = bindings.get(owner).get(pos);
+        return resolve(link) == entity && owner.equals(attributed(entity)) ? link : null;
+    }
+
+    boolean sameOwner(UUID owner, BlockEntity entity) {
+        return explicitLink(entity) != null && owner.equals(owners.get(new Position(location(entity))));
+    }
+
     UUID owner(BlockEntity entity, Identifier key, Object operation, boolean exclusive) {
         UUID id = attributed(entity);
         if (id == null || resolve(location(entity)) != entity) return null;

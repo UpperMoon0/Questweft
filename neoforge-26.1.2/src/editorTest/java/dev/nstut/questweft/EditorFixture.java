@@ -152,6 +152,26 @@ public final class EditorFixture {
             if (!payment.getAltTitle().getString().contains("minecraft:bread")) throw new AssertionError("Lost selected payment");
             System.out.println("Questweft " + id + " validated effective payment item");
         }
+        String smelt = "minecraft:iron_ingot_from_smelting_raw_iron";
+        RecipeChoices.labels = java.util.Map.of(smelt, net.minecraft.network.chat.Component.literal("Smelt iron"));
+        try {
+            var made = TaskTypes.TYPES.get(Identifier.parse("questweft:item_production")).create(10128, parent);
+            var cfg = new dev.ftb.mods.ftblibrary.client.config.EditableConfigGroup("ftbquests");
+            var options = made.createSubGroup(cfg);
+            made.fillConfigGroup(options);
+            options.getValues().removeIf(v -> v.getPath().endsWith(".title"));
+            var recipe = (dev.ftb.mods.ftblibrary.client.config.editable.EditableEnum<String>) options.getValues().stream()
+                    .filter(v -> v.getPath().endsWith(".choose_recipe")).findFirst().orElseThrow();
+            recipe.updateValue(smelt);
+            cfg.save(false);
+            if (made.getAltTitle().getString().contains(smelt)) throw new AssertionError("Cancelled recipe");
+            recipe.updateValue(smelt);
+            cfg.save(true);
+            if (!made.getAltTitle().getString().contains(smelt)) throw new AssertionError("Lost selected recipe");
+            System.out.println("Questweft recipe choice cancel and save passed");
+        } finally {
+            RecipeChoices.labels = java.util.Map.of();
+        }
         var item = TaskTypes.TYPES.get(Identifier.parse("questweft:items")).create(10121, parent);
         item.onCreated();
         var other = new Quest(10122, chapter);

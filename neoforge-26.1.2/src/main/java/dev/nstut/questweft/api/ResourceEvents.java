@@ -22,15 +22,20 @@ public final class ResourceEvents {
     public static void producedBatch(BlockEntity source, Object token, Identifier recipe, ItemStack input,
                                      java.util.List<ItemStack> accepted) {
         if (source == null || token == null || input == null || accepted == null || accepted.isEmpty()) return;
+        var amounts = quantities(accepted);
+        if (!amounts.isEmpty()) ProcessingTask.batch(source, token, recipe, input, amounts);
+    }
+
+    static java.util.Map<String, Long> quantities(java.util.List<ItemStack> accepted) {
         var amounts = new java.util.HashMap<String, Long>();
         for (var stack : accepted) {
-            if (stack == null) return;
+            if (stack == null) return java.util.Map.of();
             if (stack.isEmpty()) continue;
             String id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
             amounts.merge(id, (long) stack.getCount(), Math::addExact);
             amounts.merge("", (long) stack.getCount(), Math::addExact);
         }
-        if (!amounts.isEmpty()) ProcessingTask.batch(source, token, recipe, input, amounts);
+        return amounts;
     }
 
     public static void fluidProduced(BlockEntity source, Object token, Identifier recipe, String fluid, long millibuckets) {
