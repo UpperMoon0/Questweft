@@ -4,13 +4,15 @@ The implementation starts at [62194d6](https://github.com/UpperMoon0/Questweft/c
 
 ## Current 0.0.1 review
 
+See the [review regressions and pinned adapter evidence](review/README.md#adapter-regressions-on-the-reviewed-branches) for the miner batch, Generators restoration, SPS chemistry, basin selectors, disk percentages and CPU attribution.
+
 | Scope | Evidence |
 | --- | --- |
 | #2 shared ownership and payments | [Gating, proxy identity and recovery](review/README.md), [claim transfers](review/claims.md), [party transfer and disbanding](review/transfer.md), [two automatic cycles](auto-repeat/README.md), [item and mixed payouts](review/items.md), [reduced manual XP](review/reduced.md), [dedicated first transactions](review/dedicated.md) |
-| #3 operation and condition controls | [Committed quantities, linked routes, furnace and stock checks](review/combined-round2.txt) |
+| #3 operation and condition controls | [Committed quantities, linked routes, furnace and stock checks](review/combined-round3.txt) |
 | #4 editor and feedback | [Blank chapter and cancel](menu/README.md), [native submission and restart](submission/README.md), [player diagnostics](diagnostics/README.md) |
-| #5 providers and scripting | [Independent Forge mod](review/README.md#independent-extension), [KubeJS](packaged/README.md) |
-| #6 installation and lifecycle | [Installed mods and rollbacks](packaged/README.md), [missing provider](provider/README.md), [multiplayer](clients.md), [factory restarts](factory/README.md) |
+| #5 providers and scripting | [Independent Forge mod](review/README.md#independent-extension), [scripted furnace](packaged/matrix/kiln.md), [earlier provider binary](review/README.md#combined-binaries-and-earlier-provider) |
+| #6 installation and lifecycle | [installed gameplay](packaged/matrix/README.md), [installed mods and rollbacks](packaged/README.md), [missing provider](provider/README.md), [multiplayer](clients.md), [factory restarts](factory/README.md) |
 | #7 performance | [Accounting](performance/README.md), [combined factories](performance/soak/README.md), [active export traffic](performance/traffic/README.md), [connected client JFR](performance/connected/README.md), [receipt pages](review/indexed.txt) |
 | #8 pack setup | [Authoring guide](authoring.md), [importable bakery](examples/README.md) |
 

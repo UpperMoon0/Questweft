@@ -9,6 +9,9 @@ Each row used Forge 47.4.21, Java 17 and matching dedicated and integrated serve
 | Core and Create | Creative motor with shaft, RPM | [Transcript](Create.txt) · [F2](installed-Create.png) |
 | Core and Mekanism | Basic energy cube initialized with 10,000 J, stored energy | [Transcript](Mekanism.txt) · [F2](installed-Mekanism.png) |
 | Core and Refined Storage | Creative controller with cable, online | [Transcript](Refined-Storage.txt) · [F2](installed-Refined-Storage.png) |
+| All five, first trial | All five devices, one team | [Transcript](first-combined.txt) · [F2](first-combined.png) |
+| All five, exact bonus build | All five devices, one team | [Transcript](second-combined.txt) · [F2](second-combined.png) |
+| All five, final split-flow build | All five devices, one team | [Transcript](all.txt) · [F2](installed-all.png) |
 
 An empty cube gave no credit, including an uninitialized creative cube. The checked fixture uses explicit stored energy. The single-profile trials span two builds. Core, AE2 and Create used Core 02888d2b (aecc221 era), AE2 b4b5b9d and Create 813d7cf where relevant. Mekanism 3bfa866 and Refined Storage eb805ce used Core b74a02d6 before exact bonus tracking. Use the full per-run SHA-256 values to identify the artifacts. The [scripted furnace](kiln.md) used a separate KubeJS installation.
 
@@ -25,3 +28,7 @@ python3 -B gameplay_report.py "$CANDIDATES/$mode" "$CLIENT"
 ```
 
 The reporter compares the server manifest with freshly computed hashes from the client, checks both saves and copies the screenshot. Replays write evidence images, so use a disposable checkout. Offline service lookups, version checks, external asset index and icon requests can fail. The Create profile also logged a GLSL 4.60 compiler diagnostic on Mesa. These runs cover software-rendered entry and saved gameplay, with no claims about online authentication, shader compatibility or frame rate.
+
+The first two all-mod clients loaded six chapters and nineteen quests and saved all five checked tasks at 1/1. The first used Core b74a02d6 and Mekanism 3bfa866. The second used Core eff0c75 (SHA-256 prefix cedf036f) and Mekanism 8675e34. Both used AE2 aff3205, Create a2210f5 and Refined Storage eb805ce. The first two images are archived under first-combined.png and second-combined.png. The two sets of full hashes appear in the transcripts. The [development check](../../review/combined-round3.txt) used the second set of adapter inputs with the earlier Workshop JAR. Generators was absent. See the [separate optional-provider check](../../review/README.md#adapter-regressions-on-the-reviewed-branches) for removal and restoration.
+
+The last run repeated the same installed check with Core eff0c75, Create 2b49090, AE2 aff3205, Mekanism 8675e34 and Refined Storage eb805ce. It changed only the Create JAR from the previous trial. All five device tasks again saved 1/1 and completed. The [separate Create server check](https://github.com/UpperMoon0/Questweft-Create/blob/2b490903d647b96a852e6efdfad39b8039fe13f6/docs/evidence/1.20.1/flow11.log.txt) exercised the two-sink split and rejected a loop over the same handler. The combined client checks RPM.
