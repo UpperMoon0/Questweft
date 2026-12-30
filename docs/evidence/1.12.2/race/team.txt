@@ -1,0 +1,25 @@
+623fc574f0227fec6cc9e26c3879a605f9b4499c0078ff085291901a5495a6ac  mods/ftb-library-237167.jar
+3f6a674ac0d8678fd0b127e6930199f32848fe47d1689e44c72976bfb24c7385  mods/ftb-quests-289412.jar
+cdffbb810f75db50afce9681374f0604e4c1ed2dcfe768cff5b4e17d5384166b  mods/item-filters-309674.jar
+ecfcdc536386d42c4da548ce9a3c46946cbb08a38f3969a6055cb26d1b481aa8  mods/questweft-forge-1.12.2-0.0.1.jar
+[04:55:47] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.HistoryClient:chat:27]: HISTORY_CHAT WeftB joined the game
+[04:55:48] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.HistoryClient:chat:27]: HISTORY_CHAT Teleported WeftA to 0.5, 101.0, 0.5
+[04:55:48] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.HistoryClient:chat:27]: HISTORY_CHAT Teleported WeftB to 0.5, 101.0, 0.5
+[04:55:48] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.HistoryClient:chat:27]: HISTORY_CHAT Given [Bread] * 5 to WeftB
+[04:55:52] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.HistoryClient:run:79]: RACE initial WeftA xp=7
+[04:55:52] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.HistoryClient:run:84]: RACE payment WeftA ms=1798606552189
+[04:55:52] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.HistoryClient:chat:27]: HISTORY_CHAT Hand-in 12340000-0000-4000-8000-000000000001
+[04:55:52] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.HistoryClient:chat:27]: HISTORY_CHAT Nothing consumed. Use survival mode, load your primary link and check the held item, amount and matching orders.
+[04:55:52] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.HistoryClient:chat:27]: HISTORY_CHAT Hand-in 12340000-0000-4000-8000-000000000001
+[04:55:52] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.HistoryClient:chat:27]: HISTORY_CHAT Nothing consumed. Use survival mode, load your primary link and check the held item, amount and matching orders.
+[04:55:55] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.HistoryClient:run:93]: RACE claim WeftA ms=1798606555064
+[04:55:57] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.HistoryClient:run:98]: HISTORY_PASS WeftA bread=5 xp=7 progress=0
+[04:55:52] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.HistoryClient:run:79]: RACE initial WeftB xp=0
+[04:55:52] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.HistoryClient:run:84]: RACE payment WeftB ms=1798606552147
+[04:55:52] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.HistoryClient:chat:27]: HISTORY_CHAT Hand-in 12340000-0000-4000-8000-000000000002
+[04:55:52] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.HistoryClient:chat:27]: HISTORY_CHAT Handed in 3 items.
+[04:55:52] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.HistoryClient:chat:27]: HISTORY_CHAT Hand-in 12340000-0000-4000-8000-000000000002
+[04:55:52] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.HistoryClient:chat:27]: HISTORY_CHAT Existing operation. No new payment attempted.
+[04:55:54] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.HistoryClient:run:93]: RACE claim WeftB ms=1798606554972
+[04:55:57] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.HistoryClient:run:98]: HISTORY_PASS WeftB bread=2 xp=7 progress=0
+PASS 4 settled receipts, combined bread 7, XP 14
