@@ -13,7 +13,17 @@ def check(path):
     pages = re.findall(r"MENU_BOUNDS x=(-?\d+) y=(-?\d+) w=(\d+) h=(\d+)", client)
     clicks = re.findall(r"MENU_CLICK step=\d+ x=(-?\d+) y=(-?\d+) button=\d+", client)
     tasks = re.findall(r"MENU_ALL tasks=(\d+) plus Image", client)
-    if path.parent.name == "search":
+    if path.parent.name == "selectors":
+        for task, value in (("questweft_create:mixing", "fixture:basin"),
+                            ("questweft_create:compacting", "fixture:basin"),
+                            ("questweft_mekanism:sps_polonium_consumed", "mekanism:polonium"),
+                            ("questweft_mekanism:sps_antimatter_produced", "mekanism:antimatter")):
+            row, = [line for line in client.splitlines() if line.startswith(f"MENU_SELECTOR {task} reopened {value} fields=")]
+            fields = set(row.split("fields=[")[1].rstrip("]").split(", "))
+            expected = {"recipe"} if value == "fixture:basin" else {"output"}
+            if fields.intersection({"recipe", "input", "output", "choose_input", "choose_output", "choose_fluid"}) != expected:
+                raise ValueError(row)
+    if path.parent.name in ("search", "selectors"):
         if "MENU_MEMBERS multiword selection and 64 IDs passed" not in client:
             raise ValueError("Missing compound test")
         for key in ("hand_in", "personal_hand_in"):

@@ -108,8 +108,49 @@ public final class MenuClient {
     }
 
     @SuppressWarnings("unchecked")
-    private static void payments(dev.ftb.mods.ftbquests.quest.Chapter chapter) {
+    private static void payments(dev.ftb.mods.ftbquests.quest.Chapter chapter) throws java.io.IOException {
         var quest = new dev.ftb.mods.ftbquests.quest.Quest(0x201381, chapter);
+        for (String key : java.util.List.of("questweft_create:mixing", "questweft_create:compacting",
+                "questweft_mekanism:sps_polonium_consumed", "questweft_mekanism:sps_antimatter_produced")) {
+            var type = TaskTypes.TYPES.get(ResourceLocation.parse(key));
+            if (type == null) continue;
+            var task = type.createTask(0x201384, quest);
+            var group = new dev.ftb.mods.ftblibrary.config.ConfigGroup(key);
+            task.fillConfigGroup(group);
+            var fields = new java.util.HashMap<String, ConfigValue<?>>();
+            group.getValues().forEach(v -> fields.put(v.id, v));
+            for (var id : java.util.List.of("choose_output", "choose_input", "input", "choose_fluid"))
+                check(!fields.containsKey(id), key + " unexpected picker " + id);
+            if (key.startsWith("questweft_create:")) {
+                check(fields.containsKey("recipe") && !fields.containsKey("output"), key + " item selector");
+                ((ConfigValue<String>) fields.get("recipe")).setCurrentValue("fixture:basin");
+            } else {
+                check(!fields.containsKey("recipe") && fields.containsKey("output"), key + " chemical selector");
+                ((ConfigValue<Selection.Scope>) fields.get("scope")).setCurrentValue(Selection.Scope.LINKED);
+                ((ConfigValue<Long>) fields.get("count")).setCurrentValue(1000L);
+                var value = (ConfigValue<String>) fields.get("output");
+                var preview = (Picker.Preview) fields.get("validation");
+                value.setCurrentValue("mekanism:pellet_antimatter");
+                check(preview.problem().equals("questweft.editor.invalid_chemical"), key + " accepted pellet");
+                value.setCurrentValue(key.contains("polonium") ? "mekanism:polonium" : "mekanism:antimatter");
+                check(preview.problem().isEmpty(), key + " rejected chemical");
+            }
+            group.getValues().forEach(ConfigValue::applyValue);
+            var tag = new net.minecraft.nbt.CompoundTag();
+            task.writeData(tag);
+            var restored = type.createTask(0x201385, quest);
+            restored.readData(tag);
+            var reopened = new dev.ftb.mods.ftblibrary.config.ConfigGroup(key);
+            restored.fillConfigGroup(reopened);
+            var active = fields.containsKey("recipe") ? "recipe" : "output";
+            check(reopened.getValues().stream().anyMatch(v -> v.id.equals(active) && tag.getString(active).equals(v.getValue())
+                    && !tag.getString(active).isEmpty()), key + " lost selector");
+            if (key.endsWith(":sps_antimatter_produced")) {
+                check(tag.getLong("count") == 1000 && tag.getString("scope").equals("LINKED"), "Lost scope or amount");
+                Files.writeString(ROOT.resolve("edited-sps.snbt"), tag.toString());
+            }
+            System.out.println("MENU_SELECTOR " + key + " reopened " + tag.getString(active) + " fields=" + fields.keySet());
+        }
         for (String key : java.util.List.of("hand_in", "personal_hand_in")) {
             var task = new ProcessingTask(0x201382, quest, ResourceLocation.parse("questweft:" + key), true);
             var group = new dev.ftb.mods.ftblibrary.config.ConfigGroup(key);

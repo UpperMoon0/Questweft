@@ -43,3 +43,15 @@ python3 -B tools/forge-1.20.1/menu/audit.py docs/evidence/1.20.1/menu/{960,1280}
 The harness opened a blank chapter, traversed all pages, cancelled, checked the chapter was still empty, typed [brea](search/search.png) and clicked the result in the same frame as the pointer move. The server saved a 33-bread, 1200-tick objective and the client [received the same ID](search/objective.png). A test-only list supplied apple, bread and carrot. A second native overlay with a [fixture task title](search/members.png) selected a single ID for the query “Bake bread”. Reopening and accepting a 64-ID list preserved all 1087 characters.
 
 Before mouse traversal the client instantiated both payment config groups. It set the FTB config values for blank, missing, short, malformed and air outputs and verified each preview error. A nonempty picker cleared the error and the applied tag contained bread instead of the typed apple. The payment assertions operate on actual config objects without clicking the item grid. Run the procedure above and pass search/960.txt to the same audit script to verify this capture.
+
+## Recipe-only basins and chemical selectors
+
+With [these staged artifacts](selectors/staged.sha256), the ForgeGradle development client joined the dedicated GameTest using Core classes and mapped adapters. The [960×540 trace](selectors/960.txt) covers 238 tasks plus Image, 28 menu views and 41 mouse clicks. It includes [opening the menu](selectors/menu.png), cancelling to zero quests and [saving the stock objective](selectors/objective.png). The dedicated server confirmed task 34976B2DE2282AEA and the client received that same ID.
+
+Before the mouse traversal, the client instantiated FTB tasks, exercised their native configuration groups, applied values, serialized, deserialized and reopened the fields. Mixing and compacting exposed only recipe selection among the process filters. Both SPS tasks rejected the pellet item and reopened their respective chemical IDs. The [antimatter task settings](selectors/edited-sps.snbt) retain LINKED scope and count 1000. Their SHA-256 is 2a2d7629eac0c6ccd3d8760668f323f7a5c45b63456ea4e6bf2c3978c60c634b. This file contains task settings for the Mekanism fixture. Only the separate stock objective went through mouse submission and server sync.
+
+To reproduce, use the 960-wide invocation above. To audit the captured trace alongside previous runs from the repository root, run the following.
+
+```sh
+python3 -B tools/forge-1.20.1/menu/audit.py docs/evidence/1.20.1/menu/{selectors/960,search/960,960,1280}.txt
+```
