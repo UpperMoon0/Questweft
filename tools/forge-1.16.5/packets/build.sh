@@ -6,13 +6,6 @@ dest=$(realpath -m "${1:?new isolated copy}")
 shift
 mkdir "$dest"
 cp -r "$base"/forge-1.16.5/{build.gradle,settings.gradle,src} "$dest/"
-# Keep the copied project self-contained, including the shared release configuration.
-if grep -Fq '../gradle/release.gradle' "$dest/build.gradle"; then
-    mkdir "$dest/gradle"
-    cp "$base/gradle/release.gradle" "$dest/gradle/"
-    cp "$base/LICENSE" "$dest/"
-    sed -i -e 's|\.\./gradle/release\.gradle|gradle/release.gradle|g' -e 's|\.\./LICENSE|LICENSE|g' "$dest/build.gradle"
-fi
 cp "$fixture"/Packet*.java "$dest/src/main/java/dev/nstut/questweft/"
 mkdir "$dest/mapped"
 cp "${MAPPED_MODS:-$base/forge-1.16.5/build/run-client/mods}"/*.jar "$dest/mapped/"
