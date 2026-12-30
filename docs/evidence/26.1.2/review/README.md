@@ -62,3 +62,15 @@ It limits input to 512 characters and 16 opening delimiters and caches at most 1
 A bare item matches all its stacks. A specified component must match exactly. Additional
 unmentioned components are permitted. A test with bread and minecraft:custom_data={tier:3}
 rejects missing data, tier 4 and an unknown component. It accepts a bare bread filter.
+
+## Connected recipe selection
+
+The [network fixture](../../../../tools/packet-load-26.1.2/) can also verify the
+client catalog. Use the [RS inputs](sync-pack.sha256), prepare the profile and
+set `JAVA_TOOL_OPTIONS=-Dquestweft.checkRecipes=true` for the Python launch.
+The [connected client](recipes.txt) received 1,952 entries and selected
+minecraft:iron_ingot_from_smelting_raw_iron through a new task's FTB enum.
+The local draft retained that recipe on save. This test does not send the draft
+to the server. The separate author and observer profile tests server persistence.
+The same session passed all six [traffic and ownership checks](connected.txt).
+[Packet counts](packets.csv) cover the steady windows after login and recipe sync.
