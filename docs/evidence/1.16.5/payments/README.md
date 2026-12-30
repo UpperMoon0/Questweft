@@ -1,0 +1,5 @@
+# Exact payment validation in the Forge 1.16.5 editor
+
+Use the [author test](../../../../tools/forge-1.16.5/author/README.md) with `--menu-only`. The 800×480 mapped client opened a blank chapter and saved nine objectives on the server. The supplemental [hand-in checks](events.txt) exercise local native FTB ConfigGroup drafts for shared and personal hand-ins. These two drafts were never sent as new quests. [Server hashes](mods.sha256) identify the disposable fixture and the earlier adapter set.
+
+Enter an exact item such as minecraft:bread or use the picker. The selected stack takes precedence over typed text. Both forms rejected blank text, missing namespace, malformed ID, air, an unknown item and a face suffix before any setter ran. A registered typed item passed. Choosing bread over invalid text, cancelling and reopening left the original blank value. Saving the selection instead reopened as minecraft:bread. This change validates editor input without rewriting existing saved tasks. The server still checks the actual submitted stack, available quantity, scope and payment receipt.

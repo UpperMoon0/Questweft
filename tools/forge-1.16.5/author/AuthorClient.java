@@ -99,6 +99,7 @@ public final class AuthorClient {
                 sent++;
             } else {
                 verifyCompound(chapter);
+                verifyPayments(chapter);
                 mark("authored");
                 done = true;
             }
@@ -180,6 +181,39 @@ public final class AuthorClient {
     }
 
     // Keep this draft local. Use real synchronized IDs without adding a tenth objective.
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    private static void verifyPayments(Chapter chapter) {
+        for (String id : new String[]{"questweft:hand_in", "questweft:personal_hand_in"}) {
+            Task task = TaskType.createTask(new Quest(chapter), id);
+            for (String bad : new String[]{"", "bread", "BAD:id", "minecraft:air", "questweft:unknown", "minecraft:bread@north"}) {
+                ConfigGroup fields = compoundFields(task);
+                ConfigValue text = value(fields,"output");
+                text.value = bad;
+                check(EditorDraft.invalid(fields),"Bad payment accepted " + bad);
+                fields.save(true);
+                check(value(compoundFields(task),"output").value.equals(""),"Invalid edit saved");
+            }
+            ConfigGroup fields = compoundFields(task);
+            ConfigValue text = value(fields,"output");
+            text.value = "minecraft:stick";
+            check(!EditorDraft.invalid(fields),"Typed payment");
+            text.value = "BAD:id";
+            ConfigValue picked = value(fields,"choose_output");
+            picked.value = new net.minecraft.item.ItemStack(net.minecraft.item.Items.BREAD);
+            check(!EditorDraft.invalid(fields),"Picker did not override text");
+            fields.save(false);
+            check(value(compoundFields(task),"output").value.equals(""),"Cancelled payment saved");
+            fields = compoundFields(task);
+            text = value(fields,"output");
+            text.value = "BAD:id";
+            picked = value(fields,"choose_output");
+            picked.value = new net.minecraft.item.ItemStack(net.minecraft.item.Items.BREAD);
+            fields.save(true);
+            check(value(compoundFields(task),"output").value.equals("minecraft:bread"),"Payment picker lost");
+            System.out.println("AUTHOR_PAYMENT " + id + " invalid=6 typed picker cancel reopen");
+        }
+    }
+
     private static void verifyCompound(Chapter chapter) {
         Quest local = new Quest(chapter);
         Task task = TaskType.createTask(local, "questweft:compound");

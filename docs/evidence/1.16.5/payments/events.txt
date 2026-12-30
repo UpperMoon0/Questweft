@@ -1,0 +1,4 @@
+[04:02:01] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:tick:92]: AUTHOR_TREE_SYNC quest=2AEBCCB73F7C27AF task=72449D1C6BA11486 x=2.0 y=1.5
+[04:02:02] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:verifyCompound:241]: AUTHOR_COMPOUND scope cancel save reopen duplicate-rejected 72449D1C6BA11486 7B86582814217A12
+[04:02:02] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:verifyPayments:213]: AUTHOR_PAYMENT questweft:hand_in invalid=6 typed picker cancel reopen
+[04:02:02] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:verifyPayments:213]: AUTHOR_PAYMENT questweft:personal_hand_in invalid=6 typed picker cancel reopen

@@ -436,11 +436,13 @@ public final class ProcessingTask extends Task {
         if (!personal()) group.addBool("renew", renew, v -> renew = v, false).setNameKey("questweft.editor.renew");
         if (allowsRecipe()) group.addString("recipe", recipe, v -> recipe = v, "", null).setNameKey("questweft.editor.recipe");
         if (allowsRecipe() && !fluidFilter()) group.addString("input", input, v -> input = v, "", null).setNameKey("questweft.editor.input");
-        if (!power()) group.addString("output", output, v -> output = v, "", null).setNameKey(exclusive ? "questweft.editor.payment" : fluidFilter() ? "questweft.editor.fluid" : "questweft.editor.output");
+        ConfigValue<String> typed = power() ? null : group.addString("output", output, v -> output = v, "", null);
+        if (typed != null) typed.setNameKey(exclusive ? "questweft.editor.payment"
+                : fluidFilter() ? "questweft.editor.fluid" : "questweft.editor.output");
         if (allowsRecipe() && !fluidFilter())
             Picker.item(group, "choose_input", false, id -> input = id);
-        if (!power() && !fluidFilter())
-            Picker.item(group, "choose_output", false, id -> output = id);
+        ConfigValue<ItemStack> picked = power() || fluidFilter() ? null
+                : Picker.item(group, "choose_output", false, id -> output = id);
         if (fluidFilter()) group.add("choose_fluid",
                 new dev.ftb.mods.ftblibrary.config.FluidConfig(true), net.minecraft.fluid.Fluids.EMPTY, fluid -> {
                     if (fluid != null && fluid != net.minecraft.fluid.Fluids.EMPTY)
@@ -458,6 +460,15 @@ public final class ProcessingTask extends Task {
             @Override String problem() {
                 String issue = draft.problem();
                 if (!issue.isEmpty()) return issue;
+                if (exclusive) {
+                    // The picker setter follows the text setter in the native save order.
+                    String payment = picked.value.isEmpty() ? typed.value : Registry.ITEM.getKey(picked.value.getItem()).toString();
+                    ResourceLocation id = ResourceLocation.tryParse(payment);
+                    if (id == null || !id.toString().equals(payment)
+                            || !net.minecraftforge.registries.ForgeRegistries.ITEMS.containsKey(id)
+                            || Registry.ITEM.get(id) == net.minecraft.item.Items.AIR)
+                        return "questweft.editor.invalid_payment";
+                }
                 if (keepBest != null && keepBest.value && (width.value == 0 || duration.value > 0 || fixed.value))
                     return "questweft.editor.invalid_interval";
                 if (multiplier != null && Window.target(units.value, multiplier.value) == 0)

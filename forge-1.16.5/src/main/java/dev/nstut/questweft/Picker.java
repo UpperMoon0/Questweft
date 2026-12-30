@@ -87,14 +87,17 @@ final class Picker {
         };
     }
 
-    static void item(dev.ftb.mods.ftblibrary.config.ConfigGroup group, String id, boolean block, Consumer<String> apply) {
+    static dev.ftb.mods.ftblibrary.config.ItemStackConfig item(dev.ftb.mods.ftblibrary.config.ConfigGroup group, String id, boolean block, Consumer<String> apply) {
         Consumer<ItemStack> select = stack -> {
             if (stack == null || stack.isEmpty()) return;
             if (block) {
                 if (stack.getItem() instanceof BlockItem) apply.accept(net.minecraft.util.registry.Registry.BLOCK.getKey(((BlockItem)stack.getItem()).getBlock()).toString());
             } else apply.accept(net.minecraft.util.registry.Registry.ITEM.getKey(stack.getItem()).toString());
         };
-        group.addItemStack(id, ItemStack.EMPTY, select, ItemStack.EMPTY, true, true).setNameKey("questweft.pick." + id);
+        dev.ftb.mods.ftblibrary.config.ItemStackConfig choice =
+                group.addItemStack(id, ItemStack.EMPTY, select, ItemStack.EMPTY, true, true);
+        choice.setNameKey("questweft.pick." + id);
+        return choice;
     }
 
     static String withSide(String filter, String id) {

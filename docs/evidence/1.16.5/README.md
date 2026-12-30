@@ -22,3 +22,4 @@ Each result identifies its own tested revisions. Earlier screenshots and logs re
 * [Accounting and two-client performance measurements](capacity/README.md)
 * [Six chapters on the uninstrumented five-module dedicated server](installed/README.md)
 * [Bounded hover history and access changes at 800×480](history/README.md)
+* [Personal and shared payment editor validation](payments/README.md)

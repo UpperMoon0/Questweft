@@ -36,6 +36,7 @@
   "questweft.status.hint": "No current credit. Check /questweft links, scope, machine activity and recipe filters.",
   "questweft.editor.best": "Keep best rolling quantity",
   "questweft.editor.payment": "Exact item to consume",
+  "questweft.editor.invalid_payment": "Choose a registered item or enter an exact ID such as minecraft:bread.",
   "questweft.pick.choose_input": "Pick input item",
   "questweft.pick.choose_output": "Pick output item",
   "questweft.pick.choose_block": "Pick machine block",
