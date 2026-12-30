@@ -1,0 +1,26 @@
+Minecraft 26.1.2 · NeoForge 26.1.2.76 · Temurin 25.0.5.1 · Questweft 0.0.1
+Single CPU, 1750 MiB max heap, loopback only, offline, fixed seed 20261229
+Paid checkpoint from results.txt (extbuild5), startup on 35f4481 (extbuild8)
+SHA-256 of inputs before adding test classes to disposable copy
+3e9d45ab9d2e3cada1436bd8e23c027c218be70292fdb3ba728cde62f39ea37d  mods/core.jar
+e21a598432714a4964d71669d7e883c2f654828c272ef89cec3b3b94d646519e  mods/ftb-library-neoforge-26.1.2.13.jar
+bc4901beef6d016e00beb9c1ca4915098866c8cab035901534c36439360d9da4  mods/ftb-quests-neoforge-26.1.2.10.jar
+7df9f8c3f38a7e307d8706514c1780bc7bee274097805c7e6de199d48db102eb  mods/ftb-teams-neoforge-26.1.2.5.jar
+d07414a3ab3813eae3c45dcaf3672d62deca4f903857836153e84bd54485d2c5  Recovery.java
+7e995772ea8bc7289dfba0f244048ece973c469081f0f9af11015e71b7882edf  Rollback.java
+
+Cold backup manifest SHA-256 for this run
+f72e1351716ed61f74ff69ba46892880edaf7e1f5804e09cee3d33541d7ecac8  backup.sha256
+
+Both server exits 0, driver exit 0, disk audit reproduced independently
+DISK step=0 bread=7 progress=0 ledger=2 receipts={'1c9a44eb-2e8e-3f3d-a1eb-551da310cce7': 'PENDING'}
+DISK step=1 bread=7 progress=1 ledger=4 receipts={'1c9a44eb-2e8e-3f3d-a1eb-551da310cce7': 'VOID', '76e08477-1e78-3194-afd0-e2d5b8920bea': 'CREDITED'}
+DISK step=2 bread=7 progress=1 ledger=4 receipts={'1c9a44eb-2e8e-3f3d-a1eb-551da310cce7': 'VOID', '76e08477-1e78-3194-afd0-e2d5b8920bea': 'SETTLED'}
+DISK step=3 bread=7 progress=1 ledger=4 receipts={'1c9a44eb-2e8e-3f3d-a1eb-551da310cce7': 'VOID', '76e08477-1e78-3194-afd0-e2d5b8920bea': 'SETTLED'}
+BEFORE diverge complete cold copy matched 52 files
+ROLLBACK_PASS diverge replay=blocked bread=6 progress=2 extra=CREDITED open=1
+BEFORE restore complete cold copy matched 52 files
+ROLLBACK_PASS restore replay=blocked bread=7 progress=1 extra=absent open=0
+DISK backup bread=7 progress=1 ledger=4 receipts={'1c9a44eb-2e8e-3f3d-a1eb-551da310cce7': 'VOID', '76e08477-1e78-3194-afd0-e2d5b8920bea': 'SETTLED'}
+DISK diverge bread=6 progress=2 ledger=5 receipts={'1c9a44eb-2e8e-3f3d-a1eb-551da310cce7': 'VOID', '76e08477-1e78-3194-afd0-e2d5b8920bea': 'SETTLED', '9b10784e-e462-31b4-a520-1c572ae115d9': 'CREDITED'}
+DISK restore bread=7 progress=1 ledger=4 receipts={'1c9a44eb-2e8e-3f3d-a1eb-551da310cce7': 'VOID', '76e08477-1e78-3194-afd0-e2d5b8920bea': 'SETTLED'}

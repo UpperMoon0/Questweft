@@ -24,13 +24,13 @@ def stock(path):
     return item['count']
 
 
-def provider(path):
+def provider(path, before=0):
     raw = path.read_bytes()
     data = Reader(raw)
     assert data.unpack('i') == 1 and data.string() == path.stem
     assert data.unpack('B') == 0 and data.string() == identity
     assert data.unpack('q') == task - 1 and data.unpack('q') == task
-    assert data.string() == 'minecraft:bread' and data.unpack('i') == 1 and data.unpack('q') == 0
+    assert data.string() == 'minecraft:bread' and data.unpack('i') == 1 and data.unpack('q') == before
     stage = data.string()
     assert data.unpack('q') == zlib.crc32(raw[:-8]) and not data.read()
     return stage
@@ -53,16 +53,17 @@ identity = uid('OfflinePlayer:WeftA')
 task = 0x751003
 lost, paid = uid('lost'), uid('paid')
 history = [lost+' initial 8', lost+' removed 7', lost+' restored 8', paid+' removed 7']
-for step in range(4):
-    path = Path(sys.argv[1]) / f'save{step}'
-    expected = {lost: 'VOID' if step else 'PENDING'}
-    if step:
-        expected[paid] = 'CREDITED' if step == 1 else 'SETTLED'
-    directory = path / 'questweft/hand-ins'
-    for extension in ['receipt', 'guard']:
-        rows = {p.stem: provider(p) for p in directory.glob('*.' + extension)}
-        assert rows == (expected if extension == 'receipt' else dict.fromkeys(expected, 'PENDING')), rows
-    assert (path / 'provider.log').read_text().splitlines() == (history if step else history[:2])
-    assert stock(path) == 7
-    progress(path, int(step > 0))
-    print(f'DISK step={step} bread=7 progress={int(step > 0)} ledger={4 if step else 2} receipts={expected}')
+if __name__ == '__main__':
+    for step in range(4):
+        path = Path(sys.argv[1]) / f'save{step}'
+        expected = {lost: 'VOID' if step else 'PENDING'}
+        if step:
+            expected[paid] = 'CREDITED' if step == 1 else 'SETTLED'
+        directory = path / 'questweft/hand-ins'
+        for extension in ['receipt', 'guard']:
+            rows = {p.stem: provider(p) for p in directory.glob('*.' + extension)}
+            assert rows == (expected if extension == 'receipt' else dict.fromkeys(expected, 'PENDING')), rows
+        assert (path / 'provider.log').read_text().splitlines() == (history if step else history[:2])
+        assert stock(path) == 7
+        progress(path, int(step > 0))
+        print(f'DISK step={step} bread=7 progress={int(step > 0)} ledger={4 if step else 2} receipts={expected}')

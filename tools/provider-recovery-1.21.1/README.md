@@ -65,3 +65,36 @@ separate successful payment, the operator confirms both saved removal and
 credit before recording `/questweft receipts <uuid> settled`. Neither command
 moves inventory or edits team progress. These decisions require independent
 evidence. A provider callback alone cannot establish atomicity across saves.
+
+## Restore a complete cold backup
+
+Use the stopped, successful output of the previous run as `$new_output`.
+Keep that directory intact. Pass a packaged core jar and an unused destination.
+The [recorded rollback](rollback.txt) uses core 35f4481 (extbuild8) for both
+boots. The world was last saved by the extbuild5 fixture.
+
+```sh
+bash rollback.sh "$new_output" "$rollback_core_jar" 1.21.1 "$rollback_output"
+python3 -B rollback_audit.py "$rollback_output"
+```
+
+The driver checks the paid snapshots first and copies the full stopped world,
+configuration and external ledger into a cold backup. It checks a SHA-256
+manifest against the source, the backup and each pre-boot copy. It keeps the
+original and both test histories separate.
+
+1. A new server loads the paid state and rejects both the settled and voided
+   operation UUIDs. A new payment consumes a second bread. The branch closes
+   with six bread, two units of progress and a new open provider receipt.
+2. The driver moves the divergent files aside. It restores the complete cold
+   backup to the same runtime path, including the provider ledger. A fresh
+   JVM finds seven bread, one unit of progress, the earlier terminal decisions
+   and no later receipt. Both historical UUIDs remain blocked.
+
+The audit reads all three complete worlds and checks the original receipt
+and guard bytes as well as FTB progress, inventory and provider log entries.
+This intentionally discards post-backup changes from the restored timeline.
+It cannot preserve a later UUID that no longer exists on disk. Never restore
+just the journal or just the world against a newer external store. Stop writes
+and reconcile any external effects outside the same backup before reopening
+payments.

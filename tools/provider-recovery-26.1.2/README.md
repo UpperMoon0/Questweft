@@ -18,3 +18,19 @@ the interrupted durable removal, replay fence, verified reversal before VOID,
 a new purchase, verified settlement and final restart. The test provider uses
 a vanilla barrel and a synchronous operation log. No storage adapter or
 network client participates. The audit reads each paused world independently.
+
+## Restore a complete cold backup
+
+Use the stopped, successful output above and an unused rollback destination.
+The [rollback results](rollback.txt) use core 35f4481 (extbuild8) to load the
+paid extbuild5 world and test both a later purchase and an independent restore.
+
+```sh
+bash ../provider-recovery-1.21.1/rollback.sh "$new_output" "$rollback_core_jar" 26.1.2 "$rollback_output"
+python3 -B ../provider-recovery-1.21.1/rollback_audit.py "$rollback_output"
+```
+
+The [shared procedure and limits](../provider-recovery-1.21.1#restore-a-complete-cold-backup)
+apply here too. Restore the whole world, configuration and provider ledger
+from one stopped checkpoint. The audit checks the 26.1.2 dimension region,
+JSON5 team data and binary receipts in all three world trees.
