@@ -10,12 +10,15 @@ final class ProcessingFilters {
                 && !kind.equals("questweft:item_delivery");
         // Oxidation supplies its consumed item. Crystallization consumes only gas.
         input = processing && !kind.equals("questweft_mekanism:miner_output")
-                && !kind.equals("questweft:fluid_production")
+                && !EventUnits.fluid(kind)
+                && !kind.equals("questweft_ae2:delivered_items")
+                && !kind.equals("questweft_refined_storage:processing_order")
                 && !kind.equals("questweft_mekanism:chemical_consumption")
                 && !kind.equals("questweft_mekanism:infusion_consumption")
                 && !kind.equals("questweft_ae2:completed_job")
                 && !kind.equals("questweft_refined_storage:completed_job");
-        crafting = processing && (kind.equals("questweft_ae2:assembly") || kind.equals("questweft_ae2:requested_assembly"));
+        crafting = processing && (kind.equals("questweft_ae2:assembly") || kind.equals("questweft_ae2:assembled_items")
+                || kind.equals("questweft_ae2:requested_assembly"));
         recipe = crafting || processing && !kind.equals("questweft:chain_production")
                 && !kind.startsWith("questweft_mekanism:") && !kind.startsWith("questweft_create:")
                 && !kind.startsWith("questweft_ae2:") && !kind.startsWith("questweft_refined_storage:");

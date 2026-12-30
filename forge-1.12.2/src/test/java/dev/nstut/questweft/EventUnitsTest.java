@@ -32,4 +32,26 @@ public class EventUnitsTest {
         assertTrue(EventUnits.valid("questweft_mekanism:chemical_production",12,"oxygen",false,0,false));
         assertFalse(EventUnits.valid("questweft_create:milling",5,null,false,5,false));
     }
+
+    @Test public void storageEvidenceHasDistinctChannels() {
+        String jobs = "questweft_refined_storage:fluid_jobs";
+        String flow = "questweft_refined_storage:fluid_order";
+        for (String key : new String[]{jobs, flow}) {
+            assertTrue(EventUnits.fluid(key));
+            assertFalse(EventUnits.operation(key));
+            assertTrue(EventUnits.valid(key,1,"water",true,0,false));
+            assertFalse(EventUnits.valid(key,1,null,true,1,false));
+            ProcessingFilters filters = new ProcessingFilters(key,false);
+            assertTrue(filters.output && !filters.input && !filters.recipe);
+        }
+        assertFalse(EventUnits.valid(jobs,500,"water",true,0,false));
+        assertTrue(EventUnits.valid(flow,500,"water",true,0,false));
+        for (String key : new String[]{"questweft_ae2:delivered_items","questweft_ae2:assembled_items",
+                "questweft_refined_storage:internal_units"}) {
+            assertFalse(EventUnits.operation(key));
+            assertTrue(EventUnits.valid(key,8,null,true,8,false));
+            assertFalse(EventUnits.valid(key,7,null,true,8,false));
+            assertFalse(EventUnits.valid(key,8,"water",true,8,false));
+        }
+    }
 }

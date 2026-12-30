@@ -89,7 +89,7 @@ public final class ProcessingTask extends Task {
             Objective gas = Objective.get(infusion() ? kind() : "questweft_mekanism:gas_stored");
             return !gas.hasChoices() || gas.options().containsKey(output) ? "" : infusion() ? "Choose a registered infusion type" : "Choose a registered gas";
         }
-        if (kind().equals("questweft:fluid_production"))
+        if (EventUnits.fluid(kind()))
             return net.minecraftforge.fluids.FluidRegistry.isFluidRegistered(output) ? "" : "Choose a registered fluid";
         return filters.output && validItem(output) ? "" : "Check output item";
     }
@@ -379,7 +379,6 @@ public final class ProcessingTask extends Task {
         return Quantity.efficiency(useful, supplied);
     }
 
-    private static final ResourceLocation FLUID = new ResourceLocation("questweft:fluid_production");
     private static final ResourceLocation CHAIN = new ResourceLocation("questweft:chain_production");
 
     static void chain(TileEntity tile, Object operation, ItemStack input, ItemStack output) {
@@ -435,7 +434,7 @@ public final class ProcessingTask extends Task {
                                     java.util.function.BooleanSupplier consume, EntityPlayerMP player, Map<String, Long> outputs) {
         if (IN_PAYMENT.get() != null) return false;
         if (amount <= 0 || tile == null || key == null || input == null || output == null) return false;
-        if (FLUID.equals(key) && !dev.nstut.questweft.api.ResourceEvents.registeredFluid(fluid)) return false;
+        if (EventUnits.fluid(key.toString()) && !dev.nstut.questweft.api.ResourceEvents.registeredFluid(fluid)) return false;
         if (CHAIN.equals(key) && consume != null) return false;
         if (!(tile.getWorld() instanceof net.minecraft.world.WorldServer) || tile.isInvalid() || operation == null) return false;
         MinecraftServer server = tile.getWorld().getMinecraftServer();
@@ -570,7 +569,7 @@ public final class ProcessingTask extends Task {
         if (paidOrder()) return;
         EditorDraft.attach(config, this);
         selection.edit(config, false, false, exclusive);
-        if (kind().equals("questweft:fluid_production"))
+        if (EventUnits.fluid(kind()))
             SearchPicker.fluid(config, () -> output, value -> output = value, false);
         Objective gas = Objective.get(infusion() ? kind() : "questweft_mekanism:gas_stored");
         if (chemical() && gas.hasChoices()) SearchPicker.add(config, "choose_filter", gas::options, value -> output = value);
@@ -581,10 +580,10 @@ public final class ProcessingTask extends Task {
         if (filters.input || !input.isEmpty()) config.addString("input", () -> input, v -> input = v, "")
                 .setDisplayName(new TextComponentTranslation("questweft.input"));
         if (filters.output || !output.isEmpty()) config.addString("output", () -> output, v -> output = v, "")
-                .setDisplayName(new TextComponentTranslation(infusion() ? "questweft.editor.infusion" : chemical() ? "questweft.editor.gas" : exclusive ? "questweft.editor.payment" : kind().equals("questweft:fluid_production") ? "questweft.editor.fluid" : "questweft.output"));
+                .setDisplayName(new TextComponentTranslation(infusion() ? "questweft.editor.infusion" : chemical() ? "questweft.editor.gas" : exclusive ? "questweft.editor.payment" : EventUnits.fluid(kind()) ? "questweft.editor.fluid" : "questweft.output"));
         if (filters.input)
             Picker.item(config, "choose_input", false, id -> input = id);
-        if (filters.output && !chemical() && !kind().equals("questweft:fluid_production"))
+        if (filters.output && !chemical() && !EventUnits.fluid(kind()))
             Picker.item(config, "choose_output", false, id -> output = id);
         config.addLong("count", () -> count, v -> count = v, 1L, 1L, peak() ? 10000L : Long.MAX_VALUE)
                 .setDisplayName(new TextComponentTranslation(countLabel()));
