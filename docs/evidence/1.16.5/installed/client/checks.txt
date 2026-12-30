@@ -1,0 +1,4 @@
+PASS Loaded 1 chapter groups, 6 chapters, 26 quests, 0 reward tables
+PASS WeftA joined the game
+PASS Questweft installed smoke
+PASS saved UUID, unchanged jars and clean server stop
