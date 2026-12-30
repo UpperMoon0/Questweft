@@ -50,7 +50,8 @@ final class AuthorClient {
                     System.out.println("EDIT_RECEIVED " + mc.getUser().getName() + " " + METRICS[i] + " " + title);
                 }
                 if (OBSERVER) checkStorageFluid(chapter);
-                Files.createFile(ROOT.resolve("synced"));
+                workshop(chapter, mc.level.registryAccess());
+            Files.createFile(ROOT.resolve("synced"));
             }
             if (OBSERVER) observe(file, chapter);
             return;
@@ -335,5 +336,36 @@ final class AuthorClient {
 
     private static EditableConfigValue<?> field(EditableConfigGroup group, String key) {
         return group.getValues().stream().filter(v -> key.equals(v.id)).findFirst().orElseThrow();
+    }
+
+    private static void workshop(dev.ftb.mods.ftbquests.quest.Chapter chapter, net.minecraft.core.RegistryAccess access) {
+        var type = dev.ftb.mods.ftbquests.quest.task.TaskTypes.TYPES.get(net.minecraft.resources.Identifier.parse("weftworkshop:occupied_slot"));
+        if (type == null) return;
+        var quest = chapter.getQuests().getFirst();
+        var task = type.create(0x7F00B, quest);
+        var root = new dev.ftb.mods.ftblibrary.client.config.EditableConfigGroup("ftbquests");
+        var fields = task.createSubGroup(root);
+        task.fillConfigGroup(fields);
+        fields.getValues().removeIf(v -> v.getPath().endsWith(".title"));
+        var choice = (dev.ftb.mods.ftblibrary.client.config.editable.EditableEnum<String>) fields.getValues().stream()
+                .filter(v -> v.id.equals("choose_resource")).findFirst().orElseThrow();
+        var sample = (dev.ftb.mods.ftblibrary.client.config.editable.EditableInt) fields.getValues().stream()
+                .filter(v -> v.id.equals("sampling")).findFirst().orElseThrow();
+        if (Picker.error(fields).isEmpty()) throw new AssertionError("Missing slot validated");
+        choice.updateValue("27");
+        sample.updateValue(7);
+        if (Picker.error(fields).isPresent()) throw new AssertionError("Valid slot rejected");
+        root.save(false);
+        if (task.autoSubmitOnPlayerTick() != 10) throw new AssertionError("Cancelled sampling persisted");
+        choice.updateValue("27");
+        sample.updateValue(7);
+        root.save(true);
+        var tag = new de.marhali.json5.Json5Object();
+        task.writeData(tag, access);
+        var copy = type.create(0x7F00C, quest);
+        copy.readData(tag, access);
+        if (copy.autoSubmitOnPlayerTick() != 7 || !copy.getAltTitle().getString().contains("27"))
+            throw new AssertionError("Lost custom config " + copy.getAltTitle());
+        System.out.println("EDIT_WORKSHOP slot=27 blank=rejected cancel=10 save=7 reload=7");
     }
 }

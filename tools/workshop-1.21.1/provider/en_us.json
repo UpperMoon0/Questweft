@@ -6,5 +6,13 @@
   "ftbquests.task.weftworkshop.occupied.filter": "Leave blank",
   "questweft.menu.weftworkshop": "Workshop",
   "weftworkshop.filled": "%s nonempty",
-  "questweft.metric.weftworkshop.occupied.low": "Put an item in a linked barrel."
+  "questweft.metric.weftworkshop.occupied.low": "Put an item in a linked barrel.",
+  "ftbquests.task.weftworkshop.occupied_slot": "Occupied barrel slot",
+  "ftbquests.task.weftworkshop.occupied_slot.threshold": "Barrels",
+  "ftbquests.task.weftworkshop.occupied_slot.comparison": "Comparison",
+  "ftbquests.task.weftworkshop.occupied_slot.filter": "Slot number",
+  "ftbquests.task.weftworkshop.occupied_slot.duration": "Consecutive ticks",
+  "weftworkshop.invalid_slot": "Choose a slot from 1 to 27.",
+  "weftworkshop.slot": "Slot %s",
+  "questweft.metric.weftworkshop.occupied_slot.low": "Put an item in the selected slot."
 }

@@ -104,6 +104,7 @@ public final class Loopback {
                     if (!Files.exists(ROOT.resolve("synced"))) return;
                     if (phase < 0 || Files.exists(ROOT.resolve("seen-" + phase))) {
                         if (++phase == METRICS.size() * 2) {
+                            links(player, level, name, test.absolutePos(new BlockPos(3, 2, 3)));
                             System.out.println("EDIT_PASS all thresholds");
                             test.succeed();
                             return;
@@ -122,5 +123,40 @@ public final class Loopback {
                 } catch (java.io.IOException e) { throw new java.io.UncheckedIOException(e); }
             }
         });
+    }
+
+    private static void links(net.minecraft.server.level.ServerPlayer player, net.minecraft.server.level.ServerLevel level,
+                              String name, net.minecraft.core.BlockPos first) {
+        var server = level.getServer();
+        var commands = server.getCommands().getDispatcher();
+        var operator = server.createCommandSourceStack();
+        var second = first.east();
+        level.setBlockAndUpdate(first, Blocks.BARREL.defaultBlockState());
+        level.setBlockAndUpdate(second, Blocks.BARREL.defaultBlockState());
+        String a = first.toShortString().replace(",", "");
+        String b = second.toShortString().replace(",", "");
+        try {
+            if (commands.execute("tp " + name + " " + first.above().toShortString().replace(",", ""), operator) != 1)
+                throw new AssertionError("Could not position reader");
+            var reader = player.createCommandSourceStack();
+            if (commands.execute("questweft bind " + name + " " + a, operator) != 1
+                    || commands.execute("questweft add " + name + " " + b, operator) != 1
+                    || commands.execute("questweft links", reader) != 1
+                    || commands.execute("questweft highlight 2", reader) != 1)
+                throw new AssertionError("Reader could not list or highlight a real link");
+            try {
+                commands.execute("questweft release " + b, reader);
+                throw new AssertionError("Non-operator could release a link");
+            } catch (com.mojang.brigadier.exceptions.CommandSyntaxException denied) {
+                if (commands.execute("questweft highlight 2", reader) != 1) throw new AssertionError("Lost link");
+            }
+            if (commands.execute("questweft release " + b, operator) != 1
+                    || commands.execute("questweft highlight 2", reader) != 0
+                    || commands.execute("questweft highlight 1", reader) != 1)
+                throw new AssertionError("Incorrect links after removal");
+            System.out.println("EDIT_LINK_COMMANDS bind=1 add=1 list=1 highlight=1 unauthorized=denied released=0 primary=1");
+        } catch (com.mojang.brigadier.exceptions.CommandSyntaxException error) {
+            throw new AssertionError(error);
+        }
     }
 }

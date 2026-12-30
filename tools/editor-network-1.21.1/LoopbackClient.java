@@ -131,6 +131,7 @@ public final class LoopbackClient {
                     throw new AssertionError("Preview mismatch: " + preview + " vs " + task.getAltTitle().getString());
                 System.out.println("EDIT_RECEIVED " + mc.getUser().getName() + " " + metric + " " + preview);
             }
+            workshop(chapter, mc.level.registryAccess());
             Files.createFile(Loopback.ROOT.resolve("synced"));
         }
         if (!Loopback.RESTART) return;
@@ -164,5 +165,36 @@ public final class LoopbackClient {
             System.out.println("EDIT_READING " + metric + " phase=" + i + " progress=" + n + " " + lines);
             Files.createFile(seen);
         }
+    }
+
+    private static void workshop(dev.ftb.mods.ftbquests.quest.Chapter chapter, net.minecraft.core.RegistryAccess access) {
+        var type = dev.ftb.mods.ftbquests.quest.task.TaskTypes.TYPES.get(net.minecraft.resources.ResourceLocation.parse("weftworkshop:occupied_slot"));
+        if (type == null) return;
+        var quest = chapter.getQuests().getFirst();
+        var task = type.createTask(0x7F00B, quest);
+        var root = new dev.ftb.mods.ftblibrary.config.ConfigGroup("ftbquests");
+        var fields = task.createSubGroup(root);
+        task.fillConfigGroup(fields);
+        fields.getValues().removeIf(v -> v.getPath().endsWith(".title"));
+        var choice = (dev.ftb.mods.ftblibrary.config.EnumConfig<String>) fields.getValues().stream()
+                .filter(v -> v.id.equals("choose_resource")).findFirst().orElseThrow();
+        var sample = (dev.ftb.mods.ftblibrary.config.IntConfig) fields.getValues().stream()
+                .filter(v -> v.id.equals("sampling")).findFirst().orElseThrow();
+        if (Picker.error(fields).isEmpty()) throw new AssertionError("Missing slot validated");
+        choice.setCurrentValue("27");
+        sample.setCurrentValue(7);
+        if (Picker.error(fields).isPresent()) throw new AssertionError("Valid slot rejected");
+        root.save(false);
+        if (task.autoSubmitOnPlayerTick() != 10) throw new AssertionError("Cancelled sampling persisted");
+        choice.setCurrentValue("27");
+        sample.setCurrentValue(7);
+        root.save(true);
+        var tag = new net.minecraft.nbt.CompoundTag();
+        task.writeData(tag, access);
+        var copy = type.createTask(0x7F00C, quest);
+        copy.readData(tag, access);
+        if (copy.autoSubmitOnPlayerTick() != 7 || !copy.getAltTitle().getString().contains("27"))
+            throw new AssertionError("Lost custom config " + copy.getAltTitle());
+        System.out.println("EDIT_WORKSHOP slot=27 blank=rejected cancel=10 save=7 reload=7");
     }
 }

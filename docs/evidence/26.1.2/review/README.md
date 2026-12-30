@@ -121,3 +121,17 @@ The scoped API adds methods to existing classes. Existing scalar event calls ret
 ### Effective filters and conversions
 
 The final section of [round3.txt](round3.txt) records the module build, dedicated GameTests and software-rendered native config tests separately. The preview uses unsaved values, including a rolling 1,200-tick window and 6,000-tick duration displayed as 60 and 300 seconds. The fixture checks that an unknown input blocks saving until corrected. Item and fluid IDs must be canonical, registered and nonempty when specified. A populated picker takes precedence over typed text. Optional blank filters still match any resource. The preview also formats mB as buckets, FE as kFE and efficiency basis points as percentages. Only time conversion was asserted in the rolling preview test.
+
+## Rechecking the NeoForge 26.1.2 audit
+
+These runs span several snapshots. Use each run's recorded pack or source hashes when comparing results. The latest module build did not rerun every historical scenario.
+
+| Issue | Evidence and boundary |
+| --- | --- |
+| #2 | [Team changes](../../../../tools/transitions-26.1.2/results.txt) include transfer of ownership, a new party ID, offline membership and separate personal balances. [Repeatable claims](../../../../tools/repeat-26.1.2/results.txt) and [interrupted provider payments](../../../../tools/provider-recovery-26.1.2/) cover different failure points. A complete cold restore cannot reconstruct transactions after the backup. |
+| #3 | [Two-machine chain](chain.txt) and [batch, reset and cadence checks](round3.txt) use committed operations. A script or Java integration remains responsible for observing a real commit before reporting its quantities. |
+| #4 | [Original synchronized objectives](editor-sync.txt) use saved server chapters. [Reader controls](provider-controls.txt) add a detached draft and a server command check. Programmatic config checks do not establish that every field is reachable by mouse. |
+| #5 | [Workshop](../../../../tools/workshop-26.1.2/) covers custom configuration, binary compatibility and optional Rhino handoff. Earlier consumer binaries are separate from current integration packs. |
+| #6 | [Installed profiles](../installed/) include server switching, upgrade and host recovery. The host test injects a previously guarded pending receipt into a stopped copy. The provider payment test exits during the live callback. |
+| #7 | [Active orders](../../../../tools/profile-26.1.2/) include encoded packets with timed checks enabled and disabled. The synthetic workload and the live client runs are different tests. |
+| #8 | [Chapter contents](adapter-current.txt) and [pack hashes](adapter-current.sha256) establish persistence across two starts. The checked goals are import assertions, with actual machine operation covered separately by adapter fixtures. |
