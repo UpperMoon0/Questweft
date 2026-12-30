@@ -132,6 +132,13 @@ final class HandIns {
 
     static boolean submit(MinecraftServer server, EntityPlayerMP player, QuestData team, ProcessingTask task,
                           UUID operation, String item, int amount, BooleanSupplier debit, Runnable credit) {
+        // Check every effective reward before reserving a receipt or invoking any
+        // debit, even on partial offers and automation without a player.
+        String problem = SharedClaims.payoutProblem(task.quest);
+        if (!problem.isEmpty()) {
+            if (player != null) player.sendMessage(new TextComponentString(problem));
+            return false;
+        }
         // A command may outlive the caller's membership or the original team.
         if (player != null && com.feed_the_beast.ftbquests.quest.ServerQuestFile.INSTANCE.getData(player) != team)
             return false;

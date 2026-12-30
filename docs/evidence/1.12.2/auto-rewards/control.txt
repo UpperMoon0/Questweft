@@ -1,0 +1,7 @@
+a41528d4f5712c8ae66e93449f8204517d452ff9bf9fc7ebe95065011589d345  mods/auto-rewards.jar
+623fc574f0227fec6cc9e26c3879a605f9b4499c0078ff085291901a5495a6ac  mods/ftb-library-237167.jar
+3f6a674ac0d8678fd0b127e6930199f32848fe47d1689e44c72976bfb24c7385  mods/ftb-quests-289412.jar
+cdffbb810f75db50afce9681374f0604e4c1ed2dcfe768cff5b4e17d5384166b  mods/item-filters-309674.jar
+2449b81b3a20a86e17ea45fc32b7b08d0c8053d199729b5f22860c1881ec780c  mods/questweft-forge-1.12.2-0.0.1.jar
+[04:48:55] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.AutoTrial:test:142]: PAYOUT_CONTROL bread=3 state=CREDITED
+[04:48:55] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.AutoTrial:test:183]: PAYOUT_PASS round=1 bread=3 open=1

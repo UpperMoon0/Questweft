@@ -74,6 +74,10 @@ public final class ProcessingTask extends Task {
                 || window != 0 || sustain != 0 || best || consecutive))
             return "Payments require single or linked scope without a window";
         if (personal() && quest.canRepeat) return "Personal payments are once per player";
+        if (exclusive) {
+            invalid = SharedClaims.payoutProblem(quest);
+            if (!invalid.isEmpty()) return invalid;
+        }
         if (exclusive && output.isEmpty()) return "Choose a payment item";
         invalid = filters.problem(recipe, input, output);
         if (!invalid.isEmpty()) return invalid;
@@ -249,6 +253,8 @@ public final class ProcessingTask extends Task {
     boolean restoreMilestone(EntityPlayerMP player, QuestData team, HandInJournal journal, HandInJournal.Request request)
             throws java.io.IOException {
         if (IN_PAYMENT.get() != null || !quest.canStartTasks(team) || !exclusive || !output.equals(request.item())) return false;
+        // Reward settings can change independently of the stored order terms.
+        if (!SharedClaims.payoutProblem(quest).isEmpty()) return false;
         TaskData entry = team.taskData.get(id);
         if (entry == null || entry.task != this || entry.progress != request.before()) return false;
         long units = personal() ? personalProgress(player) : request.before() + request.amount();

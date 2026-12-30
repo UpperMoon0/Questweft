@@ -32,6 +32,21 @@ public final class SharedClaims {
         return true;
     }
 
+    // The claim hook below can attest only exact, positive team XP.
+    private static boolean teamXp(Reward reward) {
+        return reward.getClass() == XPReward.class && reward.isTeamReward();
+    }
+
+    static String payoutProblem(com.feed_the_beast.ftbquests.quest.Quest quest) {
+        for (Reward reward : quest.rewards) {
+            if (reward.getAutoClaimType() == com.feed_the_beast.ftbquests.quest.reward.RewardAutoClaim.DISABLED)
+                continue;
+            if (!teamXp(reward) || ((XPReward) reward).xp <= 0)
+                return "Use manual claims or positive team XP for automatic hand-in rewards";
+        }
+        return "";
+    }
+
     private static boolean handIn(Reward reward) {
         for (Task task : reward.quest.tasks)
             if (task instanceof ProcessingTask && ((ProcessingTask) task).handIn()) return true;
@@ -41,7 +56,7 @@ public final class SharedClaims {
     static boolean recorded(HandInJournal.Request request) throws IOException {
         ServerQuestFile file = ServerQuestFile.INSTANCE;
         Reward reward = file.getReward((int) request.task());
-        if (reward == null || reward.getClass() != XPReward.class || !reward.isTeamReward()
+        if (reward == null || !teamXp(reward)
                 || reward.quest.id != request.quest() || ((XPReward) reward).xp != request.amount()) return false;
         ServerQuestData team = file.getData((short) request.team().getLeastSignificantBits());
         if (team == null) return false;
@@ -71,7 +86,7 @@ public final class SharedClaims {
                 HandIns.review(player, conflict);
                 return;
             }
-            if (reward.getClass() != XPReward.class || !reward.isTeamReward() || !handIn(reward)) {
+            if (!teamXp(reward) || !handIn(reward)) {
                 ((Original) team).questweft$claim(player, reward, notify);
                 return;
             }
