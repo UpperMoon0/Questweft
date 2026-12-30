@@ -1,0 +1,43 @@
+59b165f4bddff4d19b3aab7ecbe86d987fa42eb969a0b074681c42ab56bb90d8  weftworkshop.jar
+ce8a7d199411380afa0dd391227ba4f184d53e8bd7eb6e9c84a750a0fe471b20  questweft-ae2-forge-1.20.1-0.0.1.jar
+69a2729c9feba8314fb66906ecf1f03c4cdd5e8f5cd21dd9e6b0bfc683205459  questweft-create-forge-1.20.1-0.0.1.jar
+cedf036f2732ff65dd06186864c93f5d2f021f13d737ec4aeaa87b7dbfb846a7  questweft-forge-1.20.1-0.0.1.jar
+11ef472dae384456550cec01e9c4b1fbba46faca90f6628d8a814d333611d1b1  questweft-mekanism-forge-1.20.1-0.0.1.jar
+12072031adc7f187478b922bdda00758fb3d621dca7708544b91a39578279d6f  questweft-refined-storage-forge-1.20.1-0.0.1.jar
+ForgeGradle input questweft-ae2-forge-1.20.1 5133b344faf3238dcff85a9dfc73de9995703bc2
+ForgeGradle input questweft-create-forge-1.20.1 d6c9a973ae9ef6957760117cef683cd9dc8e3efa
+ForgeGradle input questweft-mekanism-forge-1.20.1 282914449f03c7b77a8de75e8800980f5b696d87
+ForgeGradle input questweft-refined-storage-forge-1.20.1 8f6c604570ac1a060e321f244b16e91264f88b61
+ab1afb25753c1d98e794c059a8a5da43e106dd61daa111ec93cb5db28be46a6d  combined4.log
+[05:22:02] [Server thread/INFO] [de.ns.qu.HandIns/]: Questweft receipt index ready before gameplay in 12 ms
+Questweft hand-in output rejected blank, air, short, unknown, malformed, accepted canonical picker override
+Questweft operator dispatcher listed 21 temporary receipts across two pages
+Questweft interrupted debit refused credit and replay
+Questweft exclusive debit checks passed
+Questweft generic report rejected on eight resource types before valid same-token FE
+Questweft malformed, unregistered and empty fluids refused, corrected token credited 500 mB once
+Questweft host 7 XP, guest 14 XP, missing host proof rejected
+Questweft maximum disk 90/75 no low hint, zero vs unknown, grace 61/59 passed
+Questweft absent chunk stayed unloaded and conflicting ownership denied
+Questweft independent workshop jar occupied barrel owner 1 rival 0 interval 10
+Questweft linked shared parts sum 6 high 5 low 5 rival 0 and item filter syntax passed
+Questweft linked removal and explicit unlink passed
+Questweft alias deduplication, authorized proxy and denied backing passed
+Questweft imported bakery, 2 linked barrels, 3+5 bread, compound, 4 apples paid once
+Questweft accepted one matching pattern job and 81 units independently
+Questweft invalid item reports 0, same token chemical 64, recipe-only 1, accepted item batch 9
+Questweft linked route counted once, rival, partial, reversed and unrelated stages refused
+Questweft quantity API 7 items, 125 mB, duplicate, wrong type and mismatched filters ignored
+Questweft one_started dependent 0 then 7, already open 7 then 14, repeated batch ignored
+Questweft all_completed dependent 0 then 7, already open 7 then 14, repeated batch ignored
+Questweft unlinked and restored target preserved rolling output of two
+Questweft 20 tick streaks after scope, filter, threshold and reset 1/1/0/1
+Questweft 39 good samples, one measured miss, resumed at 40
+Questweft recirculation passed
+Questweft blocked and successful hopper pushes passed
+Questweft sided wrappers resolved, ambiguous union refused, lit furnace consumed exactly one raw iron
+Questweft filter, offline drive and repair passed for questweft_ae2
+Questweft filter, offline drive and repair passed for questweft_refined_storage
+[05:22:41] [Server thread/INFO] [minecraft/GameTestServer]: All 8 required tests passed :)
+[05:23:02] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+BUILD SUCCESSFUL in 5m 31s

@@ -108,3 +108,21 @@ The [four-test server run](round3.txt) includes [FTB claim transitions](claims.m
 * Use Processing.recordBatch for the accepted stacks of one item operation. Never pass the original offer when only part was accepted. The fixture credited nine units from stacks of seven and two despite repeating the callback. For linked measurements needing a combined ratio, MultiProbe.finish receives the shared part set and sum once after successful collection. Its default returns the sum. It is never called for an empty or failed evaluation.
 
 The core test uses fixture IDs. See the independent integration repositories for machine-specific checks. These new provider calls require a matching core JAR, including during development with preview version 0.0.1.
+
+## Combined binaries and earlier provider
+
+[All eight tests](combined-round3.txt) passed on Forge 47.4.21 with the updated Core development classes, AE2 aff3205, Create a2210f5, Mekanism 8675e34 and Refined Storage eb805ce. The transcript contains the release JAR hashes and ForgeGradle's four adapter input digests. The normal Core build produced cedf036f… and passed 65 JVM tests. Optional Generators was absent and its optional mixin targets logged class warnings. The server also logged the offline key request failure and default flat-world settings diagnostic.
+
+The team checks used the existing Workshop JAR from the earlier combined6 run, SHA-256 59b165f4bddff4d19b3aab7ecbe86d987fa42eb969a0b074681c42ab56bb90d8, without recompilation. The original occupied-barrel condition still returned owner 1, rival 0 and interval 10. This verifies the extension calls made by that binary. It gives no guarantee for private methods or unrelated providers. Use the [combined procedure](#combined-verification) with the original provider artifact in the new game directory. The provider fixture remains in development mappings. Rebuilding its source verifies source compatibility separately.
+
+The [automatic payment evidence](items.md) includes partial delivery when a random bonus spills out of a full inventory. The [selector test](../menu/README.md#recipe-only-basins-and-chemical-selectors) supplies the exact task tag used in the native Mekanism reaction.
+
+### Adapter regressions on the reviewed branches
+
+| Forge 1.20.1 check | Recorded observation |
+| --- | --- |
+| [Mekanism miner batch and chemical type](https://github.com/UpperMoon0/Questweft-Mekanism/blob/8675e34262a0037e25d24ce40450c199edc69514/docs/evidence/1.20.1/energy.log.txt) | Two drops gave open/dependent 2/0 then 4/2. Partial acceptance credited one of five. SPS rejected pellet and generic evidence. The saved editor tag recorded 1/1000 after a native reaction. |
+| [Generators optional removal](https://github.com/UpperMoon0/Questweft-Mekanism/blob/a377aea828372440ecbca5585d1e4fac3781cc4d/docs/evidence/1.20.1/generator-restore.md) | Three installed boots retained task 63402 and progress 73. The unrelated objective moved from 4 to 6 during absence. |
+| [Create mixing and compacting](https://github.com/UpperMoon0/Questweft-Create/blob/a2210f5492c546cef5fa297dc5d53cd03fb6c80f/docs/evidence/1.20.1/assembly9.log.txt) | Reopened and completed both powered basin tasks after clearing unsupported item filters. Wrong recipe and rival credit stayed zero. |
+| [Refined Storage percentage](https://github.com/UpperMoon0/Questweft-Refined-Storage/blob/eb805ce4d7b4433b030679dcb97c8773d3109cab/docs/evidence/1.20.1/Weighted01.txt) | Full X, copied X and empty Y gave 50% in both orders for local and network sums. |
+| [AE2 processing and topology](https://github.com/UpperMoon0/Questweft-AE2/blob/aff3205273103f0771ff4a405e04774a8eac9be1/docs/evidence/1.20.1/Mounted04.txt) | Two same-owner crafts credited the dependent CPU objective once. Manually supplied item and fluid outputs added no assembly credit. P2P outputs and channels were 1/0. |

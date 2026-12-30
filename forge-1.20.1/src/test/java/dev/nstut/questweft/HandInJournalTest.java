@@ -60,6 +60,19 @@ class HandInJournalTest {
         assertNull(new HandInJournal(directory).payoutConflict(1, team, payer));
     }
 
+    @Test void interruptedItemRewardFencesRenewalAfterRestart(@TempDir Path directory) throws IOException {
+        var payer = new UUID(0, 75);
+        var team = new UUID(0, 76);
+        var grant = new UUID(0, 77);
+        var journal = new HandInJournal(directory);
+        assertTrue(journal.begin(new HandInJournal.Request(grant, payer, team, 1, 2, "shared_item", 2, 0)));
+        var restored = new HandInJournal(directory);
+        assertEquals(grant, restored.payoutConflict(1, team, null));
+        assertEquals(grant, restored.payoutConflict(1, new UUID(0, 78), payer));
+        assertTrue(restored.resolve(grant, true, true));
+        assertNull(new HandInJournal(directory).payoutConflict(1, team, payer));
+    }
+
     @Test void pagedListingTracksUnresolvedEvenWithoutAConflict(@TempDir Path directory) throws IOException {
         var journal = new HandInJournal(directory);
         var team = new UUID(0, 99);

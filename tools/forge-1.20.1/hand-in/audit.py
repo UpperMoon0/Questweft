@@ -104,6 +104,56 @@ def audit_repeat(root, phase):
 def audit(root, phase):
     if root.name in ("world-reduced", "world-repeat", "world-load10000", "world-load100000"):
         return audit_repeat(root, phase)
+    if root.name == "world-bonus":
+        entries = [p.read_bytes() for p in (root / "questweft/hand-ins").glob("*.receipt")]
+        require(len(entries) == 2 and sum(e[:-8].endswith(b"PENDING") and b"shared_item" in e
+                                          for e in entries) == 1, "partial grant")
+        player(root, MATE, 0, 8)
+        # Inspect this fresh Forge 1.20.1 world's zlib-compressed Anvil entity chunks.
+        import zlib
+        apple = b"\x08\x00\x02id\x00\x0fminecraft:apple"
+        owner = b"\x0b\x00\x05Owner\x00\x00\x00\x04" + PAYER.bytes
+        spill = 0
+        for region in (root / "entities").glob("*.mca"):
+            raw = region.read_bytes()
+            for pos in range(0, 4096, 4):
+                offset = int.from_bytes(raw[pos:pos+3], "big") * 4096
+                if not offset:
+                    continue
+                require(raw[offset+4] == 2, "unexpected region compression")
+                chunk = zlib.decompress(raw[offset+5:offset+4+int.from_bytes(raw[offset:offset+4], "big")])
+                if apple in chunk:
+                    require(owner in chunk and b"minecraft:item" in chunk, "missing drop owner")
+                    spill += sum(chunk.count(b"\x0a\x00\x04Item" + b"".join(pair) + b"\0")
+                                 for pair in permutations([apple, b"\x01\x00\x05Count\x01"]))
+        require(spill == 1, "expected one spilled apple")
+        data = player(root, PAYER, 0, 0)
+        require(any(b"".join(fields) + b"\0" in data for fields in permutations(
+            [apple, b"\x01\x00\x05Count\x40", b"\x01\x00\x04Slot\x01"])), "missing 64 apples")
+        print("HAND_IN_DISK bonus 64 apples, 1 payer-owned drop, 1 pending grant, unchanged teammate")
+        return
+    if root.name in ("world-item", "world-mixed"):
+        cycles = 1 if phase == "first" else 2
+        mixed = root.name == "world-mixed"
+        data = player(root, PAYER, 7 * cycles if mixed else 0, 0)
+        player(root, MATE, 0, 8)
+        for slot, item, count in ((0, b"minecraft:bread", 8 - 3 * cycles), (1, b"minecraft:apple", 2 * cycles)):
+            fields = [b"\x01\x00\x05Count" + bytes([count]), b"\x01\x00\x04Slot" + bytes([slot]),
+                      b"\x08\x00\x02id\x00\x0f" + item]
+            require(any(b"".join(values) + b"\0" in data for values in permutations(fields)), "wrong stack")
+        entries = [p.read_bytes() for p in (root / "questweft/hand-ins").glob("*.receipt")]
+        require(len(entries) == (2 + int(mixed)) * cycles, "receipt count")
+        for entry in entries:
+            require(crc32(entry[:-8]) == int.from_bytes(entry[-8:], "big") and entry[:-8].endswith(b"SETTLED")
+                    and str(PAYER).encode() in entry, "unsettled or wrong payer")
+        require(sum(b"shared_item" in e for e in entries) == cycles, "item receipt count")
+        require(sum(b"shared_xp" in e for e in entries) == cycles * int(mixed), "XP receipt count")
+        team, = [p for p in (root / "ftbquests").glob("*.snbt") if "0000000000751002" in p.read_text()]
+        require(re.search(r"completion_count:\s*\{\s*0000000000751002: " + str(cycles) + r"\s*\}", team.read_text()),
+                "completion count")
+        print(f"HAND_IN_DISK {root.name} {phase} cycles={cycles} bread={8-3*cycles}/8 apples={2*cycles}/0 "
+              f"xp={7*cycles*int(mixed)}/0 settled={len(entries)}")
+        return
     if root.name == "world-transfer":
         held = 6 if phase == "move" else 9
         player(root, PAYER, 0, 12)

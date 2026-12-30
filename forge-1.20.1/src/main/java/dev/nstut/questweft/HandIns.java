@@ -83,7 +83,7 @@ final class HandIns {
         return NbtIo.readCompressed(root.resolve("playerdata").resolve(id + ".dat").toFile());
     }
 
-    // FTB can reset a repeatable quest before the manual shared XP grant is verified.
+    // FTB can reset a repeatable quest before the manual shared reward is verified.
     // Fence every payment entry point, including providers with no individual payer.
     private static boolean payoutClear(HandInJournal journal, TeamData team, ProcessingTask task,
                                        ServerPlayer player) throws IOException {
@@ -206,7 +206,7 @@ final class HandIns {
         boolean progressSaved = !autoClaim && saved != null && team.getProgress(task) == expected
                 && saved.getCompound("task_progress").getLong(task.getCodeString()) == expected;
         // FTB may reset the quest inside the last automatic claim, before setProgress returns.
-        // A reset alone is never payment evidence. Require this grant's durable XP proof,
+        // A reset alone is never payment evidence. Require each grant's durable reward proof,
         // a single repeat increment on disk and in memory, and no remaining task progress.
         var quest = task.getQuest();
         boolean repeated = saved != null && !task.personal() && quest.canBeRepeated()
@@ -287,9 +287,10 @@ final class HandIns {
             if (!source.hasPermission(2)) return 0;
             var journal = journal(source.getServer());
             var entry = journal.read(operation);
-            if (paid && entry != null && entry.pending() && entry.request().item().equals("shared_xp")
+            if (paid && entry != null && entry.pending()
+                    && (entry.request().item().equals("shared_xp") || entry.request().item().equals("shared_item"))
                     && !SharedClaims.recorded(source.getServer(), entry.request())) {
-                source.sendFailure(Component.literal("Verify the XP ledger and restore the original FTB claim before settling."));
+                source.sendFailure(Component.literal("Verify the reward ledger and restore the original FTB claim before settling."));
                 return 0;
             }
             if (journal.resolve(operation, true, paid)) {

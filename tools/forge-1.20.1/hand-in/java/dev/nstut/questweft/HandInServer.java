@@ -27,6 +27,9 @@ public final class HandInServer {
     private static final String STEP = System.getProperty("handIn.step", "");
     private static final String PHASE = System.getProperty("handIn.phase", "");
     private static final UUID OP = id("receipt-" + STEP);
+    private static final boolean BONUS = STEP.equals("bonus");
+    private static final boolean ITEM = BONUS || STEP.equals("item") || STEP.equals("mixed");
+    private static final int CYCLE_XP = BONUS || STEP.equals("item") ? 0 : 7;
     private static final boolean REDUCED = STEP.equals("reduced");
     private static final boolean LOAD = STEP.equals("load10000") || STEP.equals("load100000");
     private static final boolean SHARED = STEP.equals("claim") || STEP.equals("split");
@@ -94,7 +97,7 @@ public final class HandInServer {
         var file = ServerQuestFile.INSTANCE;
         var payer = new Payer(level, "WeftA");
         var other = new Payer(level, "WeftB");
-        if (STEP.equals("repeat") || LOAD || REDUCED) {
+        if (ITEM || STEP.equals("repeat") || LOAD || REDUCED) {
             repeat(server, payer, other);
             return;
         }
@@ -546,8 +549,21 @@ public final class HandInServer {
             tag.putBoolean("team_reward", true);
             tag.putString("auto", LOAD || REDUCED ? "disabled" : "no_toast");
             tag.putInt("xp", 7);
-            reward.readData(tag);
-            reward.onCreated();
+            if (CYCLE_XP > 0) {
+                reward.readData(tag);
+                reward.onCreated();
+            }
+            if (ITEM) {
+                var prize = new dev.ftb.mods.ftbquests.quest.reward.ItemReward(CYCLE_XP == 0 ? REWARD : REPLACEMENT,
+                        quest, new ItemStack(Items.APPLE), 2);
+                var configItem = new CompoundTag();
+                prize.writeData(configItem);
+                configItem.putBoolean("team_reward", true);
+                configItem.putString("auto", BONUS ? "disabled" : "no_toast");
+                if (BONUS) configItem.putInt("random_bonus", 1);
+                prize.readData(configItem);
+                prize.onCreated();
+            }
             file.refreshIDMap();
             var pos = new BlockPos(0, 100, 0);
             level.getChunkAt(pos);
@@ -573,7 +589,25 @@ public final class HandInServer {
             return;
         }
         check(team.getCompletionCount(quest) == cycles && team.getProgress(task) == 0, "Reload state");
-        snapshot(payer, task, team, 8 - 3 * cycles, 0, 0, 7 * cycles);
+        snapshot(payer, task, team, 8 - 3 * cycles, 0, 0, CYCLE_XP * cycles);
+        if (BONUS) {
+            server.getCommands().performPrefixedCommand(payer.createCommandSourceStack(), "questweft deliver 3 " + OP);
+            payer.getInventory().setItem(1, new ItemStack(Items.APPLE, 62));
+            for (int slot = 2; slot < 36; slot++) payer.getInventory().setItem(slot, new ItemStack(Items.STONE, 64));
+            // The next native nextInt(2) returns one. Exactly two of the three apples fit.
+            level.random.setSeed(0L);
+            team.claimReward(payer, reward, false);
+            var grant = payer.getPersistentData().getUUID("questweft:last_shared_item");
+            check(journal.read(grant).pending() && payer.getInventory().countItem(Items.APPLE) == 64,
+                    "Partially retained roll must stay pending");
+            check(grant.equals(journal.payoutConflict(quest.id, team.getTeamId(), other.getUUID())), "Missing fence");
+            var replacement = new dev.ftb.mods.ftbquests.quest.reward.XPReward(REPLACEMENT, quest, 7);
+            check(SharedClaims.intercept(team, other, replacement, false, 1L), "Direct replacement bypass");
+            server.getCommands().performPrefixedCommand(other.createCommandSourceStack(), "questweft deliver 3 " + id("blocked"));
+            check(other.getMainHandItem().getCount() == 8 && other.totalExperience == 0, "Teammate escaped fence");
+            System.out.println("HAND_IN_BONUS base=2 roll=3 retained=2 pending=1 replacement and teammate blocked");
+            return;
+        }
         if (LOAD) {
             // Measure the first command and first native reward separately. A full listing
             // of historical receipts here would itself scan the directory on the tick.
@@ -608,11 +642,17 @@ public final class HandInServer {
                 check(file.getCurrentPlayer() == null, "Leaked current player");
                 int completed = Math.max(cycles, i + 1);
                 check(team.getCompletionCount(quest) == completed && team.getProgress(task) == 0
-                        && payer.totalExperience == 7 * completed && other.totalExperience == 0
+                        && payer.totalExperience == CYCLE_XP * completed && other.totalExperience == 0
                         && payer.getMainHandItem().getCount() == 8 - 3 * completed
                         && other.getMainHandItem().getCount() == 8 && journal.open().isEmpty(),
                         "Automatic reward must settle before any manual claim or retry");
-                team.claimReward(actor, reward, false);
+                if (ITEM) {
+                    check(payer.getInventory().countItem(Items.APPLE) == 2 * completed
+                            && other.getInventory().countItem(Items.APPLE) == 0, "Unexpected team item count");
+                    System.out.println("HAND_IN_ITEMS " + PHASE + " cycles=" + completed + " apples="
+                            + payer.getInventory().countItem(Items.APPLE) + "/0 xp=" + payer.totalExperience + "/0");
+                }
+                for (var grant : quest.getRewards()) team.claimReward(actor, grant, false);
             }
             var entry = journal.read(op);
             System.out.println("HAND_IN_REPEAT " + PHASE + " cycles=" + team.getCompletionCount(quest)
@@ -624,7 +664,7 @@ public final class HandInServer {
         int expected = Math.min(2, cycles + 1);
         check(team.getCompletionCount(quest) == expected && !team.isCompleted(quest)
                 && !team.isRewardClaimed(payer.getUUID(), reward) && journal.open().isEmpty(), "Unsettled cycle");
-        snapshot(payer, task, team, 8 - 3 * expected, 0, 0, 7 * expected);
+        snapshot(payer, task, team, 8 - 3 * expected, 0, 0, CYCLE_XP * expected);
         snapshot(other, task, team, 8, 0, 0, 0);
         manager.saveNow();
         team.markDirty();

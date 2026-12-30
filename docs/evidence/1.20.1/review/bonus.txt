@@ -1,0 +1,4 @@
+HAND_IN_LEDGER bonus first held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+HAND_IN_BONUS base=2 roll=3 retained=2 pending=1 replacement and teammate blocked
+HAND_IN_PASS bonus first
+HAND_IN_DISK bonus 64 apples, 1 payer-owned drop, 1 pending grant, unchanged teammate

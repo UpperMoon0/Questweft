@@ -1,0 +1,62 @@
+HAND_IN_ITEMS first cycles=1 apples=2/0 xp=0/0
+HAND_IN_ITEMS first cycles=1 apples=2/0 xp=0/0
+HAND_IN_ITEMS first cycles=1 apples=2/0 xp=0/0
+HAND_IN_ITEMS first cycles=1 apples=2/0 xp=0/0
+HAND_IN_REPEAT first cycles=1 progress=0 xp=0/0 bread=5/8 payment=Entry[request=Request[operation=81e87f7e-08c1-3c94-961a-01444fb94ebc, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=c7ca491b-50e9-4027-b213-823245ecdb0d, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=SETTLED] open=[]
+HAND_IN_PASS item first
+HAND_IN_DISK world-item first cycles=1 bread=5/8 apples=2/0 xp=0/0 settled=2
+HAND_IN_ITEMS second cycles=1 apples=2/0 xp=0/0
+HAND_IN_ITEMS second cycles=1 apples=2/0 xp=0/0
+HAND_IN_ITEMS second cycles=1 apples=2/0 xp=0/0
+HAND_IN_ITEMS second cycles=1 apples=2/0 xp=0/0
+HAND_IN_REPEAT second cycles=1 progress=0 xp=0/0 bread=5/8 payment=Entry[request=Request[operation=81e87f7e-08c1-3c94-961a-01444fb94ebc, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=c7ca491b-50e9-4027-b213-823245ecdb0d, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=SETTLED] open=[]
+HAND_IN_ITEMS second cycles=2 apples=4/0 xp=0/0
+HAND_IN_ITEMS second cycles=2 apples=4/0 xp=0/0
+HAND_IN_ITEMS second cycles=2 apples=4/0 xp=0/0
+HAND_IN_ITEMS second cycles=2 apples=4/0 xp=0/0
+HAND_IN_REPEAT second cycles=2 progress=0 xp=0/0 bread=2/8 payment=Entry[request=Request[operation=e5dbeb82-82d7-3b55-a631-b9151d7bd4fe, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=c7ca491b-50e9-4027-b213-823245ecdb0d, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=SETTLED] open=[]
+HAND_IN_PASS item second
+HAND_IN_DISK world-item second cycles=2 bread=2/8 apples=4/0 xp=0/0 settled=4
+HAND_IN_ITEMS verify cycles=2 apples=4/0 xp=0/0
+HAND_IN_ITEMS verify cycles=2 apples=4/0 xp=0/0
+HAND_IN_ITEMS verify cycles=2 apples=4/0 xp=0/0
+HAND_IN_ITEMS verify cycles=2 apples=4/0 xp=0/0
+HAND_IN_REPEAT verify cycles=2 progress=0 xp=0/0 bread=2/8 payment=Entry[request=Request[operation=81e87f7e-08c1-3c94-961a-01444fb94ebc, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=c7ca491b-50e9-4027-b213-823245ecdb0d, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=SETTLED] open=[]
+HAND_IN_ITEMS verify cycles=2 apples=4/0 xp=0/0
+HAND_IN_ITEMS verify cycles=2 apples=4/0 xp=0/0
+HAND_IN_ITEMS verify cycles=2 apples=4/0 xp=0/0
+HAND_IN_ITEMS verify cycles=2 apples=4/0 xp=0/0
+HAND_IN_REPEAT verify cycles=2 progress=0 xp=0/0 bread=2/8 payment=Entry[request=Request[operation=e5dbeb82-82d7-3b55-a631-b9151d7bd4fe, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=c7ca491b-50e9-4027-b213-823245ecdb0d, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=SETTLED] open=[]
+HAND_IN_PASS item verify
+HAND_IN_DISK world-item verify cycles=2 bread=2/8 apples=4/0 xp=0/0 settled=4
+HAND_IN_ITEMS first cycles=1 apples=2/0 xp=7/0
+HAND_IN_ITEMS first cycles=1 apples=2/0 xp=7/0
+HAND_IN_ITEMS first cycles=1 apples=2/0 xp=7/0
+HAND_IN_ITEMS first cycles=1 apples=2/0 xp=7/0
+HAND_IN_REPEAT first cycles=1 progress=0 xp=7/0 bread=5/8 payment=Entry[request=Request[operation=81e87f7e-08c1-3c94-961a-01444fb94ebc, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=c59dfa60-538a-4e58-af26-6a8ce8d9ca18, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=SETTLED] open=[]
+HAND_IN_PASS mixed first
+HAND_IN_DISK world-mixed first cycles=1 bread=5/8 apples=2/0 xp=7/0 settled=3
+HAND_IN_ITEMS second cycles=1 apples=2/0 xp=7/0
+HAND_IN_ITEMS second cycles=1 apples=2/0 xp=7/0
+HAND_IN_ITEMS second cycles=1 apples=2/0 xp=7/0
+HAND_IN_ITEMS second cycles=1 apples=2/0 xp=7/0
+HAND_IN_REPEAT second cycles=1 progress=0 xp=7/0 bread=5/8 payment=Entry[request=Request[operation=81e87f7e-08c1-3c94-961a-01444fb94ebc, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=c59dfa60-538a-4e58-af26-6a8ce8d9ca18, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=SETTLED] open=[]
+HAND_IN_ITEMS second cycles=2 apples=4/0 xp=14/0
+HAND_IN_ITEMS second cycles=2 apples=4/0 xp=14/0
+HAND_IN_ITEMS second cycles=2 apples=4/0 xp=14/0
+HAND_IN_ITEMS second cycles=2 apples=4/0 xp=14/0
+HAND_IN_REPEAT second cycles=2 progress=0 xp=14/0 bread=2/8 payment=Entry[request=Request[operation=e5dbeb82-82d7-3b55-a631-b9151d7bd4fe, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=c59dfa60-538a-4e58-af26-6a8ce8d9ca18, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=SETTLED] open=[]
+HAND_IN_PASS mixed second
+HAND_IN_DISK world-mixed second cycles=2 bread=2/8 apples=4/0 xp=14/0 settled=6
+HAND_IN_ITEMS verify cycles=2 apples=4/0 xp=14/0
+HAND_IN_ITEMS verify cycles=2 apples=4/0 xp=14/0
+HAND_IN_ITEMS verify cycles=2 apples=4/0 xp=14/0
+HAND_IN_ITEMS verify cycles=2 apples=4/0 xp=14/0
+HAND_IN_REPEAT verify cycles=2 progress=0 xp=14/0 bread=2/8 payment=Entry[request=Request[operation=81e87f7e-08c1-3c94-961a-01444fb94ebc, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=c59dfa60-538a-4e58-af26-6a8ce8d9ca18, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=SETTLED] open=[]
+HAND_IN_ITEMS verify cycles=2 apples=4/0 xp=14/0
+HAND_IN_ITEMS verify cycles=2 apples=4/0 xp=14/0
+HAND_IN_ITEMS verify cycles=2 apples=4/0 xp=14/0
+HAND_IN_ITEMS verify cycles=2 apples=4/0 xp=14/0
+HAND_IN_REPEAT verify cycles=2 progress=0 xp=14/0 bread=2/8 payment=Entry[request=Request[operation=e5dbeb82-82d7-3b55-a631-b9151d7bd4fe, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=c59dfa60-538a-4e58-af26-6a8ce8d9ca18, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=SETTLED] open=[]
+HAND_IN_PASS mixed verify
+HAND_IN_DISK world-mixed verify cycles=2 bread=2/8 apples=4/0 xp=14/0 settled=6

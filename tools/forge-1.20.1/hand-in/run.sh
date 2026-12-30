@@ -14,8 +14,8 @@ if [[ $# = 0 ]]; then set -- before removed credited xp split claim party events
 for step in "$@"; do
     case "$step" in
         events) phases=(live) ;;
-        load10000|load100000) phases=(first) ;;
-        repeat|reduced) phases=(first second verify) ;;
+        bonus|load10000|load100000) phases=(first) ;;
+        repeat|reduced|item|mixed) phases=(first second verify) ;;
         party|transfer) phases=(crash move recover verify) ;;
         before|removed|credited|xp|claim|split) phases=(crash recover verify) ;;
         *) exit 2 ;;

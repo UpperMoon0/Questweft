@@ -80,7 +80,7 @@ final class HandInJournal {
         }
         indexScope(r, r.task(), false, blocks(entry));
         // Replacing a reward ID must not release a pending grant on its original quest.
-        if (r.item().equals("shared_xp")) indexScope(r, r.quest(), true, blocks(entry));
+        if (r.item().equals("shared_xp") || r.item().equals("shared_item")) indexScope(r, r.quest(), true, blocks(entry));
     }
 
     private void indexScope(Request r, long id, boolean quest, boolean active) {
