@@ -81,42 +81,128 @@ final class HandInJournal {
     }
 
     private final Path directory;
-    // Built once per server from disk. Operator listings always re-read the receipts.
-    private Map<UUID, Entry> blocked;
+    private Index index;
+    private volatile Thread loader;
+
+    static final class Preparing extends IOException {
+        Preparing() { super("Payment and reward checks are starting. Try again after receipt verification."); }
+    }
+
+    boolean preparing() { return loader != null; }
+
+    // One worker per world. No game objects cross the thread boundary. The volatile
+    // release publishes both a complete index and any failure before gameplay reads.
+    void start() {
+        if (preparing() || index != null || indexFailure != null) return;
+        Thread thread = new Thread(() -> {
+            long started = System.nanoTime();
+            try {
+                buildIndex();
+                HandIns.LOG.info("Prepared hand-in index in {} ns, {} blocking receipts",
+                        System.nanoTime() - started, indexedPending());
+            } catch (Exception failure) {
+                if (indexFailure == null) indexFailure = new IOException("Receipt index unavailable", failure);
+                HandIns.LOG.error("Receipt index unavailable. Payments and reward claims blocked. "
+                        + "Restore verified receipts and restart the server.", failure);
+            } finally {
+                loader = null;
+            }
+        }, "Questweft receipt verification");
+        thread.setDaemon(true);
+        loader = thread;
+        thread.start();
+    }
+
+    void stop() {
+        Thread thread = loader;
+        if (thread != null) thread.interrupt();
+    }
+
+    private void requireReady() throws Preparing {
+        if (preparing()) throw new Preparing();
+    }
+
     private IOException indexFailure;
+    private volatile UUID failedOperation;
     private static final int RECEIPT = 1;
     private static final int GUARD = 0x47554152; // distinct header prevents treating a guard as a receipt
 
-    private static boolean blocks(Entry entry) {
-        return entry.pending() && (entry.request().player() != null || entry.stage() != Stage.CREDITED);
+    // Team and payer UUIDs are different namespaces. Keep multiple IDs in case older
+    // receipts overlap. Settling one must never silently release the other.
+    private static final class Index {
+        // Provider CREDITED entries remain visible for reconciliation but do not block new operations.
+        private final NavigableMap<UUID, Entry> open = new TreeMap<>();
+        private final Map<UUID, Request> blocked = new HashMap<>();
+        private final Map<UUID, Map<Long, Set<UUID>>> teams = new HashMap<>();
+        private final Map<UUID, Map<Long, Set<UUID>>> players = new HashMap<>();
+
+        private static void update(Map<UUID, Map<Long, Set<UUID>>> subjects, UUID subject, Request r, boolean add) {
+            if (subject == null) return;
+            if (add) {
+                subjects.computeIfAbsent(subject, ignored -> new HashMap<>())
+                        .computeIfAbsent(r.task(), ignored -> new LinkedHashSet<>()).add(r.operation());
+            } else {
+                Map<Long, Set<UUID>> tasks = subjects.get(subject);
+                Set<UUID> ids = tasks.get(r.task());
+                ids.remove(r.operation());
+                if (ids.isEmpty()) tasks.remove(r.task());
+                if (tasks.isEmpty()) subjects.remove(subject);
+            }
+        }
+
+        void put(Entry entry) {
+            Request r = entry.request();
+            if (entry.pending()) open.put(r.operation(), entry);
+            else open.remove(r.operation());
+            Request old = blocked.remove(r.operation());
+            if (old != null) {
+                update(teams, old.team(), old, false);
+                update(players, old.player(), old, false);
+            }
+            if (entry.pending() && (r.player() != null || entry.stage() != Stage.CREDITED)) {
+                blocked.put(r.operation(), r);
+                update(teams, r.team(), r, true);
+                update(players, r.player(), r, true);
+            }
+        }
+
+        static UUID find(Map<UUID, Map<Long, Set<UUID>>> subjects, UUID subject, long task) {
+            Map<Long, Set<UUID>> tasks = subjects.get(subject);
+            Set<UUID> ids = tasks == null ? null : tasks.get(task);
+            return ids == null ? null : ids.iterator().next();
+        }
     }
+
+    /** Called at server startup. Never expose a partial index or retry a failed scan on a claim. */
+    void prepare() throws IOException {
+        requireReady();
+        buildIndex();
+    }
+
+    private void buildIndex() throws IOException {
+        if (indexFailure != null) throw indexFailure;
+        if (index != null) return;
+        Index candidate = new Index();
+        try {
+            scan(candidate);
+            index = candidate;
+        } catch (IOException failure) {
+            indexFailure = failure;
+            throw failure;
+        }
+    }
+
+    UUID failureOperation() { return failedOperation; }
+    int indexedPending() { return index == null ? 0 : index.blocked.size(); }
 
     UUID conflict(Request request) throws IOException {
         return conflict(request.task(), request.team(), request.player());
     }
 
     UUID conflict(long id, UUID team, UUID payer) throws IOException {
-        if (indexFailure != null) throw indexFailure;
-        if (blocked == null) {
-            try {
-                Map<UUID, Entry> index = new HashMap<>();
-                for (Entry entry : scan(true)) {
-                    if (blocks(entry)) index.put(entry.request().operation(), entry);
-                }
-                blocked = index;
-            } catch (IOException failure) {
-                // Never rely on a partial index or rescan damaged files on every FTB claim.
-                indexFailure = failure;
-                throw failure;
-            }
-        }
-        for (Entry entry : blocked.values()) {
-            Request other = entry.request();
-            if (other.task() == id && (other.team().equals(team)
-                    || payer != null && payer.equals(other.player())))
-                return other.operation();
-        }
-        return null;
+        prepare();
+        UUID conflict = Index.find(index.teams, team, id);
+        return conflict == null && payer != null ? Index.find(index.players, payer, id) : conflict;
     }
 
     HandInJournal(Path directory) {
@@ -141,49 +227,81 @@ final class HandInJournal {
     // Acknowledge verified evidence only. This operation never calls a provider or grants a reward.
     boolean resolve(UUID operation, boolean authorized, boolean paid) throws IOException {
         if (!authorized) return false;
+        requireReady();
         Entry entry = read(operation);
         if (entry == null || !entry.pending()) return false;
         write(new Entry(entry.request(), paid ? Stage.SETTLED : Stage.VOID));
         return true;
     }
 
-    List<Entry> open() throws IOException { return scan(false); }
+    List<Entry> open() throws IOException {
+        prepare();
+        return new ArrayList<>(index.open.values());
+    }
 
-    private List<Entry> scan(boolean indexing) throws IOException {
-        List<Entry> open = new ArrayList<>();
-        if (Files.notExists(directory)) return open;
+    int openCount() throws IOException {
+        prepare();
+        return index.open.size();
+    }
+
+    List<Entry> after(UUID cursor, int limit) throws IOException {
+        prepare();
+        NavigableMap<UUID, Entry> entries = cursor == null ? index.open : index.open.tailMap(cursor, false);
+        List<Entry> page = new ArrayList<>();
+        for (Entry entry : entries.values()) {
+            if (page.size() >= limit) break;
+            page.add(entry);
+        }
+        return page;
+    }
+
+    private void scan(Index candidate) throws IOException {
+        if (Files.notExists(directory)) return;
         try (DirectoryStream<Path> files = Files.newDirectoryStream(directory, "*.{receipt,guard}")) {
             for (Path path : files) {
+                if (Thread.currentThread().isInterrupted()) throw new InterruptedIOException("Receipt scan interrupted");
                 String name = path.getFileName().toString();
                 int dot = name.lastIndexOf('.');
                 UUID id = UUID.fromString(name.substring(0, dot));
                 if (!name.substring(0, dot).equals(id.toString())) throw new IOException("Invalid hand-in filename " + name);
                 // Inspect an orphan guard too. A stop between the two moves must reserve the UUID.
                 if (name.endsWith(".guard") && Files.exists(file(id))) continue;
-                Entry entry;
                 try {
-                    entry = read(id);
-                    if (entry == null) throw new IOException("Missing hand-in " + id);
-                } catch (IOException damage) {
-                    // A checksummed guard can only block payment. Never reconstruct progress from it.
-                    entry = read(id, guard(id), GUARD);
-                    if (entry == null || entry.stage() != Stage.PENDING) throw damage;
-                    entry = new Entry(entry.request(), Stage.DAMAGED);
-                    java.util.logging.Logger.getLogger(HandInJournal.class.getName()).log(
-                            java.util.logging.Level.SEVERE, "Damaged hand-in " + id + ", blocking retries", damage);
+                    Entry entry = inspect(id);
+                    if (Files.notExists(guard(id)))
+                        write(new Entry(entry.request(), Stage.PENDING), guard(id), GUARD);
+                    if (entry.pending()) candidate.put(entry);
+                } catch (IOException failure) {
+                    failedOperation = id;
+                    throw new IOException("Cannot verify hand-in " + id + ": " + failure.getMessage(), failure);
                 }
-                if (indexing && Files.notExists(guard(id))) {
-                    // Upgrade receipts created before guards were introduced without changing them.
-                    write(new Entry(entry.request(), Stage.PENDING), guard(id), GUARD);
-                }
-                if (entry.pending()) open.add(entry);
             }
         } catch (DirectoryIteratorException e) {
             throw e.getCause();
         } catch (IllegalArgumentException e) {
             throw new IOException("Invalid hand-in filename", e);
         }
-        return open;
+    }
+
+    private Entry inspect(UUID id) throws IOException {
+        try {
+            Entry entry = read(id);
+            if (entry == null) throw new IOException("Missing hand-in " + id);
+            return entry;
+        } catch (IOException damage) {
+            // A checksummed guard may fence a payment, never reconstruct progress.
+            Entry backup;
+            try {
+                backup = read(id, guard(id), GUARD);
+            } catch (IOException guardFailure) {
+                damage.addSuppressed(guardFailure);
+                throw damage;
+            }
+            if (backup == null || backup.stage() != Stage.PENDING) throw damage;
+            java.util.logging.Logger.getLogger(HandInJournal.class.getName()).log(
+                    java.util.logging.Level.SEVERE, "Damaged hand-in " + id + ", blocking retries", damage);
+            return new Entry(backup.request(), Stage.DAMAGED);
+        }
     }
 
     private Path file(UUID operation) { return directory.resolve(operation + ".receipt"); }
@@ -198,6 +316,8 @@ final class HandInJournal {
     private Entry read(UUID operation, Path source, int header) throws IOException {
         byte[] bytes;
         try {
+            // The only variable-size text is one modified UTF field (at most 65535 bytes).
+            if (Files.size(source) > 65535 + 512) throw new IOException("Oversized receipt " + operation);
             bytes = Files.readAllBytes(source);
         } catch (NoSuchFileException missing) {
             return null;
@@ -214,6 +334,8 @@ final class HandInJournal {
             Stage stage = Stage.valueOf(in.readUTF());
             if (in.readLong() != crc.getValue() || in.read() != -1) throw new IOException("Damaged receipt " + operation);
             return new Entry(request, stage);
+        } catch (EOFException e) {
+            throw new IOException("Truncated receipt " + operation, e);
         } catch (IllegalArgumentException e) {
             throw new IOException("Invalid receipt " + operation, e);
         }
@@ -225,13 +347,15 @@ final class HandInJournal {
             if (entry.stage() == Stage.PENDING) write(entry, guard(id), GUARD);
             write(entry, file(id), RECEIPT);
         } catch (IOException failure) {
-            blocked = null; // The guard might have reached disk before the receipt.
+            // An atomic move might already have installed the guard or receipt.
+            if (indexFailure == null) {
+                indexFailure = failure;
+                failedOperation = id;
+                index = null;
+            }
             throw failure;
         }
-        if (blocked != null) {
-            if (blocks(entry)) blocked.put(id, entry);
-            else blocked.remove(id);
-        }
+        if (index != null) index.put(entry);
     }
 
     private void write(Entry entry, Path target, int header) throws IOException {

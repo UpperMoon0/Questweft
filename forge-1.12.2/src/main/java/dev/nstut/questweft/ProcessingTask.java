@@ -387,6 +387,7 @@ public final class ProcessingTask extends Task {
         return Quantity.efficiency(useful, supplied);
     }
 
+    private static final ResourceLocation FLUID = new ResourceLocation("questweft:fluid_production");
     private static final ResourceLocation CHAIN = new ResourceLocation("questweft:chain_production");
 
     static void chain(TileEntity tile, Object operation, ItemStack input, ItemStack output) {
@@ -430,7 +431,9 @@ public final class ProcessingTask extends Task {
                                     ItemStack input, ItemStack output, String fluid, long amount,
                                     java.util.function.BooleanSupplier consume, EntityPlayerMP player, Map<String, Long> outputs) {
         if (IN_PAYMENT.get() != null) return false;
-        if (amount <= 0) return false;
+        if (amount <= 0 || tile == null || key == null || input == null || output == null) return false;
+        if (FLUID.equals(key) && !dev.nstut.questweft.api.ResourceEvents.registeredFluid(fluid)) return false;
+        if (CHAIN.equals(key) && consume != null) return false;
         if (!(tile.getWorld() instanceof net.minecraft.world.WorldServer) || tile.isInvalid() || operation == null) return false;
         MinecraftServer server = tile.getWorld().getMinecraftServer();
         ServerQuestFile file = ServerQuestFile.INSTANCE;

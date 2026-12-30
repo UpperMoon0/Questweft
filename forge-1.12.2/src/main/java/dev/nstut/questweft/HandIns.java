@@ -35,12 +35,40 @@ final class HandIns {
 
     private HandIns() {}
 
+    // Keep the command result separate from the debit callback's boolean contract.
+    // A review message already describes an uncertain outcome and includes its UUID.
+    enum Outcome { PAID, REFUSED, REVIEW }
+    private static final ThreadLocal<Set<UUID>> REVIEWS = new ThreadLocal<>();
+
+    static Outcome command(UUID payer, BooleanSupplier payment) {
+        Set<UUID> previous = REVIEWS.get();
+        Set<UUID> reviews = new HashSet<>();
+        REVIEWS.set(reviews);
+        try {
+            boolean paid = payment.getAsBoolean();
+            return reviews.contains(payer) ? Outcome.REVIEW : paid ? Outcome.PAID : Outcome.REFUSED;
+        } finally {
+            if (previous == null) REVIEWS.remove();
+            else REVIEWS.set(previous);
+        }
+    }
+
     private static Path root(MinecraftServer server) {
         return server.getWorld(0).getSaveHandler().getWorldDirectory().toPath();
     }
 
     static HandInJournal journal(MinecraftServer server) {
         return JOURNALS.computeIfAbsent(server, s -> new HandInJournal(root(s).resolve("questweft/hand-ins")));
+    }
+
+    static void load(net.minecraft.world.WorldServer world) {
+        JOURNALS.computeIfAbsent(world.getMinecraftServer(), server -> new HandInJournal(
+                world.getSaveHandler().getWorldDirectory().toPath().resolve("questweft/hand-ins"))).start();
+    }
+
+    static void unload(MinecraftServer server) {
+        HandInJournal journal = JOURNALS.remove(server);
+        if (journal != null) journal.stop();
     }
 
     // Legacy FTB uses a short team UID. Bind the textual team ID separately in the player marker.
@@ -138,8 +166,11 @@ final class HandIns {
             if (!journal.advance(operation, DEBITED, CREDITED)) throw new IOException("Unexpected credit state");
             if (player != null) settle(server, player, team, task, request, automatic);
             return true;
+        } catch (HandInJournal.Preparing loading) {
+            if (player != null) player.sendMessage(new TextComponentString(loading.getMessage()));
+            return false;
         } catch (IOException failure) {
-            review(player, operation);
+            review(player, journal.failureOperation() == null ? operation : journal.failureOperation());
             LOG.error("Check hand-in {} before trying another offer", operation, failure);
             if (player == null && removed && !credited) throw new UncheckedIOException("Unconfirmed payment " + operation, failure);
             return credited;
@@ -215,6 +246,7 @@ final class HandIns {
         player.sendMessage(new TextComponentString("Hand-in " + operation));
         HandInJournal journal = journal(server);
         try {
+            journal.prepare();
             HandInJournal.Entry entry = journal.read(operation);
             if (entry == null) return false;
             player.sendMessage(new TextComponentString("Existing operation. No new payment attempted."));
@@ -237,14 +269,17 @@ final class HandIns {
                 }
             }
             review(player, operation);
+        } catch (HandInJournal.Preparing loading) {
+            player.sendMessage(new TextComponentString(loading.getMessage()));
         } catch (IOException failure) {
-            review(player, operation);
+            review(player, journal.failureOperation() == null ? operation : journal.failureOperation());
             LOG.error("Could not recover hand-in {}", operation, failure);
         }
         return true;
     }
 
     static void review(EntityPlayerMP player, UUID operation) {
+        if (player != null && REVIEWS.get() != null) REVIEWS.get().add(player.getUniqueID());
         LOG.warn("Hand-in {} needs operator review", operation);
         if (player != null) player.sendMessage(new TextComponentString(
                 "Do not retry payment. Ask an operator to review hand-in " + operation));
@@ -254,16 +289,19 @@ final class HandIns {
         if (!sender.canUseCommand(2, "questweft")) throw new CommandException("commands.generic.permission");
         try {
             HandInJournal journal = journal(server);
-            if (args.length == 1) {
-                List<HandInJournal.Entry> open = journal.open();
-                for (HandInJournal.Entry entry : open) {
+            if (args.length == 1 || args.length == 2) {
+                UUID cursor = args.length == 1 ? null : operation(args, 1);
+                List<HandInJournal.Entry> open = journal.after(cursor, 21);
+                for (HandInJournal.Entry entry : open.subList(0, Math.min(20, open.size()))) {
                     HandInJournal.Request r = entry.request();
                     sender.sendMessage(new TextComponentString(entry.stage() + " " + r.operation()
                             + " player=" + (r.player() == null ? "provider" : r.player()) + " teamUID=" + (short) r.team().getLeastSignificantBits()
                             + " quest=" + Integer.toHexString((int) r.quest()) + " task=" + Integer.toHexString((int) r.task())
                             + " offer=" + r.amount() + " " + r.item() + " before=" + r.before()));
                 }
-                sender.sendMessage(new TextComponentString(open.size() + " open hand-in receipts"));
+                sender.sendMessage(new TextComponentString(journal.openCount() + " open hand-in receipts"));
+                if (open.size() > 20) sender.sendMessage(new TextComponentString(
+                        "Next page: /questweft receipts " + open.get(19).request().operation()));
                 return;
             }
             if (args.length != 3 || !("settled".equals(args[2]) || "void".equals(args[2])))
@@ -277,6 +315,8 @@ final class HandIns {
             if (!journal.resolve(operation, true, paid)) throw new CommandException("No open receipt for this operation.");
             sender.sendMessage(new TextComponentString("Recorded " + operation + " as " + (paid ? SETTLED : VOID)
                     + ". Inventory, progress and payouts unchanged."));
+        } catch (HandInJournal.Preparing loading) {
+            throw new CommandException(loading.getMessage());
         } catch (IOException failure) {
             LOG.error("Could not access receipts", failure);
             throw new CommandException("Check the server log before trying again.");

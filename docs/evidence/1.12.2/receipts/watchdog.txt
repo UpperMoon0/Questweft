@@ -1,0 +1,42 @@
+b59b62420f3659f354a490c4d256d42d267111d42af86ca20fafc09980708e8a  mods/diagnostics.jar
+623fc574f0227fec6cc9e26c3879a605f9b4499c0078ff085291901a5495a6ac  mods/ftb-library-237167.jar
+3f6a674ac0d8678fd0b127e6930199f32848fe47d1689e44c72976bfb24c7385  mods/ftb-quests-289412.jar
+cdffbb810f75db50afce9681374f0604e4c1ed2dcfe768cff5b4e17d5384166b  mods/item-filters-309674.jar
+213d79818ed5fe6b89790c124a0a74456f69e74bf2ed9a095bdddeebb6827971  mods/questweft-forge-1.12.2-0.0.1.jar
+4dfc840ceb93201eaa560d7a8083a98701b4a44892df6c57d2c826186b7bbea1  mods/repeat.jar
+max-tick-time=60000
+server-ip=127.0.0.1
+online-mode=false
+[03:49:27] [Server thread/INFO] [minecraft/DedicatedServer]: Done (1.714s)! For help, type "help" or "?"
+[03:50:27] [Server Watchdog/FATAL] [minecraft/ServerHangWatchdog]: A single server tick took 60.01 seconds (should be max 0.05)
+[03:50:27] [Server Watchdog/FATAL] [minecraft/ServerHangWatchdog]: Considering it to be crashed, server will forcibly shutdown.
+[03:50:28] [Server Watchdog/ERROR] [minecraft/ServerHangWatchdog]: This crash report has been saved to: crash-reports/
+	at sun.nio.ch.FileDispatcherImpl.read(FileDispatcherImpl.java:46)
+	at sun.nio.ch.IOUtil.readIntoNativeBuffer(IOUtil.java:223)
+	at sun.nio.ch.IOUtil.read(IOUtil.java:197)
+	at sun.nio.ch.FileChannelImpl.read(FileChannelImpl.java:159)
+	at sun.nio.ch.ChannelInputStream.read(ChannelInputStream.java:65)
+	at sun.nio.ch.ChannelInputStream.read(ChannelInputStream.java:109)
+	at sun.nio.ch.ChannelInputStream.read(ChannelInputStream.java:103)
+	at java.nio.file.Files.read(Files.java:3105)
+	at java.nio.file.Files.readAllBytes(Files.java:3158)
+	at dev.nstut.questweft.HandInJournal.read(HandInJournal.java:257)
+	at dev.nstut.questweft.HandInJournal.read(HandInJournal.java:247)
+	at dev.nstut.questweft.HandInJournal.inspect(HandInJournal.java:224)
+	at dev.nstut.questweft.HandInJournal.scan(HandInJournal.java:201)
+	at dev.nstut.questweft.HandInJournal.prepare(HandInJournal.java:138)
+	at dev.nstut.questweft.Questweft.starting(Questweft.java:88)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at net.minecraftforge.fml.common.FMLModContainer.handleModStateEvent(FMLModContainer.java:637)
+	at sun.reflect.GeneratedMethodAccessor9.invoke(Unknown Source)
+[03:52:18] [Server Watchdog/FATAL] [minecraft/ServerHangWatchdog]: A single server tick took 60.00 seconds (should be max 0.05)
+[03:52:18] [Server Watchdog/FATAL] [minecraft/ServerHangWatchdog]: Considering it to be crashed, server will forcibly shutdown.
+	at dev.nstut.questweft.HandInJournal.read(HandInJournal.java:265)
+	at dev.nstut.questweft.HandInJournal.read(HandInJournal.java:247)
+	at dev.nstut.questweft.HandInJournal.inspect(HandInJournal.java:224)
+	at dev.nstut.questweft.HandInJournal.scan(HandInJournal.java:201)
+	at dev.nstut.questweft.HandInJournal.prepare(HandInJournal.java:138)
+	at dev.nstut.questweft.Questweft.starting(Questweft.java:88)

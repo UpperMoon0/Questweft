@@ -22,6 +22,16 @@ public final class SharedClaims {
 
     private SharedClaims() {}
 
+    // FTB may attempt every automatic reward in a single login callback.
+    private static final java.util.Map<EntityPlayerMP, Long> notices = new java.util.WeakHashMap<>();
+    private static boolean notifyOnce(EntityPlayerMP player) {
+        long now = System.nanoTime();
+        Long last = notices.get(player);
+        if (last != null && now - last < 5_000_000_000L) return false;
+        notices.put(player, now);
+        return true;
+    }
+
     private static boolean handIn(Reward reward) {
         for (Task task : reward.quest.tasks)
             if (task instanceof ProcessingTask && ((ProcessingTask) task).handIn()) return true;
@@ -52,7 +62,7 @@ public final class SharedClaims {
         MinecraftServer server = player.getServer();
         if (server == null || !server.isCallingFromMinecraftThread()) return;
         HandInJournal journal = HandIns.journal(server);
-        UUID operation = UUID.randomUUID();
+        UUID operation = null;
         UUID payer = player.getUniqueID();
         try {
             // Check prior receipts before checking edited reward types, scopes or tasks.
@@ -69,6 +79,7 @@ public final class SharedClaims {
             int amount = ((XPReward) reward).xp;
             if (amount <= 0) return;
             long expected = (long) player.experienceTotal + amount;
+            operation = UUID.randomUUID();
             HandInJournal.Request request = new HandInJournal.Request(operation, payer, HandIns.teamId(team),
                     reward.quest.id, reward.id, "shared_xp", amount, player.experienceTotal);
             if (!journal.begin(request)) return;
@@ -83,9 +94,18 @@ public final class SharedClaims {
                     && recorded(request)) {
                 if (journal.resolve(operation, true, true)) HandIns.verifiedReward(team, reward.id);
             } else HandIns.review(player, operation);
+        } catch (HandInJournal.Preparing loading) {
+            if (notifyOnce(player)) player.sendMessage(new net.minecraft.util.text.TextComponentString(
+                    loading.getMessage() + " Rejoin for automatic rewards."));
         } catch (IOException failure) {
-            HandIns.review(player, operation);
-            HandIns.LOG.error("Could not verify shared XP claim {}", operation, failure);
+            if (operation == null && !notifyOnce(player)) return;
+            UUID affected = journal.failureOperation();
+            if (affected != null) player.sendMessage(new net.minecraft.util.text.TextComponentString(
+                    "Reward claim blocked. Ask an operator to check receipt " + affected));
+            else if (operation != null) HandIns.review(player, operation);
+            else player.sendMessage(new net.minecraft.util.text.TextComponentString(
+                    "Reward claim blocked. Ask an operator to check the receipt index and server log."));
+            HandIns.LOG.error("Could not verify reward claim {}", reward.id, failure);
         }
     }
 }

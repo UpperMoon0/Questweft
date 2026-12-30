@@ -80,6 +80,20 @@ public final class Questweft {
         }
     }
 
+    @SubscribeEvent
+    public static void loadReceipts(net.minecraftforge.event.world.WorldEvent.Load event) {
+        World world = event.getWorld();
+        if (world instanceof net.minecraft.world.WorldServer && world.provider.getDimension() == 0)
+            HandIns.load((net.minecraft.world.WorldServer)world);
+    }
+
+    @SubscribeEvent
+    public static void stopReceipts(net.minecraftforge.event.world.WorldEvent.Unload event) {
+        World world = event.getWorld();
+        if (world instanceof net.minecraft.world.WorldServer && world.provider.getDimension() == 0)
+            HandIns.unload(world.getMinecraftServer());
+    }
+
     @Mod.EventHandler
     public void starting(FMLServerStartingEvent event) {
         event.registerServerCommand(new CommandBase() {
@@ -102,7 +116,10 @@ public final class Questweft {
                     int amount = parseInt(args[1], 1);
                     java.util.UUID operation = HandIns.operation(args, 2);
                     if (own != null && HandIns.resume(server, player, own, operation)) return;
-                    if (own == null || !deliver(server, player, own.getTeamUID(), amount, operation))
+                    HandIns.Outcome result = HandIns.command(player.getUniqueID(),
+                            () -> own != null && deliver(server, player, own.getTeamUID(), amount, operation));
+                    if (result == HandIns.Outcome.REVIEW) return;
+                    if (result == HandIns.Outcome.REFUSED)
                         throw new CommandException("questweft.hand_in.refused");
                     sender.sendMessage(new net.minecraft.util.text.TextComponentTranslation("questweft.hand_in.paid", amount));
                     return;
@@ -117,8 +134,10 @@ public final class Questweft {
                     int amount = parseInt(args[2], 1);
                     java.util.UUID operation = HandIns.operation(args, 3);
                     if (own != null && HandIns.resume(server, player, own, operation)) return;
-                    if (own == null || !(task instanceof ProcessingTask)
-                            || !((ProcessingTask) task).payPersonal(own, server, player, amount, operation))
+                    HandIns.Outcome result = HandIns.command(player.getUniqueID(), () -> own != null
+                            && task instanceof ProcessingTask && ((ProcessingTask) task).payPersonal(own, server, player, amount, operation));
+                    if (result == HandIns.Outcome.REVIEW) return;
+                    if (result == HandIns.Outcome.REFUSED)
                         throw new CommandException("questweft.hand_in.refused");
                     ((ProcessingTask) task).personalStatus(player, (key, values) -> sender.sendMessage(
                             new net.minecraft.util.text.TextComponentTranslation("questweft.status." + key, values)));

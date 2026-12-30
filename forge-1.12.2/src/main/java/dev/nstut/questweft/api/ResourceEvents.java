@@ -13,6 +13,20 @@ import dev.nstut.questweft.ProcessingTask;
 public final class ResourceEvents {
     private ResourceEvents() {}
 
+    // Forge 1.12 uses bare names such as "water" as well as namespaced IDs.
+    private static final java.util.regex.Pattern FLUID_ID =
+            java.util.regex.Pattern.compile("(?:[a-z0-9_.-]+:)?[a-z0-9_./-]+");
+
+    /** The legacy registry uses bare names too. Check before consuming any operation token. */
+    public static boolean registeredFluid(String id) {
+        return validFluid(id, net.minecraftforge.fluids.FluidRegistry::isFluidRegistered);
+    }
+
+    static boolean validFluid(String id, java.util.function.Predicate<String> registered) {
+        return id != null && !"empty".equals(id) && !"minecraft:empty".equals(id)
+                && FLUID_ID.matcher(id).matches() && registered.test(id);
+    }
+
     public static void produced(TileEntity source, Object token, ResourceLocation recipe, ItemStack input, ItemStack result) {
         if (result == null || result.isEmpty()) return;
         emit(source, token, "item_production", recipe, input, result, null, result.getCount());
@@ -27,7 +41,7 @@ public final class ResourceEvents {
     }
 
     public static void fluidProduced(TileEntity source, Object token, ResourceLocation recipe, String fluid, long millibuckets) {
-        if (fluid == null || fluid.isEmpty()) return;
+        if (fluid == null) return;
         emit(source, token, "fluid_production", recipe, ItemStack.EMPTY, ItemStack.EMPTY, fluid, millibuckets);
     }
 

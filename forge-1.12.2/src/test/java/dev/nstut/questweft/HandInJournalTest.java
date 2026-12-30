@@ -206,4 +206,83 @@ public class HandInJournalTest {
         Files.delete(guard);
         assertThrows(IOException.class, () -> new HandInJournal(dir).conflict(3, RIVAL, OTHER));
     }
+
+    @Test public void startupIndexesOnlyBlockersAndNeverScansHistoryOnClaim() throws IOException {
+        Path dir = temp.newFolder().toPath();
+        HandInJournal initial = new HandInJournal(dir);
+        assertTrue(initial.begin(order("closed", PAYER, TEAM, 1)));
+        assertTrue(initial.resolve(id("closed"), true, true));
+        assertTrue(initial.begin(order("blocked", PAYER, TEAM, 2)));
+        HandInJournal active = new HandInJournal(dir);
+        active.prepare();
+        assertEquals(1, active.indexedPending());
+        assertNull(active.failureOperation());
+        // A new invalid filename makes a fresh directory walk fail deterministically.
+        // Prepare and conflict must use the already constructed index until restart.
+        Path bad = Files.createFile(dir.resolve("invalid.receipt"));
+        active.prepare();
+        assertEquals(1, active.openCount());
+        assertEquals(id("blocked"), active.after(null, 1).get(0).request().operation());
+        assertTrue(active.after(id("blocked"), 1).isEmpty());
+        assertNull(active.conflict(1, TEAM, PAYER));
+        assertNull(active.conflict(2, PAYER, TEAM)); // team/payer domains are distinct
+        assertEquals(id("blocked"), active.conflict(2, TEAM, OTHER));
+        assertEquals(id("blocked"), active.conflict(2, RIVAL, PAYER));
+        assertThrows(IOException.class, () -> new HandInJournal(dir).prepare());
+        Files.delete(bad);
+        assertTrue(active.resolve(id("blocked"), true, false));
+        assertEquals(0, active.indexedPending());
+        assertNull(active.conflict(2, TEAM, PAYER));
+        assertFalse(active.begin(order("closed", PAYER, TEAM, 1)));
+    }
+
+    @Test public void overlappingHistoricalBlockersRemainIndependent() throws IOException {
+        Path dir = temp.newFolder().toPath();
+        Path other = temp.newFolder().toPath();
+        assertTrue(new HandInJournal(dir).begin(order("a", PAYER, TEAM, 2)));
+        assertTrue(new HandInJournal(other).begin(order("b", OTHER, TEAM, 2)));
+        for (String suffix : new String[]{".receipt", ".guard"})
+            Files.copy(other.resolve(id("b") + suffix), dir.resolve(id("b") + suffix));
+        HandInJournal active = new HandInJournal(dir);
+        active.prepare();
+        assertEquals(2, active.indexedPending());
+        assertTrue(active.resolve(id("a"), true, true));
+        assertEquals(id("b"), active.conflict(2, TEAM, PAYER));
+        assertNull(active.conflict(2, RIVAL, PAYER));
+        assertEquals(id("b"), active.conflict(2, RIVAL, OTHER));
+        assertTrue(active.resolve(id("b"), true, false));
+        assertNull(active.conflict(2, TEAM, OTHER));
+    }
+
+    @Test public void unguardedTruncationsIdentifyOperationAndRejectAnyClaimUntilRestart() throws IOException {
+        Path dir = temp.newFolder().toPath();
+        UUID damaged = id("unprotected");
+        HandInJournal initial = new HandInJournal(dir);
+        assertTrue(initial.begin(order("valid", PAYER, TEAM, 1)));
+        assertTrue(initial.begin(order("unprotected", OTHER, RIVAL, 2)));
+        Path file = dir.resolve(damaged + ".receipt");
+        Path guard = dir.resolve(damaged + ".guard");
+        Files.delete(guard);
+        byte[] original = Files.readAllBytes(file);
+        for (int length : new int[]{0, 7, 8, 30, original.length - 1}) {
+            Files.write(file, java.util.Arrays.copyOf(original, length));
+            HandInJournal restart = new HandInJournal(dir);
+            IOException error = assertThrows(IOException.class, restart::prepare);
+            assertTrue(error.getMessage(), error.getMessage().contains(damaged.toString()));
+            assertTrue(error.getMessage(), error.getMessage().contains("Truncated"));
+            assertEquals(damaged, restart.failureOperation());
+            assertEquals(0, restart.indexedPending());
+            assertSame(error, assertThrows(IOException.class, () -> restart.conflict(999, TEAM, PAYER)));
+            assertSame(error, assertThrows(IOException.class, () -> restart.begin(order("new", PAYER, TEAM, 3))));
+            assertFalse(Files.exists(guard));
+            assertFalse(Files.exists(dir.resolve(id("new") + ".receipt")));
+            Files.write(file, original);
+            assertSame(error, assertThrows(IOException.class, restart::prepare));
+        }
+        HandInJournal repaired = new HandInJournal(dir);
+        repaired.prepare();
+        assertEquals(2, repaired.indexedPending());
+        assertTrue(Files.exists(guard));
+        assertNull(repaired.conflict(999, TEAM, PAYER));
+    }
 }
