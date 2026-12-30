@@ -26,6 +26,44 @@ public final class Workshop {
     static TeamData team, rival;
     static final Task[] tasks = new Task[6];
 
+    public interface AfterCommit {
+        void accept(net.minecraft.tileentity.TileEntity source, Object token, ItemStack input, ItemStack output);
+    }
+    private static AfterCommit listener;
+    public static void afterCommit(AfterCommit callback) { listener = callback; }
+
+    // Disposable example machine. This operation owns both the debit and the result.
+    static void compact(ServerWorld level) {
+        IInventory barrel = (IInventory)level.getBlockEntity(B);
+        ItemStack input = barrel.getItem(0);
+        if (input.getItem() != Items.IRON_INGOT || input.getCount() < 9 || !barrel.getItem(1).isEmpty()) return;
+        ItemStack paid = barrel.removeItem(0, 9);
+        ItemStack made = new ItemStack(Items.IRON_BLOCK);
+        barrel.setItem(1, made);
+        barrel.setChanged();
+        check(paid.getCount() == 9 && barrel.getItem(1).getItem() == Items.IRON_BLOCK, "compaction");
+        check(listener != null, "missing script listener");
+        listener.accept(level.getBlockEntity(B), new Object(), paid, made.copy());
+    }
+
+    static void scripting(ServerWorld level, ServerQuestFile file) {
+        Task batches = file.getTask(0x72B121L);
+        IInventory barrel = (IInventory)level.getBlockEntity(B);
+        barrel.setItem(0, new ItemStack(Items.IRON_INGOT, 18));
+        barrel.setItem(1, new ItemStack(Items.STONE));
+        compact(level);
+        check(team.getProgress(batches)==0 && sum(barrel, Items.IRON_INGOT)==18, "blocked script");
+        for (int i=1; i<=2; i++) {
+            barrel.setItem(1, ItemStack.EMPTY);
+            compact(level);
+            check(team.getProgress(batches)==i && rival.getProgress(batches)==0, "script credit " + i);
+            check(sum(barrel, Items.IRON_INGOT)==18-9*i && sum(barrel, Items.IRON_BLOCK)==1,"material balance");
+        }
+        check(team.isCompleted(batches), "script task incomplete");
+        barrel.clearContent();
+        System.out.println("SCRIPT_BATCH blocked=0 first=1 second=2 replay=0 rival=0");
+    }
+
     static void check(boolean value, String error) {
         if (!value) throw new AssertionError(error);
     }
@@ -66,6 +104,11 @@ public final class Workshop {
             if (Boolean.getBoolean("restart")) {
                 check(level.getBlockEntity(B)!=null && links.terminal(team.uuid)==level.getBlockEntity(B), "primary after restart");
                 for (int i=1;i<=5;i++) check(team.isCompleted(tasks[i]) && rival.getProgress(tasks[i])==0,"reloaded "+i);
+                if (Boolean.getBoolean("scripted")) {
+                    check(team.isCompleted(file.getTask(0x72B121L)) && rival.getProgress(file.getTask(0x72B121L))==0,
+                            "script restart");
+                    System.out.println("SCRIPT_BATCH restart=2 rival=0");
+                }
                 System.out.println("WORKSHOP restored all five tasks, primary barrel, rival zero");
                 server.halt(false);
                 return;
@@ -88,6 +131,7 @@ public final class Workshop {
             check(links.terminal(team.uuid)==level.getBlockEntity(F), "original primary");
             check(server.getCommands().performCommand(owner.createCommandSourceStack(),command)==1,"primary");
             check(links.terminal(team.uuid)==level.getBlockEntity(B), "primary barrel");
+            if (Boolean.getBoolean("scripted")) scripting(level,file);
             System.out.println("WORKSHOP rival and distant owner refused, primary changed to barrel");
         }
         if (!level.getChunkSource().isEntityTickingChunk(new net.minecraft.util.math.ChunkPos(F))) return;

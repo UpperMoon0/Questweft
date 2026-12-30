@@ -1,0 +1,33 @@
+{
+	id: "000000000072B020"
+	group: ""
+	order_index: 0
+	filename: "000000000072B020"
+	title: "Compact iron"
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [{
+		x: 0.0d
+		y: 0.0d
+		id: "000000000072B021"
+		tasks: [{
+			id: "000000000072B121"
+			type: "policy_example:batch"
+			scope: "LINKED"
+			aggregation: "SUM"
+			dimension: ""
+			radius: 16
+			corners: ""
+			renew: false
+			window: 0
+			sustain: 0
+			batches: 1
+			consecutive: false
+			best: false
+			recipe: ""
+			input: "minecraft:iron_ingot"
+			output: "minecraft:iron_block"
+			count: 2L
+		}]
+	}]
+}
