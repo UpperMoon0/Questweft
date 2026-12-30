@@ -75,6 +75,7 @@ public final class SharedClaims {
                 ((Original) team).questweft$claim(player, reward, notify);
                 return;
             }
+            if (ServerQuestFile.INSTANCE.getData(player) != team) return;
             if (team.isRewardClaimed(payer, reward) || !reward.quest.isComplete(team)) return;
             int amount = ((XPReward) reward).xp;
             if (amount <= 0) return;

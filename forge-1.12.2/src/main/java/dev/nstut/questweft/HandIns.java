@@ -132,6 +132,9 @@ final class HandIns {
 
     static boolean submit(MinecraftServer server, EntityPlayerMP player, QuestData team, ProcessingTask task,
                           UUID operation, String item, int amount, BooleanSupplier debit, Runnable credit) {
+        // A command may outlive the caller's membership or the original team.
+        if (player != null && com.feed_the_beast.ftbquests.quest.ServerQuestFile.INSTANCE.getData(player) != team)
+            return false;
         HandInJournal journal = journal(server);
         HandInJournal.Request request = new HandInJournal.Request(operation, player == null ? null : player.getUniqueID(),
                 teamId(team), task.quest.id, task.id, item, amount, team.getTaskData(task).progress);

@@ -105,7 +105,7 @@ public final class Questweft {
                 return sender instanceof net.minecraft.entity.player.EntityPlayerMP || super.checkPermission(server, sender);
             }
             @Override public String getUsage(ICommandSender sender) {
-                return "/questweft personal <task-id> <amount> [uuid] | /questweft deliver <amount> [uuid] | /questweft receipts [<uuid> <settled|void>] | /questweft status <task-id> | /questweft links [page] | /questweft release <x> <y> <z> | /questweft <bind|add> <player> <x> <y> <z> | /questweft unbind <player>";
+                return "/questweft personal <task-id> <amount> [uuid] | /questweft deliver <amount> [uuid] | /questweft receipts [<uuid> <settled|void>] | /questweft status <task-id> | /questweft links [page] | /questweft highlight <number> | /questweft release <x> <y> <z> | /questweft <bind|add> <player> <x> <y> <z> | /questweft unbind <player>";
             }
 
             @Override public void execute(MinecraftServer server, ICommandSender sender, String[] args)
@@ -160,6 +160,23 @@ public final class Questweft {
                             new net.minecraft.util.text.TextComponentTranslation("questweft.status." + key, values)));
                     return;
                 }
+                if (args.length == 2 && args[0].equals("highlight")) {
+                    net.minecraft.entity.player.EntityPlayerMP player = getCommandSenderAsPlayer(sender);
+                    QuestData own = ServerQuestFile.INSTANCE.getData(player);
+                    if (own == null || player.isSpectator()) throw new CommandException("questweft.highlight.failed");
+                    java.util.List<Bindings.Target> targets = Bindings.of(server).all(own.getTeamUID());
+                    int index = parseInt(args[1], 1, 256) - 1;
+                    if (index >= targets.size()) throw new CommandException("questweft.highlight.failed");
+                    Bindings.Target target = targets.get(index);
+                    if (target.dimension != player.dimension || player.getDistanceSqToCenter(target.pos) > 1024
+                            || !Short.valueOf(own.getTeamUID()).equals(Bindings.validLink(Claims.owner(target),
+                                    Bindings.of(server).owner(target))) || target.resolve() == null)
+                        throw new CommandException("questweft.highlight.failed");
+                    if (!Highlight.show(player, target.pos, server.getTickCounter()))
+                        throw new CommandException("questweft.highlight.wait");
+                    sender.sendMessage(new net.minecraft.util.text.TextComponentTranslation("questweft.highlight.shown", index+1));
+                    return;
+                }
                 if (args.length >= 1 && args.length <= 2 && args[0].equals("links")) {
                     QuestData own = ServerQuestFile.INSTANCE.getData(getCommandSenderAsPlayer(sender));
                     if (own == null) throw new CommandException("Player has no FTB team");
@@ -172,7 +189,9 @@ public final class Questweft {
                         Short owner = Claims.owner(target);
                         String status = owner != null && owner != own.getTeamUID() ? "!" : target.resolve() == null ? "?" : "+";
                         sender.sendMessage(new TextComponentString(status + " " + (i + 1) + ". " + target.block + " ["
-                                + target.dimension + "] " + target.pos.getX() + " " + target.pos.getY() + " " + target.pos.getZ()));
+                                + target.dimension + "] " + target.pos.getX() + " " + target.pos.getY() + " " + target.pos.getZ()).setStyle(
+                                new net.minecraft.util.text.Style().setClickEvent(new net.minecraft.util.text.event.ClickEvent(
+                                        net.minecraft.util.text.event.ClickEvent.Action.SUGGEST_COMMAND, "/questweft highlight " + (i + 1)))));
                     }
                     return;
                 }

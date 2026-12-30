@@ -1,0 +1,13 @@
+623fc574f0227fec6cc9e26c3879a605f9b4499c0078ff085291901a5495a6ac  mods/ftb-library-237167.jar
+3f6a674ac0d8678fd0b127e6930199f32848fe47d1689e44c72976bfb24c7385  mods/ftb-quests-289412.jar
+e458fe39aba9ba28122496e54f826e4f61df515ed1f8d0c70cc9e56f67a5404a  mods/ftb-utilities-237102.jar
+cdffbb810f75db50afce9681374f0604e4c1ed2dcfe768cff5b4e17d5384166b  mods/item-filters-309674.jar
+5dc8a8af921eee8afeedf28cf0065a1e13701117cf39d07d5d6a9813dafc6f8d  mods/questweft-forge-1.12.2-0.0.1.jar
+7c5d1abb023b6de40ad38d849c05abec6a3ef484e4abdafe3c1f6d90d822fd26  mods/teams.jar
+[04:37:37] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.TeamTrial:state:119]: TEAM_STATE partial uid=31 bread=8,10 xp=0,0 personal=1,0
+[04:37:38] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.TeamTrial:test:161]: TEAM_STATE particles=8
+[04:37:38] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.TeamTrial:state:119]: TEAM_STATE transferred uid=32 bread=7,8 xp=0,3 personal=2,0
+[04:37:38] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.TeamTrial:state:119]: TEAM_STATE rebuilt uid=33 bread=7,7 xp=5,3 personal=2,0
+[04:37:38] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.TeamTrial:test:219]: TEAM_PASS round=1
+[04:38:49] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.TeamTrial:state:119]: TEAM_STATE restored uid=33 bread=6,7 xp=12,3 personal=3,0
+[04:38:49] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.TeamTrial:test:219]: TEAM_PASS round=2
