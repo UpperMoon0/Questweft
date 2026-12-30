@@ -16,9 +16,10 @@ This index lists English task labels from the preview source trees. Optional dep
 | `questweft:fluid` | Fluid stored (mB) | Yes | Yes | Yes | Yes | Yes |
 | `questweft:fluid_production` | Fluid produced (mB) | Yes | Yes | Yes | Yes | Yes |
 | `questweft:furnace_active` | Furnace burning fuel | Yes | — | — | — | — |
-| `questweft:furnace_lit` | Lit furnaces | — | — | — | Yes | Yes |
+| `questweft:furnace_lit` | Lit furnaces | — | — | Yes | Yes | Yes |
 | `questweft:hand_in` | Hand in items (/questweft deliver) | Yes | Yes | Yes | Yes | Yes |
 | `questweft:infrastructure` | Loaded infrastructure | Yes | Yes | Yes | Yes | Yes |
+| `questweft:ingredient_consumed` | Recipe ingredients consumed | — | — | Yes | — | — |
 | `questweft:item_delivery` | Items surrendered to an order | Yes | Yes | Yes | Yes | Yes |
 | `questweft:item_production` | Items manufactured | Yes | Yes | Yes | Yes | Yes |
 | `questweft:item_throughput` | Items transferred (gross) | Yes | Yes | Yes | Yes | Yes |
@@ -116,15 +117,22 @@ This index lists English task labels from the preview source trees. Optional dep
 | `questweft_mekanism:fission_boil` | Fission reactor boiling (mB/t) | — | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:fission_burn_rate` | Fissile fuel burned (µB/t) | — | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:fission_burning` | Fission reactor burning | — | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:fission_coolant` | Fission gas coolant (mB) | — | Yes | — | — | N/A |
 | `questweft_mekanism:fission_damage` | Fission reactor damage (percent) | — | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:fission_formed` | Formed fission reactor | — | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:fission_fuel` | Fissile fuel stock (mB) | — | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:fission_heated` | Fission heated coolant (mB) | — | Yes | — | — | N/A |
 | `questweft_mekanism:fission_waste` | Reactor nuclear waste stock (mB) | — | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:fission_water` | Fission cooling water (mB) | — | Yes | — | — | N/A |
 | `questweft_mekanism:fusion_burning` | Fusion reactor burning | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:fusion_case` | Fusion casing temperature (K) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:fusion_deuterium` | Fusion deuterium (mB) | — | Yes | — | — | N/A |
 | `questweft_mekanism:fusion_formed` | Formed fusion reactor | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:fusion_fuel` | Fusion D-T fuel stock (mB) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:fusion_plasma` | Fusion plasma temperature (K) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:fusion_steam` | Fusion steam stored (mB) | — | Yes | — | — | N/A |
+| `questweft_mekanism:fusion_tritium` | Fusion tritium (mB) | — | Yes | — | — | N/A |
+| `questweft_mekanism:fusion_water` | Fusion cooling water (mB) | — | Yes | — | — | N/A |
 | `questweft_mekanism:gas_stored` | Stored gas (mB) | Yes | — | — | — | N/A |
 | `questweft_mekanism:machine_active` | Mekanism machine active | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:machine_processing` | Completed Mekanism machine operations | Yes | Yes | Yes | Yes | N/A |
@@ -171,6 +179,8 @@ This index lists English task labels from the preview source trees. Optional dep
 | `questweft_mekanism:turbine_flow` | Industrial Turbine steam flow (mB/t) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:turbine_formed` | Formed industrial turbine | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:turbine_input` | Turbine steam accepted (mB/t) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:turbine_production` | Turbine production (J/t) | — | Yes | — | — | N/A |
+| `questweft_mekanism:turbine_steam` | Turbine steam stored (mB) | — | Yes | — | — | N/A |
 | `questweft_mekanism:turbine_vents` | Turbine vents | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:upgrades` | Installed Mekanism upgrades | Yes | Yes | Yes | Yes | N/A |
 
@@ -280,7 +290,7 @@ This index lists English task labels from the preview source trees. Optional dep
 ## Catalog totals
 
 - forge-1.12.2 — 154 task labels
-- forge-1.16.5 — 190 task labels
-- forge-1.20.1 — 209 task labels
+- forge-1.16.5 — 199 task labels
+- forge-1.20.1 — 211 task labels
 - neoforge-1.21.1 — 210 task labels
 - neoforge-26.1.2 — 49 task labels

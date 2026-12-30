@@ -30,19 +30,23 @@ This preview API may change before release. Test both a dedicated server and a c
 
 Use `Processing.registerUnits(id, icon)` for items and `Processing.registerFluid(id, icon)` for mB. Keep separate IDs for operations, production and transport. Report only completed changes with `Processing.recordUnits(source, id, token, recipe, input, output)` or `Processing.recordFluid(source, id, token, recipe, fluidId, millibuckets)`. The output stack count supplies the item amount. See the [bakery and provider checks](evidence/1.20.1/examples/README.md).
 
-## Conditions and secondary products on NeoForge
+For a completed fluid order with a recipe filter, use `Processing.registerFluidJobs(id, icon)` and pass exactly 1 to the six-argument `recordFluid` call after the final delivery. For example, two returns of 400 and 600 mB for one order earn one job. Partial returns earn none.
 
-On 1.21.1 and 26.1.2 use `Metrics.registerCondition(id, icon, identity, detector, filterRule)` during common setup. Return the same live identity for shared endpoints and null for unsupported blocks. A false detector returns a measured zero. Register `Metrics.present(id, new Metrics.Presentation(5, n -> Component.translatable("example.running", n)))` once after registration and ship the translation. Snapshot intervals accept 1–20 ticks. Positive duration still samples every tick.
+## Conditions and secondary products on Forge 1.20.1 and NeoForge
+
+On 1.20.1, 1.21.1 and 26.1.2 use `Metrics.registerCondition(id, icon, identity, detector, filterRule)` during common setup. Return the same live identity for shared endpoints and null for unsupported blocks. A false detector returns a measured zero. Register `Metrics.present(id, new Metrics.Presentation(5, n -> Component.translatable("example.running", n)))` once after registration and ship the translation. Snapshot intervals accept 1–20 ticks. Positive duration still samples every tick.
 
 The built-in `questweft:furnace_lit` example accepts furnace block entities with the lit property. Leave the filter empty. Link two furnaces, use SUM and minimum two, then keep both burning. Fuel can burn while output is blocked. Require a production task if the output matters.
 
 For several real results from one operation call `ResourceEvents.producedBatch(source, token, recipe, input, accepted)` once with a list of committed stacks. Repeated item IDs add together. An unfiltered goal sees the total. Skip failed rolls and never submit the same operation separately per slot.
 
-## Output-only providers on NeoForge 1.21.1 and 26.1.2
+## Output-only providers on Forge 1.20.1 and NeoForge 1.21.1 and 26.1.2
 
 Register a distinct ID in common setup for each kind of evidence. For example, `Processing.registerOutput("example:water_jobs", "minecraft:item/water_bucket", true, true)` uses a fluid output filter and counts jobs. Call `Processing.recordFluid(machine, "example:water_jobs", token, "minecraft:water", 1L)` once when a root order finishes. A 4,000 mB delivery completes one job. A separate volume objective registered with the last flag set to false takes the actual committed mB.
 
 For items, set the first flag to false and use `Processing.recordQuantity(machine, id, token, resultStack, amount)`. The stack identifies the item. The amount supplies the count. Job amounts must be one, quantity amounts must be positive and the resource must exist. Leave recipe and input blank. Output-only registration supplies an editor and counting API. A provider must still send the server callback. Check its own evidence before using a task in a pack.
+
+On NeoForge 1.21.1 use `Processing.registerChemical(id, icon, options)` for native chemical quantities in mB. Supply a map of chemical IDs to display components through the options supplier. Pass a fourth argument of `true` to enable a consumed item filter. Keep chemical IDs separate from fluid registry IDs.
 
 ## Acceptance fixtures
 

@@ -6,7 +6,7 @@
 
 - Added [NeoForge workshop chapters](examples/README.md#play-five-quests-on-neoforge) with a separate Java condition provider and optional KubeJS examples.
 
-- Added NeoForge lit furnace conditions, localized metric displays and committed output batches. Added typed item and fluid quantities on Forge 1.20.1. See the [provider guide](docs/api.md).
+- Added Forge 1.20.1 recipe ingredient counting and fluid job tracking. Forge 1.20.1 and NeoForge now support lit furnace conditions, localized metric displays and committed output batches. Added typed item and fluid quantities on Forge 1.20.1. See the [provider guide](docs/api.md).
 
 - Included the quest book logo and MIT license in each runtime JAR.
 

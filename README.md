@@ -56,7 +56,7 @@ See the [player and pack author guide](docs/scopes.md) for multiple links, netwo
 | `questweft:fluid` | Fluid ID | Matching stored millibuckets |
 | `questweft:energy` | Leave empty | Stored FE |
 | `questweft:infrastructure` | Block ID | 1 for a matching loaded block entity |
-| `questweft:furnace_lit` | Leave empty | NeoForge only. Each eligible furnace contributes one while lit, even without a completed smelt |
+| `questweft:furnace_lit` | Leave empty | Forge 1.20.1 and both NeoForge builds. Each eligible furnace contributes one while lit, even without a completed smelt |
 | `questweft:compound` | Task IDs from other quests | Count of completed milestones toward all, any or a specified threshold |
 
 For core item and fluid stock an empty filter accepts all resources. Item and fluid filters compare registry identity only. The first three tasks use unsided capabilities by default. Append a face such as `@north` to the filter for sided storage. Each face is a separate view. They measure stock. Inserting or extracting resources never accrues manufacturing credit.

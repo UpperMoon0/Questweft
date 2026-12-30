@@ -29,6 +29,11 @@ for folder in ["forge-1.12.2", "forge-1.16.5", "forge-1.20.1", "neoforge-1.21.1"
     assert "Processing.registerSurrender(" in registrar and "questweft:hand_in" in registrar, folder
     for key in ["ftbquests.task.questweft.personal_hand_in", "questweft.editor.personal_xp", "questweft.status.personal", "questweft.status.changed", "ftbquests.task.questweft.hand_in", "questweft.editor.best", "questweft.hand_in.paid", "questweft.hand_in.refused", "questweft.status.best", "questweft.status.sustain", "questweft.status.blocked"]:
         assert labels[key].strip(), (folder, key)
+    if folder == "forge-1.20.1":
+        assert labels["ftbquests.task.questweft.ingredient_consumed"].strip()
+        assert '"questweft:ingredient_consumed"' in registrar and "`ingredient_consumed`" in guide
+        assert "ResourceEvents.ingredientConsumed(" in (main / "mixin/FurnaceCommit.java").read_text(encoding="utf8")
+        assert '"ingredient_consumed", recipe, consumed, output, null, consumed.getCount()' in events
     for function, task in methods.items():
         assert "public void " + function + "(" in bridge and "ResourceEvents." + function + "(" in bridge, (folder, function)
         assert re.search(r'Processing.register\((event, )?"questweft:' + task + '"', registrar), (folder, task)

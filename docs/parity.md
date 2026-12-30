@@ -8,9 +8,10 @@ Each row describes implementation availability. [Validation](validation.md) reco
 | Fluid stock | Forge fluid name | Registry ID | Registry ID | Registry ID | Registry ID |
 | Stored FE, loaded infrastructure | Yes | Yes | Yes | Yes | Yes |
 | Linked two-stage production | Yes | — | — | — | — |
-| Furnace activity | Burning fuel | Cooking progress | — | Lit | Lit |
-| Typed output API | — | — | Units and fluids | Output quantities and jobs | Output quantities and jobs |
-| Committed production batch API | Yes | — | — | Yes | Yes |
+| Furnace activity | Burning fuel | Cooking progress | Lit | Lit | Lit |
+| Recipe ingredients consumed | — | — | Yes | — | — |
+| Typed output API | — | — | Units, fluids and jobs | Output quantities and jobs | Output quantities and jobs |
+| Committed production batch API | Yes | — | Yes | Yes | Yes |
 | Native item and block pickers | Yes | Yes | Yes | Yes | Yes |
 | Fluid stock picker | Text ID | Text ID | Yes | Yes | Yes |
 | Duration display | Legacy ticks | Minutes and seconds | Minutes and seconds | Minutes and seconds | Minutes and seconds |

@@ -8,6 +8,8 @@ Link at least three ordinary furnaces to the team, then supply fuel and ore. Eac
 
 The built-in hook requires a consumed input and positive output growth at the furnace's smelting step. On 1.12.2 there is no recipe ID in this path, so leave that filter blank. The newer paths capture the recipe ID at completion. Manually adding ingots, removing them or cycling them between inventories cannot fire this hook. A modified furnace with its own processing loop needs its own adapter.
 
+On Forge 1.20.1 choose **Recipe ingredients consumed** (`ingredient_consumed`) to count raw iron used instead. Set the input to `minecraft:raw_iron` and the output to `minecraft:iron_ingot`. A finished smelt credits one raw iron. Fuel, failed operations and inventory transfers earn nothing. Java providers can report the actual input spent and output made with `ResourceEvents.ingredientConsumed(source, token, recipe, consumed, output)`.
+
 ## Move 64 loaves through a hopper
 
 Add **Items transferred (gross)**, set output to `minecraft:bread`, units per batch to 64, batches to 1 and the window to 0. Bind the **hopper**. Put bread into it and point it into a barrel. When the barrel fills, progress stops. Free a slot and progress resumes. See the [task fragment](../examples/hopper.snbt).
@@ -63,7 +65,7 @@ QuestweftEvents.consumed(machine, operation, 1000)
 
 Use the same operation object for every notification about this transaction during the tick. Creating a new token on a retry defeats duplicate detection. For a new transaction, create another token. Use the actual block entity, registry identifier and Minecraft stacks expected by the Java API. Pass amounts as nonnegative safe integers. Never trust a packet from a client to declare production.
 
-On NeoForge 1.21.1 and 26.1.2 the binding also offers `ticks` for whole seconds, `producedBatch` for an array of actual result stacks, and `itemOutput` and `fluidOutput` for registered output tasks. Use positive quantities and one stable token for callbacks about the same completion. A job reports exactly one unit. The [1.21.1](../tools/workshop-1.21.1/workshop.js) and [26.1.2](../tools/workshop-26.1.2/workshop.js) server scripts show the conversion and a post-commit helper. Installing a script alone produces no events.
+On Forge 1.20.1 and NeoForge 1.21.1 and 26.1.2 the binding also offers `ticks` for whole seconds, `producedBatch` for an array of actual result stacks, and `itemOutput` and `fluidOutput` for registered output tasks. Use positive quantities and one stable token for callbacks about the same completion. A job reports exactly one unit. The [1.21.1](../tools/workshop-1.21.1/workshop.js) and [26.1.2](../tools/workshop-26.1.2/workshop.js) server scripts show the conversion and a post-commit helper. Installing a script alone produces no events.
 
 The binding exposes `produced`, `fluidProduced`, `generated`, `consumed`, `converted`, `transferred` and `delivered` with the same parameter order as ResourceEvents. The [smoke test](../tools/kube-check.js) checks binding discovery, identity and amount validation on modern server scripts. For 1.12.2, place the file directly in the kubejs directory and replace console.info with log.info. Remove it after testing. A passing smoke test does not prove that a pack script observes the right operation.
 
