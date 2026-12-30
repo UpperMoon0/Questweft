@@ -1,0 +1,7 @@
+Forge 1.12.2 test suites and runtime artifacts
+module tests failures errors skipped SHA-256
+questweft-forge-1.12.2-0.0.1.jar 76 0 0 0 d7586c22c7d62f6b292ca149db1dddee24fb85c9e5f05416348a91979bdcb507
+questweft_ae2-forge-1.12.2-0.0.1.jar 21 0 0 0 cbf50f4edb7bf7283e5e2ba940bb0bb3a996453131ebbcfb4105aae9b44fb3bd
+questweft-create-forge-1.12.2-0.0.1.jar 13 0 0 0 c5b251b3615b4258377b28c9c59655da5526d807757d4566ace49589474a81a3
+questweft-mekanism-forge-1.12.2-0.0.1.jar 11 0 0 0 4739f951e279bc521d150bc1e66ceddd22e90066f3e7a797a85ce7bcb7b8a6b8
+questweft_refined_storage-forge-1.12.2-0.0.1.jar 18 0 0 0 b9bee66287c130779b6e6fc0359a1730bbc399bb3b17120a40a34e32ec9f1e99

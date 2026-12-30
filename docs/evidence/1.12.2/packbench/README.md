@@ -1,5 +1,7 @@
 # Four-integration load comparison on Forge 1.12.2
 
+The string counter reads the primary millstone output slot. Secondary rolls are checked separately in the [Forge 1.12.2 mill trial](https://github.com/UpperMoon0/Questweft-Create/blob/d35ccc0/docs/evidence/1.12.2/README.md).
+
 [Profiled repeat series](encoded/README.md) includes encoded payload counts, clock alignment and JFR outliers.
 
 [Questweft #15](https://github.com/UpperMoon0/Questweft/issues/15) compares a stopped save under different tracking workloads. This series runs a Create Legacy millstone, two Mekanism basic smelting factories, an AE2 crafting CPU and a Refined Storage crafter together on the dedicated server. Both storage systems export into one physical chest. The [smaller Mekanism comparison](../factory.md) used a different pack and JVM settings. Each comparison has its own tracking-off control.

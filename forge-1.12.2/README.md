@@ -48,7 +48,7 @@ Choose `MINIMUM`, `MAXIMUM` or `EXACT`. Duration zero samples once per 20 world 
 
 Use JDK 8 and run `./gradlew --max-workers=1 build` from this directory. This independent build uses Gradle 5.6.4, ForgeGradle 3.0.197 and MCP stable 39. The main jar under `build/libs` must pass reobfuscation before distribution. Do not use a sources jar at runtime.
 
-The legacy implementation follows the task registry, `TaskData.submitTask`, `FTBQuestsEventHandler.onPlayerTick`, `ConfigGroup` and `ForgeTeamDeletedEvent` in the pinned legacy dependencies. Four separately packaged adapters register measurements using the legacy API. Both player inventory modes and the optional FTB Utilities claim scope are available. The legacy Processing and ResourceEvents APIs support committed operations. A Forge core plugin wraps vanilla smelting. Filter by input or output because the legacy furnace supplies no recipe ID. Real furnace server acceptance remains pending.
+The legacy implementation follows the task registry, `TaskData.submitTask`, `FTBQuestsEventHandler.onPlayerTick`, `ConfigGroup` and `ForgeTeamDeletedEvent` in the pinned legacy dependencies. Four separately packaged adapters register measurements using the legacy API. Both player inventory modes and the optional FTB Utilities claim scope are available. The legacy Processing and ResourceEvents APIs support committed operations. A Forge core plugin wraps vanilla smelting. Filter by input or output because the legacy furnace supplies no recipe ID. The [bakery trial](../docs/evidence/1.12.2/workshop/README.md) checks a cold furnace, ignition, real smelting, a lit restart and return to cold.
 
 ## Register a legacy measurement
 
@@ -74,7 +74,7 @@ public final class FurnaceTasks {
 }
 ```
 
-Add `ftbquests.task.example.burning=Furnace burning` to your English language file. Fuel burn establishes activity only. Never infer recipe completion from this flag. A probe must run on the server without modifying game state, loading chunks or scanning the world. Return a nonnegative quantity or `-1` for unsupported readings. A fifth argument of type `Function<TileEntity, Object>` supplies a shared identity after a successful reading. Return the same live object for all endpoints of one network and a different object after invalidation. Null identities are skipped. Without this argument, tile object identity is used.
+Add `ftbquests.task.example.burning=Furnace burning` to your English language file. Fuel burn establishes activity only. Never infer recipe completion from this flag. A probe must run on the server without modifying game state, loading chunks or scanning the world. Return a nonnegative quantity or `-1` for unsupported readings. A fifth argument of type `Function<TileEntity, Object>` supplies a shared identity after a successful reading. Return the same live object for all endpoints of one network and a different object after invalidation. A null identity invalidates the aggregate. Without this argument, tile object identity is used.
 
 ## Development client
 
@@ -91,3 +91,21 @@ Processing providers register during the Forge task type registry event. They re
 See the [pack guide](../docs/pack-guide.md) for sided storage, grace periods and migration. See [contracts](../docs/contracts.md) for processing windows, repeatable orders and compound milestones.
 
 See [resource contracts](../docs/resources.md) for furnace credit and provider-dependent tasks.
+
+## Play the village bakery
+
+For a new test pack copy [the example config](../tools/forge-1.12.2/workshop/core/config) into the server root while stopped. For an existing pack back up the save and configuration, check that IDs 00771000, 00771101–00771106 and 00771201–00771206 are unused, then copy only the chapter directory into `config/ftbquests/normal/chapters/` and append `"00771000"` to the existing index list. Keep the pack's existing file settings. The sibling extension folder contains fixture-only goals.
+
+1. Place two separate chests, a furnace and a hopper. Link the chests first, then the furnace and hopper. Keep the chunks loaded. Check the team and positions with `/questweft links`.
+2. Keep three bread in each chest. The combined stock goal samples every five ticks. Smelt an iron ore using one plank. Keep a teammate online for 100 consecutive ticks of fuel burn. Stock and smelting together unlock the compound milestone.
+3. Feed four bread through the hopper into a chest. Gross throughput counts each accepted push, including repeated circulation. It provides no evidence of delivery or baking.
+4. Hold bread in survival mode. Each player can pay three in total using `/questweft personal 00771204 1` followed by `/questweft personal 00771204 2`. Each earns seven XP once. The shared milestone shows the largest individual contribution. Use `/questweft status 00771204` for your receipt. Personal payments cannot repeat. Use a shared hand-in for a [repeatable team contract](../docs/evidence/1.12.2/traffic/repeat.md).
+
+## Edits, recovery and extension points
+
+* Snapshot `interval` accepts 1–20 server ticks and defaults to 20. A positive `duration` forces one sample per tick. `grace` counts tolerated misses. Interrupted observation or a changed source starts a fresh hold. Hover history retains six distinct successive readings and clears after two seconds without a reply, team changes or loss of a reading.
+* In-place edits to measurement or ordinary processing terms discard incomplete work. A completed milestone stays complete at the new maximum without another payout. Renaming does not reset it. Live payment terms stay fixed while a team has progress. For offline changes to paid objectives, reconcile receipts before replacing the quest and use a fresh task ID. Never reuse an old payment ID for a new contract.
+* During startup a background worker verifies receipts. Wait for the prepared-index line before accepting payments. Rejoin to retry automatic claims if you logged in during verification. If told to seek review, record the operation UUID and stop retrying. Operators can inspect 20 entries at a time with `/questweft receipts`, following the continuation command. Verify player, inventory, team, XP and provider state before [manual resolution](../docs/evidence/1.12.2/hand-ins.md). An [unreadable unguarded receipt](../docs/evidence/1.12.2/damage/README.md) blocks claims until restoration and restart.
+* Register providers on both sides at the Forge task registry event. [HotOven](../tools/forge-1.12.2/workshop/HotOven.java) demonstrates a condition, named choices and translated progress. `Objective.choices` supplies stable keys and client search labels. `Objective.presentation` formats authorized readings. Existing probe and processing entry points remain. Update core before using the new integration binaries.
+* Call `ResourceEvents.producedBatch` once on the server thread with the committed delta of each output slot. Reuse that operation object for processing callbacks in the same tick. Equal item IDs sum and a blank output counts all units. Reject simulations and later retries at the provider. For two linked stages, call `CommittedChain.begin` after stage one, pass that handle with the batch and call `finish` after the second commit in the same tick. The input, intermediate count, damage and NBT must reflect the actual transaction. The final tile determines scope. A changed source link, missing tile, different team, expired handle, mismatch or replay earns no chain credit.
+* Use a registered Forge fluid name such as `water` in mB. Invalid fluid reports leave the operation available for correction. The [legacy KubeJS example](../tools/forge-1.12.2/workshop/bakery.js) checks integer units, recipe names and basis points. Install it under the server's `kubejs/` directory only with the pinned KubeJS build.

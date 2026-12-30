@@ -1,0 +1,78 @@
+author-new.log
+fe44a4bac893037ca3b9fdaa1d427d4b866ba26bd4b1496f2e310b86e3cdd040  mods/questweft-create-forge-1.12.2-0.0.1.jar
+cc2c5110665780ccaf0b8acef4a1c1cc6d7ce27eedcc5a3f8b8b0d1686c98cf3  mods/questweft-forge-1.12.2-0.0.1.jar
+908f4f5cc7d6264d8452bea02b4846e54e74e96118382b19de7fa034c7e7977e  mods/questweft-mekanism-forge-1.12.2-0.0.1.jar
+f2814ef51c6fc222915c124e2b5a659d703d1541f37e0712a519415febea3e0a  mods/questweft_ae2-forge-1.12.2-0.0.1.jar
+e37a609e3d7f5c9720e6542556a532919ed247b44816dd2762d8d38139482398  mods/questweft_refined_storage-forge-1.12.2-0.0.1.jar
+[19:31:27] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClicks:choose:67]: AUTHOR_MENU questweft:items grid=-4,0 row=26 click=588,351
+[19:31:30] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClicks:choose:67]: AUTHOR_MENU questweft:fluid grid=-4,0 row=27 click=588,364
+[19:31:31] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClient:search:113]: AUTHOR_SELECTED questweft:fluid water MINIMUM 1 mB (once)
+[19:31:32] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClicks:choose:67]: AUTHOR_MENU questweft_mekanism:chemical_consumption grid=-4,0 row=79 click=588,460
+[19:31:33] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClient:search:113]: AUTHOR_SELECTED questweft_mekanism:chemical_consumption oxygen Gas consumed by a crystallizer (mB) → oxygen × 1
+[19:31:34] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClicks:choose:67]: AUTHOR_MENU questweft_ae2:assembly grid=-4,0 row=111 click=588,456
+[19:31:35] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClient:search:113]: AUTHOR_SELECTED questweft_ae2:assembly minecraft:stick AE2 · Molecular assembler crafts [minecraft:stick] × 1
+[19:31:36] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClicks:choose:67]: AUTHOR_MENU questweft:items grid=-4,0 row=26 click=588,351
+[19:31:37] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClient:drive:264]: AUTHOR_ECHO a5bfdb3d questweft:items {filter:"minecraft:bread",duration:100,corners:"",comparison:"MINIMUM",scope:"SINGLE",grace:0,aggregation:"SUM",threshold:64L,radius:16,dimension:""}
+[19:31:38] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClicks:choose:67]: AUTHOR_MENU questweft:compound grid=-2,0 row=14 click=588,195
+[19:31:39] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClient:search:113]: AUTHOR_SELECTED questweft:compound a5bfdb3d Complete 1 selected tasks
+[19:31:40] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClicks:choose:67]: AUTHOR_MENU questweft_create:rpm grid=-2,0 row=42 click=588,459
+[19:31:40] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClient:drive:206]: AUTHOR_INCOMPATIBLE questweft_create:rpm minecraft:stone Choose a compatible Create block for rpm
+[19:31:41] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClient:drive:206]: AUTHOR_INCOMPATIBLE questweft_create:rpm minecraft:chest Choose a compatible Create block for rpm
+[19:31:42] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClient:drive:264]: AUTHOR_ECHO b653fcae questweft_create:rpm {filter:"create:millstone",duration:100,corners:"",comparison:"MINIMUM",scope:"SINGLE",grace:0,aggregation:"SUM",threshold:16L,radius:16,dimension:""}
+[19:31:42] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClicks:choose:67]: AUTHOR_MENU questweft_mekanism:machine_active grid=0,0 row=82 click=588,459
+[19:31:43] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClient:drive:206]: AUTHOR_INCOMPATIBLE questweft_mekanism:machine_active minecraft:stone Choose a compatible Mekanism block for machine active
+[19:31:43] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClient:drive:206]: AUTHOR_INCOMPATIBLE questweft_mekanism:machine_active minecraft:chest Choose a compatible Mekanism block for machine active
+[19:31:44] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClient:drive:264]: AUTHOR_ECHO e3522e02 questweft_mekanism:machine_active {filter:"mekanism:machineblock",duration:100,corners:"",comparison:"MINIMUM",scope:"SINGLE",grace:0,aggregation:"SUM",threshold:1L,radius:16,dimension:""}
+[19:31:45] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClicks:choose:67]: AUTHOR_MENU questweft_ae2:item_stock grid=2,0 row=114 click=588,455
+[19:31:46] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClient:drive:264]: AUTHOR_ECHO e19a03de questweft_ae2:item_stock {filter:"minecraft:iron_ingot",duration:100,corners:"",comparison:"MINIMUM",scope:"SINGLE",grace:0,aggregation:"SUM",threshold:128L,radius:16,dimension:""}
+[19:31:47] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClicks:choose:67]: AUTHOR_MENU questweft_refined_storage:disks grid=4,0 row=152 click=588,469
+[19:31:48] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClient:drive:264]: AUTHOR_ECHO 9c9656e5 questweft_refined_storage:disks {filter:"refinedstorage:storage_disk@1",duration:100,corners:"",comparison:"MINIMUM",scope:"SINGLE",grace:0,aggregation:"SUM",threshold:2L,radius:16,dimension:""}
+[19:31:48] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClient:finish:68]: AUTHOR_SUCCESS writer
+[19:30:26] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorServer:tick:70]: AUTHOR_READY quests=0
+[19:31:26] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorServer:tick:91]: AUTHOR_ROLE WeftA edit=true uuid=7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+[19:31:29] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorServer:tick:96]: AUTHOR_CANCEL packets=0 quests=0
+[19:31:37] [Netty Epoll Server IO #1/INFO] [STDOUT]: [dev.nstut.questweft.AuthorServer$1:channelRead:65]: AUTHOR_PACKET MessageCreateTaskAt 1
+[19:31:37] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorServer:tick:110]: AUTHOR_STORED a5bfdb3d questweft:items x=-4.0 y=0.0 {filter:"minecraft:bread",duration:100,corners:"",comparison:"MINIMUM",scope:"SINGLE",grace:0,aggregation:"SUM",threshold:64L,radius:16,dimension:""}
+[19:31:41] [Netty Epoll Server IO #1/INFO] [STDOUT]: [dev.nstut.questweft.AuthorServer$1:channelRead:65]: AUTHOR_PACKET MessageCreateTaskAt 2
+[19:31:42] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorServer:tick:110]: AUTHOR_STORED b653fcae questweft_create:rpm x=-2.0 y=0.0 {filter:"create:millstone",duration:100,corners:"",comparison:"MINIMUM",scope:"SINGLE",grace:0,aggregation:"SUM",threshold:16L,radius:16,dimension:""}
+[19:31:44] [Netty Epoll Server IO #1/INFO] [STDOUT]: [dev.nstut.questweft.AuthorServer$1:channelRead:65]: AUTHOR_PACKET MessageCreateTaskAt 3
+[19:31:44] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorServer:tick:110]: AUTHOR_STORED e3522e02 questweft_mekanism:machine_active x=0.0 y=0.0 {filter:"mekanism:machineblock",duration:100,corners:"",comparison:"MINIMUM",scope:"SINGLE",grace:0,aggregation:"SUM",threshold:1L,radius:16,dimension:""}
+[19:31:46] [Netty Epoll Server IO #1/INFO] [STDOUT]: [dev.nstut.questweft.AuthorServer$1:channelRead:65]: AUTHOR_PACKET MessageCreateTaskAt 4
+[19:31:46] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorServer:tick:110]: AUTHOR_STORED e19a03de questweft_ae2:item_stock x=2.0 y=0.0 {filter:"minecraft:iron_ingot",duration:100,corners:"",comparison:"MINIMUM",scope:"SINGLE",grace:0,aggregation:"SUM",threshold:128L,radius:16,dimension:""}
+[19:31:48] [Netty Epoll Server IO #1/INFO] [STDOUT]: [dev.nstut.questweft.AuthorServer$1:channelRead:65]: AUTHOR_PACKET MessageCreateTaskAt 5
+[19:31:48] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorServer:tick:110]: AUTHOR_STORED 9c9656e5 questweft_refined_storage:disks x=4.0 y=0.0 {filter:"refinedstorage:storage_disk@1",duration:100,corners:"",comparison:"MINIMUM",scope:"SINGLE",grace:0,aggregation:"SUM",threshold:2L,radius:16,dimension:""}
+[19:31:51] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorServer:tick:75]: AUTHOR_EXIT packets=5 quests=5
+[19:31:51] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorServer:tick:75]: AUTHOR_EXIT packets=5 quests=5
+author-reader.log
+fe44a4bac893037ca3b9fdaa1d427d4b866ba26bd4b1496f2e310b86e3cdd040  mods/questweft-create-forge-1.12.2-0.0.1.jar
+cc2c5110665780ccaf0b8acef4a1c1cc6d7ce27eedcc5a3f8b8b0d1686c98cf3  mods/questweft-forge-1.12.2-0.0.1.jar
+908f4f5cc7d6264d8452bea02b4846e54e74e96118382b19de7fa034c7e7977e  mods/questweft-mekanism-forge-1.12.2-0.0.1.jar
+ab318e2783a5dd01b7cb001b258300cf206d5d4b5115267e31f632e5e98af3c9  mods/questweft_ae2-forge-1.12.2-0.0.1.jar
+e37a609e3d7f5c9720e6542556a532919ed247b44816dd2762d8d38139482398  mods/questweft_refined_storage-forge-1.12.2-0.0.1.jar
+[19:33:17] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClient:observe:327]: AUTHOR_PROGRESS a5bfdb3d questweft:items phase=0 progress=0 Item stock minecraft:bread MINIMUM 64 items for 100 ticks | 0 / 100 [0%] | Current: 63 items | MINIMUM 64 items | 100 / 100 ticks left
+[19:33:18] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClient:observe:327]: AUTHOR_PROGRESS a5bfdb3d questweft:items phase=1 progress=1 Item stock minecraft:bread MINIMUM 64 items for 100 ticks | 1 / 100 [1%] | Current: 65 items | MINIMUM 64 items | 89 / 100 ticks left | Recent changes: 63 → 65
+[19:33:24] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClient:observe:327]: AUTHOR_PROGRESS b653fcae questweft_create:rpm phase=0 progress=0 Rotation speed (RPM) create:millstone MINIMUM 16 RPM for 100 ticks | 0 / 100 [0%] | Current: 0 RPM | MINIMUM 16 RPM | 100 / 100 ticks left | Check rotational power and shaft connections.
+[19:33:25] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClient:observe:327]: AUTHOR_PROGRESS b653fcae questweft_create:rpm phase=1 progress=1 Rotation speed (RPM) create:millstone MINIMUM 16 RPM for 100 ticks | 1 / 100 [1%] | Current: 16 RPM | MINIMUM 16 RPM | 86 / 100 ticks left | Recent changes: 0 → 16
+[19:33:30] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClient:observe:327]: AUTHOR_PROGRESS e3522e02 questweft_mekanism:machine_active phase=0 progress=0 Active Mekanism machine mekanism:machineblock MINIMUM 1 active for 100 ticks | 0 / 100 [0%] | Current: 0 active | MINIMUM 1 active | 100 / 100 ticks left | Check machine power, recipe inputs and output space.
+[19:33:31] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClient:observe:327]: AUTHOR_PROGRESS e3522e02 questweft_mekanism:machine_active phase=1 progress=1 Active Mekanism machine mekanism:machineblock MINIMUM 1 active for 100 ticks | 1 / 100 [1%] | Current: 1 active | MINIMUM 1 active | 96 / 100 ticks left | Recent changes: 0 → 1
+[19:33:37] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClient:observe:327]: AUTHOR_PROGRESS e19a03de questweft_ae2:item_stock phase=0 progress=0 AE2 · Stored items minecraft:iron_ingot MINIMUM 128 items for 100 ticks | 0 / 100 [0%] | Current: 0 items | MINIMUM 128 items | 100 / 100 ticks left | Add matching items to ME storage.
+[19:33:38] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClient:observe:327]: AUTHOR_PROGRESS e19a03de questweft_ae2:item_stock phase=1 progress=1 AE2 · Stored items minecraft:iron_ingot MINIMUM 128 items for 100 ticks | 1 / 100 [1%] | Current: 192 items | MINIMUM 128 items | 85 / 100 ticks left | Recent changes: 0 → 192
+[19:33:43] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClient:observe:327]: AUTHOR_PROGRESS 9c9656e5 questweft_refined_storage:disks phase=0 progress=0 Refined Storage · Installed disks by type refinedstorage:storage_disk@1 MINIMUM 2 disks for 100 ticks | 0 / 100 [0%] | Current: 0 disks | MINIMUM 2 disks | 100 / 100 ticks left | Install matching disks in a connected drive.
+[19:33:44] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClient:observe:327]: AUTHOR_PROGRESS 9c9656e5 questweft_refined_storage:disks phase=1 progress=1 Refined Storage · Installed disks by type refinedstorage:storage_disk@1 MINIMUM 2 disks for 100 ticks | 1 / 100 [1%] | Current: 3 disks | MINIMUM 2 disks | 86 / 100 ticks left | Recent changes: 0 → 3
+[19:33:48] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClient:finish:68]: AUTHOR_SUCCESS reader
+[19:32:11] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorServer:tick:70]: AUTHOR_READY quests=5
+[19:33:15] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorServer:tick:91]: AUTHOR_ROLE WeftB edit=false uuid=825aeb94-1e3d-361c-9365-6e51a5ac3ebb
+[19:33:51] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.RepairServer:run:147]: DIAG_IDLE_OK
+author-missing.log
+fe44a4bac893037ca3b9fdaa1d427d4b866ba26bd4b1496f2e310b86e3cdd040  mods/questweft-create-forge-1.12.2-0.0.1.jar
+cc2c5110665780ccaf0b8acef4a1c1cc6d7ce27eedcc5a3f8b8b0d1686c98cf3  mods/questweft-forge-1.12.2-0.0.1.jar
+908f4f5cc7d6264d8452bea02b4846e54e74e96118382b19de7fa034c7e7977e  mods/questweft-mekanism-forge-1.12.2-0.0.1.jar
+ab318e2783a5dd01b7cb001b258300cf206d5d4b5115267e31f632e5e98af3c9  mods/questweft_ae2-forge-1.12.2-0.0.1.jar
+[19:35:29] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClicks:choose:67]: AUTHOR_MENU questweft:items grid=6,0 row=26 click=585,351
+[19:35:29] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClient:drive:239]: AUTHOR_REJECT Choose a registered item
+[19:35:31] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClient:finish:68]: AUTHOR_SUCCESS missing
+[19:34:13] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorServer:tick:59]: AUTHOR_MISSING unknown=1
+[19:34:13] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorServer:tick:70]: AUTHOR_READY quests=5
+[19:35:27] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorServer:tick:91]: AUTHOR_ROLE WeftA edit=true uuid=7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+[19:35:30] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorServer:tick:96]: AUTHOR_CANCEL packets=0 quests=5
+[19:35:33] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorServer:tick:75]: AUTHOR_EXIT packets=0 quests=5

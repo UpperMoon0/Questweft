@@ -51,7 +51,7 @@ The uninterrupted run removes the output obstruction and finishes without an int
 
 For Mekanism, the fixture supplies energy to a basic smelting factory every tick. Each lane starts with two iron ore. A full stack of dirt obstructs the first output. After 250 ticks the expected counts are two iron ingots, four pending ore, team credit two and lane work 0/50/50. At tick 660 the expected totals are six iron ingots, no ore and team credit six. The fixture resets the empty-server entity idle counter to keep machines running beyond 300 ticks. A preliminary run reproduced that vanilla pause at five ingots and five credits. The final matrix uses the counter reset in all modes.
 
-For Create, the fixture turns a real hand crank every five ticks at 16 RPM. Two wool enter the millstone. A full stack of dirt blocks the output for the first 15 ticks. After removing it, the fixture checks for one committed operation and active work on the remaining wool. Two string correspond to one milling operation. The final expected totals are four string, no wool and two operations.
+For Create, the fixture turns a real hand crank every five ticks at 16 RPM. Two wool enter the millstone. A full stack of dirt blocks the output for the first 15 ticks. After removing it, the fixture checks for one committed operation and active work on the remaining wool. Two string correspond to one milling operation. The final expected totals are four string in slot 1, no wool and two operations. This early fixture omitted secondary slots. See the [three-slot test](https://github.com/UpperMoon0/Questweft-Create/blob/d35ccc0/docs/evidence/1.12.2/README.md) for all committed outputs.
 
 ## Observed restarts
 

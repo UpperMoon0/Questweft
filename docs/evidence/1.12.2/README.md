@@ -1,5 +1,7 @@
 # Forge 1.12.2 verification
 
+Current results are in the [workshop](workshop/README.md), [receipt timings](receipts/README.md) and [recovery trial](damage/README.md). The revision table below records an earlier checkpoint. See the [module guide](../../../forge-1.12.2/README.md) for the playable chapter.
+
 This directory covers [Questweft #10](https://github.com/UpperMoon0/Questweft/issues/10) follow-ups on Minecraft 1.12.2, Forge 14.23.5.2864 and Java 8. The individual reports identify the earlier checkpoints used in each run. The five production builds used MIT 0.0.1 and the revisions below. The editor and server fixtures stay outside the production JARs.
 
 | Project | Production revision | Tests passed |
