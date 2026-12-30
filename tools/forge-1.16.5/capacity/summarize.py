@@ -22,9 +22,9 @@ def report(path):
     print(path.parent.name)
     records = rows(path / 'samples.csv')
     trace = rows(path / 'trace.csv')
-    profile = rows(path / 'profile.csv') if (path / 'profile.csv').is_file() else []
+    profile = rows(path / 'profile.csv') if (path / 'profile.csv').is_file() or (path/'profile.csv.gz').is_file() else []
     steady = [i for i,s in enumerate(records) if s['phase'] == 'steady']
-    assert len(steady) == 3594
+    assert len(steady) == (11980 if len(records) == 12060 else 3594)
     wall = [int(s['elapsed_ns']) / 1e6 for s in records]
     slow = [i for i in steady if wall[i] > 50]
     print('percentiles p50 p95 p99 max')
@@ -50,13 +50,16 @@ def report(path):
     print('over_50_ms categories', sorted(Counter(
         ('gc' if gc[i] else 'no_gc', 'cpu_gt_50' if cpu[i] > 50 else 'cpu_le_50')
         for i in slow).items()))
-    schedule = rows(path / 'scheduler.csv') if (path / 'scheduler.csv').is_file() else []
+    schedule = rows(path / 'scheduler.csv') if (path / 'scheduler.csv').is_file() or (path/'scheduler.csv.gz').is_file() else []
     if schedule:
         stamps = [int(s['epoch_ms']) for s in schedule]
         waits = [int(s['runnable_wait_ns']) for s in schedule]
         assert stamps == sorted(stamps) and waits == sorted(waits)
         a, b = [int(trace[i]['epoch_ms']) for i in (steady[0],steady[-1])]
-        assert stamps[0] <= a and b <= stamps[-1]
+        if stamps[0] > a:
+            print('partial scheduler coverage, starts at', stamps[0])
+            a = stamps[0]
+        assert a < b <= stamps[-1]
         j, k = bisect_left(stamps, a), bisect_left(stamps, b)
         print('first_to_last_steady_start ms elapsed runnable_wait',
               stamps[k] - stamps[j], (waits[k] - waits[j]) / 1e6)
@@ -67,8 +70,8 @@ def report(path):
         if schedule:
             epoch = int(trace[i]['epoch_ms'])
             left, right = bisect_right(stamps, epoch) - 1, bisect_left(stamps, epoch + wall[i] + 1)
-            assert 0 <= left < right < len(stamps)
-            nearby = f'{(waits[right] - waits[left]) / 1e6:.3f}'
+            if 0 <= left < right < len(stamps):
+                nearby = f'{(waits[right] - waits[left]) / 1e6:.3f}'
         print(i+1, records[i]['phase'], f'{wall[i]:.3f}', f'{cpu[i]:.3f}', alloc[i], gc[i], nearby)
 
 

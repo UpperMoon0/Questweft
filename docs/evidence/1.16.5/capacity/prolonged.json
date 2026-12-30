@@ -1,0 +1,56 @@
+{
+  "overlap-1": {
+    "players": {
+      "WeftA": {
+        "in": 701,
+        "out": 6131
+      },
+      "WeftB": {
+        "in": 695,
+        "out": 6151
+      }
+    },
+    "phases": {
+      "baseline": {
+        "in": 1,
+        "out": 2
+      },
+      "warmup": {
+        "in": 7,
+        "out": 100
+      },
+      "steady": {
+        "in": 1161,
+        "out": 12086
+      },
+      "save": {
+        "in": 9,
+        "out": 38
+      },
+      "reload": {
+        "in": 214,
+        "out": 51
+      },
+      "cooldown": {
+        "in": 4,
+        "out": 5
+      }
+    },
+    "custom": {
+      "out create:network": 1172,
+      "out architectury:network": 5526,
+      "out fml:play": 20
+    },
+    "ticks_by_polls": {
+      "0": 20,
+      "12": 1,
+      "14": 11229,
+      "8": 800,
+      "13": 10
+    },
+    "output": [
+      47,
+      120
+    ]
+  }
+}

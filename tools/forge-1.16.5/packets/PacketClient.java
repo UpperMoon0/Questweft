@@ -22,7 +22,7 @@ public final class PacketClient {
         if (Files.exists(ROOT.resolve("stop"))) { mc.stop(); return; }
         if (joining) {
             if (mc.player != null && mc.level != null && ClientQuestFile.INSTANCE != null &&
-                    ClientQuestFile.INSTANCE.getAllTasks().size() == 18) {
+                    ClientQuestFile.INSTANCE.getAllTasks().size() == (Boolean.getBoolean("weft.long") ? 19 : 18)) {
                 Files.createFile(ROOT.resolve(name + "-" + run));
                 joining = false;
             }

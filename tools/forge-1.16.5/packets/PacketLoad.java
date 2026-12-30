@@ -39,7 +39,12 @@ import java.util.*;
 public final class PacketLoad {
     private static final BlockPos MILL = new BlockPos(1605, 100, 1605), FACTORY = MILL.east(3), BARREL = MILL.south(2);
     private static final boolean SOAK = Boolean.getBoolean("weft.soak");
-    private static final int BASE = 10, BEGIN = BASE + 40, END = BEGIN + (SOAK ? 3600 : 440), COOL = END + 160;
+    private static final boolean LONG = Boolean.getBoolean("weft.long");
+    private static final BlockPos PIPE = MILL.north(3);
+    private Task freight;
+    private int removedStone, removedIron, fed;
+    private final StringBuilder transfers = new StringBuilder("tick,offered,received,credited,rival\n");
+    private static final int BASE = 10, BEGIN = BASE + 40, END = BEGIN + (LONG ? 12000 : SOAK ? 3600 : 440), COOL = END + 160;
     private final int teams = Integer.getInteger("weft.teams", -1);
     private final List<ServerPlayerEntity> players = new ArrayList<>();
     private final List<TeamData> data = new ArrayList<>();
@@ -155,13 +160,13 @@ public final class PacketLoad {
         task.id = id;
         CompoundNBT tag = new CompoundNBT();
         boolean grid = type.endsWith(":online");
-        tag.putString("scope", grid ? "LINKED" : "AREA");
+        tag.putString("scope", grid || type.endsWith(":item_throughput") ? "LINKED" : "AREA");
         tag.putString("dimension", "minecraft:overworld");
         tag.putString("corners", "1600 99 1600 1615 102 1615");
         tag.putString("filter", filter);
         tag.putLong("count", 100000);
         tag.putLong("threshold", grid ? 1 : 100000);
-        tag.putInt("duration", grid ? 7200 : 600);
+        tag.putInt("duration", grid ? (LONG ? 30000 : 7200) : 600);
         task.readData(tag);
         task.onCreated();
         return task;
@@ -182,6 +187,7 @@ public final class PacketLoad {
                     SOAK && i >= 12 ? (i % 2 == 0 ? "questweft_ae2:online" : "questweft_refined_storage:online")
                             : "questweft:infrastructure",
                     SOAK && i >= 12 ? "" : i % 2 == 0 ? "create:millstone" : "mekanism:basic_smelting_factory"));
+        if (LONG) task(server, quest, 0x752005, "questweft:item_throughput", "");
         file.refreshIDMap();
         file.save();
     }
@@ -213,6 +219,18 @@ public final class PacketLoad {
             place(level, rs.east(), "refinedstorage:creative_controller");
             link("add", 0, level.getBlockEntity(me));
             link("add", 0, level.getBlockEntity(rs));
+        }
+        if (LONG) {
+            freight = Objects.requireNonNull(file.getTask(0x752005));
+            level.setBlockAndUpdate(PIPE.west(), Blocks.BARREL.defaultBlockState());
+            level.setBlockAndUpdate(PIPE.east(2), Blocks.BARREL.defaultBlockState());
+            for (BlockPos pos : new BlockPos[]{PIPE, PIPE.east()})
+                level.setBlockAndUpdate(pos, MekanismBlocks.BASIC_LOGISTICAL_TRANSPORTER.getBlock().defaultBlockState());
+            mekanism.common.tile.transmitter.TileEntityTransmitter tube =
+                    (mekanism.common.tile.transmitter.TileEntityTransmitter) level.getBlockEntity(PIPE);
+            tube.getTransmitter().setConnectionTypeRaw(Direction.WEST, mekanism.common.lib.transmitter.ConnectionType.PULL);
+            tube.getTransmitter().refreshConnections();
+            link("add", 0, level.getBlockEntity(PIPE.east()));
         }
         if (teams == 2) link("add", 1, level.getBlockEntity(BARREL));
     }
@@ -255,7 +273,26 @@ public final class PacketLoad {
             if (t >= BASE && t < END) {
                 MillstoneTileEntity mill = (MillstoneTileEntity) level.getBlockEntity(MILL);
                 TileEntityFactory<?> factory = (TileEntityFactory<?>) level.getBlockEntity(FACTORY);
-                if (t == BEGIN) {
+                if (LONG && t >= BEGIN && t < END - 300 && (t - BEGIN) % 200 == 0) {
+                    net.minecraft.inventory.IInventory source = (net.minecraft.inventory.IInventory) level.getBlockEntity(PIPE.west());
+                    check(source.getItem(0).isEmpty(), "Pipe source backed up");
+                    source.setItem(0, new ItemStack(Items.IRON_INGOT, 4));
+                    fed += 4;
+                }
+                if (LONG && t > BEGIN && (t - BEGIN) % 2400 == 0) {
+                    for (int i = 0; i < mill.outputInv.getSlots(); i++) {
+                        ItemStack old = mill.outputInv.getStackInSlot(i);
+                        if (old.getItem() == Items.GRAVEL) removedStone += old.getCount();
+                        mill.outputInv.setStackInSlot(i, ItemStack.EMPTY);
+                    }
+                    for (mekanism.api.inventory.IInventorySlot slot : factory.getInventorySlots(null)) {
+                        if (slot.getStack().getItem() == Items.IRON_INGOT) {
+                            removedIron += slot.getCount();
+                            slot.setStack(ItemStack.EMPTY);
+                        }
+                    }
+                }
+                if (t == BEGIN || LONG && t > BEGIN && (t - BEGIN) % 2400 == 0) {
                     check(mill.getSpeed() != 0, "Mill stopped");
                     mill.inputInv.setStackInSlot(0, new ItemStack(Items.COBBLESTONE, SOAK ? 32 : 4));
                     if (factory.isSorting()) factory.toggleSorting();
@@ -265,6 +302,31 @@ public final class PacketLoad {
                 mekanism.api.energy.IEnergyContainer energy = factory.getEnergyContainer();
                 energy.setEnergy(energy.getMaxEnergy());
                 int offset = (t - BEGIN) % 1200;
+                if (LONG && (offset == 500 || offset == 580)) {
+                    BlockPos me = MILL.south(5), rs = FACTORY.south(5);
+                    if (offset == 500) {
+                        level.removeBlock(me, false);
+                        level.removeBlock(rs, false);
+                    } else {
+                        place(level, me, "appliedenergistics2:drive");
+                        // The RS graph listens for Forge placement. Raw setBlockAndUpdate
+                        // bypasses that event when the neighbouring controller is already live.
+                        ServerPlayerEntity owner = players.get(0);
+                        ItemStack held = owner.getMainHandItem();
+                        BlockPos support = rs.east();
+                        ItemStack drive = new ItemStack(Objects.requireNonNull(net.minecraftforge.registries.ForgeRegistries.ITEMS
+                                .getValue(new net.minecraft.util.ResourceLocation("refinedstorage:disk_drive"))));
+                        owner.setItemInHand(Hand.MAIN_HAND, drive);
+                        try {
+                            net.minecraft.util.math.BlockRayTraceResult hit = new net.minecraft.util.math.BlockRayTraceResult(
+                                    net.minecraft.util.math.vector.Vector3d.atCenterOf(support), Direction.WEST, support, false);
+                            check(drive.useOn(new net.minecraft.item.ItemUseContext(owner, Hand.MAIN_HAND, hit)).consumesAction()
+                                    && level.getBlockEntity(rs) != null, "Drive placement");
+                        } finally {
+                            owner.setItemInHand(Hand.MAIN_HAND, held);
+                        }
+                    }
+                }
                 if (offset == 220 || offset == 330) {
                     long begin = System.nanoTime();
                     if (offset == 220) {
@@ -336,6 +398,26 @@ public final class PacketLoad {
             }
             ingots = factory.getInventorySlots(null).stream().filter(s -> s.getStack().getItem() == Items.IRON_INGOT)
                     .mapToInt(s -> s.getCount()).sum();
+            if (LONG) {
+                stone += removedStone;
+                ingots += removedIron;
+                net.minecraft.inventory.IInventory target = (net.minecraft.inventory.IInventory) level.getBlockEntity(PIPE.east(2));
+                int arrived = 0;
+                for (int i=0; i<target.getContainerSize(); i++) arrived += target.getItem(i).getCount();
+                long credited = data.get(0).getProgress(freight), other = data.get(1).getProgress(freight);
+                check(credited == arrived && other == 0 && arrived <= fed, "Freight " + t + " " + credited + "/" + arrived);
+                transfers.append(t + "," + fed + "," + arrived + "," + credited + "," + other + "\n");
+                if (t == END - 1) check(arrived == fed && fed == 236, "Lost deliveries");
+            }
+            if (LONG && t >= BEGIN && ((t-BEGIN)%1200 == 570 || (t-BEGIN)%1200 == 1150)) {
+                boolean disconnected = (t-BEGIN)%1200 == 570;
+                for (int i=12;i<16;i++) {
+                    long streak = data.get(0).getProgress(scans.get(i));
+                    long other = data.get(1).getProgress(scans.get(i));
+                    System.out.println("WEFT_CHURN t="+t+" i="+i+" ticks="+streak+" rival="+other);
+                    check(other==0 && (disconnected ? streak == 0 : streak >= 400 && streak <= 580), "Churn "+i+" "+streak);
+                }
+            }
             x = data.get(0).getProgress(gravel);
             y = data.get(0).getProgress(iron);
             rival = data.get(1).getProgress(gravel) + data.get(1).getProgress(iron);
@@ -344,7 +426,7 @@ public final class PacketLoad {
             if (t == END - 1) {
                 if (SOAK) for (int i = 12; i < 16; i++) {
                     long uptime = data.get(0).getProgress(scans.get(i));
-                    check(uptime >= 3400 && data.get(1).getProgress(scans.get(i)) == 0, "Grid isolation " + i + " " + uptime);
+                    check(uptime >= (LONG ? 500 : 3400) && data.get(1).getProgress(scans.get(i)) == 0, "Grid isolation " + i + " " + uptime);
                     System.out.println("WEFT_GRID " + scans.get(i).getType().id + " ticks=" + uptime + " rival=0");
                 }
                 check(stone > 0 && ingots > 0, "Insufficient real output");
@@ -352,10 +434,13 @@ public final class PacketLoad {
             }
         } else check(retained == 0 && polls == 0, "Retained samples after unload");
         String heap = "";
-        if (t == END - 1 || t == COOL + 9) {
+        if (t == END - 1 || t == COOL + 9 || LONG && t >= BEGIN && t < END && (t - BEGIN) % 2400 == 2399) {
             System.gc();
             heap = Long.toString(Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory());
         }
+        if (LONG && !heap.isEmpty()) System.out.println("WEFT_HEAP t="+t+" bytes="+heap+" retained="+retained
+                +" gravel="+stone+" iron="+ingots+" offered="+fed+" traceChars="+(csv.length()+trace.length()
+                +profile.length()+packets.length()+payloads.length()+transfers.length()));
         int packetCount = drain(sample + 1);
         csv.append(++sample + "," + phase + "," + elapsed + "," + packetCount + "," + heap + "," + players.size() + ","
                 + (active ? 2 : 0) + "," + (active ? teams : 0) + "," + subscriptions + "," + (loaded ? 1 : 0)
@@ -367,6 +452,7 @@ public final class PacketLoad {
         if (++t == COOL + 10) {
             done = true;
             try {
+                if (LONG) Files.write(Paths.get("freight.csv"), transfers.toString().getBytes(StandardCharsets.UTF_8));
                 if (SOAK) Files.write(Paths.get("profile.csv"), profile.toString().getBytes(StandardCharsets.UTF_8));
                 Files.write(Paths.get("samples.csv"), csv.toString().getBytes(StandardCharsets.UTF_8));
                 Files.write(Paths.get("packets.csv"), packets.toString().getBytes(StandardCharsets.UTF_8));

@@ -2,6 +2,7 @@
 from collections import Counter
 import csv
 import hashlib
+import gzip
 import json
 from pathlib import Path
 import shutil
@@ -28,21 +29,26 @@ def capture(root, target):
         out.mkdir()
         for file in ('samples.csv', 'trace.csv', 'packets.csv', 'payloads.csv'):
             shutil.copy(root / name / file, out / file)
-        for file in ('profile.csv', 'scheduler.csv'):
+        for file in ('profile.csv', 'scheduler.csv', 'freight.csv'):
             if (root / name / file).is_file():
                 shutil.copy(root / name / file, out)
+        if (out / 'freight.csv').exists():
+            for path in out.glob('*.csv'):
+                path.with_suffix('.csv.gz').write_bytes(gzip.compress(path.read_bytes(), mtime=0))
+                path.unlink()
         lines = (root / (name + '.log')).read_text().splitlines()
         (out / 'events.txt').write_text(''.join(line + '\n' for line in lines if
             'WEFT_' in line or ' joined the game' in line or 'UUID of player Weft' in line))
 
 
 def rows(path):
-    with path.open(newline='') as f:
+    with (path.open(newline='') if path.exists() else gzip.open(path.with_suffix('.csv.gz'), 'rt', newline='')) as f:
         return list(csv.DictReader(f))
 
 
 def audit(path, soak=False):
-    length = 3660 if soak else 500
+    prolonged = (path/'freight.csv.gz').exists() or (path/'freight.csv').exists()
+    length = 12060 if prolonged else 3660 if soak else 500
     teams = ['off', 'one', 'overlap'].index(path.name.split('-')[0])
     events = (path / 'events.txt').read_text()
     assert 'WEFT_LOAD_COMPLETE ' + str(teams) in events
@@ -109,9 +115,9 @@ def audit(path, soak=False):
     if soak:
         import re
         grids = re.findall(r'WEFT_GRID (\S+) ticks=(\d+) rival=0', events)
-        assert Counter(k for k,n in grids if 3400 <= int(n) <= 3640) == Counter({
+        assert Counter(k for k,n in grids if (500 <= int(n) <= 620 if prolonged else 3400 <= int(n) <= 3640)) == Counter({
             'questweft_ae2:online': 2, 'questweft_refined_storage:online': 2})
-        if (path/'profile.csv').exists():
+        if prolonged or (path/'profile.csv').exists():
             profile = rows(path/'profile.csv')
             assert len(profile) == length and set(profile[0]) == {'sample', 'cpu_ns', 'allocated_bytes', 'gc_ms'}
             assert any(int(row['cpu_ns']) > 0 and int(row['allocated_bytes']) > 0 for row in profile)
@@ -119,9 +125,35 @@ def audit(path, soak=False):
                 assert int(row['sample']) == i and all(int(n) >= 0 for n in row.values())
         a, b = outputs[-1]
         assert a > 0 and b > 0 and f'WEFT_TOTAL {a} {b} {a} {b} 0' in events
-        assert polls[0] == 20 and max(polls) <= 12
-        assert all(int(s['polls']) == 12 for s in samples if s['phase'] == 'steady')
-        assert [int(s['tick']) for s in samples if s['heap_after_gc_bytes']] == [length - 10, length]
+        # Two area filters × (owner links + rival barrel), plus AE2 and RS.
+        # The prolonged case also links the logistical transporter.
+        expected_polls = 2 * ((5 if prolonged else 4) + 1) + 2
+        assert polls[0] == 20 and max(polls) <= expected_polls
+        if prolonged:
+            churn = re.findall(r'WEFT_CHURN t=(\d+) i=(\d+) ticks=(\d+) rival=0', events)
+            assert len(churn) == 80
+            assert {(int(t),int(i)) for t,i,n in churn} == {(50+1200*j+offset,i) for j in range(10)
+                for offset in (570,1150) for i in range(12,16)}
+            assert all(int(n)==0 if (int(t)-50)%1200==570 else 400<=int(n)<=580 for t,i,n in churn)
+            assert all(int(s['polls']) == expected_polls for s in samples if s['phase']=='steady'
+                       and not 500 <= (int(s['tick']) - 51) % 1200 <= 600)
+        else:
+            assert all(int(s['polls']) == expected_polls for s in samples if s['phase'] == 'steady')
+        checkpoints = list(range(2450, length, 2400)) if prolonged else [length - 10]
+        assert [int(s['tick']) for s in samples if s['heap_after_gc_bytes']] == checkpoints + [length]
+        if prolonged:
+            freight = rows(path / 'freight.csv')
+            assert len(freight) == length - 20
+            received = 0
+            for tick, row in enumerate(freight, 10):
+                assert int(row['tick']) == tick
+                assert int(row['offered']) == min(59, max(0, 1 + (tick - 50) // 200)) * 4
+                assert received <= int(row['received']) == int(row['credited']) <= int(row['offered'])
+                assert int(row['rival']) == 0
+                received = int(row['received'])
+            assert received == 236
+            assert all(phases.get(k) for k in ('save','reload'))
+            assert max(int(s['retained']) for s in samples) <= 100
     else:
         assert outputs[-1] == (1, 4)
         assert polls == (Counter({0: 20, 2 * teams + 2: 480}) if teams else Counter({0: 500}))
@@ -131,9 +163,10 @@ def audit(path, soak=False):
 if __name__ == '__main__':
     if not __debug__:
         raise SystemExit('Assertions required')
-    soak = '--soak' in sys.argv
+    prolonged = '--prolonged' in sys.argv
+    soak = prolonged or '--soak' in sys.argv
     if soak:
-        sys.argv.remove('--soak')
+        sys.argv.remove('--prolonged' if prolonged else '--soak')
         RUNS = ('overlap-1',)
     target = Path(sys.argv[-1])
     if len(sys.argv) == 3:
@@ -141,7 +174,7 @@ if __name__ == '__main__':
     for player in PLAYERS:
         client = (target / (player + '.txt')).read_text()
         assert client.count('Connecting to 127.0.0.1, 25693') == len(RUNS)
-        assert client.count('21 objects') == len(RUNS)
+        assert client.count('22 objects' if prolonged else '21 objects') == len(RUNS)
     results = {}
     expected = None
     for name in RUNS:

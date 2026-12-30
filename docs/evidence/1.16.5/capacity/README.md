@@ -58,3 +58,26 @@ for run in soak profiled; do
 done
 python3 -B tools/forge-1.16.5/capacity/summarize.py "$d/soak" "$d/profiled" | diff "$d/measurements.txt" -
 ```
+
+## Concurrent transport and grid replacement
+
+The [prolonged run](prolonged/overlap-1/events.txt) used two real offline clients on different teams. The [hashes](prolonged/sha256.json) identify the instrumented builds. The run includes the independent-network SUM fix and precedes the later large-chest and shared-port guards. No stock goal was measured here. Other test JVMs sometimes shared the same four CPUs. Each of the three game JVMs in this trial had a 1,728 MiB heap limit and two visible processors.
+
+The fixture kept the controllers powered and removed the AE2 and Refined Storage drives for 80 ticks every 1,200 workload ticks. It placed the AE2 block directly and used the owner's item on the neighboring controller to place the RS drive. The millstone and smelting factory ran throughout with scripted energy, input refills and output collection. A separate logistical transporter moved batches of four iron ingots. The [auditor](../../../../tools/forge-1.16.5/packets/audit.py) compares actual receiver inventory to credited freight every active sample. It checks machine output independently, including items collected at the previous refill, and matches all per-player packet counts to the server samples.
+
+[Interrupted trials](interruptions.txt) explain three changes. A client failed while ticking an entity in `Entity.updateFluidOnEyes`. The replay disables mob spawning. A resource reload coincided with both clients disconnecting after 48 seconds under heavy concurrent startup. That trial failed the two-player assertion. A third trial replaced an RS drive via raw block mutation and observed zero restored uptime. The [RS placement listener](https://github.com/refinedmods/refinedstorage/blob/ce027b13c7c143368c325d37a60fcfd592c51166/src/main/java/com/refinedmods/refinedstorage/apiimpl/network/NetworkNodeListener.java#L18-L58) depends on a Forge placement event. The replay uses normal item placement with no explicit network invalidation.
+
+Replay the [prolonged mode](../../../../tools/forge-1.16.5/packets/README.md#transport-and-grid-churn) or audit the saved [compressed CSVs](prolonged/overlap-1) directly.
+
+```sh
+d=docs/evidence/1.16.5/capacity
+python3 -B tools/forge-1.16.5/packets/audit.py --prolonged "$d/prolonged" | diff "$d/prolonged.json" -
+python3 -B tools/forge-1.16.5/capacity/summarize.py "$d/prolonged" | diff "$d/prolonged.txt" -
+```
+
+### Results and limits
+
+* [12,060 samples](prolonged.json) included 12,000 workload ticks and 24,120 per-player packet rows. Owner credit matched 47 gravel, 120 smelted ingots and 236 separate transported ingots. Rival credit stayed zero. Both copies of each grid goal reset to zero and recovered to 560 ticks at the prescribed checkpoints in all ten cycles. At the last active sample AE2 showed 600 ticks and RS 620. Packet counts were 1,396 inbound and 12,282 outbound, including 5,526 outbound Architectury payloads. These are packet objects. Architectury traffic includes other mods.
+* During active tracking, 32 subscriptions shared at most 14 cached readings. Two area filters cover five owner links and one rival link, plus two distinct valid grid measurements. The auditor checks this bound and exact steady occupancy away from drive replacement. It cannot count internal provider work. The seven monitored maps held 84–91 entries during ordinary ticks and exactly 90 at each active heap checkpoint. The fixture's single forced chunk unloaded. Tickets, subscription counts, cached readings and monitored entries returned to zero and both teams passed the idle sample check.
+* [Heap after explicit collection](prolonged.txt) rose from 372,332,320 to 377,222,176 bytes across the five active checkpoints. The harness retained 404,267 to 2,098,126 characters of CSV text in six growing Java 8 buffers over the same interval. Their logical content alone grew by 3,387,718 bytes, excluding spare capacity. The last idle heap was 375,144,792 bytes with the traces still resident. This bounds the observed growth. It leaves retention outside the seven maps unresolved.
+* Of 11,980 steady ticks, 201 exceeded 50 ms. Median wall time was 4.097 ms and p99 was 126.837 ms. Thread CPU p99 was 32.344 ms. The worst steady tick overlapped 2,427 ms of collection. The next slowest had about 1,797 ms of nearby runnable wait. The server thread accumulated 531 s of runnable wait across 728 s between the first and last steady starts. Save calls reached 2.52 s and synchronous resource reloads took 6.65–17.85 s. Schedule reloads outside gameplay, reserve CPU for the server, and retest with the intended pack before increasing concurrency. Even this two-player load missed the budget under contention.
