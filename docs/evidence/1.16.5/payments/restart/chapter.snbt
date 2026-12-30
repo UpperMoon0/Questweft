@@ -1,0 +1,32 @@
+{
+	id: "000000000071A001"
+	group: ""
+	order_index: 0
+	filename: "000000000071A001"
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [{
+		x: 2.0d
+		y: 1.0d
+		id: "6A65CF589EFD849C"
+		tasks: [{
+			id: "7267EA2C96CC756E"
+			type: "questweft:hand_in"
+			scope: "SINGLE"
+			aggregation: "SUM"
+			dimension: ""
+			radius: 16
+			corners: ""
+			renew: false
+			window: 0
+			sustain: 0
+			batches: 1
+			consecutive: false
+			best: false
+			recipe: ""
+			input: ""
+			output: "minecraft:bread"
+			count: 3L
+		}]
+	}]
+}

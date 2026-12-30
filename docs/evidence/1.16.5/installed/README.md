@@ -48,3 +48,18 @@ The second installation used the hand-in editor changes and fresh adapter builds
 | Mekanism | [d51b318](https://github.com/UpperMoon0/Questweft-Mekanism/commit/d51b318) | 18 |
 | AE2 | [f2aac02](https://github.com/UpperMoon0/Questweft-AE2/commit/f2aac02) | 16 |
 | Refined Storage | [050bacd](https://github.com/UpperMoon0/Questweft-Refined-Storage/commit/050bacd) | 12 |
+
+## Backup restore drill
+
+This run started with the stopped earlier candidate server after the second boot, including the six examples. It used two private copies and left the backup untouched.
+
+1. The [upgrade](rollback/upgrade.txt) replaced only the five Questweft JARs, using the [flat rerun builds](rollback/upgrade-mods.sha256). It loaded all 26 quests, reported zero open payments and completed a forced save and shutdown.
+2. The [restore](rollback/restore.txt) began again from the same pre-upgrade backup, with the [earlier binaries](rollback/restore-mods.sha256) and matching configuration. It completed the same checks. Each copy matched the original world, config and defaultconfigs tree digest before boot. The backup remained unchanged. After both shutdowns the six [saved chapters](rollback/chapters.sha256) still matched the earlier candidate byte for byte.
+
+The [runner](../../../../tools/forge-1.16.5/installed/rollback.py) takes two stopped server directories and an unused destination. Run with `JAVA8` pointing to a Java 8 installation and port 25761 available on loopback.
+
+```sh
+python3 -Bu tools/forge-1.16.5/installed/rollback.py "$EARLIER/server" "$FLAT/server" "$WORK/drill"
+```
+
+This tests restoring a backup. No players joined, and there were no pending payments. It does not demonstrate safe in-place downgrade or preservation of gameplay after the backup point. Stop the server, protect the current state for investigation, then restore the matching world, config, defaultconfigs and mod set together. Check the receipt queue before reopening access.

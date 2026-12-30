@@ -1,0 +1,22 @@
+WeftA-first [04:34:29] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:verifyPayments:287]: AUTHOR_PAYMENT questweft:hand_in invalid=6 typed picker cancel reopen
+WeftA-first [04:34:29] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:verifyPayments:287]: AUTHOR_PAYMENT questweft:personal_hand_in invalid=6 typed picker cancel reopen
+WeftA-first [04:34:29] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:payment:191]: AUTHOR_MEDIA questweft_ae2:cells appliedenergistics2:16k_fluid_storage_cell{owner:"player@home"}
+WeftA-first [04:34:29] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:payment:191]: AUTHOR_MEDIA questweft_refined_storage:disks refinedstorage:1024k_fluid_storage_disk{owner:"player@home"}
+WeftA-first [04:34:29] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:paymentTerms:57]: WEFT_HAND_IN submit task=0000000000000000 {recipe:"",count:3L,aggregation:"SUM",best:0b,consecutive:0b,output:"minecraft:bread",batches:1,input:"",corners:"",scope:"SINGLE",renew:0b,window:0,radius:16,dimension:"",sustain:0}
+WeftA-first [04:34:31] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:paymentTerms:57]: WEFT_HAND_IN echo task=7267EA2C96CC756E {recipe:"",count:3L,aggregation:"SUM",best:0b,consecutive:0b,output:"minecraft:bread",batches:1,input:"",corners:"",scope:"SINGLE",renew:0b,window:0,radius:16,dimension:"",sustain:0}
+WeftA-first [04:34:31] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:mark:48]: WEFT_AUTHOR authored
+server-first [04:30:09] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:mark:48]: WEFT_AUTHOR boot1
+server-first [04:34:09] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:136]: WEFT_ID 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 edit=true
+server-first [04:34:09] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:mark:48]: WEFT_AUTHOR editor
+server-first [04:34:31] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:paymentTerms:57]: WEFT_HAND_IN authored task=7267EA2C96CC756E {recipe:"",count:3L,aggregation:"SUM",best:0b,consecutive:0b,output:"minecraft:bread",batches:1,input:"",corners:"",scope:"SINGLE",renew:0b,window:0,radius:16,dimension:"",sustain:0}
+server-first [04:34:34] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:mark:48]: WEFT_AUTHOR saved
+server-restart [04:36:28] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:paymentTerms:57]: WEFT_HAND_IN reloaded task=7267EA2C96CC756E {recipe:"",count:3L,aggregation:"SUM",best:0b,consecutive:0b,output:"minecraft:bread",batches:1,input:"",corners:"",scope:"SINGLE",renew:0b,window:0,radius:16,dimension:"",sustain:0}
+server-restart [04:36:28] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:mark:48]: WEFT_AUTHOR boot2
+server-restart [04:38:46] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:136]: WEFT_ID 825aeb94-1e3d-361c-9365-6e51a5ac3ebb team=825aeb94-1e3d-361c-9365-6e51a5ac3ebb edit=false
+server-restart [04:38:46] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:mark:48]: WEFT_AUTHOR reader
+server-restart [04:39:02] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:paymentTerms:57]: WEFT_HAND_IN after-denial task=7267EA2C96CC756E {recipe:"",count:3L,aggregation:"SUM",best:0b,consecutive:0b,output:"minecraft:bread",batches:1,input:"",corners:"",scope:"SINGLE",renew:0b,window:0,radius:16,dimension:"",sustain:0}
+server-restart [04:39:02] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:152]: WEFT_HAND_IN debit=3 remaining=2 replay=0 author=0
+server-restart [04:39:04] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:mark:48]: WEFT_AUTHOR verified
+WeftB-restart [04:39:02] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:paymentTerms:57]: WEFT_HAND_IN reader task=7267EA2C96CC756E {recipe:"",count:3L,aggregation:"SUM",best:0b,consecutive:0b,output:"minecraft:bread",batches:1,input:"",corners:"",scope:"SINGLE",renew:0b,window:0,radius:16,dimension:"",sustain:0}
+WeftB-restart [04:39:02] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:payment:230]: WEFT_HAND_IN client progress=3 remaining=2
+DISK task=7267EA2C96CC756E progress=3 remaining=2 settled=1 CRC32=ok
