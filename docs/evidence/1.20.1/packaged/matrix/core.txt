@@ -1,0 +1,31 @@
+core console-sha256 2ab5b8146d42c9eb7cf45fa9578f84a81c82cfb1b541a4f3fc7acd75aa6712ea
+47d5eca3d83aae1ac1d4a70116727715bd7ef4c077d228fee873065cbca94687  architectury-forge-9.2.14.jar
+41810281b65336265cae2c88412022d02f2f0a3f28c66a06173d86f98acf14a7  ftb-library-forge-2001.2.13.jar
+9ea9d159a78a2724cfe0457b024680fdb52a2126eff9cfa5280a30578f647a68  ftb-quests-forge-2001.4.22.jar
+b1cb4d82ea9f137a87e12a7aaf3329619294b56f7d70337dfd557a76e10b6e07  ftb-teams-forge-2001.3.2.jar
+9d48cb0a40299d283248fdad8b02c6d175c45b27f9bec48ef63d7ee8a4ee3066  mixinextras-forge-0.4.1.jar
+02888d2bf55db55a47818fca2a22c0b996d0565233157d4eaac95894c0cb86ac  questweft-forge-1.20.1-0.0.1.jar
+[04:48:18] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.4.21, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[04:48:52] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.21, for MC 1.20.1 with MCP 20230612.114412
+[04:49:12] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25786
+[04:49:49] [Server thread/INFO] [minecraft/DedicatedServer]: Done (36.068s)! For help, type "help"
+[04:49:49] [Server thread/INFO] [minecraft/MinecraftServer]: 0 open hand-in receipts
+[04:49:49] [Server thread/INFO] [minecraft/MinecraftServer]: WeftA has 33 [weft]
+[04:49:57] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[04:49:57] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+chapter input and saved installed.snbt f977f43af73cf5094b1d1fc89d880554247b9d5bf190d06a53c0dd6e2f765af5 e58296ae48705c5884231c1f9d1bd90f46731b1b9f5466767fbd90990c393aeb
+chapter input and saved weft_bakery.snbt cff3e40a12b7f7659b42809d46a72c55634ae2ccd7bbc1e9a906e79c14e5f67d 66b4c6cd6da06473cb601b3eece56dd451d92bf878c09cc5ec2d2cfbf370182b
+completed 5B00000000000020 questweft:infrastructure 1
+team-sha256 03ea66a2d368a2022456424c4bfc66158252fa69563329a04e14899c4f299c69
+installed-core console-sha256 a9a9bb4dc4cfa37113c440adf368fabe39f33b61b3024a35f78ccd4645f944a7
+player-sha256 7c9eb280789b097a71662a1fb00bd64e7b88126e6dd0ed160c17a1608a679846 7bbdb0b1-1967-335b-be5d-3c1a10fe3328.dat
+screenshot-sha256 7692e5f79ca42ef8d6395d23a2f99a15c077fc5be2db30abe96a36343457d6a2 installed-core.png
+mods-manifest-sha256 f7090a33248908cf70a4b62e0be10d8fca600547aef4e7a6f2a81e5344ed3b13
+[04:50:50] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.21, for MC 1.20.1 with MCP 20230612.114412
+[04:51:18] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 1.20.1
+[04:51:51] [Server thread/INFO] [minecraft/PlayerList]: WeftA[local:E:edec4efc] logged in with entity id 1 at (-3.5, -60.0, -7.5)
+[04:51:51] [Server thread/INFO] [minecraft/MinecraftServer]: WeftA joined the game
+[04:51:51] [Netty Local Client IO #0/INFO] [FTB Quests/]: Read 2000 bytes, 13 objects
+[04:52:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[04:51:52] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [WeftA] WEFT_BOUND
+[04:51:53] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [WeftA] WEFT_BOUND

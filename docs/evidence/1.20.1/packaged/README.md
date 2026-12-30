@@ -1,5 +1,7 @@
 # Forge 1.20.1 installed JAR checks
 
+See the [installed gameplay matrix](matrix/README.md) for later runs with native task completion and [scripted smelting](matrix/kiln.md).
+
 These captures cover the specific preview builds listed below. They predate the subsequent payment and callback fixes. Six fresh dedicated servers reached the console, executed `questweft receipts`, reported zero open receipts, read a dummy scoreboard value of 33 for WeftA, flushed saves and stopped cleanly. The [server extracts](servers.txt) include the actual mod sets, SHA-256 hashes and console markers. Each installation used the reobfuscated production JARs under `mods/` with Forge 47.4.21, Java 17.0.21.1, Architectury 9.2.14, FTB Library 2001.2.13, FTB Quests 2001.4.22 and FTB Teams 2001.3.2. No test mod, authoring fixture, KubeJS or Rhino was included in those six installations. The scoreboard tests saved game state. It does not measure quest progress.
 
 | Pack | Source revision for the Forge module | Dedicated result |
