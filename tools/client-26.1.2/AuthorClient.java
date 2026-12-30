@@ -177,6 +177,7 @@ final class AuthorClient {
     }
 
     private static Button pending;
+    private static int pointerAttempts;
     private static int navigation;
     private static final String[] STEPS = {"questweft.menu.ftbquests", "book.page_button.next", "book.page_button.previous", "gui.back"};
 
@@ -213,7 +214,11 @@ final class AuthorClient {
             var choice = choices.get(titles.indexOf(label));
             double x = choice.getX() + choice.getWidth() / 2.0;
             double y = choice.getY() + choice.getHeight() / 2.0;
-            if (pending == null) {
+            if (pending == null || choice != pending || !choice.isMouseOver()) {
+                if (++pointerAttempts > 5) throw new AssertionError("Pointer never reached " + label);
+                System.out.println("EDIT_POINT " + label + " attempt=" + pointerAttempts + " x=" + x + " y=" + y);
+                org.lwjgl.glfw.GLFW.glfwSetCursorPos(win.handle(), x * win.getScreenWidth() / win.getGuiScaledWidth(),
+                        y * win.getScreenHeight() / win.getGuiScaledHeight());
                 pending = choice;
                 if (labels.length > 1 && label.equals(labels[1])) {
                     if (index == 0) shot(mc, "stock-page");
@@ -225,9 +230,9 @@ final class AuthorClient {
                         y * win.getScreenHeight() / win.getGuiScaledHeight());
                 return "";
             }
-            if (choice != pending || !choice.isMouseOver() || !menu.mousePressed(MouseButton.LEFT))
-                throw new AssertionError("Cursor missed " + label);
-            menu.mouseReleased(MouseButton.LEFT);
+            pointerAttempts = 0;
+            if (!book.mousePressed(MouseButton.LEFT)) throw new AssertionError("Menu rejected click on " + label);
+            book.mouseReleased(MouseButton.LEFT);
             pending = null;
             System.out.println("EDIT_MENU " + label + " cursor " + x + "," + y + " choices " + titles);
             return label;

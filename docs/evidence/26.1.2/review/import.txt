@@ -1,0 +1,8 @@
+IMPORT 7D1B88B100000032	questweft_refined_storage:network_disks max=1
+IMPORT 7D1B88B100000025	questweft_refined_storage:completed_external_job max=1
+IMPORT 7D1B88B100000026	questweft_refined_storage:completed_fluid_job max=1
+IMPORT 7D1B88B100000027	questweft_refined_storage:network_disk_percent max=34
+IMPORT 7D1B88B100000020	questweft_refined_storage:imported_fluid max=1000
+IMPORT 7D1B88B100000021	questweft_refined_storage:exported_fluid max=250
+IMPORT 7D1B88B100000022	questweft_refined_storage:consumption max=777
+IMPORT_PASS count=7

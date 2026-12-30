@@ -152,6 +152,24 @@ public final class EditorFixture {
             if (!payment.getAltTitle().getString().contains("minecraft:bread")) throw new AssertionError("Lost selected payment");
             System.out.println("Questweft " + id + " validated effective payment item");
         }
+        for (String type : java.util.List.of("internal_craft", "completed_job", "completed_fluid_job")) {
+            var storageKey = Identifier.parse("questweft_refined_storage:" + type);
+            if (!TaskTypes.TYPES.containsKey(storageKey)) continue;
+            var storage = TaskTypes.TYPES.get(storageKey).create(10129, parent);
+            var legacy = new Json5Object();
+            legacy.addProperty("recipe", "missing:stale_recipe");
+            legacy.addProperty("input", "minecraft:bread");
+            storage.readData(legacy, net.minecraft.core.RegistryAccess.EMPTY);
+            var storageGroup = new dev.ftb.mods.ftblibrary.client.config.EditableConfigGroup("ftbquests");
+            var storageFields = storage.createSubGroup(storageGroup);
+            // FTB FluidStack requires a connected registry on 26.1.2. Check migration alone at title.
+            if (!type.equals("completed_fluid_job")) storage.fillConfigGroup(storageFields);
+            var shown = storage.getAltTitle().getString();
+            if (shown.contains("stale_recipe") || shown.contains("minecraft:bread") != type.equals("internal_craft")
+                    || storageFields.getValues().stream().anyMatch(v -> v.getPath().endsWith(".recipe") ||
+                        v.getPath().endsWith(".choose_recipe"))) throw new AssertionError("Stale storage terms " + type + " " + shown);
+            System.out.println("Questweft storage " + type + " stale filter correction passed");
+        }
         String smelt = "minecraft:iron_ingot_from_smelting_raw_iron";
         RecipeChoices.labels = java.util.Map.of(smelt, net.minecraft.network.chat.Component.literal("Smelt iron"));
         try {

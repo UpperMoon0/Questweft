@@ -48,3 +48,9 @@ and pass only the actual accepted stack. Reuse the same operation token across s
 reports for the current tick. If a Java integration receives a set of drops at once,
 use Processing.recordBatch for a registered item quantity type. For two committed machines,
 see the [chain contract](../../docs/evidence/1.21.1/review/).
+
+## Optional adapter chapter
+
+Copy the single file in [adapters](adapters/) to config/ftbquests/quests/chapters in a fresh instance with the corresponding adapters installed. Restart the server. The chapter uses fixed IDs, so avoid installing the individual fragments alongside it. Each quest groups the tasks from one integration example. Use that integration's examples and machine instructions to construct the line and link the endpoints.
+
+To rebuild, run `python3 tools/workshop-1.21.1/import_adapters.py 1.21.1 /path/to/sibling/checkouts` and redirect stdout to the chapter. Run `bash tools/workshop-1.21.1/check_import.sh 1.21.1 BASE PACK NEW_DIRECTORY` with the matching NeoForge distribution and accepted EULA in BASE and a complete flat mods directory as PACK. The disposable server checks [task IDs, types and goals](../../docs/evidence/1.21.1/review/import.txt), saves and then compares the reopened results. [Input hashes](../../docs/evidence/1.21.1/review/import.sha256) identify this test. This validates import and persistence. Completing every machine objective is a separate gameplay check.

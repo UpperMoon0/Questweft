@@ -149,6 +149,23 @@ public final class EditorFixture {
             if (!payment.getAltTitle().getString().contains("minecraft:bread")) throw new AssertionError("Lost selected payment");
             System.out.println("Questweft " + id + " validated effective payment item");
         }
+        for (String type : java.util.List.of("internal_craft", "completed_job", "completed_fluid_job")) {
+            var storageKey = ResourceLocation.parse("questweft_refined_storage:" + type);
+            if (!TaskTypes.TYPES.containsKey(storageKey)) continue;
+            var storage = TaskTypes.TYPES.get(storageKey).createTask(10129, parent);
+            var legacy = new CompoundTag();
+            legacy.putString("recipe", "missing:stale_recipe");
+            legacy.putString("input", "minecraft:bread");
+            storage.readData(legacy, net.minecraft.core.RegistryAccess.EMPTY);
+            var storageGroup = new dev.ftb.mods.ftblibrary.config.ConfigGroup("ftbquests");
+            var storageFields = storage.createSubGroup(storageGroup);
+            storage.fillConfigGroup(storageFields);
+            var shown = storage.getAltTitle().getString();
+            if (shown.contains("stale_recipe") || shown.contains("minecraft:bread") != type.equals("internal_craft")
+                    || storageFields.getValues().stream().anyMatch(v -> v.getPath().endsWith(".recipe") ||
+                        v.getPath().endsWith(".choose_recipe"))) throw new AssertionError("Stale storage terms " + type + " " + shown);
+            System.out.println("Questweft storage " + type + " no recipe, stale filter correction passed");
+        }
         String smelt = "minecraft:iron_ingot_from_smelting_raw_iron";
         RecipeChoices.labels = java.util.Map.of(smelt, net.minecraft.network.chat.Component.literal("Smelt iron"));
         try {
@@ -215,6 +232,14 @@ public final class EditorFixture {
             for (String resource : java.util.List.of("antimatter", "polonium")) {
                 String type = resource.equals("antimatter") ? "sps_antimatter_produced" : "sps_polonium_consumed";
                 var task = TaskTypes.TYPES.get(ResourceLocation.parse("questweft_mekanism:" + type)).createTask(10127, parent);
+                var legacy = new CompoundTag();
+                legacy.putString("recipe", "missing:stale_recipe");
+                legacy.putString("input", "minecraft:bread");
+                task.readData(legacy, net.minecraft.core.RegistryAccess.EMPTY);
+                var corrected = new CompoundTag();
+                task.writeData(corrected, net.minecraft.core.RegistryAccess.EMPTY);
+                if (!corrected.getString("input").isEmpty() || !corrected.getString("recipe").isEmpty())
+                    throw new AssertionError("Stale SPS terms survived");
                 var config = new dev.ftb.mods.ftblibrary.config.ConfigGroup("ftbquests");
                 var spsFields = task.createSubGroup(config);
                 task.fillConfigGroup(spsFields);

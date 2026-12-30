@@ -50,7 +50,7 @@ def editor(author, observer):
         'Questweft', 'Items in stock', 'FTB Quests', 'Next Page', 'Previous Page', 'Back',
         'Questweft', 'Next Page', 'Loaded infrastructure',
         'Refined Storage', 'Refined Storage · Storage network online',
-        'Refined Storage', 'Next Page', 'Refined Storage · Disk utilization by type (%)',
+        'Refined Storage', 'Next Page', 'Next Page', 'Refined Storage · Disk utilization by type (%)',
     ], labels)
     require('Image' in clicks[0] and 'Image' not in clicks[2], 'Chapter and Add Task menus')
     for line in clicks:

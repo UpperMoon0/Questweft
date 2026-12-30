@@ -90,3 +90,7 @@ recipe restriction matters. A recipe-less operation keeps its input. SPS and
 chemical tasks drop unsupported recipe IDs and retain input only when their provider
 declares an observed item input. Existing counts and output filters are retained.
 A plain storage job completion cannot prove the manufacturing recipe.
+
+## Editor checks after the review
+
+[Connected run](editor-sync.txt) and [menu capture](menu.png) record an author and a separate reader after restart. Reproduce using tools/editor-network-1.21.1 or tools/client-26.1.2 for the matching port. The hashes at the top are the connected adapter pack. The separate title-screen migration checks used the newer registration builds in the import manifest. On 26.1.2 the title screen cannot construct FTB FluidStack before binding world components, so its fluid case checks stored terms only.
