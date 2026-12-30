@@ -70,3 +70,13 @@ Hover added 47 and 43 request/response pairs. Shared-host p99 ranged from 45.24 
 484,113,872 to 654,163,912 bytes. These samples include garbage awaiting collection
 and do not prove absence of leaks. Keep expensive area checks narrow and compare
 against an untracked run on the target hardware before increasing the number of teams.
+
+## Two clients with active orders
+
+Run `python3 tools/profile-26.1.2/active.py 1.21.1 PACK` from the repository root under JDK 21 with an X display and the [recorded jars](active.sha256). The shared driver derives a separate fixture from the original trials. To reproduce [the table](active.csv) run `python3 tools/profile-26.1.2/audit.py tools/profile-1.21.1/active.txt`. This is a separate snapshot from the earlier two-client run.
+
+Eight consecutive 900-tick windows used two offline players on separate teams. Each window included an online AE2 grid, a powered millstone, smelting factory, 32 hopper transfers through Mekanism transporters and an RS order converting 18 iron into 162 nuggets. Each crafter was busy for 181 ticks. The audit checks real outputs against owner progress, the disabled controls and zero rival credit. Adding 16 overlapping area checks left encoded outbound FTB traffic at 138 packets (8,609 bytes) in each enabled window. Both disabled windows had zero FTB packets. The hover windows added 90 and 101 request/response pairs.
+
+On the shared four-CPU Linux host with 2,700 MiB JVM heap caps, excluding the intentional 45 ms park, median intervals ranged from 7.18 to 18.08 ms, p99 from 81.6 to 383.1 ms and the maximum reached 8.97 s. Saving during the job at tick 100 cost 95–1,083 ms. After teardown and explicit collection outside each window, none of 16 tracked objects remained reachable. Heap after collection ranged from 371.5 to 373.1 MB. These probes cover the selected provider and job objects only.
+
+Even the smaller observed p99 exceeded a 50 ms tick budget. Stagger saves, limit timed scopes and increase sampling intervals for instant objectives before scaling. Check tails on the intended hardware. The separate synthetic operation and reload run does not imply equivalent live machine capacity.
