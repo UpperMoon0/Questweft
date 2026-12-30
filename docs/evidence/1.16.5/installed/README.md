@@ -71,3 +71,13 @@ python3 -Bu tools/forge-1.16.5/installed/rollback.py "$EARLIER/server" "$FLAT/se
 ```
 
 This tests restoring a backup. No players joined, and there were no pending payments. It does not demonstrate safe in-place downgrade or preservation of gameplay after the backup point. Stop the server, protect the current state for investigation, then restore the matching world, config, defaultconfigs and mod set together. Check the receipt queue before reopening access.
+
+## Round 3 installed builds
+
+The [regular MIT 0.0.1 JARs](round3/mods.sha256) correspond to core 7195ffb, Create c18f5ec, Mekanism 7f4c14d, AE2 0b85e58 and Refined Storage d4d3121. This includes the shared-port guards and the final SPS filter restriction. Both [initial startup](round3/initial.txt) and [restart](round3/restart.txt) loaded six chapters and 26 quests. The [flat preset](round3/restart-world.txt) survived restart. All 28 tasks matched across both processes, including explicit settings and IDs. The [digest list](round3/saved.sha256) was checked against freshly saved data and the original archive. No instrumented JARs were installed.
+
+```sh
+python3 -B tools/forge-1.16.5/installed/audit.py docs/evidence/1.16.5/installed/round3
+```
+
+Separate client runs cover [a matching pair without Refined Storage](absent/README.md) and [integrated singleplayer](integrated/README.md). The client runs use the builds recorded in their own manifests.

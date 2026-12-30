@@ -1,0 +1,2 @@
+Expected Forge missing mod and registry errors: 5 RS registry entries: 613
+PASS missing-pair saved UUID, unchanged jars, 61 FTB objects, chat, forced save and server stop

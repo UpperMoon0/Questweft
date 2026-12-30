@@ -1,0 +1,9 @@
+# Packaged client with the RS pair removed
+
+This disposable copy used the [same offline launcher](../client/README.md) and server backup as the full installation. Both sides omitted Refined Storage and its Questweft adapter. The [13 remaining JARs](mods.sha256) matched across the two processes. Reproduce using the same smoke command with `missing-pair` in place of `full`.
+
+The [server](server.txt) loaded six chapters and 26 quests. The [installed client](client.txt) connected, received 10,654 bytes and all 61 FTB objects, and displayed the server's chat message. The server saved the deterministic offline player, reported zero open payments and shut down after a forced save. The six [chapter file hashes](chapters.sha256) matched the [earlier saved chapters](../restart) byte for byte, including the seven RS tasks.
+
+The [original runner](runner.txt) failed its final server log check after shutdown. It expected no ERROR lines. This deliberate removal emitted five from Forge, covering the two missing mods, missing block and item mappings and Forge's notice that loading would proceed. The [updated checker](../../../../../tools/forge-1.16.5/installed/check_client.py) checked the same raw logs and saves, verified that all 613 enumerated registry entries were in the refinedstorage namespace and rejected other ERROR lines except the two expected offline client errors. The [recheck passed](recheck.txt). The checker also passed on the full client run. Recheck a raw run with `python3 -B tools/forge-1.16.5/installed/check_client.py "$RUN" missing-pair`.
+
+This checks login and quest synchronization for a matching pair of installations. The empty world had no RS blocks in use. Forge can drop blocks and items when their mod is removed. Always restore a complete backup for real packs. The check does not establish safety of saving a live factory with mods removed or support for differing client and server mod lists.

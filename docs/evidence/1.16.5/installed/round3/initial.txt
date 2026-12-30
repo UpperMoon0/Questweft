@@ -1,0 +1,9 @@
+[05:26:46] [main/INFO] [minecraft/SimpleReloadableResourceManager]: Reloading ResourceManager: Default, architectury-forge-1.32.68.jar, ftb-library-forge-1605.3.5-build.724.jar, item-filters-309674-3376819.jar, Mekanism.jar, ftb-teams-forge-1605.3.0-build.157.jar, ftb-quests-forge-1605.3.7-build.199.jar, questweft-forge-1.16.5-0.0.1.jar, questweft-mekanism-forge-1.16.5-0.0.1.jar, forge-1.16.5-36.2.42-universal.jar, flywheel-486392-3459739.jar, Create.jar, questweft-create-forge-1.16.5-0.0.1.jar, Refined-Storage.jar, questweft-refined-storage-forge-1.16.5-0.0.1.jar, AE2.jar, questweft-ae2-forge-1.16.5-0.0.1.jar
+[05:26:52] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.16.5
+[05:26:52] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25786
+[05:26:52] [Server thread/INFO] [de.ns.qu.HandIns/]: Questweft prepared hand-in history before gameplay in 2497 us
+[05:27:11] [Server thread/INFO] [minecraft/DedicatedServer]: Done (18.863s)! For help, type "help"
+[05:27:11] [Server thread/INFO] [FTB Quests/]: Loaded 1 chapter groups, 6 chapters, 26 quests, 0 reward tables
+[05:27:11] [Server thread/INFO] [minecraft/DedicatedServer]: 0 open hand-in receipts
+[05:27:12] [Server thread/INFO] [minecraft/DedicatedServer]: Saved the game
+[05:27:12] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server

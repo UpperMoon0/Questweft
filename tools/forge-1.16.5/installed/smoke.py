@@ -94,11 +94,7 @@ try:
     srv.stdin.write(b'questweft receipts\nsave-all flush\nstop\n')
     srv.stdin.flush()
     assert srv.wait(120)==0
-    assert (server/'world/playerdata/7bbdb0b1-1967-335b-be5d-3c1a10fe3328.dat').is_file()
-    assert 'Saved the game' in srvlog.read_text() and '0 open hand-in receipts' in srvlog.read_text()
-    assert '/ERROR]' not in srvlog.read_text() and '/FATAL]' not in srvlog.read_text()
-    assert '/FATAL]' not in clilog.read_text() and mods==jars(server) and clientmods==jars(game)
-    print('PASS saved UUID, unchanged jars and clean server stop')
+    subprocess.run([sys.executable,'-B',Path(__file__).resolve().with_name('check_client.py'),out,mode],check=True)
 finally:
     for p in reversed(tasks):
         if p.poll() is None:

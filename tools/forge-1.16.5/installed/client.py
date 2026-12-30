@@ -7,10 +7,10 @@ import sys
 import uuid
 
 if not __debug__ or len(sys.argv)!=6 or sys.platform!='linux':
-    raise SystemExit('python3 -B client.py OFFLINE_INSTALL GAME_DIR CLIENT_JSON NAME LOOPBACK_PORT')
+    raise SystemExit('python3 -B client.py OFFLINE_INSTALL GAME_DIR CLIENT_JSON NAME LOOPBACK_PORT|local')
 home,game,inputs=(Path(p).resolve() for p in sys.argv[1:4])
 name,port=sys.argv[4:]
-assert name in ('WeftA','WeftB') and port.isdecimal() and 1024<int(port)<65536
+assert name in ('WeftA','WeftB') and (port=='local' or port.isdecimal() and 1024<int(port)<65536)
 assert game.is_dir() and not (game/'launcher_accounts.json').exists()
 version='1.16.5-forge-36.2.42'
 forge=json.loads((home/'versions'/version/(version+'.json')).read_text())
@@ -55,8 +55,10 @@ args=[java,'-XX:ActiveProcessorCount=2','-XX:TieredStopAtLevel=1','-Xmx1600m',
       '-Dhttps.proxyHost=127.0.0.1','-Dhttps.proxyPort=1','-Dhttp.nonProxyHosts=127.*|localhost',
       '-cp',os.pathsep.join(cp),forge['mainClass'],*forge['arguments']['game'],
       '--username',name,'--uuid',str(player),'--accessToken','0','--version',version,
-      '--gameDir',str(game),'--assetsDir',str(assets),'--assetIndex','1.16',
-      '--server','127.0.0.1','--port',port,'--width','800','--height','480']
+      '--gameDir',str(game),'--assetsDir',str(assets),'--assetIndex','1.16']
+if port!='local':
+    args.extend(['--server','127.0.0.1','--port',port])
+args.extend(['--width','800','--height','480'])
 context={k:os.environ[k] for k in ('PATH','HOME','DISPLAY','XAUTHORITY','LANG') if k in os.environ}
 context.update(LIBGL_ALWAYS_SOFTWARE='1',LP_NUM_THREADS='1',ALSOFT_DRIVERS='null')
 os.chdir(game)
