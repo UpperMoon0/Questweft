@@ -11,7 +11,7 @@
 - Included the quest book logo and MIT license in each runtime JAR.
 
 - Preserved inactive adapter definitions through [isolated Forge 1.16.5 saves](docs/evidence/1.16.5/provider-matrix/README.md).
-- Added [NeoForge provider methods](docs/api.md#output-only-providers-on-neoforge-1211-and-2612) for item quantities, fluid volumes and completed jobs.
+- Added [NeoForge provider methods](docs/api.md#output-only-providers-on-forge-1201-and-neoforge-1211-and-2612) for item quantities, fluid volumes and completed jobs.
 
 - Added a [workshop chapter](examples/README.md) for each supported quest book format, with migration steps and team checks.
 

@@ -8,7 +8,7 @@ Questweft connects FTB Quests to the state of a Minecraft world. A quest can ask
 
 **Development preview · 0.0.1** — All five modules have builds for Forge 1.12.2, 1.16.5 and 1.20.1 and NeoForge 1.21.1. The core and Refined Storage also have NeoForge 26.1.2 builds. Release acceptance is pending. See [compatibility and source notes](docs/compatibility.md) and [validation scope](docs/validation.md).
 
-[All five task catalogs](docs/task-index.md) · [Core feature matrix](docs/parity.md) · [Pack cookbook, server tuning and migration](docs/pack-guide.md)
+[All five task catalogs](docs/task-index.md) · [0.0.1 packaged build check](docs/packaged-0.0.1.md) · [Core feature matrix](docs/parity.md) · [Pack cookbook, server tuning and migration](docs/pack-guide.md)
 
 For a continuous production target, follow the [sustained rate example](docs/sustained.md). See [production and resource contracts](docs/resources.md) for furnace objectives, energy units, hopper throughput, delivery and provider requirements.
 

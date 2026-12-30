@@ -13,7 +13,7 @@ Each row describes implementation availability. [Validation](validation.md) reco
 | Typed output API | — | — | Units, fluids and jobs | Output quantities and jobs | Output quantities and jobs |
 | Committed production batch API | Yes | — | Yes | Yes | Yes |
 | Native item and block pickers | Yes | Yes | Yes | Yes | Yes |
-| Fluid stock picker | Text ID | Text ID | Yes | Yes | Yes |
+| Fluid stock picker | GuiSelectFluid | FluidConfig | Yes | Yes | Yes |
 | Duration display | Legacy ticks | Minutes and seconds | Minutes and seconds | Minutes and seconds | Minutes and seconds |
 | KubeJS binding | Event | Plugin | Plugin | Plugin | Plugin |
 | Exclusive surrender API | Yes | Yes | Yes | Yes | Yes |

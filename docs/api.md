@@ -48,6 +48,12 @@ For items, set the first flag to false and use `Processing.recordQuantity(machin
 
 On NeoForge 1.21.1 use `Processing.registerChemical(id, icon, options)` for native chemical quantities in mB. Supply a map of chemical IDs to display components through the options supplier. Pass a fourth argument of `true` to enable a consumed item filter. Keep chemical IDs separate from fluid registry IDs.
 
+## Operations and shared storage on NeoForge
+
+On 1.21.1 and 26.1.2 use `Processing.registerWithoutRecipe(id, icon)` for a committed item operation whose recipe ID cannot be observed. The task can filter on input and output. Do not invent a recipe ID.
+
+When linked endpoints expose overlapping storage, implement `Metrics.MultiProbe.readUnique(target, filter, seen)`. For each measured backing store add a stable equality key to the supplied set. Sum only newly added stores. Return -2 for a duplicate view and -1 for unknown data. A measured empty store contributes zero. For example, if two endpoints both expose the same disk, its capacity contributes once.
+
 ## Optional component filters on NeoForge
 
 On 1.21.1 and 26.1.2 providers can opt into `StackFilter.parse(filter)`. Reject a null result. Call `matches(stack)` on a valid filter to compare the item and only the specified component assignments or removals. Plain IDs match any components. The parser accepts up to 512 characters and 16 opening delimiters with built-in registries. Core stock tasks still compare registry IDs.
