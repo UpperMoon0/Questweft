@@ -35,7 +35,9 @@ import java.util.*;
 /** Dedicated, offline disposable worlds only. Activated explicitly by launch.sh. */
 public final class FactoryLoad {
     private static final BlockPos MILL = new BlockPos(1605, 100, 1605), FACTORY = MILL.east(3), BARREL = MILL.south(2);
-    private static final int BASE = 10, BEGIN = BASE + 40, END = BEGIN + 440, COOL = END + 160;
+    private static final boolean SOAK = Boolean.getBoolean("weft.soak");
+    private boolean requested, delivered;
+    private static final int BASE = 10, BEGIN = BASE + 40, END = BEGIN + (SOAK ? 6000 : 440), COOL = END + 160;
     private final int teams = Integer.getInteger("weft.teams", -1);
     private final List<PlayerLink> players = new ArrayList<>();
     private final List<TeamData> data = new ArrayList<>();
@@ -132,6 +134,10 @@ public final class FactoryLoad {
             link("add", 0, level.getBlockEntity(FACTORY));
         }
         if (teams == 2) link("add", 1, level.getBlockEntity(BARREL));
+        if (SOAK) {
+            check(teams == 2 && "both".equals(System.getProperty("weft.storage")), "Missing storage controls");
+            StorageOrders.prepare(server, quest);
+        }
     }
 
     private void pre(ServerTickEvent event) {
@@ -150,7 +156,16 @@ public final class FactoryLoad {
                 if (waiting) return;
                 System.out.println("WEFT_CHUNK_READY " + loading);
             }
+            if (SOAK && t >= BASE && t < END) {
+                StorageOrders.sample(level);
+                if (!requested) requested = StorageOrders.ready(server, "before");
+                else if (!delivered) delivered = StorageOrders.ready(server, "finish");
+            }
             if (t == END) {
+                if (SOAK) {
+                    check(delivered, "Storage orders still active");
+                    StorageOrders.endSoak(server);
+                }
                 if (teams > 0) link("bind", 0, null);
                 if (teams > 1) link("bind", 1, null);
                 level.setChunkForced(100, 100, false);
@@ -166,10 +181,10 @@ public final class FactoryLoad {
                 var factory = (TileEntityFactory<?>) level.getBlockEntity(FACTORY);
                 if (t == BEGIN) {
                     check(mill.getSpeed() != 0, "Mill stopped");
-                    mill.inputInv.setStackInSlot(0, new ItemStack(Items.COBBLESTONE, 4));
+                    mill.inputInv.setStackInSlot(0, new ItemStack(Items.COBBLESTONE, SOAK ? 32 : 4));
                     if (factory.isSorting()) factory.toggleSorting();
                     factory.getInventorySlots(null).stream().filter(FactoryInputInventorySlot.class::isInstance)
-                            .limit(2).forEach(slot -> slot.setStack(new ItemStack(Items.RAW_IRON, 4)));
+                            .limit(2).forEach(slot -> slot.setStack(new ItemStack(Items.RAW_IRON, SOAK ? 32 : 4)));
                 }
                 var energy = factory.getEnergyContainer();
                 energy.setEnergy(energy.getMaxEnergy());
@@ -180,9 +195,10 @@ public final class FactoryLoad {
                     player.inventoryMenu.broadcastChanges();
                     if (i < teams) for (Task task : scans) task.submitTask(data.get(i), player, ItemStack.EMPTY);
                 }
-                if (t == BEGIN + 220 || t == BEGIN + 330) {
+                int cycle = SOAK ? (t - BEGIN) % 1200 : t - BEGIN;
+                if (cycle == 220 || cycle == 330) {
                     long begin = System.nanoTime();
-                    if (t == BEGIN + 220) {
+                    if (cycle == 220) {
                         phase = "save";
                         ServerQuestFile.INSTANCE.saveNow();
                         server.saveEverything(true, true, true);

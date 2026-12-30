@@ -69,6 +69,17 @@ public final class StorageOrders {
         rsOnlineTicks = crafterOnline ? rsOnlineTicks + 1 : 0;
     }
 
+    static void endSoak(MinecraftServer server) throws ReflectiveOperationException {
+        require(aeOnlineTicks > 1000 && rsOnlineTicks > 1000, "Storage grids not sustained");
+        require(ready(server, "finish"), "Final grid check failed");
+        var bindings = Class.forName("dev.nstut.questweft.Bindings");
+        var of = bindings.getDeclaredMethod("of", MinecraftServer.class);
+        var clear = bindings.getDeclaredMethod("bind", UUID.class, BlockEntity.class);
+        of.setAccessible(true);
+        clear.setAccessible(true);
+        require((boolean) clear.invoke(of.invoke(null, server), OWNER, null), "Storage links retained");
+    }
+
     private static void require(boolean ok, String message) {
         if (!ok) throw new AssertionError(message);
     }
