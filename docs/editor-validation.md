@@ -1,4 +1,26 @@
-# Measurement editor checks on NeoForge 1.21.1
+# Editor and chapter verification
+
+## Coverage by port
+
+Each recorded game run below uses the inputs named in its own evidence. The [packaged build check](packaged-0.0.1.md) covers a separate binary snapshot. No row certifies every task or every screen size.
+
+| Target | Editor evidence | Chapter and restart evidence | Remaining coverage |
+|---|---|---|---|
+| Forge 1.12.2 | [Blank chapter and five holds](evidence/1.12.2/authoring/README.md) and [fluid, oxygen, recipe and member selections](evidence/1.12.2/workshop/README.md#offline-client) | [Workshop reload](evidence/1.12.2/workshop/README.md#play-and-reload) exercised the furnace, payment and linked stock contracts. A second user saw the saved selections. | Other provider combinations and screen layouts |
+| Forge 1.16.5 | [Nine objectives](evidence/1.16.5/author-nine/README.md) and [task menu](evidence/1.16.5/task-menu/README.md) | [Installed pack](evidence/1.16.5/installed/README.md) loaded six chapters and 26 quests twice. These were the port-specific chapters. | Dedicated fluid picker capture and remaining operation editors |
+| Forge 1.20.1 | [Blank chapter menu](evidence/1.20.1/menu/README.md) and [search, hand-in and member selection](evidence/1.20.1/menu/README.md#search-and-effective-hand-in-fields) | [Bakery import](evidence/1.20.1/examples/README.md#reproduce-the-import) includes stock, compound and provider debit checks. | Existing-quest Add Task menu and remaining adapter field combinations |
+| NeoForge 1.21.1 | [Menu and second-client checks](../tools/editor-network-1.21.1/README.md#evidence-and-checks) and [filter corrections](#recorded-run) | [Workshop results](../tools/workshop-1.21.1/results.txt) include a separate Java condition. | Other scales, locales and provider-specific selectors |
+| NeoForge 26.1.2 | [Menu and four placements](../tools/client-26.1.2/README.md#editor-evidence) | [Workshop results](../tools/workshop-26.1.2/results.txt) cover the JSON5 chapter and optional condition. | Remaining Core and Refined Storage operation editors |
+
+### Fluid selection
+
+On Forge 1.12.2 use the [native fluid chooser](../forge-1.12.2/src/main/java/dev/nstut/questweft/SearchPicker.java). Water saves as `water`. The [legacy capture sequence](evidence/1.12.2/workshop/README.md#offline-client) covers selecting and cancelling drafts. On Forge 1.16.5 the [measurement draft](../forge-1.16.5/src/main/java/dev/nstut/questweft/EditorDraft.java) uses FTB Library’s FluidConfig. Selecting water writes `minecraft:water` while retaining the stock face. [Processing output](../forge-1.16.5/src/main/java/dev/nstut/questweft/ProcessingTask.java) also offers a fluid chooser when the provider supports it. An available control in source alone does not establish a successful interactive save.
+
+### Recheck a missing editor family
+
+Record the game, loader, dependencies, JAR hashes, locale, window size and GUI scale. In a disposable blank chapter select the task through the menu, submit one invalid term from the [field guide](migration.md#diagnose-a-failed-migration), capture the error and cancel. Confirm no creation packet or saved task. Reopen, correct the term and capture the selected value and saved objective. Restart the server and inspect the same task ID on a second client. Keep the saved fields and observed progress alongside the captures. Repeat separately when editing an existing quest.
+
+## Measurement editor checks on NeoForge 1.21.1
 
 Start in an empty FTB Quests chapter. Add a quest and an **Items in stock** task. Choose bread and enter a target of `010`. The target should be ten. Empty input, a lone sign, negative numbers and overflow should leave the previous value in place. The active field shows its whole-number range in red while the entry is invalid. Scroll up at the largest accepted integer and check the value stays unchanged. Set a duration of 1200 ticks and grace of 40. Check the preview, cancel, reopen, then save and reopen again.
 

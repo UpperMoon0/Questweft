@@ -12,6 +12,21 @@ def require(condition, message):
         raise ValueError(message)
 
 
+STOCK = {
+    'Questweft': ('questweft:items', 'SUM', 'minecraft:bread', 64),
+    'Questweft-Create': ('questweft_create:rpm', 'HIGHEST', 'create:millstone', 16),
+    'Questweft-Mekanism': ('questweft_mekanism:machine_active', 'HIGHEST', '', 1),
+    'Questweft-AE2': ('questweft_ae2:item_stock', 'SUM', 'minecraft:iron_ingot', 64),
+    'Questweft-Refined-Storage': ('questweft_refined_storage:item_stock', 'SUM', 'minecraft:iron_ingot', 64),
+}
+
+
+def distinct(pairs):
+    result = dict(pairs)
+    require(len(result) == len(pairs), 'duplicate field')
+    return result
+
+
 def read(path):
     """Only the workshop subset of SNBT and JSON5, not a general FTB parser."""
     text = path.read_text(encoding='utf-8')
@@ -20,7 +35,7 @@ def read(path):
         text = re.sub(r'(?m)^( *)(\w+): ', r'\1"\2": ', text)
         text = re.sub(r'(?<=\d)[Ld](?=,?\n)', '', text)
         text = re.sub(r'(?<=[\d}"\]e])\n(?= *["{])', ',\n', text)
-    return json.loads(text)
+    return json.loads(text, object_pairs_hook=distinct)
 
 
 def chapter(folder, target):
@@ -56,6 +71,9 @@ def check(module, target, labels, seen):
 
     unique(chapter_id)
     require(len(quests) == (3 if module == 'Questweft' else 1), 'unexpected quest count')
+    expected = {STOCK[module][0]}
+    if module == 'Questweft':
+        expected.update(['questweft:item_production', 'questweft:compound'])
     members = set()
     compound = None
     for quest_id, tasks in quests:
@@ -65,6 +83,11 @@ def check(module, target, labels, seen):
         unique(identifier)
         kind = task['type']
         require(kind in labels, f'unknown task {kind}')
+        require(kind in expected, f'unexpected or repeated task {kind}')
+        expected.remove(kind)
+        for field, value in task.items():
+            if field in {'count', 'batches', 'window', 'threshold', 'duration', 'grace', 'required'}:
+                require(type(value) is int, f'{identifier} invalid integer {field}')
         if kind == 'questweft:compound':
             compound = task
             continue
@@ -74,6 +97,8 @@ def check(module, target, labels, seen):
             require(task['count'] == task['batches'] == 2 and task['window'] == 1200
                     and task['output'] == 'minecraft:iron_ingot', 'wrong smelting contract')
         else:
+            require((kind, task['aggregation'], task['filter'], task['threshold']) == STOCK[module],
+                    f'{identifier} wrong stock or machine objective')
             require(task['comparison'] == 'MINIMUM' and task['duration'] == 100
                     and task['grace'] == 0, f'{identifier} must hold for 100 ticks')
     if module == 'Questweft':

@@ -1,6 +1,6 @@
 # Questweft workshop
 
-Use a disposable world with the [matching dependencies](../README.md). The pantry and smelting chapter below awaits in-game import checks. For separate examples tested on dedicated servers, see [NeoForge](#play-five-quests-on-neoforge) and [Forge 1.20.1](#more-on-forge-1201). The loose SNBT files beside this guide are task fragments for manual editing.
+Use a disposable world with the [matching dependencies](../README.md). The pantry and smelting chapter passed the [matching FTB reader checks](../docs/migration.md#check-the-files-with-the-matching-readers). In-game import still needs verification. For separate examples tested on dedicated servers, see [NeoForge](#play-five-quests-on-neoforge) and [Forge 1.20.1](#more-on-forge-1201). The loose SNBT files beside this guide are task fragments for manual editing.
 
 For Forge 1.16.5, [First Workshop and One Minute Factory](../forge-1.16.5/examples/README.md) are separate chapters with recorded server checks. First Workshop covers the linked furnace, hopper, team compound and personal payment. One Minute Factory adds the four integrations. Use the matching task IDs and dependencies from that guide.
 

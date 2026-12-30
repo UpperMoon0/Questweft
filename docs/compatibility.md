@@ -21,6 +21,20 @@ The 1.21.1 build also pins Architectury 13.0.11. Optional FTB Chunks 2101.1.25 s
 * Modern FTB source artifacts expose TaskTypes.register, Task, TeamData.setProgress and FTBQuestsEventHandler. Use the team UUID supplied by FTB. Modern TeamManagerImpl resolves the current party. Numeric configuration goes through FTB Library ConfigGroup, with EditableConfigGroup in 26.1.2. Review networking and data serialization separately per port.
 * Vanilla block entity access can request a chunk. Check ServerChunkCache.getChunkNow before querying a NeoForge capability. The loaded entity instance is part of the continuity check. The binding saves identifiers and position only.
 
+## NeoForge 26.1.2 dependency review
+
+This snapshot uses the public Modrinth version lists linked below. Count entries whose `game_versions` includes exactly `26.1.2` and whose `loaders` includes `neoforge`. The release column counts only `version_type` equal to `release`. Catalog contents can change. Recheck before adding a port.
+
+| Project | Matching versions | Releases | Consequence for this matrix |
+|---|---:|---:|---|
+| [Create](https://api.modrinth.com/v2/project/create/version) | 0 | 0 | No matching artifact in the reviewed list |
+| [Mekanism](https://api.modrinth.com/v2/project/Ce6I4WUE/version) | 0 | 0 | A development branch cannot establish a tested binary dependency |
+| [Mekanism Generators](https://api.modrinth.com/v2/project/OFVYKsAk/version) | 0 | 0 | No matching optional add-on in the reviewed list |
+| [AE2](https://api.modrinth.com/v2/project/ae2/version) | 11 | 0 | Includes [26.1.16-beta](https://modrinth.com/mod/ae2/version/7Si4j5q4). This matrix excludes prereleases. |
+| [Refined Storage](https://api.modrinth.com/v2/project/refined-storage/version) | 24 | 16 | The adapter uses [3.5.0](https://modrinth.com/mod/refined-storage/version/l1fy4PmE). Later listings do not extend the tested range. |
+
+These counts describe the queried projects only. The [Create review](https://github.com/UpperMoon0/Questweft-Create/blob/feat/initial-implementation/docs/upstreams.md), [Mekanism review](https://github.com/UpperMoon0/Questweft-Mekanism/blob/feat/initial-implementation/docs/UPSTREAM.md) and [AE2 review](https://github.com/UpperMoon0/Questweft-AE2/blob/feat/initial-implementation/docs/upstreams.md) track additional upstream sources.
+
 ## Furnace source references
 
 The furnace review used the internal Minecraft source archive (MC-Modding-Src revision `01087a3908d6e14c43de4ecc39cf1d4f5025a8bb`) and the loader mappings for each build. These are the integration points to recheck before upgrading.

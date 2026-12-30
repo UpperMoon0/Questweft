@@ -18,7 +18,7 @@ Open the task editor and choose **Detection scope**. Existing quests default to 
 | All team links | LINKED | Linked targets within the dimension filter. Measurements wait for every selected link to load and match its bound block type. |
 | Around primary link | RADIUS | Eligible blocks in the primary link's dimension within 0–256 blocks of its coordinates, including the spherical boundary. |
 | Fixed area | AREA | Eligible blocks within two inclusive corners. Set dimension and enter six integer coordinates, for example `-10 60 -10 10 72 10`. |
-| Team claims | CLAIMED | Loaded block entities in chunks claimed by this team. Requires FTB Chunks. Allies' claims are excluded. |
+| Team claims | CLAIMED | Loaded block entities in chunks claimed by this team. Requires FTB Utilities on 1.12.2 or FTB Chunks on later ports. Allies' claims are excluded. |
 | Whole dimension | DIMENSION | Eligible blocks in the specified dimension, such as `minecraft:overworld`. |
 | Any one online member | PLAYER | One member must independently meet the item goal. A change of qualifying player breaks a streak. |
 | Online team inventory | TEAM | Combine online members' item readings. |
