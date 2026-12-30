@@ -90,23 +90,26 @@ final class HandInJournal {
     private boolean prepared;
     private final Index teams = new Index(), players = new Index();
 
+    // Quest fences survive deletion of the original reward or replacement of its ID.
+    private final Index xpTeams = new Index(), xpPlayers = new Index();
+
     // Several legacy receipts can fence the same task. Settling one must not clear the rest.
     private static final class Index {
         private final Map<UUID, Map<Long, Set<UUID>>> entries = new HashMap<>();
 
-        void update(UUID owner, Request request, boolean add) {
+        void update(UUID owner, long key, Request request, boolean add) {
             if (owner == null) return;
             if (add) {
                 entries.computeIfAbsent(owner, ignored -> new HashMap<>())
-                        .computeIfAbsent(request.task(), ignored -> new LinkedHashSet<>()).add(request.operation());
+                        .computeIfAbsent(key, ignored -> new LinkedHashSet<>()).add(request.operation());
                 return;
             }
             Map<Long, Set<UUID>> tasks = entries.get(owner);
             if (tasks == null) return;
-            Set<UUID> ids = tasks.get(request.task());
+            Set<UUID> ids = tasks.get(key);
             if (ids == null) return;
             ids.remove(request.operation());
-            if (ids.isEmpty()) tasks.remove(request.task());
+            if (ids.isEmpty()) tasks.remove(key);
             if (tasks.isEmpty()) entries.remove(owner);
         }
 
@@ -121,8 +124,12 @@ final class HandInJournal {
         Request request = entry.request();
         if (entry.pending()) pending.put(request.operation(), entry);
         else pending.remove(request.operation());
-        teams.update(request.team(), request, blocks(entry));
-        players.update(request.player(), request, blocks(entry));
+        teams.update(request.team(), request.task(), request, blocks(entry));
+        players.update(request.player(), request.task(), request, blocks(entry));
+        if ("shared_xp".equals(request.item())) {
+            xpTeams.update(request.team(), request.quest(), request, entry.pending());
+            xpPlayers.update(request.player(), request.quest(), request, entry.pending());
+        }
     }
     private IOException indexFailure;
 
@@ -138,6 +145,12 @@ final class HandInJournal {
         prepare();
         UUID conflict = teams.find(team, id);
         return conflict != null ? conflict : players.find(payer, id);
+    }
+
+    UUID payoutConflict(long quest, UUID team, UUID payer) throws IOException {
+        prepare();
+        UUID conflict = xpTeams.find(team, quest);
+        return conflict != null ? conflict : xpPlayers.find(payer, quest);
     }
 
     void prepare() throws IOException {

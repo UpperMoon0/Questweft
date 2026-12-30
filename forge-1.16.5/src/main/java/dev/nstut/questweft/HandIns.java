@@ -90,20 +90,6 @@ final class HandIns {
         return CompressedStreamTools.readCompressed(root.resolve("playerdata").resolve(id + ".dat").toFile());
     }
 
-    // Legacy FTB records a shared claim before granting XP. Never reset that claim while
-    // its player save or XP delta is uncertain, even if the order otherwise looks paid.
-    private static boolean payoutClear(HandInJournal journal, TeamData team, ProcessingTask task,
-                                       ServerPlayerEntity player) throws IOException {
-        for (Reward reward : task.quest.rewards) {
-            UUID conflict = journal.conflict(reward.id, team.uuid, player == null ? null : player.getUUID());
-            if (conflict != null) {
-                review(player, conflict);
-                return false;
-            }
-        }
-        return true;
-    }
-
     // Called only on the server thread inside the existing reentrancy guard.
     static boolean submit(MinecraftServer server, ServerPlayerEntity player, TeamData team, ProcessingTask task,
                           UUID operation, String item, int amount, BooleanSupplier debit, Runnable credit) {
@@ -117,7 +103,7 @@ final class HandIns {
                 review(player, conflict);
                 return false;
             }
-            if (!payoutClear(journal, team, task, player) || !journal.begin(request)) return false;
+            if (!SharedClaims.canPay(server, journal, team, task, player) || !journal.begin(request)) return false;
             int approved = player == null ? 0 : task.payout(player, amount);
             long expectedXp = approved > 0 ? (long) player.totalExperience + approved : -1;
             if (!debit.getAsBoolean()) {
@@ -213,7 +199,7 @@ final class HandIns {
             if (entry.stage() == PENDING && team.uuid.equals(r.team())
                     && task != null
                     && task.quest.id == r.quest() && (team.getProgress(task) == r.before() || r.before() == 0 && task.renewing(team))
-                    && payoutClear(journal, team, task, player) && confirmed(server, player, task, operation)) {
+                    && SharedClaims.canPay(server, journal, team, task, player) && confirmed(server, player, task, operation)) {
                 Automatic automatic;
                 try (Automatic active = new Automatic(team, task)) {
                     automatic = active;

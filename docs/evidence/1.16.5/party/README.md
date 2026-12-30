@@ -56,3 +56,13 @@ PYTHONPATH="$PWD/$tools" xvfb-run -a -s '-screen 0 1600x1000x24 -nolisten tcp' \
   python3 -Bu "$work/run.py" "$SERVER" "$work/build/forge-1.16.5" "$work/results"
 python3 -B "$tools/party/audit.py" "$work/results"
 ```
+
+## Automatic reward preflight
+
+The [seven-stage rerun](preflight/events.txt) used [these builds](preflight/mods.sha256) after the automatic reward preflight change. The same build passed all 93 JUnit tests. Before the original payments, the fixture attached one native automatic reward at a time and tested the following cases.
+
+* An automatic item reward, an individual XP reward, team XP of zero and negative team XP all rejected the first personal offer. Each attempt left five bread, zero XP, zero personal units, zero team progress and no payment record.
+* Positive automatic team XP passed preflight for the player. The same configuration rejected a payerless submission. Both its debit and credit callbacks would throw if reached.
+* After the fixture removed those rewards, all six existing stages passed. The [disk check](preflight/disk.txt) found only the original four settled payments and their four guards. Both final player snapshots matched the previous run byte for byte.
+
+The server stopped cleanly. The already-running Python wrapper still expected six markers and flagged the seventh. The updated seven-marker check was rerun against the saved log and world and passed alongside the independent receipt audit.

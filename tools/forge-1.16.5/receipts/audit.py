@@ -23,7 +23,7 @@ def audit(root, phase):
     held = 8 if crash and step in ("before", "xp", "provider") else 5
     xp = 0 if held == 8 or step == "provider" or crash and step == "claim" else 7
     if step == "mismatch":
-        xp = 3
+        xp = 4
     if step == "auto" and not crash:
         held, xp = 2, 14
     progress = 0 if held == 8 or crash and step in ("removed", "move") else 3
@@ -45,7 +45,11 @@ def audit(root, phase):
     task = r'"?0000000000751003"?:\s*3' if progress else ""
     require(re.search(r"task_progress:\s*\{\s*" + task + r"\s*\}", team), "wrong team progress")
     claims = re.findall(r'"00000000000000000000000000000000:0000000000751004":\s*[1-9]\d*L', team)
-    require(len(claims) == int(step in ("mismatch", "auto") or shared and not crash), "wrong shared claim count")
+    if step == "mismatch":
+        require(crash is False or len(claims) == 1, "missing interrupted claim")
+        require('00000000000000000000000000000000:0000000000751005' in team, "missing retained claim")
+    else:
+        require(len(claims) == int(step == "auto" or shared and not crash), "wrong shared claim count")
     print(f"HAND_IN_DISK {step} {phase} bread={held} personal={units} team={progress} xp={xp} claims={len(claims)}")
 
 

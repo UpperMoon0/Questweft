@@ -57,6 +57,8 @@ def verify(world):
     claims = {"claim": ["VOID", "SETTLED"], "split": ["SETTLED"], "mismatch": ["PENDING"],
               "auto": ["SETTLED", "SETTLED"]}
     payouts = Counter((PAYER, 0x751004, "shared_xp", 7, stage) for stage in claims.get(step, []))
+    if step == "mismatch":
+        payouts[(PAYER, 0x751005, "shared_xp", 1, "SETTLED")] += 1
     actual = dict(read(file) for file in (world / "questweft/hand-ins").glob("*.receipt"))
     for op, fields in expected.items():
         require(actual.pop(op, None) == fields, f"{step} unexpected payment state for {op}")

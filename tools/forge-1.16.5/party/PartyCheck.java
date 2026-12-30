@@ -6,6 +6,11 @@ import dev.ftb.mods.ftbchunks.data.FTBChunksTeamData;
 import dev.ftb.mods.ftblibrary.math.ChunkDimPos;
 import dev.ftb.mods.ftbquests.quest.ServerQuestFile;
 import dev.ftb.mods.ftbquests.quest.TeamData;
+import dev.ftb.mods.ftbquests.quest.reward.ItemReward;
+import dev.ftb.mods.ftbquests.quest.reward.Reward;
+import dev.ftb.mods.ftbquests.quest.reward.RewardAutoClaim;
+import dev.ftb.mods.ftbquests.quest.reward.XPReward;
+import net.minecraft.nbt.CompoundNBT;
 import dev.ftb.mods.ftbteams.FTBTeamsAPI;
 import dev.ftb.mods.ftbteams.data.PartyTeam;
 import dev.ftb.mods.ftbteams.data.TeamManager;
@@ -101,6 +106,38 @@ public final class PartyCheck {
     static boolean offer(FakePlayer p,int count,String token) {
         return pay.payPersonal(data(p),world.getServer(),p,count,id(token));
     }
+    static void paymentPreflight(MinecraftServer server) throws Exception {
+        HandInJournal journal=HandIns.journal(server);
+        for(String kind:new String[]{"item","individual","zero","negative","automation"}) {
+            Reward reward=kind.equals("item") ? new ItemReward(pay.quest) : new XPReward(pay.quest,7);
+            reward.id=0x7BB094;
+            CompoundNBT tag=new CompoundNBT();
+            tag.putString("auto","no_toast");
+            tag.putBoolean("team_reward",!kind.equals("individual"));
+            tag.putInt("xp",7);
+            reward.readData(tag);
+            if(kind.equals("zero")) ((XPReward)reward).xp=0;
+            if(kind.equals("negative")) ((XPReward)reward).xp=-1;
+            check(reward.getAutoClaimType()!=RewardAutoClaim.DISABLED,"missing auto");
+            pay.quest.rewards.add(reward);
+            try {
+                if(kind.equals("automation")) {
+                    check(SharedClaims.canPay(server,journal,shared,pay,a),"positive team XP");
+                    check(!HandIns.submit(server,null,shared,pay,id(kind),"minecraft:bread",1,
+                            ()->{throw new AssertionError("automation debit");},
+                            ()->{throw new AssertionError("automation credit");}),"automation accepted");
+                } else {
+                    check(!offer(a,1,kind),"unsupported offer "+kind);
+                }
+                check(journal.read(id(kind))==null && a.getMainHandItem().getCount()==5
+                        && pay.personalProgress(a)==0 && shared.getProgress(pay)==0
+                        && a.totalExperience==0 && journal.open().isEmpty(),"premature debit "+kind);
+            } finally {
+                pay.quest.rewards.remove(reward);
+            }
+        }
+        System.out.println("PARTY_CHECK refused auto item, individual XP, zero XP, negative XP and payerless XP before debit");
+    }
     static void sample(int expected, boolean allowed) {
         reads=0;
         stock.submitTask(shared,a,ItemStack.EMPTY);
@@ -145,6 +182,7 @@ public final class PartyCheck {
                 check(!links.add(shared.uuid,proxy) && !links.add(data(rival).uuid,proxy),"duplicate");
             }
             sample(32,true);
+            paymentPreflight(server);
             check(offer(a,1,"first") && offer(b,2,"second"),"partial");
             check(!offer(a,1,"first") && !offer(rival,1,"foreign"),"replay or rival");
             check(pay.personalProgress(a)==1 && pay.personalProgress(b)==2 && shared.getProgress(pay)==2,"partial bar");

@@ -139,6 +139,13 @@ public final class HandInServer {
                 tag.putInt("xp", 7);
                 reward.readData(tag);
                 reward.onCreated();
+                if (MISMATCH) {
+                    XPReward retained = new XPReward(quest, 1);
+                    retained.id = REWARD + 1;
+                    tag.putInt("xp", 1);
+                    retained.readData(tag);
+                    retained.onCreated();
+                }
             }
             file.refreshIDMap();
             file.save();
@@ -288,7 +295,9 @@ public final class HandInServer {
         ServerQuestFile file = ServerQuestFile.INSTANCE;
         if (AUTO) check(task.getTags().contains("questweft_cooldown_10"), "Missing saved cooldown");
         Reward reward = file.getReward(REWARD);
-        check(reward instanceof dev.ftb.mods.ftbquests.quest.reward.XPReward && reward.isTeamReward(), "Shared XP reward missing");
+        boolean deleted = MISMATCH && PHASE.equals("verify");
+        if (deleted) check(reward == null && task.quest.rewards.size() == 1, "Reward survived disk deletion");
+        else check(reward instanceof dev.ftb.mods.ftbquests.quest.reward.XPReward && reward.isTeamReward(), "Shared XP reward missing");
         if (PHASE.equals("crash")) {
             payer.setItemInHand(Hand.MAIN_HAND, new ItemStack(Items.BREAD, 8));
             HandIns.savePlayer(server, payer);
@@ -308,12 +317,18 @@ public final class HandInServer {
             check(Questweft.deliver(server, payer, team.uuid, 3, OP), "Shared debit failed");
             check(team.isCompleted(task.quest) && team.getClaimType(payer.getUUID(), reward).canClaim(), "Reward not ready");
             snapshot(payer, task, team, 5, 0, 3, 0);
+            if (MISMATCH) {
+                Reward retained = file.getReward(REWARD + 1);
+                team.claimReward(payer, retained, false);
+                check(team.isRewardClaimed(payer.getUUID(), retained) && payer.totalExperience == 1,
+                        "Retained reward was not actually paid");
+            }
             armed = true;
             team.claimReward(payer, reward, false);
             if (MISMATCH) {
                 team.save();
                 file.saveNow();
-                snapshot(payer, task, team, 5, 0, 3, 3);
+                snapshot(payer, task, team, 5, 0, 3, 4);
                 interrupt("mismatch");
             }
             throw new AssertionError("Missed native claim interruption");
@@ -341,16 +356,28 @@ public final class HandInServer {
         }
         if (MISMATCH) {
             HandInJournal journal = HandIns.journal(server);
-            check(team.isRewardClaimed(payer.getUUID(), reward), "Missing FTB claim");
+            if (!deleted) check(team.isRewardClaimed(payer.getUUID(), reward), "Missing FTB claim");
             check(journal.open().size() == 1, "Expected open payout");
             HandInJournal.Entry pending = journal.open().get(0);
             check(pending.request().task() == REWARD && pending.request().amount() == 7, "Unexpected receipt");
-            team.claimReward(other, reward, false);
-            check(!Questweft.deliver(server, payer, team.uuid, 3, id("renew")), "Renewed uncertain payout");
+            if (!deleted) {
+                team.claimReward(other, reward, false);
+                check(!Questweft.deliver(server, payer, team.uuid, 3, id("renew")), "Renewed uncertain payout");
+                check(task.quest.rewards.remove(reward), "Missing edited reward");
+                file.refreshIDMap();
+                file.save();
+                file.saveNow();
+            }
+            check(team.isRewardClaimed(payer.getUUID(), file.getReward(REWARD + 1))
+                    && task.renewing(team), "Edited order was not otherwise renewable");
+            UUID renewal = id("after-delete");
+            check(!Questweft.deliver(server, payer, team.uuid, 3, renewal) && journal.read(renewal) == null,
+                    "Deleted reward bypassed pending XP");
+            System.out.println("HAND_IN_DELETED " + PHASE + " rewards=1 claimed=1 debit=0 newReceipt=0");
             check(other.totalExperience == 0 && pending.equals(journal.read(pending.request().operation())),
                     "Uncertain payout changed");
             describe("HAND_IN_REWARD", pending);
-            snapshot(payer, task, team, 5, 0, 3, 3);
+            snapshot(payer, task, team, 5, 0, 3, 4);
             return;
         }
         boolean split = STEP.equals("split");

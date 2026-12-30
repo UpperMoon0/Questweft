@@ -245,7 +245,7 @@ class HandInJournalTest {
         assertTrue(EvidenceTypes.recipe("questweft_refined_storage:fluid_job"));
         assertFalse(EvidenceTypes.input("questweft_refined_storage:fluid_job"));
         assertTrue(EvidenceTypes.input("questweft_refined_storage:internal_craft"));
-        assertFalse(EvidenceTypes.recipe("questweft_ae2:completed_job"));
+        assertTrue(EvidenceTypes.recipe("questweft_ae2:completed_job"));
     }
 
     @Test void quantitiesCannotBeReportedAsRecipeEvents() {
@@ -263,5 +263,26 @@ class HandInJournalTest {
             }
         }
         assertFalse(EvidenceTypes.quantity("example:process"));
+    }
+
+    @Test void deletedRewardsStillFenceTheQuestForTeamAndPayerAcrossRestart() throws Exception {
+        HandInJournal j = new HandInJournal(world);
+        Request a = new Request(id("grant"), PAYER, TEAM, 88, 81, "shared_xp", 7, 0);
+        Request b = new Request(id("other grant"), PAYER, TEAM, 88, 82, "shared_xp", 4, 0);
+        assertTrue(j.begin(a));
+        assertTrue(j.advance(a.operation(), PENDING, DEBITED));
+        assertTrue(j.advance(a.operation(), DEBITED, CREDITED));
+        assertTrue(j.begin(b));
+        j = new HandInJournal(world);
+        assertNull(j.conflict(83, TEAM, PAYER));
+        assertNotNull(j.payoutConflict(88, TEAM, null));
+        assertNotNull(j.payoutConflict(88, RIVAL, PAYER));
+        assertNull(j.payoutConflict(88, RIVAL, OTHER));
+        assertNull(j.payoutConflict(89, TEAM, PAYER));
+        assertTrue(j.resolve(b.operation(), true, false));
+        assertEquals(a.operation(), j.payoutConflict(88, TEAM, OTHER));
+        assertTrue(j.resolve(a.operation(), true, true));
+        assertNull(j.payoutConflict(88, TEAM, PAYER));
+        assertNull(new HandInJournal(world).payoutConflict(88, TEAM, PAYER));
     }
 }

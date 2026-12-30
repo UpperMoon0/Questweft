@@ -78,4 +78,4 @@ with log.open('wb') as stream:
 print(verify_world(server/'world'))
 lines = [line for line in log.read_text().splitlines() if 'PARTY_CHECK ' in line]
 print(*lines,sep='\n')
-assert len(lines)==6 and 'Encountered an unexpected exception' not in log.read_text(),lines
+assert len(lines)==7 and 'Encountered an unexpected exception' not in log.read_text(),lines

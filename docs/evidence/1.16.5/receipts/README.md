@@ -60,3 +60,15 @@ Enable renewal on a single-task order and add the task tag `questweft_cooldown_1
 ## Provider evidence
 
 `Processing.record` represents one committed recipe operation. Use ResourceEvents or the dedicated quantity reporter for unit counts, fluids, energy and chemical measurements. A committed item operation that exposes no recipe ID can register through `Processing.registerWithoutRecipe`. Existing registration remains available. The editor hides unsupported empty fields and exposes stale values for clearing. A stale unsupported filter blocks the operation until corrected. This includes chemical recipes, chemical inputs except production, and Create basin item filters. An RS pattern identifier can still be used as a recipe condition.
+
+## Removing a reward during reconciliation
+
+The updated [mismatch fixture](../../../../tools/forge-1.16.5/receipts/HandInServer.java) ran in three separate JVMs on Forge 36.2.42. The run used the [listed jars](edited-order/events.txt), with a test-only copy of core. Replay with the receipts runner using `mismatch`. The original single-reward forced-exit logs remain available. The new case adds a second native team XP reward.
+
+1. WeftA delivered three of eight bread. The one-point reward settled. Forge reduced the seven-point grant to three. The process stopped with exit code 71 after saving a total of four XP and the native claim.
+2. The next boot rejected a duplicate claim and renewal. The test removed the seven-point reward and saved the [chapter](edited-order/edited.snbt). The remaining reward was already claimed. Native repeat criteria passed. Questweft refused the payment before reservation.
+3. After a second restart only the one-point reward loaded. Retrying the same operation left five bread, [three credited units](edited-order/team.snbt), four XP and no new receipt. The disk verifier checked all three CRCs and found exactly one settled payment, one settled payout and one pending payout.
+
+The pending XP index now follows both the original team and the payer by quest ID. Unit tests cover two outstanding grants, a player changing teams, an unrelated team and clearing one receipt at a time. [Preflight checks](../party/README.md) also reject unverifiable automatic rewards. The core build passed 93 tests across 19 suites with no skips or failures. Its uninstrumented jar had SHA-256 `965d6e82bbb9a6f5b421118dbf85ed2fcafb24761dbe028ca0c9204ae2f98c53`.
+
+For a real incident, suspend new offers and back up the whole save. Inspect the operation with `/questweft receipts`. Compare player XP, the saved team claim, task progress and any external payout log. Restore the original reward definition and ID before trying to confirm a paid claim. Reconcile a missing delta once with an operator and retain the evidence. Follow the receipt recovery commands above only after verifying the actual effect. Removing a reward, editing inventory or deleting the receipt does not settle a claim.

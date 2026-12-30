@@ -29,7 +29,7 @@ After the final shutdown, `verify.py` checks each receipt's checksum, operation,
 | credited | Payment returned successfully | 5 / 3 / 3 / 7 |
 | claim | Native shared payout in memory | 5 / 0 / 3 / 0 |
 | split | Shared payout saved before FTB claim checkpoint | 5 / 0 / 3 / 7 |
-| mismatch | Forge reduced payout, FTB claim saved | 5 / 0 / 3 / 3 |
+| mismatch | One XP settled, Forge reduced seven to three, then the edited quest lost the uncertain reward | 5 / 0 / 3 / 4 |
 | provider | External callback entered before known debit | 8 / 0 / 0 / 0 |
 
 The fixture reads the saved balances before operator reconciliation. It voids known unpaid offers and retries with a fresh operation, restores provable milestones, and marks the verified split payout claimed without repeating the XP grant. All ordinary scenarios finish with five bread, three team units and seven XP. The deliberately reduced payout must stay open for operator review, block renewal and preserve three XP across both restarts.

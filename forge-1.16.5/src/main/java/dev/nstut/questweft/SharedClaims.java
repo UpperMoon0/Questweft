@@ -4,6 +4,7 @@ import dev.ftb.mods.ftblibrary.snbt.SNBT;
 import dev.ftb.mods.ftbquests.quest.ServerQuestFile;
 import dev.ftb.mods.ftbquests.quest.TeamData;
 import dev.ftb.mods.ftbquests.quest.reward.Reward;
+import dev.ftb.mods.ftbquests.quest.reward.RewardAutoClaim;
 import dev.ftb.mods.ftbquests.quest.reward.XPReward;
 import dev.ftb.mods.ftbquests.util.QuestKey;
 import net.minecraft.entity.player.ServerPlayerEntity;
@@ -19,6 +20,24 @@ public final class SharedClaims {
     private static final String MARKER = "questweft:last_shared_xp";
 
     private SharedClaims() {}
+
+    // A completion may invoke a native auto-claim immediately. Refuse before
+    // reserving the payment if its payout cannot be verified and recovered.
+    static boolean canPay(MinecraftServer server, HandInJournal journal, TeamData team,
+                          ProcessingTask task, ServerPlayerEntity player) throws IOException {
+        UUID payer = player == null ? null : player.getUUID();
+        UUID conflict = journal.payoutConflict(task.quest.id, team.uuid, payer);
+        for (Reward reward : task.quest.rewards) {
+            if (conflict != null) break;
+            conflict = journal.conflict(reward.id, team.uuid, payer);
+            if (conflict == null && reward.getAutoClaimType() != RewardAutoClaim.DISABLED
+                    && (player == null || reward.getClass() != XPReward.class
+                    || !reward.isTeamReward() || ((XPReward) reward).xp <= 0)) return false;
+        }
+        if (conflict == null) return true;
+        HandIns.review(player, conflict);
+        return false;
+    }
 
     static boolean recorded(MinecraftServer server, HandInJournal.Request request) {
         ServerQuestFile file = ServerQuestFile.INSTANCE;
