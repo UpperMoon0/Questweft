@@ -195,6 +195,8 @@ public final class FactoryLoad {
                     player.inventoryMenu.broadcastChanges();
                     if (i < teams) for (Task task : scans) task.submitTask(data.get(i), player, ItemStack.EMPTY);
                 }
+                if (SOAK && delivered && Boolean.getBoolean("weft.traffic"))
+                    StorageOrders.recirculate(level, t - BEGIN, END - t);
                 int cycle = SOAK ? (t - BEGIN) % 1200 : t - BEGIN;
                 if (cycle == 220 || cycle == 330) {
                     long begin = System.nanoTime();

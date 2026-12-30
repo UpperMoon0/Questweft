@@ -69,6 +69,41 @@ public final class StorageOrders {
         rsOnlineTicks = crafterOnline ? rsOnlineTicks + 1 : 0;
     }
 
+    private static int circulated;
+
+    // Reinsert one physical unit in each network. Only its installed exporter can take it back out.
+    static void recirculate(ServerLevel level, int tick, int remaining) {
+        var sink = (Container) level.getBlockEntity(BARREL);
+        var cpu = (CraftingBlockEntity) level.getBlockEntity(AE.north());
+        var grid = cpu.getCluster().getGrid().getStorageService().getInventory();
+        var network = ((CrafterBlockEntity) level.getBlockEntity(RS.above())).getNode().getNetwork();
+        var source = new BaseActionSource();
+        if (tick % 30 == 0 && remaining > 180) {
+            var stick = take(sink, Items.STICK);
+            require(grid.insert(AEItemKey.of(stick), 1, Actionable.MODULATE, source) == 1, "AE loop rejected");
+            require(network.insertItem(take(sink, Items.IRON_NUGGET), 1, Action.PERFORM).isEmpty(), "RS loop rejected");
+            circulated++;
+        }
+        long sticks = grid.extract(AEItemKey.of(Items.STICK), 1024, Actionable.SIMULATE, source);
+        int nuggets = network.extractItem(new ItemStack(Items.IRON_NUGGET), 1024, Action.SIMULATE).getCount();
+        int barrelAE = sink.countItem(Items.STICK), barrelRS = sink.countItem(Items.IRON_NUGGET);
+        require(sticks + barrelAE == 64 && nuggets + barrelRS == 81, "Grid/barrel drift at " + tick);
+        var file = ServerQuestFile.INSTANCE;
+        var owner = file.getOrCreateTeamData(OWNER);
+        var rival = file.getOrCreateTeamData(RIVAL);
+        require(owner.getProgress(file.getTask(STICKS)) == 1 && owner.getProgress(file.getTask(NUGGETS)) == 1
+                && rival.getProgress(file.getTask(STICKS)) == 0 && rival.getProgress(file.getTask(NUGGETS)) == 0,
+                "Recirculation altered job credit at " + tick);
+        if (remaining == 1) require(sticks == 0 && nuggets == 0 && circulated > 150, "Exporters stalled");
+        System.out.printf("WEFT_TRAFFIC %d %d %d %d %d %d%n", tick, circulated, sticks, nuggets, barrelAE, barrelRS);
+    }
+
+    private static ItemStack take(Container barrel, Item item) {
+        for (int i = 0; i < barrel.getContainerSize(); i++)
+            if (barrel.getItem(i).is(item)) return barrel.removeItem(i, 1);
+        throw new AssertionError("Missing physical item " + item);
+    }
+
     static void endSoak(MinecraftServer server) throws ReflectiveOperationException {
         require(aeOnlineTicks > 1000 && rsOnlineTicks > 1000, "Storage grids not sustained");
         require(ready(server, "finish"), "Final grid check failed");

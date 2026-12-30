@@ -22,3 +22,24 @@ The party case has two forced exits followed by recovery and verification. Three
 The events case exercises a nested native claim, cancellation and reduction of personal and shared awards, and pending-receipt protection after reward and quest edits. FTB Quests 2001.4.22 marks the claim before invoking the reward and has no ClaimRewardEvent.Pre. The fixture resets that flag inside the Forge XP callback, attempts the nested claim and restores the original timestamp. Four altered payouts must remain pending. The test does not simulate an unavailable pre-claim veto.
 
 The repeat case uses three fresh server processes on one world. Two teammates submit the same payment ID on one tick. The server checks the automatic seven-XP payout, reset and empty open journal immediately after each command, before trying a manual claim. The second process replays the first ID before paying with a new ID. The third retries both IDs. All three must exit normally. See the [saved-state checks](../../../docs/evidence/1.20.1/auto-repeat/README.md).
+
+## Optional dedicated receipt benchmarks
+
+Run the [journal seed tool](../receipts/run.sh) from Questweft with Java 17. Use its printed directory on the same filesystem as the new disposable worlds. These cases use hard links to the synthetic numbered receipt and guard files. Never point this at game saves. The test leaves all seeded operations untouched and uses two fresh IDs for the payment and XP grant.
+
+```sh
+bash tools/forge-1.20.1/receipts/run.sh
+# D is the printed forge-1.20.1/build/receipt-load.* path.
+HAND_IN_RECEIPTS="$(realpath "$D")" HAND_IN_EULA=true \
+  bash tools/forge-1.20.1/hand-in/run.sh build/hand-in-load-new load10000 load100000
+```
+
+Each launch measures the first delivery command and the first native reward call separately. The second player retries the claim. The saved inventory, XP, repeat count and two newly settled receipts are checked outside the timed region. See [dedicated results](../../../docs/evidence/1.20.1/review/dedicated.md).
+
+## Optional manual reward reduction
+
+```sh
+HAND_IN_EULA=true bash tools/forge-1.20.1/hand-in/run.sh build/hand-in-reduced-new reduced
+```
+
+A real Forge XP event cuts a manual team award from seven to three. The repeatable quest resets, but both teammates' new payment IDs and a linked provider must stay blocked while the grant is pending. The [three-process regression](../../../docs/evidence/1.20.1/review/reduced.md) includes a controlled repair and a second cycle.

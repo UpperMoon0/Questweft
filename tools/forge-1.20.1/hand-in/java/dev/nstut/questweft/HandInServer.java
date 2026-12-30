@@ -27,7 +27,10 @@ public final class HandInServer {
     private static final String STEP = System.getProperty("handIn.step", "");
     private static final String PHASE = System.getProperty("handIn.phase", "");
     private static final UUID OP = id("receipt-" + STEP);
+    private static final boolean REDUCED = STEP.equals("reduced");
+    private static final boolean LOAD = STEP.equals("load10000") || STEP.equals("load100000");
     private static final boolean SHARED = STEP.equals("claim") || STEP.equals("split");
+    private static final long REPLACEMENT = 0x751005L;
     private static final long REWARD = 0x751004L;
     private static final long TASK = 0x751003L;
     private static boolean ran, armed;
@@ -90,7 +93,7 @@ public final class HandInServer {
         var file = ServerQuestFile.INSTANCE;
         var payer = new Payer(level, "WeftA");
         var other = new Payer(level, "WeftB");
-        if (STEP.equals("repeat")) {
+        if (STEP.equals("repeat") || LOAD || REDUCED) {
             repeat(server, payer, other);
             return;
         }
@@ -431,7 +434,7 @@ public final class HandInServer {
             var reward = new dev.ftb.mods.ftbquests.quest.reward.XPReward(REWARD, quest, 7);
             var tag = new CompoundTag();
             tag.putBoolean("team_reward", true);
-            tag.putString("auto", "no_toast");
+            tag.putString("auto", LOAD || REDUCED ? "disabled" : "no_toast");
             tag.putInt("xp", 7);
             reward.readData(tag);
             reward.onCreated();
@@ -453,10 +456,41 @@ public final class HandInServer {
         var journal = HandIns.journal(server);
         var task = (ProcessingTask) file.getTask(TASK);
         var quest = task.getQuest();
-        var reward = file.getReward(REWARD);
+        var reward = file.getReward(REDUCED && PHASE.equals("verify") ? REPLACEMENT : REWARD);
         check(quest.canBeRepeated() && quest.getRepeatCooldown() == 0 && reward.isTeamReward(), "Repeat config");
+        if (REDUCED) {
+            reduced(server, payer, other, task, team);
+            return;
+        }
         check(team.getCompletionCount(quest) == cycles && team.getProgress(task) == 0, "Reload state");
         snapshot(payer, task, team, 8 - 3 * cycles, 0, 0, 7 * cycles);
+        if (LOAD) {
+            // Measure the first command and first native reward separately. A full listing
+            // of historical receipts here would itself scan the directory on the tick.
+            var command = "questweft deliver 3 " + OP;
+            var source = payer.createCommandSourceStack();
+            long start = System.nanoTime();
+            server.getCommands().performPrefixedCommand(source, command);
+            long payment = System.nanoTime() - start;
+            snapshot(payer, task, team, 5, 0, 3, 0);
+            check(journal.read(OP).stage() == HandInJournal.Stage.SETTLED, "Unsettled payment");
+            start = System.nanoTime();
+            team.claimReward(payer, reward, false);
+            long claim = System.nanoTime() - start;
+            UUID grant = payer.getPersistentData().getUUID("questweft:last_shared_xp");
+            check(journal.read(grant).stage() == HandInJournal.Stage.SETTLED, "Unsettled XP grant");
+            int count = Integer.parseInt(STEP.substring(4));
+            UUID seedTeam = new UUID(1201, -2);
+            check(new UUID(1201, count).equals(journal.conflict(count, seedTeam, null))
+                    && journal.conflict(1, seedTeam, null) == null, "Missing seed or wrong fence");
+            team.claimReward(other, reward, false);
+            check(team.getCompletionCount(quest) == 1 && !team.isCompleted(quest), "Missing repeat");
+            snapshot(payer, task, team, 5, 0, 0, 7);
+            snapshot(other, task, team, 8, 0, 0, 0);
+            System.out.println("HAND_IN_LOAD receipts=" + count + " deliver_ns=" + payment
+                    + " claim_ns=" + claim + " payment=" + OP + " grant=" + grant);
+            return;
+        }
         for (int i = 0; i < Math.min(2, cycles + 1); i++) {
             UUID op = id("auto-repeat-" + i);
             for (Payer actor : new Payer[]{payer, other, payer, other}) {
@@ -486,6 +520,113 @@ public final class HandInServer {
         team.markDirty();
         file.markDirty();
         file.saveNow();
+    }
+
+    private static boolean reduce;
+
+    @SubscribeEvent public static void reducedGrant(net.minecraftforge.event.entity.player.PlayerXpEvent.XpChange event) {
+        if (reduce && event.getEntity() instanceof Payer) {
+            check(event.getAmount() == 7, "Wrong XP request");
+            event.setAmount(3);
+            reduce = false;
+        }
+    }
+
+    private static void reduced(MinecraftServer server, Payer payer, Payer other,
+                                ProcessingTask task, TeamData team) throws Exception {
+        var journal = HandIns.journal(server);
+        var file = ServerQuestFile.INSTANCE;
+        var quest = task.getQuest();
+        if (PHASE.equals("second")) replaceReward(quest, REWARD, REPLACEMENT);
+        var reward = file.getReward(PHASE.equals("first") ? REWARD : REPLACEMENT);
+        check(quest.getRewards().size() == 1 && quest.getRewards().contains(reward), "Missing active reward");
+        if (PHASE.equals("first")) {
+            server.getCommands().performPrefixedCommand(payer.createCommandSourceStack(), "questweft deliver 3 " + OP);
+            snapshot(payer, task, team, 5, 0, 3, 0);
+            reduce = true;
+            team.claimReward(payer, reward, false);
+            check(!reduce, "Expected Forge XP event");
+        }
+        snapshot(payer, task, team, 5, 0, 0, 3);
+        snapshot(other, task, team, 8, 0, 0, 0);
+        check(team.getCompletionCount(quest) == 1 && !team.isRewardClaimed(payer.getUUID(), reward)
+                && journal.read(OP).stage() == HandInJournal.Stage.SETTLED, "Missing reset and settled debit");
+        check(journal.open().size() == 1, "Expected a single pending grant");
+        var pending = journal.open().get(0);
+        var grant = pending.request();
+        check(journal.page(1).entries().equals(java.util.List.of(pending)) && journal.page(2).entries().isEmpty(),
+                "Wrong receipt page");
+        server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "questweft receipts page 1");
+        server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "questweft receipts page 2");
+        System.out.println("HAND_IN_EDIT " + PHASE + " active=" + reward.getCodeString()
+                + " pending=" + Long.toHexString(grant.task()) + " pageTotal=" + journal.page(1).total());
+        check(pending.stage() == HandInJournal.Stage.PENDING && grant.task() == REWARD
+                && grant.quest() == quest.id && grant.amount() == 7 && grant.item().equals("shared_xp")
+                && grant.team().equals(team.getTeamId()) && grant.player().equals(payer.getUUID()), "Wrong claim receipt");
+        for (Payer actor : new Payer[]{payer, other}) {
+            team.claimReward(actor, reward, false);
+            UUID fresh = id("new-payment-" + PHASE + actor.getUUID());
+            server.getCommands().performPrefixedCommand(actor.createCommandSourceStack(), "questweft deliver 3 " + fresh);
+            System.out.println("HAND_IN_REDUCED " + PHASE + " grant=" + grant.operation() + " actor=" + actor.getUUID()
+                    + " bread=" + actor.getMainHandItem().getCount() + " progress=" + team.getProgress(task)
+                    + " fresh=" + journal.read(fresh));
+            check(journal.read(fresh) == null && journal.open().equals(java.util.List.of(pending)),
+                    "Renewal was accepted while XP was unresolved");
+        }
+        snapshot(payer, task, team, 5, 0, 0, 3);
+        snapshot(other, task, team, 8, 0, 0, 0);
+        providerProbe(server, journal, false);
+        if (PHASE.equals("verify")) {
+            replaceReward(quest, REPLACEMENT, REWARD);
+            reward = file.getReward(REWARD);
+            // The fixture knows exactly four XP were withheld. Repair before operator settlement.
+            payer.giveExperiencePoints(4);
+            server.getPlayerList().save(payer);
+            server.getCommands().performPrefixedCommand(server.createCommandSourceStack(),
+                    "questweft receipts " + grant.operation() + " settled");
+            check(journal.page(1).total() == 0 && journal.open().isEmpty() && journal.read(grant.operation()).stage() == HandInJournal.Stage.SETTLED,
+                    "Operator could not clear verified grant");
+            snapshot(payer, task, team, 5, 0, 0, 7);
+            providerProbe(server, journal, true);
+            server.getCommands().performPrefixedCommand(payer.createCommandSourceStack(),
+                    "questweft deliver 3 " + id("renew-after-settlement"));
+            snapshot(payer, task, team, 2, 0, 3, 7);
+            team.claimReward(payer, reward, false);
+            check(team.getCompletionCount(quest) == 2 && journal.open().isEmpty(), "Second claim failed");
+            snapshot(payer, task, team, 2, 0, 0, 14);
+        }
+    }
+
+    private static void replaceReward(Quest quest, long from, long to) {
+        var file = ServerQuestFile.INSTANCE;
+        file.getReward(from).deleteSelf();
+        var reward = new dev.ftb.mods.ftbquests.quest.reward.XPReward(to, quest, 7);
+        var tag = new CompoundTag();
+        tag.putBoolean("team_reward", true);
+        tag.putString("auto", "disabled");
+        tag.putInt("xp", 7);
+        reward.readData(tag);
+        reward.onCreated();
+        file.refreshIDMap();
+        check(file.getReward(from) == null && file.getReward(to) == reward, "Reward replacement failed");
+        file.markDirty();
+        file.saveNow();
+    }
+
+    private static void providerProbe(MinecraftServer server, HandInJournal journal, boolean cleared) throws Exception {
+        var barrel = server.overworld().getBlockEntity(new BlockPos(0, 100, 0));
+        check(barrel != null, "Missing linked barrel");
+        var operation = id("provider-" + PHASE + cleared);
+        int[] callbacks = {0};
+        boolean accepted = dev.nstut.questweft.api.Processing.surrender(barrel, "questweft:hand_in",
+                operation, new ItemStack(Items.BREAD, 3), () -> {
+                    callbacks[0]++;
+                    return false; // Deliberately decline the debit in the positive control.
+                });
+        System.out.println("HAND_IN_PROVIDER " + PHASE + " cleared=" + cleared + " callbacks=" + callbacks[0]);
+        check(!accepted && callbacks[0] == (cleared ? 1 : 0)
+                && (cleared ? journal.read(operation).stage() == HandInJournal.Stage.VOID
+                : journal.read(operation) == null), "Provider debit fence mismatch");
     }
 
     private static void snapshot(Payer player, ProcessingTask task, TeamData team, int held, int personal, int shared, int xp) {

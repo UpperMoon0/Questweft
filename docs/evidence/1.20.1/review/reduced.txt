@@ -1,0 +1,64 @@
+Baseline 036ede8
+673a66fe1d44f2e6026339b24a3cb60ed6c7e872e470e5103d1a28bae0eaf3c0 forge-1.20.1/src/main/java/dev/nstut/questweft/HandInJournal.java
+d6450100822e412e63bce238299d20dd525441c5ce3ebba4bfa3001f163b1bf3 forge-1.20.1/src/main/java/dev/nstut/questweft/HandIns.java
+7d7f00a8a8b0a27b278f8b2bc472a25b769e4cec4252aa845c6ed295588b971a forge-1.20.1/src/main/java/dev/nstut/questweft/SharedClaims.java
+06195db7790f0ae597153e08e21896a8fe3ea05a544237c285970b3f3a01b74b tools/forge-1.20.1/hand-in/java/dev/nstut/questweft/HandInServer.java
+bfa277dc517a3f6c5e85d75f69668a59c2a2d53fb49bcf10493f61410a7b856d tools/forge-1.20.1/hand-in/audit.py
+97b81fd94c54850c5af82f8a50a710af8945ecf344333d904a4515b7141c6d8a forge-1.20.1/tests/reduced/first.log
+[04:07:41] [Server thread/INFO] [de.ns.qu.HandIns/]: Questweft receipt index ready before gameplay in 12 ms
+HAND_IN_LEDGER reduced first held/personal/team/xp expected=5/0/3/0 actual=5/0/3/0
+HAND_IN_LEDGER reduced first held/personal/team/xp expected=5/0/0/3 actual=5/0/0/3
+HAND_IN_LEDGER reduced first held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+HAND_IN_REDUCED first grant=4b98ea88-b5af-41f3-80ca-8439609360cc actor=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 bread=2 progress=3 fresh=Entry[request=Request[operation=b0a98bd0-4a29-37a2-9ad8-c65ca4bc372c, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=19c2ec75-3622-4f3d-9441-72bbaae019f5, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=SETTLED]
+java.lang.AssertionError: Renewal was accepted while XP was unresolved
+
+Candidate with payment guard
+b14d1d484ecf0525bb988ad23b6b9999719d60187a3722b72c36e2fc48391765 forge-1.20.1/src/main/java/dev/nstut/questweft/HandInJournal.java
+61ed0024078c397b59cc7647bca1e9f49f3ea36139f4f75a127bfc07657e1f33 forge-1.20.1/src/main/java/dev/nstut/questweft/HandIns.java
+7d7f00a8a8b0a27b278f8b2bc472a25b769e4cec4252aa845c6ed295588b971a forge-1.20.1/src/main/java/dev/nstut/questweft/SharedClaims.java
+8666e2c1d04cab8c353d2411a86433c14aa7850e8e675640e333662004db107d tools/forge-1.20.1/hand-in/java/dev/nstut/questweft/HandInServer.java
+340893ab64413e239b77c9cf9c8ccb875ce6f8dcc0df7103c3aa77a6ad3a7c75 tools/forge-1.20.1/hand-in/audit.py
+3e200bbc57d480e44257fcf4dfe5b73dc95d62e3f71dfbdbda4dff99eef5e072 forge-1.20.1/tests/reduced/first.log
+[04:09:47] [Server thread/INFO] [de.ns.qu.HandIns/]: Questweft receipt index ready before gameplay in 3 ms
+HAND_IN_LEDGER reduced first held/personal/team/xp expected=5/0/3/0 actual=5/0/3/0
+HAND_IN_LEDGER reduced first held/personal/team/xp expected=5/0/0/3 actual=5/0/0/3
+HAND_IN_LEDGER reduced first held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+HAND_IN_REDUCED first grant=f9b65b2d-39ad-42e5-923a-992481938255 actor=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 bread=5 progress=0 fresh=null
+HAND_IN_REDUCED first grant=f9b65b2d-39ad-42e5-923a-992481938255 actor=825aeb94-1e3d-361c-9365-6e51a5ac3ebb bread=8 progress=0 fresh=null
+HAND_IN_LEDGER reduced first held/personal/team/xp expected=5/0/0/3 actual=5/0/0/3
+HAND_IN_LEDGER reduced first held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+HAND_IN_PROVIDER first cleared=false callbacks=0
+HAND_IN_PASS reduced first
+[04:10:40] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+HAND_IN_DISK reduced first bread=5/8 xp=3/0 completed=1 settled=1 pending=1 void=0
+
+9120ce6edf7ed76e715f14ed054df74fed0d05fb59ff73dea4153f0e0aca7c5c forge-1.20.1/tests/reduced/second.log
+[04:11:47] [Server thread/INFO] [de.ns.qu.HandIns/]: Questweft receipt index ready before gameplay in 6 ms
+HAND_IN_LEDGER reduced second held/personal/team/xp expected=5/0/0/3 actual=5/0/0/3
+HAND_IN_LEDGER reduced second held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+HAND_IN_REDUCED second grant=f9b65b2d-39ad-42e5-923a-992481938255 actor=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 bread=5 progress=0 fresh=null
+HAND_IN_REDUCED second grant=f9b65b2d-39ad-42e5-923a-992481938255 actor=825aeb94-1e3d-361c-9365-6e51a5ac3ebb bread=8 progress=0 fresh=null
+HAND_IN_LEDGER reduced second held/personal/team/xp expected=5/0/0/3 actual=5/0/0/3
+HAND_IN_LEDGER reduced second held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+HAND_IN_PROVIDER second cleared=false callbacks=0
+HAND_IN_PASS reduced second
+[04:12:51] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+HAND_IN_DISK reduced second bread=5/8 xp=3/0 completed=1 settled=1 pending=1 void=0
+
+4075f57430ce0260ea9dc3cc5d445585da3eb606f3929c37afc60b19ad804ca9 forge-1.20.1/tests/reduced/verify.log
+[04:13:56] [Server thread/INFO] [de.ns.qu.HandIns/]: Questweft receipt index ready before gameplay in 11 ms
+HAND_IN_LEDGER reduced verify held/personal/team/xp expected=5/0/0/3 actual=5/0/0/3
+HAND_IN_LEDGER reduced verify held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+HAND_IN_REDUCED verify grant=f9b65b2d-39ad-42e5-923a-992481938255 actor=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 bread=5 progress=0 fresh=null
+HAND_IN_REDUCED verify grant=f9b65b2d-39ad-42e5-923a-992481938255 actor=825aeb94-1e3d-361c-9365-6e51a5ac3ebb bread=8 progress=0 fresh=null
+HAND_IN_LEDGER reduced verify held/personal/team/xp expected=5/0/0/3 actual=5/0/0/3
+HAND_IN_LEDGER reduced verify held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+HAND_IN_PROVIDER verify cleared=false callbacks=0
+[04:14:31] [Server thread/INFO] [minecraft/MinecraftServer]: Recorded f9b65b2d-39ad-42e5-923a-992481938255 as SETTLED. Inventory, progress and payouts unchanged.
+HAND_IN_LEDGER reduced verify held/personal/team/xp expected=5/0/0/7 actual=5/0/0/7
+HAND_IN_PROVIDER verify cleared=true callbacks=1
+HAND_IN_LEDGER reduced verify held/personal/team/xp expected=2/0/3/7 actual=2/0/3/7
+HAND_IN_LEDGER reduced verify held/personal/team/xp expected=2/0/0/14 actual=2/0/0/14
+HAND_IN_PASS reduced verify
+[04:14:47] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+HAND_IN_DISK reduced verify bread=2/8 xp=14/0 completed=2 settled=4 pending=0 void=1

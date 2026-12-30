@@ -36,13 +36,46 @@ def run(seed, root, core, *adapters):
     out.mkdir()
     (out / "mods.sha256").write_text(manifest(server / "mods"))
     args = [*JVM, "-Dweft.soak=true", "-Dweft.teams=2", "-Dweft.storage=both", "@" + ARGS, "nogui"]
+    if os.environ.get("WEFT_TRAFFIC") == "true":
+        args.insert(1, "-Dweft.traffic=true")
     with (root / "server.log").open("w") as stream:
         subprocess.run(args, cwd=server, stdout=stream, stderr=subprocess.STDOUT, check=True, timeout=1500)
     log = (root / "server.log").read_text(errors="replace").splitlines()
+    traffic = [s for s in log if s.startswith("WEFT_TRAFFIC ")]
+    if traffic:
+        (out / "traffic.txt.gz").write_bytes(gzip.compress(("\n".join(traffic) + "\n").encode(), mtime=0))
+        log = [s for s in log if not s.startswith("WEFT_TRAFFIC ")]
+    if os.environ.get("WEFT_TRAFFIC") == "true":
+        check(traffic, "No traffic trace")
     (out / "server.txt").write_text("\n".join(s for s in log if s.startswith(("QUESTWEFT_STORAGE", "WEFT_"))) + "\n")
     for name in ("trace", "samples", "packets"):
         (out / (name + ".csv.gz")).write_bytes(gzip.compress((server / (name + ".csv")).read_bytes(), mtime=0))
     return out
+
+
+def audit_traffic(lines):
+    samples = {}
+    last, moved = 0, (0, 0)
+    for line in lines:
+        marker, t, issued, ae, rs, left, right = line.split()
+        t, issued, ae, rs, left, right = map(int, (t, issued, ae, rs, left, right))
+        check(marker == "WEFT_TRAFFIC" and 0 <= t < 6000 and t not in samples, "Bad traffic row")
+        check(issued == last + int(t % 30 == 0 and t < 5820), f"Unexpected injection at {t}")
+        check(ae + left == 64 and rs + right == 81 and min(ae, rs, left, right) >= 0, f"Loss at {t}")
+        current = (issued - ae, issued - rs)
+        check(all(a >= b for a, b in zip(current, moved)), f"Unexpected export reversal at {t}")
+        samples[t] = (ae, rs, *current)
+        last, moved = issued, current
+    check(samples and list(samples) == list(range(min(samples), 6000)), "Missing tick")
+    check(last > 150 and moved == (last, last), "Did not drain")
+    for t in range(330, 6000, 1200):
+        ae, rs, x, y = samples[t]
+        check(min(ae, rs) > 0, f"No queued transfers at reload {t}")
+        before = samples[max(t - 150, min(samples))][2:]
+        after = samples[t + 150][2:]
+        check(before[0] < x < after[0] and before[1] < y < after[1], f"Export stalled near {t}")
+        print("reload", t, "queued", ae, rs, "delivered before/at/after", before, (x, y), after)
+    print("Conserved", len(samples), "traffic samples and", last, "actual exports per grid")
 
 
 def audit(out):
@@ -50,6 +83,11 @@ def audit(out):
         with gzip.open(out / (name + ".csv.gz"), "rt") as f:
             return list(csv.DictReader(f))
     ticks, trace, packets = map(rows, ("samples", "trace", "packets"))
+    if (out / "traffic.txt.gz").exists():
+        with gzip.open(out / "traffic.txt.gz", "rt") as stream:
+            audit_traffic(stream)
+        check([int(r["tick"]) - 51 for r in ticks if r["phase"] == "reload"]
+              == list(range(330, 6000, 1200)), "Traffic and reload ticks diverged")
     check(len(ticks) == len(trace) == 6060, "Incomplete sample")
     check(sum(int(r["packets"]) for r in ticks) == len(packets), "Packet count")
     for i, (r, t) in enumerate(zip(ticks, trace), 1):

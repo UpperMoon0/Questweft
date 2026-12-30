@@ -1,0 +1,40 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "0000000000751001"
+	group: ""
+	id: "0000000000751001"
+	order_index: 0
+	quest_links: [ ]
+	quests: [{
+		can_repeat: true
+		id: "0000000000751002"
+		rewards: [{
+			auto: "disabled"
+			id: "0000000000751005"
+			team_reward: true
+			type: "xp"
+			xp: 7
+		}]
+		tasks: [{
+			aggregation: "SUM"
+			batches: 1
+			best: false
+			consecutive: false
+			corners: ""
+			count: 3L
+			dimension: ""
+			id: "0000000000751003"
+			input: ""
+			output: "minecraft:bread"
+			radius: 16
+			recipe: ""
+			scope: "SINGLE"
+			sustain: 0
+			type: "questweft:hand_in"
+			window: 0
+		}]
+		x: 0.0d
+		y: 0.0d
+	}]
+}

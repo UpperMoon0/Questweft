@@ -67,3 +67,20 @@ The [updated core server run](round2.txt) passed four required tests. The normal
 * A reduced manual team XP grant can clear FTB progress even though the receipt remains pending. Hand-ins and restored milestones now check the original quest and reward IDs before mutation. The original team, including a provider without a payer, stays fenced. The original payer also stays fenced after changing teams. Replacing a reward ID cannot discard the quest fence. The journal test verifies that unrelated teams and quests remain available and that settlement releases the fence.
 * The server dispatcher listed 21 temporary entries across two pages. The current index stores an array of unresolved entries and an operation-to-slot map. Closing an entry moves the tail into its slot. A request copies at most 20 entries regardless of page number. Recheck page one after resolving an entry. Looking up a late page does not iterate over earlier entries.
 * The [final journal rerun](indexed.txt) measured page one and the last page on the same directories with six additional settled operations. With 5,000 unresolved entries, the first page took 0.455 ms and page 250 took 0.078 ms. With 500 unresolved entries those times were 0.752 ms and 0.034 ms. The 100k startup took 86.93 seconds and the first durable XP operation 52.97 ms. These are single measurements on shared storage.
+
+### Combined verification after the second review
+
+The [eight-test rerun](combined-round2.txt) used core 549e0a7 and adapter sources from Create 503363c, Mekanism 4068744, AE2 7cbb671 and Refined Storage 999af1d. Follow the standalone provider procedure above in the all-integrations directory with the bakery chapter and staged artifacts. Use the following command after substituting your local Maven directory.
+
+```sh
+./gradlew -p forge-1.20.1 -Pacceptance -PstoragePack -PallIntegrations -PquestweftMaven="$staged" -x downloadAssets runGameTestServer
+```
+
+The adapter remapper inputs matched the four packaged jars. The [installed rerun](installed-round2.txt) lists hashes for the production stack. It ran on a fresh dedicated loopback server with all five jars, listed zero pending receipts, read back a score of 33, saved and stopped cleanly. To repeat just that profile, prepare the candidates and environment from the [installed test instructions](../packaged/README.md), then run from tools/forge-1.20.1/packaged with CANDIDATES set to an absolute path.
+
+```sh
+python3 -B -c 'from dedicated import run, Path, os;run(Path(os.environ["CANDIDATES"]), "all","all")'
+python3 -B summarize.py "$CANDIDATES/all"
+```
+
+This rerun covers server installation. The isolated client and missing-provider runs retain their original builds. The [reduced grant restart](reduced.md) tests the pending receipt fence independently.

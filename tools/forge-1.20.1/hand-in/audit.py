@@ -57,7 +57,11 @@ def audit_party(root, phase):
 
 def audit_repeat(root, phase):
     cycles = {"first": 1, "second": 2, "verify": 2}[phase]
-    bread, xp = 8 - 3 * cycles, 7 * cycles
+    reduced = root.name == "world-reduced"
+    pending = reduced and phase != "verify"
+    if pending:
+        cycles = 1
+    bread, xp = 8 - 3 * cycles, 3 if pending else 7 * cycles
     player(root, PAYER, xp, bread)
     player(root, MATE, 0, 8)
     team, = (file for file in (root / "ftbquests").glob("*.snbt") if "0000000000751002" in file.read_text())
@@ -67,22 +71,38 @@ def audit_repeat(root, phase):
     require(not re.search(r"0000000000751003: [1-9]", text) and ":0000000000751004" not in text,
             "stale progress or shared claim")
     receipts = list((root / "questweft/hand-ins").glob("*.receipt"))
-    require(len(receipts) == cycles * 2, "incorrect receipt count")
+    if root.name.startswith("world-load"):
+        count = int(root.name.removeprefix("world-load"))
+        new = [p for p in receipts if not p.name.startswith("00000000-0000-04b1-0000-")]
+        require(len(receipts) - len(new) == count, "wrong seed count")
+        receipts = new
+    void = reduced and not pending
+    require(len(receipts) == cycles * 2 + int(void), "incorrect receipt count")
+    stages = []
     kinds = []
     for receipt in receipts:
         data = receipt.read_bytes()
         require(crc32(data[:-8]) == int.from_bytes(data[-8:], "big"), "receipt checksum")
-        require(data[:-8].endswith(b"\x00\x07SETTLED") and str(PAYER).encode() in data
-                and team.stem.encode() in data, "wrong stage or recipient")
+        require(team.stem.encode() in data, "wrong team")
+        if void and data[:-8].endswith(b"\x00\x04VOID"):
+            require(b"minecraft:bread" in data and str(PAYER).encode() not in data, "wrong provider probe")
+            stages.append("VOID")
+            continue
+        stage = "PENDING" if pending and b"shared_xp" in data else "SETTLED"
+        require(data[:-8].endswith(b"\x00\x07" + stage.encode()) and str(PAYER).encode() in data,
+                "wrong stage or recipient")
+        stages.append(stage)
         for item, amount in (("minecraft:bread", 3), ("shared_xp", 7)):
             if item.encode() + amount.to_bytes(4, "big") in data:
                 kinds.append(item)
     require(sorted(kinds) == ["minecraft:bread"] * cycles + ["shared_xp"] * cycles, "wrong receipt pair")
-    print(f"HAND_IN_DISK repeat {phase} bread={bread}/8 xp={xp}/0 completed={cycles} settled={len(receipts)}")
+    details = f" pending={stages.count('PENDING')} void={stages.count('VOID')}" if reduced else ""
+    print(f"HAND_IN_DISK {root.name.removeprefix('world-')} {phase} bread={bread}/8 xp={xp}/0 "
+          f"completed={cycles} settled={stages.count('SETTLED')}{details}")
 
 
 def audit(root, phase):
-    if root.name == "world-repeat":
+    if root.name in ("world-reduced", "world-repeat", "world-load10000", "world-load100000"):
         return audit_repeat(root, phase)
     if root.name == "world-party":
         return audit_party(root, phase)
