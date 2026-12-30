@@ -6,7 +6,7 @@ This index lists English task labels from the preview source trees. Optional dep
 
 | Task ID | Label on latest listed build | 1.12.2 | 1.16.5 | 1.20.1 | 1.21.1 | 26.1.2 |
 |---|---|---|---|---|---|---|
-| `questweft:chain_production` | Linked two-stage production | Yes | — | — | — | — |
+| `questweft:chain_production` | Linked two-stage production | Yes | — | — | Yes | Yes |
 | `questweft:compound` | Compound objective | Yes | Yes | Yes | Yes | Yes |
 | `questweft:cooking` | Furnaces cooking | — | Yes | — | — | — |
 | `questweft:efficiency` | Best conversion efficiency (basis points) | Yes | Yes | Yes | Yes | Yes |
@@ -104,6 +104,7 @@ This index lists English task labels from the preview source trees. Optional dep
 | `questweft_mekanism:chemical_consumption` | Crystallizer chemical consumed (mB) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:chemical_production` | Oxidizer chemical produced (mB) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:chemical_stock` | Stored chemical (mB) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:energy_input` | Mekanism machine energy received (J/t) | — | — | Yes | — | N/A |
 | `questweft_mekanism:energy_joules` | Stored Mekanism energy (J) | Yes | — | — | — | N/A |
 | `questweft_mekanism:energy_stored` | Stored Mekanism energy (J) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:evaporation_formed` | Thermal Evaporation Plant formed | Yes | Yes | Yes | Yes | N/A |
@@ -111,6 +112,7 @@ This index lists English task labels from the preview source trees. Optional dep
 | `questweft_mekanism:evaporation_output` | Evaporation output stock (mB) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:factory_active_lanes` | Active factory lanes | Yes | — | — | — | N/A |
 | `questweft_mekanism:factory_lanes` | Active factory lanes | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:factory_output` | Factory primary items produced | — | — | Yes | — | N/A |
 | `questweft_mekanism:factory_partial` | Factory lanes with partial work | Yes | — | — | — | N/A |
 | `questweft_mekanism:factory_processing` | Completed Mekanism factory operations | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:factory_usage` | Factory energy consumption (J/t) | Yes | Yes | Yes | Yes | N/A |
@@ -121,20 +123,24 @@ This index lists English task labels from the preview source trees. Optional dep
 | `questweft_mekanism:fission_damage` | Fission reactor damage (percent) | — | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:fission_formed` | Formed fission reactor | — | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:fission_fuel` | Fissile fuel stock (mB) | — | Yes | Yes | Yes | N/A |
-| `questweft_mekanism:fission_heated` | Fission heated coolant (mB) | — | Yes | — | — | N/A |
+| `questweft_mekanism:fission_gas_coolant` | Fission gas coolant (mB) | — | — | Yes | — | N/A |
+| `questweft_mekanism:fission_heated` | Fission heated coolant (mB) | — | Yes | Yes | — | N/A |
+| `questweft_mekanism:fission_temperature` | Fission casing temperature (K) | — | — | Yes | — | N/A |
 | `questweft_mekanism:fission_waste` | Reactor nuclear waste stock (mB) | — | Yes | Yes | Yes | N/A |
-| `questweft_mekanism:fission_water` | Fission cooling water (mB) | — | Yes | — | — | N/A |
+| `questweft_mekanism:fission_water` | Fission cooling water (mB) | — | Yes | Yes | — | N/A |
 | `questweft_mekanism:fusion_burning` | Fusion reactor burning | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:fusion_case` | Fusion casing temperature (K) | Yes | Yes | Yes | Yes | N/A |
-| `questweft_mekanism:fusion_deuterium` | Fusion deuterium (mB) | — | Yes | — | — | N/A |
+| `questweft_mekanism:fusion_deuterium` | Fusion deuterium stock (mB) | — | Yes | Yes | — | N/A |
 | `questweft_mekanism:fusion_formed` | Formed fusion reactor | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:fusion_fuel` | Fusion D-T fuel stock (mB) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:fusion_injection` | Fusion configured injection (mB/t) | — | — | Yes | — | N/A |
 | `questweft_mekanism:fusion_plasma` | Fusion plasma temperature (K) | Yes | Yes | Yes | Yes | N/A |
-| `questweft_mekanism:fusion_steam` | Fusion steam stored (mB) | — | Yes | — | — | N/A |
-| `questweft_mekanism:fusion_tritium` | Fusion tritium (mB) | — | Yes | — | — | N/A |
-| `questweft_mekanism:fusion_water` | Fusion cooling water (mB) | — | Yes | — | — | N/A |
+| `questweft_mekanism:fusion_steam` | Fusion steam stock (mB) | — | Yes | Yes | — | N/A |
+| `questweft_mekanism:fusion_tritium` | Fusion tritium stock (mB) | — | Yes | Yes | — | N/A |
+| `questweft_mekanism:fusion_water` | Fusion cooling water (mB) | — | Yes | Yes | — | N/A |
 | `questweft_mekanism:gas_stored` | Stored gas (mB) | Yes | — | — | — | N/A |
 | `questweft_mekanism:machine_active` | Mekanism machine active | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:machine_output` | Machine primary items produced | — | — | Yes | — | N/A |
 | `questweft_mekanism:machine_processing` | Completed Mekanism machine operations | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:matrix_capacity` | Induction Matrix capacity (J) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:matrix_capacity_fe` | Induction Matrix capacity (FE) | Yes | Yes | Yes | Yes | N/A |
@@ -147,18 +153,21 @@ This index lists English task labels from the preview source trees. Optional dep
 | `questweft_mekanism:matrix_storage` | Induction Matrix capacity (J) | Yes | — | — | — | N/A |
 | `questweft_mekanism:matrix_transfer` | Induction Matrix transfer limit (J/t) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:miner_active` | Digital Miner active | Yes | Yes | Yes | Yes | N/A |
-| `questweft_mekanism:miner_output` | Drops collected by Digital Miner | — | — | — | Yes | N/A |
+| `questweft_mekanism:miner_output` | Drops collected by Digital Miner | — | — | Yes | Yes | N/A |
+| `questweft_mekanism:pigment_extracted` | Pigment extracted (mB) | — | — | Yes | — | N/A |
 | `questweft_mekanism:pipe_capacity` | Pipe network capacity (mB) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:pipe_fluid` | Pipe network buffer (mB) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:pipe_nodes` | Mechanical Pipe count | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:pipe_transfer` | Pipe network output (mB/t) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:qio_capacity` | QIO item capacity | — | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:qio_drives` | QIO drives installed | — | Yes | Yes | Yes | N/A |
-| `questweft_mekanism:qio_export` | Items dispatched from QIO | — | — | — | Yes | N/A |
-| `questweft_mekanism:qio_import` | Items imported into QIO | — | — | — | Yes | N/A |
+| `questweft_mekanism:qio_export` | Items dispatched from QIO | — | — | Yes | Yes | N/A |
+| `questweft_mekanism:qio_import` | Items imported into QIO | — | — | Yes | Yes | N/A |
 | `questweft_mekanism:qio_stock` | QIO items stored | — | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:qio_type_capacity` | QIO item type capacity | — | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:qio_types` | QIO distinct stored item types | — | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:slurry_cleaned` | Washed slurry produced (mB) | — | — | Yes | — | N/A |
+| `questweft_mekanism:slurry_used` | Slurry used for washing (mB) | — | — | Yes | — | N/A |
 | `questweft_mekanism:sps_antimatter` | SPS antimatter stored (mB) | — | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:sps_antimatter_produced` | SPS antimatter produced (total mB) | — | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:sps_consumption` | SPS polonium consumed (mB per 20 ticks) | — | Yes | Yes | Yes | N/A |
@@ -167,7 +176,7 @@ This index lists English task labels from the preview source trees. Optional dep
 | `questweft_mekanism:sps_master` | SPS reaction source (bind here) | — | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:sps_polonium_consumed` | SPS polonium consumed (total mB) | — | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:sps_production` | SPS antimatter produced (mB per 20 ticks) | — | Yes | Yes | Yes | N/A |
-| `questweft_mekanism:transporter_delivery` | Items delivered by transporter | — | — | — | Yes | N/A |
+| `questweft_mekanism:transporter_delivery` | Items delivered by transporter | — | — | Yes | Yes | N/A |
 | `questweft_mekanism:transporter_nodes` | Logistical transporter count | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:tube_capacity` | Tube network capacity (mB) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:tube_chemical` | Tube network buffer (mB) | Yes | Yes | Yes | Yes | N/A |
@@ -175,12 +184,14 @@ This index lists English task labels from the preview source trees. Optional dep
 | `questweft_mekanism:tube_transfer` | Tube network output (mB/t) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:turbine_blades` | Turbine rotor blades | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:turbine_coils` | Turbine electromagnetic coils | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:turbine_condensate` | Turbine water stock (mB) | — | — | Yes | — | N/A |
 | `questweft_mekanism:turbine_condensers` | Turbine saturating condensers | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:turbine_flow` | Industrial Turbine steam flow (mB/t) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:turbine_formed` | Formed industrial turbine | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:turbine_input` | Turbine steam accepted (mB/t) | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:turbine_power` | Turbine generation (J/t) | — | — | Yes | — | N/A |
 | `questweft_mekanism:turbine_production` | Turbine production (J/t) | — | Yes | — | — | N/A |
-| `questweft_mekanism:turbine_steam` | Turbine steam stored (mB) | — | Yes | — | — | N/A |
+| `questweft_mekanism:turbine_steam` | Turbine steam stock (mB) | — | Yes | Yes | — | N/A |
 | `questweft_mekanism:turbine_vents` | Turbine vents | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:upgrades` | Installed Mekanism upgrades | Yes | Yes | Yes | Yes | N/A |
 
@@ -229,7 +240,7 @@ This index lists English task labels from the preview source trees. Optional dep
 | `questweft_ae2:p2p` | AE2 · Linked P2P outputs | Yes | Yes | Yes | Yes | N/A |
 | `questweft_ae2:p2p_channels` | AE2 · Channels carried by linked ME tunnel outputs | — | Yes | Yes | Yes | N/A |
 | `questweft_ae2:patterns` | AE2 · Patterns for item | Yes | Yes | Yes | Yes | N/A |
-| `questweft_ae2:peak_channel_percent` | AE2 · Highest active cable utilization | — | — | — | Yes | N/A |
+| `questweft_ae2:peak_channel_percent` | AE2 · Highest active cable utilization | — | — | Yes | Yes | N/A |
 | `questweft_ae2:peak_channel_use` | AE2 · Peak cable utilization (%) | Yes | — | — | — | N/A |
 | `questweft_ae2:power` | AE2 · Stored power (AE) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_ae2:power_capacity` | AE2 · Power capacity (AE) | Yes | Yes | Yes | Yes | N/A |
@@ -291,6 +302,6 @@ This index lists English task labels from the preview source trees. Optional dep
 
 - forge-1.12.2 — 154 task labels
 - forge-1.16.5 — 199 task labels
-- forge-1.20.1 — 211 task labels
-- neoforge-1.21.1 — 210 task labels
-- neoforge-26.1.2 — 49 task labels
+- forge-1.20.1 — 234 task labels
+- neoforge-1.21.1 — 211 task labels
+- neoforge-26.1.2 — 50 task labels

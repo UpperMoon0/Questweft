@@ -7,7 +7,7 @@ Each row describes implementation availability. [Validation](validation.md) reco
 | Item stock, inventory scopes | Yes | Yes | Yes | Yes | Yes |
 | Fluid stock | Forge fluid name | Registry ID | Registry ID | Registry ID | Registry ID |
 | Stored FE, loaded infrastructure | Yes | Yes | Yes | Yes | Yes |
-| Linked two-stage production | Yes | — | — | — | — |
+| Linked two-stage production | Yes | — | — | Yes | Yes |
 | Furnace activity | Burning fuel | Cooking progress | Lit | Lit | Lit |
 | Recipe ingredients consumed | — | — | Yes | — | — |
 | Typed output API | — | — | Units, fluids and jobs | Output quantities and jobs | Output quantities and jobs |
@@ -43,6 +43,10 @@ Each row describes implementation availability. [Validation](validation.md) reco
 - The 26.1.2 integrations currently include Refined Storage only. Review new upstream releases before changing support.
 
 See the [pack guide](pack-guide.md) for recipes, configuration, server tuning and upgrades.
+
+## Linked production on NeoForge
+
+Use `questweft:chain_production` for final items made across two explicitly linked machines owned by the same team. Set the input filter to the original ingredient and the output filter to the final product. Leave the recipe blank. A trusted provider must track the entire intermediate batch through both commits in one server tick. Moving matching stacks through a chest gives no credit. See the [provider contract](api.md#linked-production-on-neoforge).
 
 ## Forge 1.12.2 workshop
 

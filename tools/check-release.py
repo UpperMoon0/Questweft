@@ -52,7 +52,7 @@ def artifact_id(repo, target):
     return f"{name}-{target}"
 
 
-def check_pom(path, artifact, target, core):
+def check_pom(path, artifact, target, core, core_version=VERSION):
     data = path.read_bytes()
     require(b"_mapped_" not in data, "development mappings in POM")
     pom = ET.fromstring(data)
@@ -64,7 +64,7 @@ def check_pom(path, artifact, target, core):
     require(pom.findtext("{*}packaging", "jar") == "jar", "POM packaging")
     require(pom.findtext("{*}licenses/{*}license/{*}name") == "MIT", "POM license")
     deps = [gav(d) for d in pom.findall("{*}dependencies/{*}dependency")]
-    expected = [] if core else [(GROUP, f"questweft-{target}", VERSION)]
+    expected = [] if core else [(GROUP, f"questweft-{target}", core_version)]
     require([d for d in deps if d[0] == GROUP] == expected, f"Core dependency {deps}")
 
 
@@ -184,7 +184,7 @@ def check_jar(jar, repo, target):
     require(jar.read(lang.relative_to(resources).as_posix()) == lang.read_bytes(), "task labels")
 
 
-def check(repo, target, maven):
+def check(repo, target, maven, core_version=VERSION):
     build = repo / target / "build"
     artifact = artifact_id(repo.name, target)
     stem = f"{artifact}-{VERSION}"
@@ -194,7 +194,7 @@ def check(repo, target, maven):
     with ZipFile(path) as jar:
         check_jar(jar, repo, target)
     pom = build / "publications/mod/pom-default.xml"
-    check_pom(pom, artifact, target, repo.name == CORE)
+    check_pom(pom, artifact, target, repo.name == CORE, core_version)
     if maven and repo.name == CORE:
         stage = maven / GROUP.replace(".", "/") / artifact / VERSION
         for source, suffix in ((path, ".jar"), (pom, ".pom")):
@@ -206,7 +206,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("workspace", type=Path, nargs="?", default=Path(__file__).resolve().parents[2])
     parser.add_argument("--maven", type=Path, help="isolated file repository with the five Core JARs and POMs")
+    parser.add_argument("--candidate-commit", help="expect integration POMs to pin 0.0.1-candidate.<Core SHA>")
     args = parser.parse_args()
+    core_version = VERSION
+    if args.candidate_commit is not None:
+        if not re.fullmatch(r"[0-9a-f]{40}", args.candidate_commit):
+            parser.error("--candidate-commit requires a full lowercase Git SHA")
+        core_version += "-candidate." + args.candidate_commit
     for project, (project_id, upstream, _) in PROJECTS.items():
         root = args.workspace / project
         copy = (root / "CURSEFORGE.md").read_text(encoding="utf8")
@@ -216,6 +222,6 @@ if __name__ == "__main__":
             if port == "neoforge-26.1.2" and project not in (CORE, "Questweft-Refined-Storage"):
                 continue
             try:
-                check(root, port, args.maven)
+                check(root, port, args.maven, core_version)
             except Exception as error:
                 raise SystemExit(f"{project} {port}: {error}") from error

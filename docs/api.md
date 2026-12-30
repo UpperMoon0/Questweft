@@ -48,6 +48,10 @@ For items, set the first flag to false and use `Processing.recordQuantity(machin
 
 On NeoForge 1.21.1 use `Processing.registerChemical(id, icon, options)` for native chemical quantities in mB. Supply a map of chemical IDs to display components through the options supplier. Pass a fourth argument of `true` to enable a consumed item filter. Keep chemical IDs separate from fluid registry IDs.
 
+## Linked production on NeoForge
+
+On 1.21.1 and 26.1.2 call `CommittedChain.begin(first, token, input, produced)` after the first machine commits. Stop if it returns null. Carry that handle with the actual batch. After the second machine consumes the entire batch and commits its output, call `handle.finish(second, consumed, output)` on the server thread in the same tick. Never pair unrelated inventory observations. An attempted finish spends the handle even on a mismatch. A true result means the evidence passed validation. The quest must still be eligible at the second machine.
+
 ## Acceptance fixtures
 
 Use separate runs for each fixture. The test source sets are excluded from normal mod JARs.
