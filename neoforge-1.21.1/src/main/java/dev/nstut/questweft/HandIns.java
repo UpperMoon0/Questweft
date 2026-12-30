@@ -82,7 +82,7 @@ final class HandIns {
                 review(player, conflict);
                 return false;
             }
-            if (!journal.begin(request)) return false;
+            if (!SharedClaims.canPay(server, journal, team, task, player) || !journal.begin(request)) return false;
             int approved = player == null ? 0 : task.payout(player, amount);
             long expectedXp = approved > 0 ? (long) player.totalExperience + approved : -1;
             if (!debit.getAsBoolean()) {
@@ -196,6 +196,7 @@ final class HandIns {
             if (entry.stage() == PENDING && team.getTeamId().equals(r.team())
                     && ServerQuestFile.INSTANCE.getTask(r.task()) instanceof ProcessingTask task
                     && task.getQuest().getId() == r.quest() && team.getProgress(task) == r.before()
+                    && SharedClaims.canPay(server, journal, team, task, player)
                     && confirmed(server, player, task, operation)) {
                 var automatic = automaticRewards(team, task);
                 try (automatic) {
@@ -222,19 +223,25 @@ final class HandIns {
     }
 
     static int receipts(CommandContext<CommandSourceStack> context) {
+        return receipts(context, null);
+    }
+
+    static int receipts(CommandContext<CommandSourceStack> context, UUID after) {
         var source = context.getSource();
         if (!source.hasPermission(2)) return 0;
         try {
-            var open = journal(source.getServer()).open();
+            var page = journal(source.getServer()).page(after);
+            var open = page.entries();
             for (var entry : open) {
                 var r = entry.request();
                 source.sendSuccess(() -> Component.literal(entry.stage() + " " + r.operation()
                         + " player=" + (r.player() == null ? "provider" : r.player()) + " team=" + r.team()
                         + " quest=" + Long.toHexString(r.quest()) + " task=" + Long.toHexString(r.task())
-                        + " offer=" + r.amount() + " " + r.item() + " teamBefore=" + r.before()), false);
+                        + " offer=" + r.amount() + " " + r.item().substring(0, Math.min(160, r.item().length())) + " teamBefore=" + r.before()), false);
             }
-            source.sendSuccess(() -> Component.literal(open.size() + " open hand-in receipts"), false);
-            return open.size();
+            source.sendSuccess(() -> Component.literal(page.total() + " open hand-in receipts"
+                    + (page.next() == null ? "" : " · Next: /questweft receipts after " + page.next())), false);
+            return page.total();
         } catch (IOException failure) {
             LOG.error("Could not list hand-ins", failure);
             source.sendFailure(Component.literal("Could not read receipts. Check the server log."));

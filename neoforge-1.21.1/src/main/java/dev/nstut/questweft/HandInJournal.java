@@ -20,9 +20,10 @@ final class HandInJournal {
     }
 
     private final Path directory;
-    // Built once per server from disk. Operator listings always re-read the receipts.
+    // Built once per server from disk. Live writes maintain team, payer and operator indexes.
     private record Fence(long task, UUID owner, boolean payer) {}
     private final Map<Fence, Set<UUID>> fences = new HashMap<>();
+    private final NavigableMap<UUID, Entry> pending = new TreeMap<>();
     private boolean prepared;
     private IOException indexFailure;
 
@@ -36,6 +37,12 @@ final class HandInJournal {
 
     private void index(Entry entry) {
         var r = entry.request();
+        if (entry.pending()) pending.put(r.operation(), entry);
+        else pending.remove(r.operation());
+        if (r.item().equals("shared_xp")) {
+            index(new Fence(r.quest(), r.team(), false), r.operation(), blocks(entry));
+            if (r.player() != null) index(new Fence(r.quest(), r.player(), true), r.operation(), blocks(entry));
+        }
         index(new Fence(r.task(), r.team(), false), r.operation(), blocks(entry));
         if (r.player() != null) index(new Fence(r.task(), r.player(), true), r.operation(), blocks(entry));
     }
@@ -53,7 +60,7 @@ final class HandInJournal {
         if (!prepared) {
             prepared = true;
             try {
-                for (var entry : scan(true)) if (blocks(entry)) index(entry);
+                for (var entry : scan(true)) index(entry);
             } catch (IOException | DirectoryIteratorException | SecurityException failure) {
                 unavailable(failure);
             }
@@ -101,6 +108,17 @@ final class HandInJournal {
         if (entry == null || !entry.pending()) return false;
         write(new Entry(entry.request(), paid ? Stage.SETTLED : Stage.VOID));
         return true;
+    }
+
+    // Sorted exclusive cursor. Listing one page never reads the historical directory.
+    record Page(List<Entry> entries, int total, UUID next) {}
+    Page page(UUID after) throws IOException {
+        if (!ready()) throw indexFailure;
+        var iterator = (after == null ? pending : pending.tailMap(after, false)).values().iterator();
+        var rows = new ArrayList<Entry>(10);
+        while (rows.size() < 10 && iterator.hasNext()) rows.add(iterator.next());
+        return new Page(List.copyOf(rows), pending.size(),
+                iterator.hasNext() ? rows.getLast().request().operation() : null);
     }
 
     List<Entry> open() throws IOException { return scan(false); }

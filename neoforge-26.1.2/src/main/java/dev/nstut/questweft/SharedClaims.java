@@ -16,6 +16,31 @@ import java.util.UUID;
 public final class SharedClaims {
     private static final String MARKER = "questweft:last_shared_xp";
 
+    private static int points(net.minecraft.server.MinecraftServer server, Reward reward) {
+        var tag = new Json5Object();
+        reward.writeData(tag, server.registryAccess());
+        return Json5Util.getInt(tag, "xp").orElse(0);
+    }
+
+    // A manual claim can reset FTB progress even if the actual XP differed. Check
+    // the quest too, since editing away its reward must not lift that fence.
+    static boolean canPay(net.minecraft.server.MinecraftServer server, HandInJournal journal, TeamData team,
+                          ProcessingTask task, ServerPlayer player) throws IOException {
+        var quest = task.getQuest();
+        UUID payer = player == null ? null : player.getUUID();
+        UUID conflict = journal.conflict(quest.id, team.getTeamId(), payer);
+        for (var reward : quest.getRewards()) {
+            if (conflict != null) break;
+            conflict = journal.conflict(reward.id, team.getTeamId(), payer);
+            if (conflict == null && reward.getAutoClaimType() != dev.ftb.mods.ftbquests.quest.reward.RewardAutoClaim.DISABLED
+                    && (player == null || reward.getClass() != XPReward.class || !reward.isTeamReward()
+                    || points(server, reward) <= 0)) return false;
+        }
+        if (conflict == null) return true;
+        HandIns.review(player, conflict);
+        return false;
+    }
+
     static boolean recorded(net.minecraft.server.MinecraftServer server, HandInJournal.Request request) throws IOException {
         var file = ServerQuestFile.getInstance();
         if (file == null || !(file.getReward(request.task()) instanceof XPReward reward)
@@ -55,9 +80,7 @@ public final class SharedClaims {
         if (attempt == null || attempt.reward != reward || attempt.payer != player) return grant.getAsBoolean();
         if (attempt.started || !attempt.team.isRewardReadyToClaim(player.getUUID(), reward)) return false;
         var server = player.level().getServer();
-        var tag = new Json5Object();
-        reward.writeData(tag, server.registryAccess());
-        int xp = Json5Util.getInt(tag, "xp").orElse(0);
+        int xp = points(server, reward);
         if (xp <= 0) return false;
         attempt.before = attempt.team.getCompletionCount(reward.getQuest());
         attempt.expected = (long) player.totalExperience + xp;

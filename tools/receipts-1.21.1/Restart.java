@@ -50,7 +50,12 @@ public final class Restart {
         long reward = System.nanoTime();
         check(journal.begin(request));
         long payment = System.nanoTime();
+        var page = journal.page(null);
+        long listed = System.nanoTime();
+        check(page.entries().size() == 2 && page.total() == 2 && page.next() == null);
         check(journal.resolve(request.operation(),true,false));
+        check(journal.page(null).total() == 1);
+        System.out.println("first_page_ns=" + (listed - payment) + " open=2 resolved_remaining=1");
         check(operation(count-1).equals(journal.conflict(101,TEAM,null)));
         check(operation(count-1).equals(journal.conflict(101,new UUID(8,8),PAYER)));
         check(!journal.begin(new Request(operation(1),PAYER,TEAM,100,999,"minecraft:bread",3,0)));
