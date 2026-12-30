@@ -1,0 +1,7 @@
+[04:32:02] [Questweft receipt verification/INFO] [Questweft]: Prepared hand-in index in 38426780421 ns, 44 blocking receipts
+[04:32:03] [Server thread/INFO] [minecraft/DedicatedServer]: 44 open hand-in receipts
+[04:32:03] [Server thread/INFO] [minecraft/DedicatedServer]: Next page: /questweft receipts 71120000-0000-4000-8000-000000000015
+[04:32:03] [Server thread/INFO] [minecraft/DedicatedServer]: No open receipt for this operation.
+[04:32:03] [Server thread/INFO] [minecraft/DedicatedServer]: 44 open hand-in receipts
+[04:32:03] [Server thread/INFO] [minecraft/DedicatedServer]: Next page: /questweft receipts 71120000-0000-4000-8000-000000000028
+PASS one VOID, 44 PENDING, unchanged 100003 pairs, 14 XP, two bread and correct next page after removal

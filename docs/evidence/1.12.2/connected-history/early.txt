@@ -1,0 +1,11 @@
+> Could not read script '<trial>/WeftA/gradle/release.gradle' as it does not exist.
+Caused by: org.gradle.internal.resolve.ModuleVersionNotFoundException: Cannot resolve external dependency net.minecraftforge:accesstransformers:1.0.+ because no repositories are defined.
+[04:22:00] [Server thread/INFO] [minecraft/DedicatedServer]: WeftA joined the game
+[04:22:05] [Server thread/INFO] [minecraft/DedicatedServer]: WeftB joined the game
+[04:23:53] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[04:23:53] [Questweft receipt verification/ERROR] [Questweft]: Receipt index unavailable. Payments and reward claims blocked. Restore verified receipts and restart the server.
+java.io.IOException: Cannot verify hand-in 71120000-0000-4000-8000-000000012000: null
+Caused by: java.nio.channels.ClosedByInterruptException
+[04:23:53] [Server Shutdown Thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[04:22:06] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.HistoryClient:chat:32]: HISTORY_CHAT Payment and reward checks are starting. Try again after receipt verification.
+[04:22:13] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.HistoryClient:chat:32]: HISTORY_CHAT You do not have permission to use this command
