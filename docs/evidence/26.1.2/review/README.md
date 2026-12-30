@@ -135,3 +135,5 @@ These runs span several snapshots. Use each run's recorded pack or source hashes
 | #6 | [Installed profiles](../installed/) include server switching, upgrade and host recovery. The host test injects a previously guarded pending receipt into a stopped copy. The provider payment test exits during the live callback. |
 | #7 | [Active orders](../../../../tools/profile-26.1.2/) include encoded packets with timed checks enabled and disabled. The synthetic workload and the live client runs are different tests. |
 | #8 | [Chapter contents](adapter-current.txt) and [pack hashes](adapter-current.sha256) establish persistence across two starts. The checked goals are import assertions, with actual machine operation covered separately by adapter fixtures. |
+
+The [second packaged run](adapter-recheck.sha256) used Core 3c6627f. Both the first load and the cold restart produced the same [task IDs, types and thresholds](adapter-current.txt) as the previous pack. The comparison covers the full recorded output of ImportCheck, including its final task count.
