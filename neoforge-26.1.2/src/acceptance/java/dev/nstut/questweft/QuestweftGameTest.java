@@ -129,6 +129,28 @@ public class QuestweftGameTest {
         } catch (java.io.IOException failure) {
             throw new java.io.UncheckedIOException(failure);
         }
+        var instant = (MeasurementTask) type.create(91393, quest);
+        var terms = new de.marhali.json5.Json5Object();
+        terms.addProperty("sampling", 7);
+        instant.readData(terms, level.registryAccess());
+        var savedTerms = new de.marhali.json5.Json5Object();
+        instant.writeData(savedTerms, level.registryAccess());
+        var copyInstant = (MeasurementTask) type.create(91394, quest);
+        copyInstant.readData(savedTerms, level.registryAccess());
+        test.assertTrue(copyInstant.autoSubmitOnPlayerTick() == 7, "Lost saved cadence");
+        var wire = new net.minecraft.network.RegistryFriendlyByteBuf(io.netty.buffer.Unpooled.buffer(), level.registryAccess());
+        try {
+            instant.writeNetData(wire);
+            wire.writeInt(42);
+            copyInstant.readNetData(wire);
+            test.assertTrue(copyInstant.autoSubmitOnPlayerTick() == 7 && wire.readInt() == 42, "Cadence frame");
+        } finally { wire.release(); }
+        terms.addProperty("duration", 60);
+        instant.readData(terms, level.registryAccess());
+        test.assertTrue(instant.autoSubmitOnPlayerTick() == 1, "Timed task skipped a sample");
+        instant.readData(new de.marhali.json5.Json5Object(), level.registryAccess());
+        test.assertTrue(instant.autoSubmitOnPlayerTick() == 20, "Legacy default lost");
+        System.out.println("Questweft cadence saved=7 synced=7 timed=1 legacy=20");
         var aliasPos = pos.east();
         test.setBlock(aliasPos, Blocks.BARREL);
         var alias = (BarrelBlockEntity) level.getBlockEntity(test.absolutePos(aliasPos));
@@ -141,6 +163,69 @@ public class QuestweftGameTest {
             test.assertTrue(bindings.add(data.getTeamId(), alias), "Link alias");
             aliases.measure(data, level.getServer());
             test.assertTrue(data.getProgress(aliases) == 32, "Alias doubled the same stock");
+            // Use a distinct, non-proxy store. Both linked barrels expose this live hopper.
+            test.setBlock(pos.south(), Blocks.HOPPER);
+            var store = (net.minecraft.world.level.block.entity.HopperBlockEntity) level.getBlockEntity(test.absolutePos(pos.south()));
+            store.setItem(0, new ItemStack(Items.BREAD, 32));
+            test.assertTrue(bindings.add(data.getTeamId(), store), "Link physical store");
+            dev.nstut.questweft.api.Metrics.MultiProbe mounts = (endpoint, filter, seen) -> {
+                if (endpoint == store) return -1;
+                var scan = new dev.nstut.questweft.api.ExternalStock(endpoint, seen);
+                for (int i = 0; i < 2; i++)
+                    scan.mount(level, store.getBlockPos(), net.minecraft.core.Direction.UP, false, () -> store.getItem(0).getCount());
+                return scan.stock(() -> 64);
+            };
+            test.assertTrue(mounts.read(alias, "") == -3, "Unscoped backing escaped");
+            if (!TaskTypes.TYPES.containsKey(Identifier.parse("questweft:external_targets"))) {
+                var unavailable = UnavailableTask.fallback("questweft:external_targets").create(91397, quest);
+                var definition = new Json5Object();
+                definition.addProperty("type", "questweft:external_targets");
+                definition.addProperty("scope", "LINKED");
+                unavailable.readData(definition, level.registryAccess());
+                var encoded = new Json5Object();
+                unavailable.writeData(encoded, level.registryAccess());
+                test.assertTrue(unavailable instanceof UnavailableTask && encoded.toString().contains("LINKED")
+                        && encoded.toString().contains("questweft:external_targets"), "Missing storage adapter erased goal");
+            }
+            var syntaxKey = Identifier.parse("questweft:test_runtime_text");
+            if (!TaskTypes.TYPES.containsKey(syntaxKey)) {
+                dev.nstut.questweft.api.Metrics.registerCondition(syntaxKey.toString(), "minecraft:item/bread",
+                        endpoint -> endpoint, (entity, raw) -> true,
+                        new dev.nstut.questweft.api.EditorRules.Rule(dev.nstut.questweft.api.EditorRules.Kind.TEXT,
+                                false, false, "bad_text", id -> false));
+                dev.nstut.questweft.api.EditorRules.textSyntax(syntaxKey.toString(), "ore@1"::equals);
+            }
+            var syntaxTask = (MeasurementTask) TaskTypes.TYPES.get(syntaxKey).create(91396, quest);
+            var draft = new de.marhali.json5.Json5Object();
+            draft.addProperty("filter", "ore@2");
+            syntaxTask.readData(draft, level.registryAccess());
+            syntaxTask.measure(data, level.getServer());
+            test.assertTrue(data.getProgress(syntaxTask) == 0, "Imported text bypassed provider rule");
+            draft.addProperty("filter", "ore@1");
+            syntaxTask.readData(draft, level.registryAccess());
+            syntaxTask.measure(data, level.getServer());
+            test.assertTrue(data.getProgress(syntaxTask) == 1, "Valid text rejected");
+            var physicalKey = Identifier.parse("questweft:test_physical_identity");
+            if (!TaskTypes.TYPES.containsKey(physicalKey))
+                dev.nstut.questweft.api.Metrics.register(physicalKey.toString(), "minecraft:item/bread",
+                        (endpoint, ignored) -> 32, endpoint -> {
+                            if (!(endpoint instanceof BarrelBlockEntity b)) return null;
+                            var canonical = ALIASES.getOrDefault(b, b);
+                            return dev.nstut.questweft.api.Metrics.allowedBacking(endpoint, canonical) ? canonical : null;
+                        });
+            var physicalTask = (MeasurementTask) TaskTypes.TYPES.get(physicalKey).create(91395, quest);
+            physicalTask.readData(config, level.registryAccess());
+            physicalTask.measure(data, level.getServer());
+            test.assertTrue(data.getProgress(physicalTask) == 32, "Authorized identity skipped or doubled");
+            var mounted = new MeasurementTask(91391, quest, Identifier.parse("questweft:external_targets"), mounts);
+            mounted.readData(config, level.registryAccess());
+            mounted.measure(data, level.getServer());
+            test.assertTrue(data.getProgress(mounted) == 32, "Repeated external mount doubled stock");
+            var invalid = new MeasurementTask(91392, quest, Identifier.parse("questweft:external_targets"),
+                    (dev.nstut.questweft.api.Metrics.MultiProbe) (endpoint, filter, seen) -> endpoint == barrel ? 32 : -3);
+            invalid.readData(config, level.registryAccess());
+            invalid.measure(data, level.getServer());
+            test.assertTrue(data.getProgress(invalid) == 0, "Partial external sum escaped");
             test.assertTrue(bindings.release(level.dimension(), alias.getBlockPos()), "Unlink alias");
             test.assertTrue(bindings.bind(other.getTeamId(), alias), "Link rival alias");
             test.assertTrue(bindings.targetStatus(other.getTeamId(), aliases.selection) == Observation.Status.VALUE,
@@ -149,6 +234,11 @@ public class QuestweftGameTest {
                     "Foreign backing must report denied without resolving its location for the viewer");
             test.assertTrue(bindings.backingStatus(data.getTeamId(), barrel) == Observation.Status.VALUE,
                     "Owner lost access to backing");
+            mounted.measure(other, level.getServer());
+            test.assertTrue(other.getProgress(mounted) == 0, "Foreign external mount escaped");
+            bindings.release(level.dimension(), store.getBlockPos());
+            level.removeBlock(store.getBlockPos(), false);
+            System.out.println("Questweft physical mounts owner=32 rival=0 stale=0 unscoped=denied");
             aliases.measure(other, level.getServer());
             test.assertTrue(other.getProgress(aliases) == 0, "Alias exposed another team's inventory");
             System.out.println("Questweft alias deduplication and rival ownership passed, authorized proxy with denied backing");
@@ -325,6 +415,49 @@ public class QuestweftGameTest {
         test.assertTrue(data.getProgress(tasks.get(tasks.size() - 3)) == 7
                 && data.getProgress(tasks.get(tasks.size() - 2)) == 1
                 && data.getProgress(tasks.getLast()) == 6, "Secondary or repeated output miscounted");
+        var recipeToken = new Object();
+        var consumed = java.util.List.of(new ItemStack(Items.COAL), new ItemStack(Items.OAK_LOG, 2));
+        var actual = java.util.List.of(new ItemStack(Items.STICK, 2), new ItemStack(Items.APPLE));
+        Processing.recordRecipeBatch(furnace, "questweft:item_production", recipeToken, null, consumed, actual);
+        ResourceEvents.producedRecipeBatch(furnace, recipeToken, null, java.util.List.of(ItemStack.EMPTY), actual);
+        for (int repeat = 0; repeat < 2; repeat++)
+            ResourceEvents.producedRecipeBatch(furnace, recipeToken, null, consumed, actual);
+        test.assertTrue(data.getProgress(tasks.get(tasks.size() - 3)) == 10
+                && data.getProgress(tasks.get(tasks.size() - 2)) == 2
+                && data.getProgress(tasks.getLast()) == 8, "Multi-input result mismatch");
+        System.out.println("Questweft secondary input batch total=3 apple=1 stick=2 duplicate=0");
+        String saw = "questweft:test_saw";
+        var sawKey = Identifier.parse(saw);
+        if (!TaskTypes.TYPES.containsKey(sawKey)) Processing.register(saw, "minecraft:item/stick");
+        var operationGoal = (ProcessingTask) TaskTypes.TYPES.get(sawKey).create(91808, quest);
+        var conditions = new Json5Object();
+        conditions.addProperty("count", 50L);
+        conditions.addProperty("window", 200);
+        conditions.addProperty("input", "minecraft:oak_log");
+        conditions.addProperty("output", "minecraft:apple");
+        operationGoal.readData(conditions, level.registryAccess());
+        operationGoal.onCreated();
+        tasks.add(operationGoal);
+        for (int repeat = 0; repeat < 2; repeat++)
+            Processing.recordRecipeBatch(furnace, saw, recipeToken, null, consumed, actual);
+        test.assertTrue(data.getProgress(operationGoal) == 1, "Secondary operation double counted");
+        Processing.recordRecipeBatch(furnace, saw, new Object(), null, consumed, actual);
+        test.assertTrue(data.getProgress(operationGoal) == 2, "Second operation dropped");
+        conditions.addProperty("output", "minecraft:stick");
+        operationGoal.readData(conditions, level.registryAccess());
+        Processing.recordRecipeBatch(furnace, saw, new Object(), null, consumed, actual);
+        test.assertTrue(data.getProgress(operationGoal) == 1, "Old window carried into edited filter");
+        data.setProgress(operationGoal, 0);
+        Processing.recordRecipeBatch(furnace, saw, new Object(), null, consumed, actual);
+        test.assertTrue(data.getProgress(operationGoal) == 1, "Reset retained window events");
+        System.out.println("Questweft saw secondary operations=2 edited=1 reset=1");
+        Processing.recordRecipeBatch(furnace, saw, new Object(), null, java.util.List.of(), actual);
+        test.assertTrue(data.getProgress(operationGoal) == 1, "Fluid-only input satisfied an item filter");
+        conditions.addProperty("input", "");
+        operationGoal.readData(conditions, level.registryAccess());
+        data.setProgress(operationGoal, 0);
+        Processing.recordRecipeBatch(furnace, saw, new Object(), null, java.util.List.of(), actual);
+        test.assertTrue(data.getProgress(operationGoal) == 1, "Lost secondary result of fluid-only input");
         String orderId = "questweft:test_surrender";
         var orderKey = Identifier.parse(orderId);
         if (!TaskTypes.TYPES.containsKey(orderKey)) Processing.registerSurrender(orderId, "minecraft:item/bread");
@@ -484,6 +617,17 @@ public class QuestweftGameTest {
         var finalItems = new ItemStack(Items.IRON_NUGGET, 18);
         Processing.record(hopper, "questweft:chain_production", new Object(), null, ItemStack.EMPTY, finalItems);
         test.assertTrue(data.getProgress(tasks.get(7)) == 0, "Public single-machine callback forged chain proof");
+        String textKey = "questweft:text_fixture";
+        if (dev.nstut.questweft.api.EditorRules.forMetric(Identifier.parse(textKey)).optional()) {
+            dev.nstut.questweft.api.EditorRules.register(textKey, dev.nstut.questweft.api.EditorRules.Kind.TEXT,
+                    false, false, "invalid", id -> false);
+            dev.nstut.questweft.api.EditorRules.textSyntax(textKey, value -> value.equals("ore@1"));
+        }
+        var syntax = dev.nstut.questweft.api.EditorRules.forMetric(Identifier.parse(textKey));
+        test.assertTrue(syntax.problem("ore@1").isEmpty() && !syntax.problem("").isEmpty()
+                && !syntax.problem("ore@2").isEmpty()
+                && dev.nstut.questweft.api.EditorRules.forMetric(Identifier.parse("another:custom")).problem("opaque@3").isEmpty(),
+                "Text syntax leaked between providers");
         String customKey = "questweft:component_fixture";
         var componentRule = dev.nstut.questweft.api.EditorRules.forMetric(Identifier.parse(customKey));
         if (componentRule.kind() == dev.nstut.questweft.api.EditorRules.Kind.TEXT) {

@@ -75,6 +75,8 @@ public final class EditorFixture {
                 .map(dev.ftb.mods.ftblibrary.config.StringConfig.class::cast).findFirst().orElseThrow();
         var duration = fields.getValues().stream().filter(v -> v.id.equals("duration"))
                 .map(dev.ftb.mods.ftblibrary.config.IntConfig.class::cast).findFirst().orElseThrow();
+        var sampling = fields.getValues().stream().filter(v -> v.id.equals("sampling"))
+                .map(dev.ftb.mods.ftblibrary.config.IntConfig.class::cast).findFirst().orElseThrow();
         if (duration.parse(null, "") || duration.parse(null, "-") || duration.parse(null, "-1") || duration.parse(null, "2147483648")
                 || value.parse(null, "128 RPM") || duration.getValue() != 1200 || value.getValue() != 128L)
             throw new AssertionError("Invalid fields accepted or draft lost");
@@ -87,6 +89,14 @@ public final class EditorFixture {
             throw new AssertionError("Decimal parsing or scroll bounds");
         value.setCurrentValue(128L);
         duration.setCurrentValue(0);
+        sampling.setCurrentValue(7);
+        if (!preview.getStringForGUI("").getString().contains("every 7 ticks"))
+            throw new AssertionError("Interval preview");
+        duration.setCurrentValue(1200);
+        if (Picker.error(fields).isEmpty()) throw new AssertionError("Sparse timed sample");
+        sampling.setCurrentValue(0);
+        duration.setCurrentValue(0);
+        System.out.println("Questweft cadence preview every 7 ticks, sparse timed draft rejected");
         String instant = preview.getStringForGUI("").getString();
         if (!instant.contains("once") || !instant.contains("bread@north") || !instant.contains("128 items"))
             throw new AssertionError("One-time preview " + instant);

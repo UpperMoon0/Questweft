@@ -19,7 +19,11 @@ public final class EditorRules {
         /** Returns a translation key or the empty string when the complete draft is valid. */
         public String problem(String filter) {
             // Third-party probes own their text syntax, including literal @ characters.
-            if (kind == Kind.TEXT) return filter.isEmpty() && !optional ? error : "";
+            if (kind == Kind.TEXT) {
+                if (filter.isEmpty()) return optional ? "" : error;
+                var syntax = TEXT_SYNTAX.get(this);
+                return syntax == null || syntax.test(filter) ? "" : error;
+            }
             int bracket = filter.indexOf('[');
             if (bracket >= 0 && kind == Kind.ITEM) {
                 var validator = COMPONENTS.get(this);
@@ -86,6 +90,16 @@ public final class EditorRules {
         var result = Map.copyOf(source.get());
         if (result.containsKey("")) throw new IllegalArgumentException("Blank option " + id);
         return result;
+    }
+
+    private static final Map<Rule, Predicate<String>> TEXT_SYNTAX = new java.util.IdentityHashMap<>();
+
+    /** Opt a registered text rule into validation of complete nonempty drafts. Keep validators pure. */
+    public static void textSyntax(String metric, Predicate<String> syntax) {
+        Rule rule = RULES.get(ResourceLocation.parse(metric));
+        if (rule == null || rule.kind() != Kind.TEXT) throw new IllegalArgumentException("Expected text rule " + metric);
+        if (TEXT_SYNTAX.putIfAbsent(rule, Objects.requireNonNull(syntax)) != null)
+            throw new IllegalStateException("Duplicate text syntax for " + metric);
     }
 
     private static final Map<Rule, Predicate<String>> COMPONENTS = new java.util.IdentityHashMap<>();

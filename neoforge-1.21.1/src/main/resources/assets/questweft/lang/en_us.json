@@ -1,4 +1,13 @@
 {
+  "questweft.editor.sampling": "Instant check interval (1–20 ticks, 0 uses provider default)",
+  "questweft.editor.sampling_preview": " · every %s ticks",
+  "questweft.editor.sampling_timed": "Set the interval to 0. Timed goals check every tick.",
+  "ftbquests.task.questweft.external_targets": "Distinct external storage targets",
+  "ftbquests.task.questweft.external_targets.comparison": "Comparison",
+  "ftbquests.task.questweft.external_targets.threshold": "Storage targets",
+  "ftbquests.task.questweft.external_targets.duration": "Consecutive ticks",
+  "ftbquests.task.questweft.external_targets.filter": "Leave blank",
+  "questweft.metric.questweft.external_targets.low": "Connect distinct physical stores and confirm team access to each backing block.",
   "questweft.editor.payment_item": "Choose a registered payment item or enter its full ID, such as minecraft:bread.",
   "questweft.editor.chemical": "Chemical ID (optional)",
   "questweft.receipts.unavailable": "Rewards and payments paused. An operator must restore damaged payment records and restart the server.",

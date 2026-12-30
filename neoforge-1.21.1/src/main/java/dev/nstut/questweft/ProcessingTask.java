@@ -326,12 +326,24 @@ public final class ProcessingTask extends Task {
 
     public static void record(BlockEntity source, ResourceLocation key, Object operation, @org.jetbrains.annotations.Nullable ResourceLocation recipe,
                               ItemStack input, ItemStack output) {
-        if (key == null || key.getNamespace().equals("questweft") && switch (key.getPath()) {
+        if (requiresTypedEvent(key)) return;
+        quantity(source, key, operation, recipe, input, output, null, 1);
+    }
+
+    private static boolean requiresTypedEvent(ResourceLocation key) {
+        return key == null || key.getNamespace().equals("questweft") && switch (key.getPath()) {
             case "item_production", "fluid_production", "chain_production", "energy_generation",
                     "energy_consumption", "item_throughput", "item_delivery", "efficiency" -> true;
             default -> false;
-        } || dev.nstut.questweft.api.Processing.output(key) != null || dev.nstut.questweft.api.Processing.chemical(key)) return;
-        quantity(source, key, operation, recipe, input, output, null, 1);
+        } || dev.nstut.questweft.api.Processing.output(key) != null || dev.nstut.questweft.api.Processing.chemical(key);
+    }
+
+    public static void recipeBatch(BlockEntity source, ResourceLocation key, Object operation, ResourceLocation recipe,
+                                   java.util.Map<String, Long> inputs, java.util.Map<String, Long> outputs) {
+        boolean units = ResourceLocation.parse("questweft:item_production").equals(key);
+        if ((!units && requiresTypedEvent(key)) || inputs.isEmpty() || outputs.isEmpty()) return;
+        distributeMatching(source, key, operation, recipe, inputs::containsKey,
+                filter -> units ? outputs.getOrDefault(filter, 0L) : outputs.containsKey(filter) ? 1 : 0);
     }
 
     public static long basisPoints(long useful, long supplied) {
@@ -411,6 +423,11 @@ public final class ProcessingTask extends Task {
 
     private static void distribute(BlockEntity source, ResourceLocation key, Object operation, ResourceLocation recipe,
                                    ItemStack input, java.util.function.ToLongFunction<String> units) {
+        distributeMatching(source, key, operation, recipe, filter -> matches(filter, input), units);
+    }
+
+    private static void distributeMatching(BlockEntity source, ResourceLocation key, Object operation, ResourceLocation recipe,
+            java.util.function.Predicate<String> acceptsInput, java.util.function.ToLongFunction<String> units) {
         if (source == null || IN_PAYMENT.get() != null) return;
         if (!(source.getLevel() instanceof ServerLevel level) || !level.getServer().isSameThread()
                 || source.isRemoved() || operation == null) return;
@@ -426,7 +443,7 @@ public final class ProcessingTask extends Task {
         for (var task : state.processingTasks(file, key)) {
             if (task.exclusive || state.wasLocked(team, operation, task)) continue;
             if (!state.accepts(team, source, task.selection) || file.getTask(task.id) != task || (!task.recipe.isEmpty() && (recipe == null || !task.recipe.equals(recipe.toString())))
-                    || !matches(task.input, input)
+                    || !acceptsInput.test(task.input)
                     || data.isCompleted(task) || !data.canStartTasks(task.getQuest()) || !task.checkTaskSequence(data)) continue;
             long amount = units.applyAsLong(task.output);
             if (amount > 0 && data.getProgress(task) < task.getMaxProgress()) eligible.add(new Credit(task, amount));

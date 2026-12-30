@@ -24,6 +24,9 @@ public final class MeasurementTask extends Task {
     private final Metrics.Probe probe;
     private long threshold = 1;
     private int duration;
+    private int sampling;
+
+    private static int validInterval(int value) { return value >= 1 && value <= 20 ? value : 0; }
     int grace;
     private Comparison comparison = Comparison.MINIMUM;
     private String filter = "";
@@ -37,7 +40,9 @@ public final class MeasurementTask extends Task {
     @Override public TaskType getType() { return TaskTypes.TYPES.get(key); }
     @Override public int autoSubmitOnPlayerTick() {
         var display = Metrics.presentation(key);
-        return duration > 0 ? 1 : display == null ? 20 : display.interval();
+        if (duration > 0) return 1;
+        if (sampling != 0) return sampling;
+        return display == null ? 20 : display.interval();
     }
     private Condition condition() { return new Condition(threshold, comparison, duration); }
     @Override public long getMaxProgress() { return condition().maximum(); }
@@ -159,6 +164,8 @@ public final class MeasurementTask extends Task {
                         .setNameKey("questweft.editor.choose_resource");
         var ticks = group.add("duration", Picker.integer(0, Integer.MAX_VALUE), duration, v -> duration = v, 0);
         ticks.setNameKey("questweft.editor.ticks");
+        var interval = group.add("sampling", Picker.integer(0, 20), sampling, v -> sampling = v, 0);
+        interval.setNameKey("questweft.editor.sampling");
         group.add("grace", Picker.integer(0, Window.LIMIT), grace, v -> grace = v, 0).setNameKey("questweft.editor.grace");
         var mode = group.addEnum("comparison", comparison, v -> comparison = v,
                 NameMap.of(Comparison.MINIMUM, comparison == Comparison.INVALID ? Comparison.values()
@@ -185,6 +192,7 @@ public final class MeasurementTask extends Task {
             @Override String problem() {
                 String problem = draft.problem();
                 if (!problem.isEmpty()) return problem;
+                if (ticks.getValue() > 0 && interval.getValue() != 0) return "questweft.editor.sampling_timed";
                 if (mode.getValue() == Comparison.INVALID) return "questweft.editor.bad_comparison";
                 if (amount.getValue() > 1 && !draft.sumsMany() && dev.nstut.questweft.api.EditorRules.isFlag(key))
                     return "questweft.editor.flag";
@@ -198,7 +206,9 @@ public final class MeasurementTask extends Task {
             @Override public Component getStringForGUI(String ignored) {
                 var problem = problem();
                 if (!problem.isEmpty()) return Component.translatable(problem).withStyle(net.minecraft.ChatFormatting.RED);
-                return terms(mode.getValue(), amount.getValue(), resource(), ticks.getValue());
+                var title = terms(mode.getValue(), amount.getValue(), resource(), ticks.getValue());
+                return interval.getValue() == 0 ? title : title.copy().append(Component.translatable(
+                        "questweft.editor.sampling_preview", interval.getValue()));
             }
 
             @Override public void addInfo(TooltipList list) {
@@ -213,6 +223,7 @@ public final class MeasurementTask extends Task {
         tag.putString("filter", filter);
         tag.putLong("threshold", threshold);
         tag.putInt("duration", duration);
+        if (duration == 0 && sampling != 0) tag.putInt("sampling", sampling);
         tag.putInt("grace", grace);
         tag.putString("comparison", comparison.name());
     }
@@ -224,6 +235,7 @@ public final class MeasurementTask extends Task {
         filter = tag.getString("filter");
         threshold = tag.contains("threshold") ? Math.max(0, tag.getLong("threshold")) : 1;
         duration = Math.max(0, tag.getInt("duration"));
+        sampling = duration == 0 ? validInterval(tag.getInt("sampling")) : 0;
         grace = Math.max(0, tag.getInt("grace"));
         comparison = tag.contains("comparison") ? Comparison.parse(tag.getString("comparison")) : Comparison.MINIMUM;
     }
@@ -233,7 +245,8 @@ public final class MeasurementTask extends Task {
         selection.write(buf);
         buf.writeUtf(filter);
         buf.writeLong(threshold);
-        buf.writeInt(duration);
+        // Previous readers clamp negative durations to instant. Keep the frame length unchanged.
+        buf.writeInt(duration == 0 ? -sampling : duration);
         buf.writeInt(grace);
         buf.writeEnum(comparison);
     }
@@ -244,7 +257,9 @@ public final class MeasurementTask extends Task {
         selection.read(buf);
         filter = buf.readUtf();
         threshold = Math.max(0, buf.readLong());
-        duration = Math.max(0, buf.readInt());
+        int cadence = buf.readInt();
+        duration = Math.max(0, cadence);
+        sampling = validInterval(-cadence);
         grace = Math.max(0, buf.readInt());
         comparison = buf.readEnum(Comparison.class);
     }

@@ -119,6 +119,15 @@ public final class Processing {
         return ProcessingTask.surrender(source, ResourceLocation.parse(id), operation, offered, consume);
     }
 
+    /** One committed operation. Any consumed input and any actual result may satisfy the respective filters. */
+    public static void recordRecipeBatch(BlockEntity source, String id, Object operation, ResourceLocation recipe,
+                                         java.util.List<ItemStack> inputs, java.util.List<ItemStack> outputs) {
+        ResourceLocation key = ResourceLocation.tryParse(id);
+        if (key == null || key.getNamespace().equals("questweft") && key.getPath().equals("item_production")
+                || inputs == null || outputs == null || inputs.isEmpty() && outputs.isEmpty()) return;
+        ProcessingTask.recipeBatch(source, key, operation, recipe, ResourceEvents.recipeSide(inputs), ResourceEvents.recipeSide(outputs));
+    }
+
     /** Use the same operation object for all notifications of one completion in this server tick. */
     public static void record(BlockEntity source, String id, Object operation, @org.jetbrains.annotations.Nullable ResourceLocation recipe,
                               ItemStack input, ItemStack output) {

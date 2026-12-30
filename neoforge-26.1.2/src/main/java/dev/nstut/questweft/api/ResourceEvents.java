@@ -26,6 +26,19 @@ public final class ResourceEvents {
         if (!amounts.isEmpty()) ProcessingTask.batch(source, token, recipe, input, amounts);
     }
 
+    /** Credit accepted units once, regardless of how many consumed inputs match. */
+    public static void producedRecipeBatch(BlockEntity source, Object operation, Identifier recipe,
+                                            java.util.List<ItemStack> inputs, java.util.List<ItemStack> outputs) {
+        if (inputs == null || outputs == null) return;
+        ProcessingTask.recipeBatch(source, Identifier.parse("questweft:item_production"), operation, recipe,
+                recipeSide(inputs), quantities(outputs));
+    }
+
+    // A fluid-only side satisfies the wildcard but never a specific item filter.
+    static java.util.Map<String, Long> recipeSide(java.util.List<ItemStack> stacks) {
+        return stacks.isEmpty() ? java.util.Map.of("", 0L) : quantities(stacks);
+    }
+
     static java.util.Map<String, Long> quantities(java.util.List<ItemStack> accepted) {
         var amounts = new java.util.HashMap<String, Long>();
         for (var stack : accepted) {

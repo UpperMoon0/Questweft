@@ -40,6 +40,8 @@ public final class UnavailableTask extends Task {
 
     public static TaskType fallback(String id) {
         var key = ResourceLocation.tryParse(id);
+        // The shared task is registered by the first installed storage adapter.
+        if ("questweft:external_targets".equals(id) && !TaskTypes.TYPES.containsKey(key)) return type;
         if (key == null || !ADAPTERS.contains(key.getNamespace()) || TaskTypes.TYPES.containsKey(key)
                 || ModList.get().isLoaded(key.getNamespace())
                 && ModList.get().isLoaded(OPTIONAL.getOrDefault(key, key.getNamespace()))) return null;

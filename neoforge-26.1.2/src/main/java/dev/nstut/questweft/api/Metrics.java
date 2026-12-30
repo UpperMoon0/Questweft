@@ -16,13 +16,23 @@ public final class Metrics {
 
     private static final class Scope {
         Failure reason = Failure.UNKNOWN;
+        BlockEntity endpoint;
+        java.util.function.Predicate<BlockEntity> authorize;
     }
     private static final ThreadLocal<Scope> scope = new ThreadLocal<>();
 
     /** Capture one identity resolution or probe read, including nested reads and exceptional exits. */
     public static <T> Result<T> inspect(java.util.function.Supplier<T> operation) {
+        return inspect(null, null, operation);
+    }
+
+    /** Bind an authorization callback to one synchronous inspection. */
+    public static <T> Result<T> inspect(BlockEntity endpoint, java.util.function.Predicate<BlockEntity> authorize,
+                                        java.util.function.Supplier<T> operation) {
         Scope outer = scope.get();
         Scope current = new Scope();
+        current.endpoint = endpoint;
+        current.authorize = authorize;
         scope.set(current);
         try {
             T value = operation.get();
@@ -53,12 +63,39 @@ public final class Metrics {
     }
 
     /** Deduplicate shared physical parts across this evaluation. Use stable equality keys.
-     * Return -2 for a duplicate view and -1 for unknown. Add keys only for measured parts. */
+     * Return -2 for a duplicate view, -1 for inapplicable and -3 to invalidate the entire aggregate. Add keys only for measured parts. */
     public interface MultiProbe extends Probe {
         long readUnique(BlockEntity target, String filter, java.util.Set<Object> seen);
         @Override default long read(BlockEntity target, String filter) {
             return readUnique(target, filter, new java.util.HashSet<>());
         }
+    }
+
+    /** Check every physical store before reading it. Outside the authorized probe this fails closed. */
+    public static boolean allowedBacking(BlockEntity endpoint, BlockEntity backing) {
+        Scope current = scope.get();
+        return endpoint != null && current != null && current.endpoint == endpoint && current.authorize != null
+                && backing != null && current.authorize.test(backing);
+    }
+
+    private static final java.util.List<MultiProbe> external = new java.util.ArrayList<>();
+
+    /** Common setup. Return -1 for unsupported endpoints. Add only live authorized physical block entities. */
+    public static void externalTargets(MultiProbe provider) {
+        java.util.Objects.requireNonNull(provider);
+        if (external.isEmpty()) {
+            String id = "questweft:external_targets";
+            EditorRules.register(id, EditorRules.Kind.NONE, true, false, "questweft.editor.empty", key -> false);
+            register(id, "minecraft:block/barrel_top", (MultiProbe) (entity, filter, seen) -> {
+                if (!filter.isEmpty()) return unavailable(Failure.FILTER);
+                for (var probe : external) {
+                    long value = probe.readUnique(entity, filter, seen);
+                    if (value != -1) return value;
+                }
+                return -1;
+            });
+        }
+        external.add(provider);
     }
 
     /** Common setup only. All fields are optional extensions to the existing probe model. */
@@ -93,8 +130,9 @@ public final class Metrics {
         java.util.Objects.requireNonNull(identity);
         EditorRules.register(id, filter.kind(), filter.optional(), filter.sided(), filter.error(), filter.accepts());
         EditorRules.flag(id);
+        var registered = EditorRules.forMetric(Identifier.parse(id));
         register(id, icon, (entity, value) -> {
-            if (!filter.problem(value).isEmpty()) return unavailable(Failure.FILTER);
+            if (!registered.problem(value).isEmpty()) return unavailable(Failure.FILTER);
             return detector.test(entity, value) ? 1 : 0;
         }, identity);
     }

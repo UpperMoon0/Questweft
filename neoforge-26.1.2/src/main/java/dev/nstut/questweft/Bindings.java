@@ -310,7 +310,8 @@ final class Bindings extends SavedData {
     }
 
     private static Object handler(Identifier key, BlockEntity entity, String filter) {
-        if (!key.getNamespace().equals("questweft")) return entity;
+        if (!key.getNamespace().equals("questweft") || !(key.getPath().equals("items")
+                || key.getPath().equals("fluid") || key.getPath().equals("energy"))) return entity;
         net.minecraft.core.Direction face = Face.of(filter);
         var level = entity.getLevel();
         var pos = entity.getBlockPos();
@@ -397,6 +398,24 @@ final class Bindings extends SavedData {
         return resolve(location(target)) == target ? Observation.Status.VALUE : Observation.Status.UNKNOWN;
     }
 
+    private final class BackingCheck implements java.util.function.Predicate<BlockEntity> {
+        final UUID team;
+        Set<Object> stores;
+        Observation.Status status = Observation.Status.VALUE;
+
+        BackingCheck(UUID team) { this.team = team; }
+
+        @Override public boolean test(BlockEntity target) {
+            if (status != Observation.Status.VALUE) return false;
+            status = target.isRemoved() || target.getLevel() == null || target.getLevel().getServer() != server
+                    ? Observation.Status.UNKNOWN : backingStatus(team, target);
+            if (status != Observation.Status.VALUE) return false;
+            if (stores == null) stores = Collections.newSetFromMap(new IdentityHashMap<>());
+            stores.add(target);
+            return true;
+        }
+    }
+
     Observation.Status unavailable(UUID team, Selection sel, Metrics.Failure reason) {
         var status = targetStatus(team, sel);
         if (status != Observation.Status.VALUE) return status;
@@ -422,6 +441,9 @@ final class Bindings extends SavedData {
         Subscription sub = new Subscription(data.getTeamId(), task, condition, filter, sel.scope, sel.aggregation, sel.radius, sel.dimension, sel.corners);
         if (current.containsKey(sub)) return;
         Set<Object> seen = Collections.newSetFromMap(new IdentityHashMap<>());
+        // A backing may itself be a later endpoint or the identity returned by the resolver.
+        // Keep physical continuity separate from logical deduplication until the scan ends.
+        Set<Object> physical = condition.duration() > 0 ? Collections.newSetFromMap(new IdentityHashMap<>()) : null;
         long reading = -1;
         Metrics.Failure failureReason = Metrics.Failure.UNKNOWN;
         var backingAccess = Observation.Status.VALUE;
@@ -471,12 +493,18 @@ final class Bindings extends SavedData {
                 Object identity;
                 Snapshot snapshot;
                 try {
-                    var source = Metrics.inspect(() -> Metrics.identity(key, entity));
+                    var check = new BackingCheck(sub.team);
+                    var source = Metrics.inspect(entity, check, () -> Metrics.identity(key, entity));
+                    if (check.status != Observation.Status.VALUE) { backingAccess = check.status; reading = -1; break; }
+                    if (physical != null && check.stores != null) physical.addAll(check.stores);
                     identity = source.value();
                     if (identity == null && source.reason() != Metrics.Failure.UNKNOWN) failureReason = source.reason();
                     if (identity == null || (!(probe instanceof StockProbe) && seen.contains(identity))) continue;
-                    if (parts != null && probe instanceof Metrics.MultiProbe multi) {
-                        var result = Metrics.inspect(() -> multi.readUnique(entity, filter, parts));
+                    if (probe instanceof Metrics.MultiProbe multi) {
+                        var result = Metrics.inspect(entity, check, () -> multi.readUnique(entity, filter, parts == null ? new HashSet<>() : parts));
+                        if (check.status != Observation.Status.VALUE) { backingAccess = check.status; reading = -1; break; }
+                        if (physical != null && check.stores != null) physical.addAll(check.stores);
+                        if (result.value() <= -3) { reading = -1; break; }
                         if (result.value() == -2) continue;
                         if (result.value() < 0) {
                             if (result.reason() != Metrics.Failure.UNKNOWN) failureReason = result.reason();
@@ -509,9 +537,11 @@ final class Bindings extends SavedData {
                     }
                     if (snapshot == null) {
                         var sampleView = view;
-                        var result = Metrics.inspect(() -> read(request, probe, sampleView));
+                        var result = Metrics.inspect(entity, check, () -> read(request, probe, sampleView));
+                        if (check.status != Observation.Status.VALUE) { backingAccess = check.status; reading = -1; break; }
+                        if (physical != null && check.stores != null) physical.addAll(check.stores);
                         snapshot = new Snapshot(backing, result.value(), result.reason());
-                        readings.put(request, snapshot);
+                        if (check.stores == null) readings.put(request, snapshot);
                     }
                     if (probe instanceof StockProbe && dev.nstut.questweft.api.StockIdentity.registered(entity))
                         identity = snapshot.backing;
@@ -533,6 +563,7 @@ final class Bindings extends SavedData {
             }
         }
         if (sel.aggregation == Selection.Aggregate.INVALID) reading = -1;
+        if (physical != null) seen.addAll(physical);
         var before = previous.get(sub);
         long old = data.getProgress(task);
         boolean consecutive = before != null && before.sources.size() == seen.size() && before.sources.stream().allMatch(ref -> seen.contains(ref.get())) && before.published == old;

@@ -81,6 +81,8 @@ public final class EditorFixture {
         value.updateValue(128L);
         var duration = fields.getValues().stream().filter(v -> v.id.equals("duration"))
                 .map(dev.ftb.mods.ftblibrary.client.config.editable.EditableInt.class::cast).findFirst().orElseThrow();
+        var sampling = fields.getValues().stream().filter(v -> v.id.equals("sampling"))
+                .map(dev.ftb.mods.ftblibrary.client.config.editable.EditableInt.class::cast).findFirst().orElseThrow();
         var preview = fields.getValues().stream().filter(v -> v.id.equals("preview"))
                 .map(dev.ftb.mods.ftblibrary.client.config.editable.EditableString.class::cast).findFirst().orElseThrow();
         for (var text : java.util.List.of("", "+", "-", "-1", " 1", "9223372036854775808"))
@@ -92,6 +94,14 @@ public final class EditorFixture {
             throw new AssertionError("Decimal parsing or scroll bounds");
         value.updateValue(128L);
         duration.updateValue(0);
+        sampling.updateValue(7);
+        if (!preview.getStringForGUI("").getString().contains("every 7 ticks"))
+            throw new AssertionError("Interval preview");
+        duration.updateValue(1200);
+        if (Picker.error(fields).isEmpty()) throw new AssertionError("Sparse timed sample");
+        sampling.updateValue(0);
+        duration.updateValue(0);
+        System.out.println("Questweft cadence preview every 7 ticks, sparse timed draft rejected");
         String instant = preview.getStringForGUI("").getString();
         if (!instant.contains("once") || !instant.contains("bread@north") || !instant.contains("128 items"))
             throw new AssertionError("One-time preview " + instant);
