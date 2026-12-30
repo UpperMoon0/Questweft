@@ -43,3 +43,5 @@ HAND_IN_EULA=true bash tools/forge-1.20.1/hand-in/run.sh build/hand-in-reduced-n
 ```
 
 A real Forge XP event cuts a manual team award from seven to three. The repeatable quest resets, but both teammates' new payment IDs and a linked provider must stay blocked while the grant is pending. The [three-process regression](../../../docs/evidence/1.20.1/review/reduced.md) includes a controlled repair and a second cycle.
+
+The optional transfer case adds two forced exits, offline ownership change, solo refusal, rejoin, disbanding, recreation and a manual refund followed by a void. See the [four-phase procedure](../../../docs/evidence/1.20.1/review/transfer.md). Run in a private build directory when testing other profiles concurrently.

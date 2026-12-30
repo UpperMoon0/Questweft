@@ -6,7 +6,7 @@ The implementation starts at [62194d6](https://github.com/UpperMoon0/Questweft/c
 
 | Scope | Evidence |
 | --- | --- |
-| #2 shared ownership and payments | [Gating, proxy identity and recovery](review/README.md), [two automatic cycles](auto-repeat/README.md), [reduced manual XP](review/reduced.md), [dedicated first transactions](review/dedicated.md) |
+| #2 shared ownership and payments | [Gating, proxy identity and recovery](review/README.md), [party transfer and disbanding](review/transfer.md), [two automatic cycles](auto-repeat/README.md), [reduced manual XP](review/reduced.md), [dedicated first transactions](review/dedicated.md) |
 | #3 operation and condition controls | [Committed quantities, linked routes, furnace and stock checks](review/combined-round2.txt) |
 | #4 editor and feedback | [Blank chapter and cancel](menu/README.md), [native submission and restart](submission/README.md), [player diagnostics](diagnostics/README.md) |
 | #5 providers and scripting | [Independent Forge mod](review/README.md#independent-extension), [KubeJS](packaged/README.md) |

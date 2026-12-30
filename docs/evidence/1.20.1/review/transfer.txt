@@ -1,0 +1,11 @@
+HAND_IN_HALT transfer operation=a71c83d9-0478-3e37-baa9-fd336790d6a8
+HAND_IN_DISK transfer crash bread=12/12/9 xp=0/0/0 stages=['PENDING']
+HAND_IN_TRANSFER offline C, A to B, refused solo and B, C rejoined 3 units
+HAND_IN_HALT transfer operation=d90b2981-b80c-313d-a9e5-78dbbd6df30d
+HAND_IN_DISK transfer move bread=12/12/6 xp=0/0/0 stages=['PENDING', 'SETTLED']
+HAND_IN_TRANSFER disbanded=dc0e4752-2568-4b49-b742-05f6a0ef6a06 recreated=ca486cb0-0828-4819-9057-9e0301a82c2d pending=1 shared=0
+HAND_IN_PASS transfer recover
+HAND_IN_DISK transfer recover bread=12/12/9 xp=0/0/0 stages=['SETTLED', 'VOID']
+HAND_IN_TRANSFER restarted shared=0 pending=0 refunded=3 bread=9 personal=3
+HAND_IN_PASS transfer verify
+HAND_IN_DISK transfer verify bread=12/12/9 xp=0/0/0 stages=['SETTLED', 'VOID']

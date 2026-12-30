@@ -104,6 +104,22 @@ def audit_repeat(root, phase):
 def audit(root, phase):
     if root.name in ("world-reduced", "world-repeat", "world-load10000", "world-load100000"):
         return audit_repeat(root, phase)
+    if root.name == "world-transfer":
+        held = 6 if phase == "move" else 9
+        player(root, PAYER, 0, 12)
+        player(root, MATE, 0, 12)
+        player(root, THIRD, 0, held)
+        stages = []
+        for path in (root / "questweft/hand-ins").glob("*.receipt"):
+            data = path.read_bytes()
+            require(crc32(data[:-8]) == int.from_bytes(data[-8:], "big"), "transfer checksum")
+            require(str(THIRD).encode() in data, "wrong transfer payer")
+            stage, = (name for name in ("SETTLED", "PENDING", "VOID") if data[:-8].endswith(name.encode()))
+            stages.append(stage)
+        expected = ["PENDING"] if phase == "crash" else ["SETTLED", "PENDING" if phase == "move" else "VOID"]
+        require(sorted(stages) == sorted(expected), "wrong transfer stages")
+        print(f"HAND_IN_DISK transfer {phase} bread=12/12/{held} xp=0/0/0 stages={sorted(stages)}")
+        return
     if root.name == "world-party":
         return audit_party(root, phase)
     if root.name == "world-events" and phase == "live":

@@ -16,7 +16,7 @@ for step in "$@"; do
         events) phases=(live) ;;
         load10000|load100000) phases=(first) ;;
         repeat|reduced) phases=(first second verify) ;;
-        party) phases=(crash move recover verify) ;;
+        party|transfer) phases=(crash move recover verify) ;;
         before|removed|credited|xp|claim|split) phases=(crash recover verify) ;;
         *) exit 2 ;;
     esac

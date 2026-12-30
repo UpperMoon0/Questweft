@@ -69,6 +69,7 @@ public final class HandInServer {
     @SubscribeEvent public static void saved(PlayerEvent.SaveToFile event) {
         if (event.getEntity() instanceof Payer) {
             interrupt("removed");
+            interrupt("transfer");
             if (PHASE.equals("crash")) interrupt("party");
         }
     }
@@ -95,6 +96,10 @@ public final class HandInServer {
         var other = new Payer(level, "WeftB");
         if (STEP.equals("repeat") || LOAD || REDUCED) {
             repeat(server, payer, other);
+            return;
+        }
+        if (STEP.equals("transfer")) {
+            transfer(server, payer, other, new Payer(level, "WeftC"));
             return;
         }
         if (STEP.equals("party")) {
@@ -269,6 +274,111 @@ public final class HandInServer {
         task.onCreated();
         ServerQuestFile.INSTANCE.refreshIDMap();
         return task;
+    }
+
+    private static void transfer(MinecraftServer server, Payer a, Payer b, Payer c) throws Exception {
+        var manager = dev.ftb.mods.ftbteams.data.TeamManagerImpl.INSTANCE;
+        var file = ServerQuestFile.INSTANCE;
+        var journal = HandIns.journal(server);
+        var level = server.overworld();
+        var pos = new BlockPos(0, 100, 0);
+        level.getChunkAt(pos);
+        var members = java.util.List.of(a,b,c);
+        boolean initial = PHASE.equals("crash");
+        if (initial) {
+            for (var p : members) {
+                manager.playerLoggedIn(null, p.getUUID(), p.getGameProfile().getName());
+                p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BREAD, 12));
+                server.getPlayerList().save(p);
+            }
+            var party = manager.createParty(a, "Transfer");
+            party.join(b);
+            party.join(c);
+            var chapter = new Chapter(0x753001, file, file.getDefaultChapterGroup());
+            chapter.onCreated();
+            personal(chapter, level, MOVE);
+            var q = new Quest(TASK - 1, chapter);
+            q.onCreated();
+            var task = TaskTypes.TYPES.get(ResourceLocation.parse("questweft:hand_in")).createTask(TASK, q);
+            var terms = new CompoundTag();
+            terms.putLong("count", 3);
+            terms.putString("output", "minecraft:bread");
+            task.readData(terms);
+            task.onCreated();
+            file.refreshIDMap();
+            level.setBlockAndUpdate(pos, Blocks.BARREL.defaultBlockState());
+            check(Bindings.of(server).bind(party.getTeamId(), level.getBlockEntity(pos)), "Transfer link");
+        } else {
+            for (var p : members) check(server.getPlayerList().load(p) != null, "Missing transfer player");
+        }
+        var party = (dev.ftb.mods.ftbteams.data.PartyTeam) manager.getTeamForPlayerID(a.getUUID()).orElseThrow();
+        var team = file.getOrCreateTeamData(a);
+        var personal = (ProcessingTask) file.getTask(MOVE);
+        var shared = (ProcessingTask) file.getTask(TASK);
+        check(party.getMembers().size() == 3 && party.getTeamId().equals(team.getTeamId()), "Missing party");
+        if (initial) {
+            for (var p : members) manager.playerLoggedOut(p);
+            checkpoint(server);
+            armed = true;
+            personal.payPersonal(team, server, c, 3, OP);
+            throw new AssertionError("Missed personal interruption");
+        }
+        check(personal.personalProgress(c) == 3 && personal.personalProgress(a) == 0
+                && personal.personalProgress(b) == 0, "Personal units moved");
+        if (PHASE.equals("move")) {
+            party.transferOwnership(a.createCommandSourceStack(), b.getGameProfile());
+            check(party.isOwner(b.getUUID()) && !party.isOwner(a.getUUID()), "Ownership did not transfer");
+            party.leave(c.getUUID());
+            var solo = file.getOrCreateTeamData(c);
+            check(!solo.getTeamId().equals(team.getTeamId()) && HandIns.resume(server, c, solo, OP)
+                    && HandIns.resume(server, b, team, OP) && journal.read(OP).stage() == HandInJournal.Stage.PENDING
+                    && solo.getProgress(personal) == 0 && team.getProgress(personal) == 0, "Cross-party personal credit");
+            party.join(c);
+            check(HandIns.resume(server, c, file.getOrCreateTeamData(c), OP)
+                    && journal.read(OP).stage() == HandInJournal.Stage.SETTLED && team.getProgress(personal) == 3,
+                    "Personal recovery failed");
+            System.out.println("HAND_IN_TRANSFER offline C, A to B, refused solo and B, C rejoined 3 units");
+            checkpoint(server);
+            armed = true;
+            Questweft.deliver(server, c, team.getTeamId(), 3, CREDIT);
+            throw new AssertionError("Missed shared interruption");
+        }
+        var old = journal.read(CREDIT).request().team();
+        if (PHASE.equals("recover")) {
+            check(party.isOwner(b.getUUID()) && old.equals(team.getTeamId()) && team.getProgress(shared) == 0,
+                    "Lost owner or premature shared credit");
+            party.leave(c.getUUID());
+            party.leave(a.getUUID());
+            party.leave(b.getUUID());
+            check(party.getMembers().isEmpty(), "Team not empty");
+            var next = manager.createParty(a, "Transfer");
+            next.join(b);
+            next.join(c);
+            var current = file.getOrCreateTeamData(c);
+            check(!current.getTeamId().equals(old) && HandIns.resume(server, c, current, CREDIT)
+                    && journal.read(CREDIT).stage() == HandInJournal.Stage.PENDING
+                    && current.getProgress(shared) == 0 && team.getProgress(shared) == 0
+                    && c.getMainHandItem().getCount() == 6, "Replacement inherited debit or credit");
+            check(!journal.resolve(CREDIT, false, false), "Unauthorised void");
+            System.out.println("HAND_IN_TRANSFER disbanded=" + old + " recreated=" + current.getTeamId() + " pending=1 shared=0");
+            // Operator checked removal and absence of credit. Refund once, persist, then void.
+            c.getMainHandItem().grow(3);
+            server.getPlayerList().save(c);
+            check(journal.resolve(CREDIT, true, false), "Operator void");
+            checkpoint(server);
+            return;
+        }
+        check(!old.equals(team.getTeamId()) && HandIns.resume(server,c,team,CREDIT) && HandIns.resume(server,c,team,OP)
+                && journal.read(CREDIT).stage() == HandInJournal.Stage.VOID && journal.open().isEmpty()
+                && team.getProgress(shared) == 0 && c.getMainHandItem().getCount() == 9, "Replayed after void");
+        System.out.println("HAND_IN_TRANSFER restarted shared=0 pending=0 refunded=3 bread=9 personal=3");
+    }
+
+    private static void checkpoint(MinecraftServer server) throws Exception {
+        dev.ftb.mods.ftbteams.data.TeamManagerImpl.INSTANCE.saveNow();
+        ServerQuestFile.INSTANCE.markDirty();
+        ServerQuestFile.INSTANCE.saveNow();
+        server.saveEverything(true, true, true);
     }
 
     private static void party(MinecraftServer server, Payer[] players) throws Exception {
