@@ -1,0 +1,22 @@
+kiln console-sha256 9a38a193e8387b1b446eb793c59997729f2ae4bc46fb10a83a96a71fb7d90457
+47d5eca3d83aae1ac1d4a70116727715bd7ef4c077d228fee873065cbca94687  architectury-forge-9.2.14.jar
+41810281b65336265cae2c88412022d02f2f0a3f28c66a06173d86f98acf14a7  ftb-library-forge-2001.2.13.jar
+9ea9d159a78a2724cfe0457b024680fdb52a2126eff9cfa5280a30578f647a68  ftb-quests-forge-2001.4.22.jar
+b1cb4d82ea9f137a87e12a7aaf3329619294b56f7d70337dfd557a76e10b6e07  ftb-teams-forge-2001.3.2.jar
+e9cc7fb745d5edeca7c0edb3cbf2313ff080f705ba18b7865e4d64f7be831e08  kubejs-forge-2001.6.5-build.26.jar
+9d48cb0a40299d283248fdad8b02c6d175c45b27f9bec48ef63d7ee8a4ee3066  mixinextras-forge-0.4.1.jar
+02888d2bf55db55a47818fca2a22c0b996d0565233157d4eaac95894c0cb86ac  questweft-forge-1.20.1-0.0.1.jar
+b9302053f7ac8b25738423f12cae937663d681b7d2f46d109b6e0b5812e52cbf  rhino-forge-2001.2.2-build.17.jar
+[04:43:52] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.4.21, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[04:44:24] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.21, for MC 1.20.1 with MCP 20230612.114412
+[04:44:59] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25787
+[04:45:34] [Server thread/INFO] [minecraft/DedicatedServer]: Done (34.797s)! For help, type "help"
+[04:45:43] [Server thread/INFO] [minecraft/MinecraftServer]: 0 open hand-in receipts
+[04:45:43] [Server thread/INFO] [minecraft/MinecraftServer]: WeftA has 33 [weft]
+[04:45:43] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[04:45:43] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[04:44:30] [modloading-worker-0/INFO] [KubeJS Startup/]: startup.js#5: WEFT_REGISTERED fixture types
+[04:44:30] [modloading-worker-0/INFO] [KubeJS Startup/]: Loaded 1/1 KubeJS startup scripts in 2.21 s with 0 errors and 0 warnings
+[04:44:44] [main/INFO] [KubeJS Server/]: Loaded 2/2 KubeJS server scripts in 0.096 s with 0 errors and 0 warnings
+[04:45:35] [Server thread/INFO] [FTB Quests/]: Loaded 1 chapter groups, 2 chapters, 3 quests, 0 reward tables
+[04:45:35] [Server thread/INFO] [KubeJS Server/]: server.js#19: WEFT_SCRIPT_PASS unbound barrel, distinct tokens and exact units

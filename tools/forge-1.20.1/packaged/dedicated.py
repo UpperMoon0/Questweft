@@ -71,6 +71,9 @@ def run(out, name, mode, old=False, previous=None, bridge=False, live=False):
     if bridge:
         file.parent.mkdir(parents=True)
         shutil.copyfile("bridge.snbt", file.parent / "bridge.snbt")
+        if name == "kiln":
+            shutil.copyfile("kiln.snbt", file.parent / "kiln.snbt")
+            shutil.copyfile("kiln.js", path / "kubejs/server_scripts/kiln.js")
     if name == "previous":
         file.parent.mkdir(parents=True)
         shutil.copyfile(chapter, file)

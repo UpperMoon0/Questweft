@@ -10,7 +10,7 @@ destination = root / "docs/evidence/1.20.1/packaged"
 
 
 def report(label, game):
-    if label not in ("core", "upgrade", "kube"):
+    if label not in ("core", "upgrade", "kube", "kiln") and not re.fullmatch(r"installed-(core|Create|AE2|Mekanism|Refined-Storage|all)", label):
         raise ValueError(label)
     log = game / "console.log"
     text = log.read_text(errors="replace")
@@ -31,14 +31,18 @@ def report(label, game):
     for line in lines:
         if "WEFT_" in line:
             print(line)
-    if label == "kube":
+    if label in ("kube", "kiln"):
         if any(marker not in text for marker in ("WEFT_REGISTERED", "WEFT_SCRIPT_PASS", "WEFT_SCRIPT_BOUND")):
             raise RuntimeError("Missing script check")
         team = game / "saves/world/ftbquests/7bbdb0b1-1967-335b-be5d-3c1a10fe3328.snbt"
         progress = re.search(r"task_progress:\s*\{([^}]*)\}", team.read_text())
         expected = [("0000000000201502", "3"), ("0000000000201504", "250")]
+        if label == "kiln":
+            if "WEFT_KILN" not in text:
+                raise RuntimeError("Missing smelting result")
+            expected.append(("0000000000201512", "1"))
         if not progress or sorted(re.findall(r"(\w+): (\d+)L", progress[1])) != expected:
-            raise RuntimeError("Expected exactly three items and 250 mB after the repeated token")
+            raise RuntimeError("Unexpected saved progress for " + label + " after repeated tokens")
         print("team-sha256", digest(team))
         print("task_progress", " ".join(progress[1].split()))
     shutil.copyfile(screen, destination / (label + ".png"))

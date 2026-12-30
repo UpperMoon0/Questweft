@@ -1,0 +1,19 @@
+{
+ filename: "kiln"
+ group: ""
+ id: "0000000000201510"
+ quests: [{
+   id: "0000000000201511"
+   tasks: [{
+     id: "0000000000201512"
+     type: "weft_check:items"
+     recipe: "weft_check:kiln"
+     scope: "LINKED"
+     input: "minecraft:gravel"
+     output: "minecraft:flint"
+     count: 3L
+   }]
+   x: 0.0d
+   y: 0.0d
+ }]
+}
