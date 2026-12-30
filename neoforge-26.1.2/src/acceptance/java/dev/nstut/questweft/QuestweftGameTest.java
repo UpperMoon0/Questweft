@@ -214,6 +214,45 @@ public class QuestweftGameTest {
             task.onCreated();
             tasks.add(task);
         }
+        // Two metrics emitted from one commit may fund open tasks only.
+        var prep = new Quest(51800, quest.getChapter());
+        var next = new Quest(51801, quest.getChapter());
+        var independent = new Quest(51802, quest.getChapter());
+        prep.onCreated();
+        next.addDependency(prep);
+        next.onCreated();
+        independent.onCreated();
+        String deliveryId = "questweft:test_delivery";
+        String jobId = "questweft:test_job";
+        var deliveryKey = Identifier.parse(deliveryId);
+        var jobKey = Identifier.parse(jobId);
+        if (!TaskTypes.TYPES.containsKey(deliveryKey)) Processing.registerOutput(deliveryId, "minecraft:item/bread", false);
+        if (!TaskTypes.TYPES.containsKey(jobKey)) Processing.registerOutput(jobId, "minecraft:item/bread", false, true);
+        var delivery = TaskTypes.TYPES.get(deliveryKey).create(51803, prep);
+        var gatedJob = TaskTypes.TYPES.get(jobKey).create(51804, next);
+        var openJob = TaskTypes.TYPES.get(jobKey).create(51805, independent);
+        delivery.onCreated();
+        gatedJob.onCreated();
+        openJob.onCreated();
+        try {
+            var result = new ItemStack(Items.BREAD);
+            var same = new Object();
+            test.assertTrue(!data.canStartTasks(next), "Dependency must start locked");
+            Processing.recordQuantity(furnace, deliveryId, same, result, 1);
+            Processing.recordQuantity(furnace, jobId, same, result, 1);
+            test.assertTrue(data.isCompleted(delivery) && data.isCompleted(openJob)
+                    && data.canStartTasks(next) && data.getProgress(gatedJob) == 0, "Commit leaked through a dependency");
+            Processing.recordQuantity(furnace, jobId, new Object(), result, 1);
+            test.assertTrue(data.isCompleted(gatedJob), "Second operation did not complete the dependent job");
+            System.out.println("Questweft delivery + job first=1 open=1 gated=0 second gated=1");
+        } finally {
+            delivery.deleteSelf();
+            openJob.deleteSelf();
+            gatedJob.deleteSelf();
+            next.deleteSelf();
+            independent.deleteSelf();
+            prep.deleteSelf();
+        }
         // Same filter, different units. Never credit 250 jobs from a 250 mB transfer.
         for (int mode = 0; mode < 3; mode++) {
             String id = "questweft:test_output_" + mode;
@@ -404,7 +443,12 @@ public class QuestweftGameTest {
         ResourceEvents.consumed(furnace, new Object(), 50);
         ResourceEvents.transferred(furnace, new Object(), new ItemStack(Items.IRON_INGOT, 7));
         ResourceEvents.fluidProduced(furnace, new Object(), null, "minecraft:lava", 1000);
-        ResourceEvents.fluidProduced(furnace, new Object(), null, "minecraft:water", 500);
+        var fluidToken = new Object();
+        for (String invalid : java.util.List.of("", "bad fluid", "missing:unknown", "minecraft:empty"))
+            ResourceEvents.fluidProduced(furnace, fluidToken, null, invalid, 800);
+        ResourceEvents.fluidProduced(furnace, fluidToken, null, "water", 500);
+        ResourceEvents.fluidProduced(furnace, fluidToken, null, "minecraft:water", 500);
+        test.assertTrue(data.getProgress(tasks.get(5)) == 500, "Bad fluid reserved operation or duplicate accepted");
         ResourceEvents.converted(furnace, new Object(), 4, 5);
         ResourceEvents.converted(furnace, new Object(), 1, 2);
         furnace.setItem(2, new ItemStack(Items.IRON_INGOT, 7));

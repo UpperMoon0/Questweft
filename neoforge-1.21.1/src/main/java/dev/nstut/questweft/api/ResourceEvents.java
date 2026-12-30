@@ -34,8 +34,11 @@ public final class ResourceEvents {
     }
 
     public static void fluidProduced(BlockEntity source, Object token, ResourceLocation recipe, String fluid, long millibuckets) {
-        if (fluid == null || fluid.isEmpty()) return;
-        emit(source, token, "fluid_production", recipe, ItemStack.EMPTY, ItemStack.EMPTY, fluid, millibuckets);
+        if (fluid == null || millibuckets <= 0) return;
+        var key = ResourceLocation.tryParse(fluid);
+        if (key == null || net.minecraft.core.registries.BuiltInRegistries.FLUID.getOptional(key)
+                .filter(f -> f != net.minecraft.world.level.material.Fluids.EMPTY).isEmpty()) return;
+        emit(source, token, "fluid_production", recipe, ItemStack.EMPTY, ItemStack.EMPTY, key.toString(), millibuckets);
     }
 
     public static void generated(BlockEntity source, Object token, long fe) {
