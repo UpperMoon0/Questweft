@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import sys
 import uuid
+from zlib import crc32
 
 PAYER = uuid.UUID("7bbdb0b1-1967-335b-be5d-3c1a10fe3328")
 MATE = uuid.UUID("825aeb94-1e3d-361c-9365-6e51a5ac3ebb")
@@ -54,7 +55,35 @@ def audit_party(root, phase):
     print(f"HAND_IN_DISK party {phase} bread=9/9/{remaining} xp=7/0/0 teamTasks={len(keys)} sharedClaims=1")
 
 
+def audit_repeat(root, phase):
+    cycles = {"first": 1, "second": 2, "verify": 2}[phase]
+    bread, xp = 8 - 3 * cycles, 7 * cycles
+    player(root, PAYER, xp, bread)
+    player(root, MATE, 0, 8)
+    team, = (file for file in (root / "ftbquests").glob("*.snbt") if "0000000000751002" in file.read_text())
+    text = team.read_text()
+    require(re.search(r"completion_count:\s*\{\s*0000000000751002: " + str(cycles) + r"\s*\}", text),
+            "wrong persisted completion count")
+    require(not re.search(r"0000000000751003: [1-9]", text) and ":0000000000751004" not in text,
+            "stale progress or shared claim")
+    receipts = list((root / "questweft/hand-ins").glob("*.receipt"))
+    require(len(receipts) == cycles * 2, "incorrect receipt count")
+    kinds = []
+    for receipt in receipts:
+        data = receipt.read_bytes()
+        require(crc32(data[:-8]) == int.from_bytes(data[-8:], "big"), "receipt checksum")
+        require(data[:-8].endswith(b"\x00\x07SETTLED") and str(PAYER).encode() in data
+                and team.stem.encode() in data, "wrong stage or recipient")
+        for item, amount in (("minecraft:bread", 3), ("shared_xp", 7)):
+            if item.encode() + amount.to_bytes(4, "big") in data:
+                kinds.append(item)
+    require(sorted(kinds) == ["minecraft:bread"] * cycles + ["shared_xp"] * cycles, "wrong receipt pair")
+    print(f"HAND_IN_DISK repeat {phase} bread={bread}/8 xp={xp}/0 completed={cycles} settled={len(receipts)}")
+
+
 def audit(root, phase):
+    if root.name == "world-repeat":
+        return audit_repeat(root, phase)
     if root.name == "world-party":
         return audit_party(root, phase)
     if root.name == "world-events" and phase == "live":

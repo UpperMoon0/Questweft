@@ -21,7 +21,8 @@ final class HandInJournal {
 
     private final Path directory;
     // Built once per server from disk. Operator listings always re-read the receipts.
-    private Map<UUID, Entry> blocked;
+    private record Fence(long task, UUID owner, boolean payer) {}
+    private Map<Fence, Set<UUID>> blocked;
     private IOException indexFailure;
 
     private static boolean blocks(Entry entry) {
@@ -32,27 +33,42 @@ final class HandInJournal {
         return conflict(request.task(), request.team(), request.player());
     }
 
-    UUID conflict(long id, UUID team, UUID payer) throws IOException {
+    /** Prepare on ServerAboutToStartEvent, before any clients or gameplay ticks. */
+    void prepare() throws IOException {
         if (indexFailure != null) throw indexFailure;
-        if (blocked == null) {
-            try {
-                blocked = new HashMap<>();
-                for (var entry : scan(true)) {
-                    if (blocks(entry)) blocked.put(entry.request().operation(), entry);
-                }
-            } catch (IOException failure) {
-                indexFailure = failure;
-                throw failure;
-            }
+        if (blocked != null) return;
+        try {
+            blocked = new HashMap<>();
+            for (var entry : scan(true)) index(entry);
+        } catch (IOException failure) {
+            indexFailure = new IOException("Cannot identify every receipt. Hand-ins and native reward claims are paused. "
+                    + "Restore a consistent backup and restart. " + failure.getMessage(), failure);
+            throw indexFailure;
         }
-        for (var entry : blocked.values()) {
-            var other = entry.request();
-            if (other.task() == id && (other.team().equals(team)
-                    || payer != null && payer.equals(other.player())))
-                return other.operation();
-        }
-        return null;
     }
+
+    private void index(Entry entry) {
+        var r = entry.request();
+        update(new Fence(r.task(), r.team(), false), r.operation(), blocks(entry));
+        if (r.player() != null) update(new Fence(r.task(), r.player(), true), r.operation(), blocks(entry));
+    }
+
+    private void update(Fence key, UUID id, boolean active) {
+        if (active) blocked.computeIfAbsent(key, ignored -> new LinkedHashSet<>()).add(id);
+        else {
+            var ids = blocked.get(key);
+            if (ids != null && ids.remove(id) && ids.isEmpty()) blocked.remove(key);
+        }
+    }
+
+    UUID conflict(long id, UUID team, UUID payer) throws IOException {
+        prepare();
+        var matches = blocked.get(new Fence(id, team, false));
+        if (matches == null && payer != null) matches = blocked.get(new Fence(id, payer, true));
+        return matches == null ? null : matches.iterator().next();
+    }
+
+    boolean unavailable() { return indexFailure != null; }
 
     HandInJournal(Path directory) {
         this.directory = directory;
@@ -92,6 +108,8 @@ final class HandInJournal {
             for (var file : files) {
                 String name = file.getFileName().toString();
                 UUID id = UUID.fromString(name.substring(0, name.indexOf('.')));
+                if (!name.equals(id + ".receipt") && !name.equals(id + ".guard"))
+                    throw new IOException("Noncanonical receipt filename " + name);
                 if (!scanned.add(id)) continue;
                 Entry entry;
                 try {
@@ -100,15 +118,19 @@ final class HandInJournal {
                     // A separate checksummed copy identifies the affected team, payer and task.
                     // It can only fence an operation, never authorize recovery or settlement.
                     entry = read(id, guard(id));
-                    if (entry == null || entry.stage() != Stage.PENDING) throw damage;
+                    if (entry == null || entry.stage() != Stage.PENDING)
+                        throw new IOException("Unreadable receipt without a valid guard " + id, damage);
                     entry = new Entry(entry.request(), Stage.DAMAGED);
                     System.getLogger(HandInJournal.class.getName()).log(System.Logger.Level.ERROR,
                             "Damaged hand-in " + id + ", preserving its payment fence", damage);
                 }
-                if (indexing && entry != null && Files.notExists(guard(id)))
+                if (entry == null) throw new IOException("Receipt disappeared during scan " + id);
+                if (indexing && Files.notExists(guard(id)))
                     write(new Entry(entry.request(), Stage.PENDING), guard(id));
-                if (entry != null && entry.pending()) open.add(entry);
+                if (entry.pending()) open.add(entry);
             }
+        } catch (DirectoryIteratorException failure) {
+            throw failure.getCause();
         } catch (IllegalArgumentException e) {
             throw new IOException("Invalid receipt filename", e);
         }
@@ -153,12 +175,14 @@ final class HandInJournal {
 
     private void write(Entry entry) throws IOException {
         UUID id = entry.request().operation();
-        if (entry.stage() == Stage.PENDING) write(entry, guard(id));
-        write(entry, file(id));
-        if (blocked != null) {
-            if (blocks(entry)) blocked.put(id, entry);
-            else blocked.remove(id);
+        if (indexFailure != null) throw indexFailure;
+        if (entry.stage() == Stage.PENDING) {
+            write(entry, guard(id));
+            // A failed receipt write still leaves a durable guard. Fence it immediately.
+            if (blocked != null) index(entry);
         }
+        write(entry, file(id));
+        if (blocked != null) index(entry);
     }
 
     private void write(Entry entry, Path target) throws IOException {

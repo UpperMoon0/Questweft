@@ -35,6 +35,7 @@ public final class SharedClaims {
     public static boolean intercept(TeamData team, ServerPlayer player, Reward reward, boolean notify, long when) {
         var server = player.serverLevel().getServer();
         var journal = HandIns.journal(server);
+        if (journal.unavailable()) { HandIns.paused(player); return true; }
         var quest = reward.getQuest();
         var operation = UUID.randomUUID();
         try {
@@ -82,7 +83,8 @@ public final class SharedClaims {
                 if (journal.resolve(operation, true, true)) HandIns.verifiedReward(team, reward.id);
             } else HandIns.review(player, operation);
         } catch (IOException failure) {
-            HandIns.review(player, operation);
+            if (journal.unavailable()) HandIns.paused(player);
+            else HandIns.review(player, operation);
             com.mojang.logging.LogUtils.getLogger().error("Could not confirm shared XP claim {}", operation, failure);
         }
         return true;

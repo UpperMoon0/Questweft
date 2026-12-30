@@ -10,10 +10,11 @@ if [[ ${HAND_IN_EULA:-} != true ]]; then
     exit 2
 fi
 mkdir "$out"
-if [[ $# = 0 ]]; then set -- before removed credited xp split claim party events; fi
+if [[ $# = 0 ]]; then set -- before removed credited xp split claim party events repeat; fi
 for step in "$@"; do
     case "$step" in
         events) phases=(live) ;;
+        repeat) phases=(first second verify) ;;
         party) phases=(crash move recover verify) ;;
         before|removed|credited|xp|claim|split) phases=(crash recover verify) ;;
         *) exit 2 ;;

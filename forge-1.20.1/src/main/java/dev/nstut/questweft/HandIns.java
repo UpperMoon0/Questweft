@@ -28,6 +28,22 @@ final class HandIns {
 
     private HandIns() {}
 
+    static void prepare(net.minecraftforge.event.server.ServerAboutToStartEvent event) {
+        long start = System.nanoTime();
+        try {
+            journal(event.getServer()).prepare();
+            LOG.info("Questweft receipt index ready before gameplay in {} ms", (System.nanoTime() - start) / 1000000);
+        } catch (IOException failure) {
+            LOG.error("Questweft cannot identify damaged receipts. All native reward claims and hand-ins are paused. "
+                    + "Restore a consistent backup and restart.", failure);
+        }
+    }
+
+    static void paused(ServerPlayer player) {
+        if (player != null) player.sendSystemMessage(Component.literal(
+                "Reward claims and hand-ins paused. An operator must repair damaged Questweft receipts and restart."));
+    }
+
     static HandInJournal journal(MinecraftServer server) {
         return JOURNALS.computeIfAbsent(server, s ->
                 new HandInJournal(s.getWorldPath(LevelResource.ROOT).resolve("questweft/hand-ins")));
@@ -71,6 +87,7 @@ final class HandIns {
     static boolean submit(MinecraftServer server, ServerPlayer player, TeamData team, ProcessingTask task,
                           UUID operation, String item, int amount, BooleanSupplier debit, Runnable credit) {
         var journal = journal(server);
+        if (journal.unavailable()) { paused(player); return false; }
         var request = new HandInJournal.Request(operation, player == null ? null : player.getUUID(),
                 team.getTeamId(), task.getQuest().getId(), task.getId(), item, amount, team.getProgress(task));
         boolean removed = false, credited = false;
@@ -119,7 +136,12 @@ final class HandIns {
         final Automatic parent = ACTIVE.get();
         final TeamData team;
         final java.util.Set<Long> outstanding = new java.util.HashSet<>();
-        Automatic(TeamData team) { this.team = team; }
+        final int priorCount;
+        boolean confirmed;
+        Automatic(TeamData team, ProcessingTask task) {
+            this.team = team;
+            priorCount = team.getCompletionCount(task.getQuest());
+        }
         public void close() {
             if (parent == null) ACTIVE.remove();
             else ACTIVE.set(parent);
@@ -128,11 +150,12 @@ final class HandIns {
 
     static void verifiedReward(TeamData team, long reward) {
         var automatic = ACTIVE.get();
-        if (automatic != null && automatic.team == team) automatic.outstanding.remove(reward);
+        if (automatic != null && automatic.team == team && automatic.outstanding.remove(reward))
+            automatic.confirmed = true;
     }
 
     private static Automatic automaticRewards(TeamData team, ProcessingTask task) {
-        var result = new Automatic(team);
+        var result = new Automatic(team, task);
         if (!team.isCompleted(task.getQuest()) && team.getProgress(task) < task.getMaxProgress()) {
             for (var reward : task.getQuest().getRewards()) {
                 if (reward.getAutoClaimType() == dev.ftb.mods.ftbquests.quest.reward.RewardAutoClaim.DISABLED) continue;
@@ -160,16 +183,26 @@ final class HandIns {
                 : request.before() + request.amount();
         boolean autoClaim = !automatic.outstanding.isEmpty() && request.before() < expected && expected == task.getMaxProgress()
                 && team.isCompleted(task.getQuest());
-        if (!autoClaim && saved != null && team.getProgress(task) == expected
-                && saved.getCompound("task_progress").getLong(task.getCodeString()) == expected)
-            journal(server).resolve(operation, true, true);
-        else review(player, operation);
+        boolean progressSaved = !autoClaim && saved != null && team.getProgress(task) == expected
+                && saved.getCompound("task_progress").getLong(task.getCodeString()) == expected;
+        // FTB may reset the quest inside the last automatic claim, before setProgress returns.
+        // A reset alone is never payment evidence. Require this grant's durable XP proof,
+        // a single repeat increment on disk and in memory, and no remaining task progress.
+        var quest = task.getQuest();
+        boolean repeated = saved != null && !task.personal() && quest.canBeRepeated()
+                && expected == task.getMaxProgress() && automatic.confirmed && automatic.outstanding.isEmpty()
+                && automatic.priorCount >= 0 && automatic.priorCount < Integer.MAX_VALUE
+                && team.getCompletionCount(quest) == automatic.priorCount + 1
+                && saved.getCompound("completion_count").getInt(quest.getCodeString()) == automatic.priorCount + 1
+                && team.getProgress(task) == 0 && saved.getCompound("task_progress").getLong(task.getCodeString()) == 0;
+        if (!(progressSaved || repeated) || !journal(server).resolve(operation, true, true)) review(player, operation);
     }
 
     // A saved player marker with PENDING proves removal and that credit has never started.
     // DEBITED is already ambiguous: setProgress can invoke external hooks before returning.
     static boolean resume(MinecraftServer server, ServerPlayer player, TeamData team, UUID operation) {
         var journal = journal(server);
+        if (journal.unavailable()) { paused(player); return true; }
         try {
             var entry = journal.read(operation);
             if (entry == null) return false;

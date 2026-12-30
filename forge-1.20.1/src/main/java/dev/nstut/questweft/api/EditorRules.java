@@ -62,6 +62,19 @@ public final class EditorRules {
         flag("questweft:infrastructure");
     }
 
+    private static final Map<ResourceLocation, java.util.function.Supplier<java.util.Collection<String>>> CHOICES = new HashMap<>();
+
+    /** Supply client-visible filter values lazily on opening the editor. Never reveal team data. */
+    public static void choices(String id, java.util.function.Supplier<java.util.Collection<String>> values) {
+        if (CHOICES.putIfAbsent(ResourceLocation.parse(id), Objects.requireNonNull(values)) != null)
+            throw new IllegalStateException("Duplicate editor choices " + id);
+    }
+
+    public static java.util.List<String> choicesFor(ResourceLocation key) {
+        var supplier = CHOICES.get(key);
+        return supplier == null ? java.util.List.of() : supplier.get().stream().distinct().sorted().toList();
+    }
+
     private EditorRules() {}
 
     public static void register(String key, Kind kind, boolean optional, boolean sided, String error, Predicate<ResourceLocation> accepts) {

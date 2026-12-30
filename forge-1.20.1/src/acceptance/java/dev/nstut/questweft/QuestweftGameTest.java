@@ -294,6 +294,56 @@ public class QuestweftGameTest {
         System.out.println("Questweft imported bakery, 2 linked barrels, 3+5 bread, compound, 4 apples paid once");
     }
 
+    private static void crossEvidence(GameTestHelper test, Chapter chapter, TeamData team,
+                                      net.minecraft.world.level.block.entity.BlockEntity machine, boolean started) {
+        long base = started ? 31900 : 31920;
+        var file = ServerQuestFile.INSTANCE;
+        var first = new Quest(base, chapter);
+        var dependent = new Quest(base + 1, chapter);
+        var open = new Quest(base + 2, chapter);
+        first.onCreated();
+        if (started) {
+            var config = new CompoundTag();
+            config.putString("dependency_requirement", "one_started");
+            dependent.readData(config);
+        }
+        dependent.addDependency(first);
+        dependent.onCreated();
+        open.onCreated();
+        var input = TaskTypes.TYPES.get(ResourceLocation.parse("questweft:ingredient_consumed"));
+        var production = TaskTypes.TYPES.get(ResourceLocation.parse("questweft:item_production"));
+        var prerequisite = input.createTask(base + 3, first);
+        var gated = production.createTask(base + 4, dependent);
+        var sibling = production.createTask(base + 5, open);
+        var config = new CompoundTag();
+        config.putLong("count", started ? 8 : 1);
+        String filter = started ? "minecraft:carrot" : "minecraft:potato";
+        config.putString("input", filter);
+        prerequisite.readData(config);
+        prerequisite.onCreated();
+        config.putLong("count", 1000);
+        gated.readData(config);
+        gated.onCreated();
+        sibling.readData(config);
+        sibling.onCreated();
+        file.refreshIDMap();
+        test.assertTrue(!team.canStartTasks(dependent), "Prerequisite unexpectedly open");
+        var ingredient = new ItemStack(started ? Items.CARROT : Items.POTATO);
+        for (int i = 1; i <= 2; i++) {
+            var operation = new Object();
+            var stick = new ItemStack(Items.STICK, 2);
+            ResourceEvents.ingredientConsumed(machine, operation, null, ingredient, stick);
+            test.assertTrue(team.canStartTasks(dependent), "FTB did not unlock dependent");
+            for (int repeat = 0; repeat < 2; repeat++)
+                ResourceEvents.producedBatch(machine, operation, null, ingredient,
+                        java.util.List.of(stick, new ItemStack(Items.APPLE), new ItemStack(Items.STICK, 4)));
+            test.assertTrue(team.getProgress(sibling) == 7L * i && team.getProgress(gated) == 7L * (i - 1),
+                    "One operation leaked evidence across dependency or suppressed open sibling");
+        }
+        System.out.println("Questweft " + (started ? "one_started" : "all_completed")
+                + " dependent 0 then 7, already open 7 then 14, repeated batch ignored");
+    }
+
     private static void quantityProviders(GameTestHelper test, Chapter chapter, TeamData data,
                                           net.minecraft.world.level.block.entity.BlockEntity source) {
         var file = ServerQuestFile.INSTANCE;
@@ -314,8 +364,29 @@ public class QuestweftGameTest {
         tag.putString("output", "minecraft:water");
         volume.readData(tag);
         volume.onCreated();
+        String jobs = "fixture:completed_jobs", delivered = "fixture:quantity";
+        if (!TaskTypes.TYPES.containsKey(ResourceLocation.parse(jobs))) {
+            Processing.registerFluidJobs(jobs, "minecraft:item/water_bucket");
+            Processing.registerOutput(delivered, "minecraft:item/bread", false);
+        }
+        var finished = TaskTypes.TYPES.get(ResourceLocation.parse(jobs)).createTask(31803, quest);
+        tag.putString("recipe", "fixture:pattern");
+        finished.readData(tag);
+        finished.onCreated();
+        var deliveredItems = TaskTypes.TYPES.get(ResourceLocation.parse(delivered)).createTask(31804, quest);
+        tag.remove("recipe");
+        tag.putString("output", "minecraft:bread");
+        deliveredItems.readData(tag);
+        deliveredItems.onCreated();
         file.refreshIDMap();
         var bread = new ItemStack(Items.BREAD, 7);
+        var pattern = ResourceLocation.parse("fixture:pattern");
+        Processing.recordFluid(source, jobs, new Object(), pattern, "minecraft:water", 125);
+        Processing.recordFluid(source, jobs, new Object(), null, "minecraft:water", 1);
+        Processing.recordFluid(source, jobs, new Object(), pattern, "minecraft:water", 1);
+        Processing.recordQuantity(source, delivered, new Object(), bread, 81);
+        test.assertTrue(data.getProgress(finished) == 1 && data.getProgress(deliveredItems) == 81, "Job and units mixed");
+        System.out.println("Questweft accepted one matching pattern job and 81 units independently");
         var event = new Object();
         Processing.record(source, item, new Object(), null, ItemStack.EMPTY, bread);
         Processing.recordUnits(source, fluid, new Object(), null, ItemStack.EMPTY, bread);
@@ -328,6 +399,43 @@ public class QuestweftGameTest {
             Processing.recordFluid(source, fluid, event, null, "minecraft:water", 125);
         }
         test.assertTrue(data.getProgress(units) == 7 && data.getProgress(volume) == 125, "Duplicate or lost quantity");
+        var a = ResourceLocation.parse("fixture:grain");
+        var b = ResourceLocation.parse("fixture:bake");
+        String route = "fixture:bakery";
+        if (!TaskTypes.TYPES.containsKey(ResourceLocation.parse(route)))
+            Processing.registerRoute(route, "minecraft:item/bread", a, b);
+        var linked = TaskTypes.TYPES.get(ResourceLocation.parse(route)).createTask(31805, quest);
+        tag.putString("scope", "LINKED");
+        tag.putString("input", "minecraft:wheat_seeds");
+        linked.readData(tag);
+        linked.onCreated();
+        file.refreshIDMap();
+        var pos = new BlockPos(2, 1, 1);
+        test.setBlock(pos, Blocks.BARREL);
+        var oven = test.getLevel().getBlockEntity(test.absolutePos(pos));
+        var bindings = Bindings.of(test.getLevel().getServer());
+        var rival = UUID.randomUUID();
+        test.assertTrue(bindings.add(rival, oven), "Rival link");
+        var lot = new Object();
+        var grain = new ItemStack(Items.WHEAT, 3);
+        var first = Processing.committedStage(source, lot, a, new ItemStack(Items.WHEAT_SEEDS), grain);
+        var last = Processing.committedStage(oven, lot, b, grain, bread);
+        Processing.recordRoute(route, first, last);
+        test.assertTrue(data.getProgress(linked) == 0, "Mixed team chain");
+        bindings.bind(rival, null);
+        test.assertTrue(bindings.add(data.getTeamId(), oven), "Oven link");
+        Processing.recordRoute(route, first, Processing.committedStage(oven, new Object(), b, grain, bread));
+        Processing.recordRoute(route, first, Processing.committedStage(oven, lot, b, new ItemStack(Items.WHEAT), bread));
+        Processing.recordRoute(route, last, first);
+        test.assertTrue(data.getProgress(linked) == 0, "Unrelated, partial or reversed chain");
+        var nextLot = new Object();
+        first = Processing.committedStage(source, nextLot, a, new ItemStack(Items.WHEAT_SEEDS), grain);
+        last = Processing.committedStage(oven, nextLot, b, grain, bread);
+        Processing.recordRoute(route, first, last);
+        Processing.recordRoute(route, first, last);
+        test.assertTrue(data.getProgress(linked) == 1, "Route replay");
+        bindings.release(test.getLevel().dimension(), oven.getBlockPos());
+        System.out.println("Questweft linked route counted once, rival, partial, reversed and unrelated stages refused");
         System.out.println("Questweft quantity API 7 items, 125 mB, duplicate, wrong type and mismatched filters ignored");
     }
 
@@ -392,6 +500,8 @@ public class QuestweftGameTest {
         var state = Bindings.of(level.getServer());
         test.assertTrue(state.bind(data.getTeamId(), machine), "Binding failed");
         quantityProviders(test, chapter, data, machine);
+        crossEvidence(test, chapter, data, machine, true);
+        crossEvidence(test, chapter, data, machine, false);
         try {
             Object operation = new Object();
             var input = new ItemStack(Items.WHEAT);
@@ -502,6 +612,12 @@ public class QuestweftGameTest {
         var furnace = (net.minecraft.world.level.block.entity.FurnaceBlockEntity)
                 level.getBlockEntity(test.absolutePos(pos));
         var file = ServerQuestFile.INSTANCE;
+        var top = new net.minecraftforge.items.wrapper.SidedInvWrapper(furnace, net.minecraft.core.Direction.UP);
+        var bottom = new net.minecraftforge.items.wrapper.SidedInvWrapper(furnace, net.minecraft.core.Direction.DOWN);
+        test.assertTrue(dev.nstut.questweft.api.StockIdentity.resolve(furnace, top) == furnace
+                && dev.nstut.questweft.api.StockIdentity.resolve(furnace, bottom) == furnace
+                && dev.nstut.questweft.api.StockIdentity.resolve(furnace,
+                new net.minecraftforge.items.wrapper.CombinedInvWrapper(top, bottom)) == null, "Face backing ambiguous");
         var chapter = new Chapter(51002, file, file.getDefaultChapterGroup());
         chapter.onCreated();
         var quest = new Quest(51001, chapter);
@@ -520,6 +636,14 @@ public class QuestweftGameTest {
         test.assertTrue(state.add(data.getTeamId(), hopper), "Hopper link failed");
         for (int i = 0; i < receiver.getContainerSize(); i++) receiver.setItem(i, new ItemStack(Items.COBBLESTONE, 64));
         hopper.setItem(0, new ItemStack(Items.BREAD, 3));
+        var heat = (MeasurementTask) TaskTypes.TYPES.get(ResourceLocation.parse("questweft:furnace_lit")).createTask(51200, quest);
+        heat.onCreated();
+        var consumed = (ProcessingTask) TaskTypes.TYPES.get(ResourceLocation.parse("questweft:ingredient_consumed")).createTask(51201, quest);
+        var ingredient = new CompoundTag();
+        ingredient.putString("input", "minecraft:raw_iron");
+        ingredient.putLong("count", 1000);
+        consumed.readData(ingredient);
+        consumed.onCreated();
         var tasks = new java.util.ArrayList<ProcessingTask>();
         for (String kind : java.util.List.of("item_production", "energy_generation", "energy_consumption",
                 "item_throughput", "item_delivery", "fluid_production", "efficiency")) {
@@ -541,6 +665,13 @@ public class QuestweftGameTest {
         String orderId = "questweft:test_surrender";
         var orderKey = ResourceLocation.parse(orderId);
         if (!TaskTypes.TYPES.containsKey(orderKey)) Processing.registerSurrender(orderId, "minecraft:item/bread");
+        for (String bad : java.util.List.of("", " ", "bread", "Air", "minecraft:air", "missing:wrong", "minecraft:bread@north")) {
+            test.assertTrue(!ProcessingTask.validPayment(bad, ItemStack.EMPTY), "Invalid payment " + bad);
+            test.assertTrue(ProcessingTask.validPayment(bad, new ItemStack(Items.BREAD)), "Effective picker ignored");
+        }
+        test.assertTrue(ProcessingTask.validPayment("minecraft:bread", ItemStack.EMPTY)
+                && !ProcessingTask.validPayment("", new ItemStack(Items.AIR)), "Air or canonical payment");
+        System.out.println("Questweft hand-in output rejected blank, air, short, unknown, malformed, accepted canonical picker override");
         var order = TaskTypes.TYPES.get(orderKey).createTask(51101, quest);
         var rival = TaskTypes.TYPES.get(orderKey).createTask(51102, quest);
         var payment = new CompoundTag();
@@ -625,9 +756,17 @@ public class QuestweftGameTest {
         ResourceEvents.consumed(furnace, new Object(), 50);
         ResourceEvents.transferred(furnace, new Object(), new ItemStack(Items.IRON_INGOT, 7));
         ResourceEvents.fluidProduced(furnace, new Object(), null, "minecraft:lava", 1000);
-        ResourceEvents.fluidProduced(furnace, new Object(), null, "minecraft:water", 500);
+        var fluidToken = new Object();
+        for (String bad : java.util.List.of("", "Bad:Water", "unknown:no_fluid", "minecraft:empty"))
+            ResourceEvents.fluidProduced(furnace, fluidToken, null, bad, 123);
+        ResourceEvents.fluidProduced(furnace, fluidToken, null, "minecraft:water", 500);
+        ResourceEvents.fluidProduced(furnace, fluidToken, null, "minecraft:water", 500);
+        test.assertTrue(data.getProgress(tasks.get(5)) == 500, "Invalid fluid reserved a token or duplicate credit");
+        System.out.println("Questweft malformed, unregistered and empty fluids refused, corrected token credited 500 mB once");
         ResourceEvents.converted(furnace, new Object(), 4, 5);
         ResourceEvents.converted(furnace, new Object(), 1, 2);
+        heat.measure(data, level.getServer());
+        test.assertTrue(!data.isCompleted(heat) && heat.autoSubmitOnPlayerTick() == 5, "Unlit furnace or wrong sample interval");
         furnace.setItem(2, new ItemStack(Items.IRON_INGOT, 7));
         furnace.setItem(0, new ItemStack(Items.RAW_IRON));
         furnace.setItem(1, new ItemStack(Items.COAL));
@@ -638,6 +777,8 @@ public class QuestweftGameTest {
         }
         test.runAfterDelay(12, () -> {
             test.assertTrue(hopper.getItem(0).getCount() == 3 && data.getProgress(tasks.get(3)) == 7, "Blocked push counted");
+            heat.measure(data, level.getServer());
+            test.assertTrue(data.isCompleted(heat) && data.getProgress(consumed) == 0, "Heat credited recipe input");
             receiver.clearContent();
         });
         test.runAfterDelay(100, () -> {
@@ -652,6 +793,8 @@ public class QuestweftGameTest {
                         "Recirculated bread must count as six transfers with no new delivery");
                 System.out.println("Questweft recirculation passed");
                 System.out.println("Questweft blocked and successful hopper pushes passed");
+                test.assertTrue(data.getProgress(consumed) == 1, "Wrong ingredient total");
+                System.out.println("Questweft sided wrappers resolved, ambiguous union refused, lit furnace consumed exactly one raw iron");
                 test.assertTrue(furnace.getItem(2).getCount() == 8, "Furnace did not smelt");
                 test.assertTrue(data.getProgress(tasks.get(0)) == 1, "Expected only the smelted ingot");
             } finally {

@@ -97,8 +97,9 @@ public final class ProcessingTask extends Task {
             next = Bindings.of(server).windows.measure(orderKey(data.getTeamId()), server.overworld().getGameTime(),
                     window, target, progress, amount, count, consecutive, sustain, best);
         }
-        if (operation != null && next == getMaxProgress())
-            Bindings.of(server).beforeCompletion(data.getTeamId(), operation,
+        // FTB also supports ALL_STARTED / ONE_STARTED prerequisites.
+        if (operation != null && next > progress && (progress == 0 || next == getMaxProgress()))
+            Bindings.of(server).beforeUnlock(data.getTeamId(), operation,
                     candidate -> !data.canStartTasks(candidate.getQuest()) || !candidate.checkTaskSequence(data));
         if (next != progress) data.setProgress(this, next);
     }
@@ -228,15 +229,20 @@ public final class ProcessingTask extends Task {
                     + latest.status().name().toLowerCase(java.util.Locale.ROOT)));
             if (latest.value() == 0) return;
         }
-        var unit = net.minecraft.network.chat.Component.translatable(switch (kind()) {
+        var unit = net.minecraft.network.chat.Component.translatable(outputRule() != null ? outputRule().unit() : switch (kind()) {
             case "questweft:fluid_production" -> "questweft.metric.questweft.fluid.unit";
             case "questweft:energy_generation", "questweft:energy_consumption" -> "questweft.metric.questweft.energy.unit";
             case "questweft:item_production", "questweft:item_delivery", "questweft:item_throughput" -> "questweft.metric.questweft.items.unit";
-            default -> fluidTask() ? "questweft.metric.questweft.fluid.unit"
+            default -> dev.nstut.questweft.api.Processing.isFluidJob(key) ? "questweft.observe.jobs"
+                    : fluidTask() ? "questweft.metric.questweft.fluid.unit"
                     : dev.nstut.questweft.api.Processing.isUnits(key) ? "questweft.metric.questweft.items.unit" : "questweft.observe.units";
         });
         list.add(net.minecraft.network.chat.Component.translatable("questweft.observe.rolling",
                 window, latest.value(), Window.target(count, batches), unit));
+        String recent = hover.recent();
+        if (!recent.isEmpty()) list.add(net.minecraft.network.chat.Component.translatable("questweft.observe.recent", recent));
+        if (best && latest.status() == Observation.Status.VALUE)
+            list.add(net.minecraft.network.chat.Component.translatable("questweft.observe.best", latest.progress(), unit));
         if (sustain > 0) list.add(net.minecraft.network.chat.Component.translatable("questweft.observe.rate_remaining",
                 Math.max(0L, sustain - Math.max(0L, latest.progress() - 1L))));
         if (latest.value() == 0) list.add(net.minecraft.network.chat.Component.translatable("questweft.status.hint"));
@@ -269,14 +275,23 @@ public final class ProcessingTask extends Task {
 
     private String kind() { return String.valueOf(key); }
     private boolean peak() { return kind().equals("questweft:efficiency"); }
+    private dev.nstut.questweft.api.Processing.Output outputRule() {
+        return dev.nstut.questweft.api.Processing.output(key);
+    }
     private boolean fluidTask() {
+        if (outputRule() != null) return outputRule().fluid();
         return kind().equals("questweft:fluid_production") || dev.nstut.questweft.api.Processing.isFluid(key);
     }
     private boolean power() { return peak() || kind().startsWith("questweft:energy_"); }
     private boolean allowsRecipe() {
+        if (outputRule() != null) return false;
         return !exclusive && !power() && !kind().equals("questweft:item_throughput") && !kind().equals("questweft:item_delivery");
     }
     private String countLabel() {
+        if (dev.nstut.questweft.api.Processing.isFluidJob(key)) return "questweft.editor.jobs";
+        var rule = outputRule();
+        if (rule != null) return rule.jobs() ? "questweft.editor.jobs"
+                : rule.fluid() ? "questweft.editor.mb" : "questweft.editor.items";
         if (peak()) return "questweft.editor.bp";
         return exclusive || fluidTask() || dev.nstut.questweft.api.Processing.isUnits(key) || kind().startsWith("questweft:") ? "questweft.editor.units" : "questweft.editor.count";
     }
@@ -298,6 +313,11 @@ public final class ProcessingTask extends Task {
     public static void record(BlockEntity source, ResourceLocation key, Object operation, @org.jetbrains.annotations.Nullable ResourceLocation recipe,
                               ItemStack input, ItemStack output) {
         quantity(source, key, operation, recipe, input, output, null, 1);
+    }
+
+    public static java.util.UUID linkedOwner(BlockEntity machine) {
+        if (!(machine.getLevel() instanceof ServerLevel level) || !level.getServer().isSameThread()) return null;
+        return Bindings.of(level.getServer()).linkedOwner(machine);
     }
 
     public static long basisPoints(long useful, long supplied) {
@@ -352,7 +372,20 @@ public final class ProcessingTask extends Task {
 
     public static void quantity(BlockEntity source, ResourceLocation key, Object operation, @org.jetbrains.annotations.Nullable ResourceLocation recipe,
                               ItemStack input, ItemStack output, String fluid, long amount) {
-        if (amount <= 0 || IN_PAYMENT.get() != null) return;
+        if (amount <= 0) return;
+        distribute(source, key, operation, recipe, input,
+                filter -> (fluid == null ? matches(filter, output) : filter.isEmpty() || filter.equals(fluid)) ? amount : 0);
+    }
+
+    public static void batch(BlockEntity source, Object operation, ResourceLocation recipe, ItemStack input,
+                             java.util.Map<String, Long> amounts) {
+        distribute(source, ResourceLocation.parse("questweft:item_production"), operation, recipe, input,
+                filter -> amounts.getOrDefault(filter, 0L));
+    }
+
+    private static void distribute(BlockEntity source, ResourceLocation key, Object operation, ResourceLocation recipe,
+                                   ItemStack input, java.util.function.ToLongFunction<String> units) {
+        if (source == null || IN_PAYMENT.get() != null) return;
         if (!(source.getLevel() instanceof ServerLevel level) || !level.getServer().isSameThread()
                 || source.isRemoved() || operation == null) return;
         Bindings state = Bindings.of(level.getServer());
@@ -362,29 +395,41 @@ public final class ProcessingTask extends Task {
         var data = file.getNullableTeamData(team);
         if (data == null || data.isLocked()) return;
         // Freeze eligibility before any completion can unlock the next task or quest.
-        var eligible = new java.util.ArrayList<ProcessingTask>();
+        record Credit(ProcessingTask task, long units) {}
+        var eligible = new java.util.ArrayList<Credit>();
         for (var task : state.processingTasks(file, key)) {
             if (task.exclusive || state.wasLocked(team, operation, task)) continue;
             if (!state.accepts(team, source, task.selection) || file.getTask(task.id) != task || (!task.recipe.isEmpty() && (recipe == null || !task.recipe.equals(recipe.toString())))
-                    || !matches(task.input, input) || !(fluid == null ? matches(task.output, output) : task.output.isEmpty() || task.output.equals(fluid))
+                    || !matches(task.input, input)
                     || data.isCompleted(task) || !data.canStartTasks(task.getQuest()) || !task.checkTaskSequence(data)) continue;
-            if (data.getProgress(task) < task.getMaxProgress()) eligible.add(task);
+            long amount = units.applyAsLong(task.output);
+            if (amount > 0 && data.getProgress(task) < task.getMaxProgress()) eligible.add(new Credit(task, amount));
         }
-        for (var task : eligible) {
-            task.update(data, source.getLevel().getServer(), amount, operation);
+        for (var credit : eligible) {
+            credit.task().update(data, source.getLevel().getServer(), credit.units(), operation);
         }
+    }
+
+    static boolean validPayment(String text, ItemStack picked) {
+        // FTB applies the later nonempty picker after the raw text field.
+        var id = picked != null && !picked.isEmpty() ? BuiltInRegistries.ITEM.getKey(picked.getItem())
+                : ResourceLocation.tryParse(text);
+        if (id == null || (picked == null || picked.isEmpty()) && !text.equals(id.toString())) return false;
+        return BuiltInRegistries.ITEM.getOptional(id).filter(item -> item != net.minecraft.world.item.Items.AIR).isPresent();
     }
 
     @Override public void fillConfigGroup(ConfigGroup group) {
         super.fillConfigGroup(group);
         var draft = selection.edit(group, false, false, exclusive);
-        if (allowsRecipe()) group.addString("recipe", recipe, v -> recipe = v, "", null).setNameKey("questweft.editor.recipe");
+        if (allowsRecipe()) group.add("recipe", SearchField.recipes(), recipe, v -> recipe = v, "").setNameKey("questweft.editor.recipe");
         if (allowsRecipe() && !fluidTask()) group.addString("input", input, v -> input = v, "", null).setNameKey("questweft.editor.input");
-        if (!power()) group.addString("output", output, v -> output = v, "", null).setNameKey(exclusive ? "questweft.editor.payment" : fluidTask() ? "questweft.editor.fluid" : "questweft.editor.output");
+        var typedOutput = power() ? null : group.add("output", new SearchField(() ->
+                dev.nstut.questweft.api.EditorRules.choicesFor(key).stream()
+                        .map(id -> new SearchField.Choice(id, id)).toList(), false), output, v -> output = v, "").setNameKey(exclusive ? "questweft.editor.payment" : fluidTask() ? "questweft.editor.fluid" : "questweft.editor.output");
         if (allowsRecipe() && !fluidTask())
             Picker.item(group, "choose_input", false, id -> input = id);
-        if (!power() && !fluidTask())
-            Picker.item(group, "choose_output", false, id -> output = id);
+        var pickedOutput = !power() && !fluidTask()
+                ? Picker.item(group, "choose_output", false, id -> output = id) : null;
         if (fluidTask()) Picker.fluid(group, id -> output = id);
         WindowEditor edit = new WindowEditor(window, sustain, consecutive);
         var width = !peak() && !exclusive ? group.add("window", Picker.integer(0, Window.LIMIT), window, v -> { edit.window = v; applyEditor(edit); }, 0).setNameKey("questweft.editor.window") : null;
@@ -398,6 +443,8 @@ public final class ProcessingTask extends Task {
             @Override String problem() {
                 String problem = draft.problem();
                 if (!problem.isEmpty()) return problem;
+                if (exclusive && !validPayment(typedOutput.getValue(), pickedOutput.getValue()))
+                    return "questweft.editor.payment_required";
                 if (keepBest != null && keepBest.getValue() &&
                         (width.getValue() == 0 || duration.getValue() > 0 || fixed.getValue()))
                     return "questweft.editor.invalid_interval";

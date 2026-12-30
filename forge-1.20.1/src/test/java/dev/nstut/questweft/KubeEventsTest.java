@@ -4,6 +4,13 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class KubeEventsTest {
+    @org.junit.jupiter.api.Test void exactDurations() {
+        var api = new KubeEvents();
+        org.junit.jupiter.api.Assertions.assertEquals(1200, api.ticks(60));
+        for (double invalid : new double[]{-1, .1, Double.NaN, 107374183})
+            org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class, () -> api.ticks(invalid));
+    }
+
     @Test public void exactAmountsAndOperationIdentityWithoutKubeRuntime() {
         KubeEvents bridge = new KubeEvents();
         assertNotSame(bridge.token(), bridge.token());

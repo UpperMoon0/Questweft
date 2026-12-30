@@ -81,9 +81,17 @@ final class Observation {
         private long generation, received, requested;
         private UUID team;
         private Reply latest;
+        // Client-only, tied to this task generation. Do not persist across denial or stale replies.
+        private final java.util.ArrayDeque<Long> values = new java.util.ArrayDeque<>(4);
+
+        String recent() {
+            if (values.size() < 2) return "";
+            return values.stream().map(String::valueOf).collect(java.util.stream.Collectors.joining(" → "));
+        }
 
         void clear() {
             team = null;
+            values.clear();
             latest = null;
             generation = received = requested = 0;
         }
@@ -97,8 +105,14 @@ final class Observation {
 
         void receive(Reply reply) {
             if (generation == 0 || generation != reply.generation || !reply.team.equals(team)) return;
+            long now = System.nanoTime();
+            if (fresh(now) == null || reply.status != Status.VALUE) values.clear();
+            if (reply.status == Status.VALUE && reply.value >= 0) {
+                if (values.size() == 4) values.removeFirst();
+                values.addLast(reply.value);
+            }
             latest = reply;
-            received = System.nanoTime();
+            received = now;
         }
 
         Reply fresh(long now) {

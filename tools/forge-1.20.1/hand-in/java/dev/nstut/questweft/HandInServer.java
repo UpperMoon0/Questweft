@@ -90,6 +90,10 @@ public final class HandInServer {
         var file = ServerQuestFile.INSTANCE;
         var payer = new Payer(level, "WeftA");
         var other = new Payer(level, "WeftB");
+        if (STEP.equals("repeat")) {
+            repeat(server, payer, other);
+            return;
+        }
         if (STEP.equals("party")) {
             party(server, new Payer[]{payer, other, new Payer(level, "WeftC")});
             return;
@@ -391,6 +395,97 @@ public final class HandInServer {
         check(!journal.resolve(CREDIT, true, false) && journal.open().isEmpty(), "Unexpected open receipt");
         snapshot(payer, mid, team, 3, 3, 3, 0);
         snapshot(payer, transfer, team, 3, 3, 3, 0);
+    }
+
+    private static void repeat(MinecraftServer server, Payer payer, Payer other) throws Exception {
+        var manager = dev.ftb.mods.ftbteams.data.TeamManagerImpl.INSTANCE;
+        var file = ServerQuestFile.INSTANCE;
+        var level = server.overworld();
+        int cycles = switch (PHASE) {
+            case "first" -> 0;
+            case "second" -> 1;
+            case "verify" -> 2;
+            default -> throw new AssertionError("Bad phase");
+        };
+        if (cycles == 0) {
+            for (Payer player : new Payer[]{payer, other}) {
+                manager.playerLoggedIn(null, player.getUUID(), player.getGameProfile().getName());
+                player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BREAD, 8));
+                server.getPlayerList().save(player);
+            }
+            var party = manager.createParty(payer, "Repeat");
+            party.join(other);
+            var chapter = new Chapter(0x751001, file, file.getDefaultChapterGroup());
+            chapter.onCreated();
+            var quest = new Quest(0x751002, chapter);
+            var config = new CompoundTag();
+            config.putBoolean("can_repeat", true);
+            quest.readData(config);
+            quest.onCreated();
+            var task = TaskTypes.TYPES.get(ResourceLocation.parse("questweft:hand_in")).createTask(TASK, quest);
+            var terms = new CompoundTag();
+            terms.putLong("count", 3);
+            terms.putString("output", "minecraft:bread");
+            task.readData(terms);
+            task.onCreated();
+            var reward = new dev.ftb.mods.ftbquests.quest.reward.XPReward(REWARD, quest, 7);
+            var tag = new CompoundTag();
+            tag.putBoolean("team_reward", true);
+            tag.putString("auto", "no_toast");
+            tag.putInt("xp", 7);
+            reward.readData(tag);
+            reward.onCreated();
+            file.refreshIDMap();
+            var pos = new BlockPos(0, 100, 0);
+            level.getChunkAt(pos);
+            level.setBlockAndUpdate(pos, Blocks.BARREL.defaultBlockState());
+            check(Bindings.of(server).bind(party.getTeamId(), level.getBlockEntity(pos)), "Repeat link failed");
+            manager.saveNow();
+            file.markDirty();
+            file.saveNow();
+        } else {
+            level.getChunkAt(new BlockPos(0, 100, 0));
+            check(server.getPlayerList().load(payer) != null && server.getPlayerList().load(other) != null,
+                    "Missing member save");
+        }
+        var team = file.getOrCreateTeamData(payer);
+        check(team == file.getOrCreateTeamData(other), "Party not restored");
+        var journal = HandIns.journal(server);
+        var task = (ProcessingTask) file.getTask(TASK);
+        var quest = task.getQuest();
+        var reward = file.getReward(REWARD);
+        check(quest.canBeRepeated() && quest.getRepeatCooldown() == 0 && reward.isTeamReward(), "Repeat config");
+        check(team.getCompletionCount(quest) == cycles && team.getProgress(task) == 0, "Reload state");
+        snapshot(payer, task, team, 8 - 3 * cycles, 0, 0, 7 * cycles);
+        for (int i = 0; i < Math.min(2, cycles + 1); i++) {
+            UUID op = id("auto-repeat-" + i);
+            for (Payer actor : new Payer[]{payer, other, payer, other}) {
+                server.getCommands().performPrefixedCommand(actor.createCommandSourceStack(), "questweft deliver 3 " + op);
+                check(file.getCurrentPlayer() == null, "Leaked current player");
+                int completed = Math.max(cycles, i + 1);
+                check(team.getCompletionCount(quest) == completed && team.getProgress(task) == 0
+                        && payer.totalExperience == 7 * completed && other.totalExperience == 0
+                        && payer.getMainHandItem().getCount() == 8 - 3 * completed
+                        && other.getMainHandItem().getCount() == 8 && journal.open().isEmpty(),
+                        "Automatic reward must settle before any manual claim or retry");
+                team.claimReward(actor, reward, false);
+            }
+            var entry = journal.read(op);
+            System.out.println("HAND_IN_REPEAT " + PHASE + " cycles=" + team.getCompletionCount(quest)
+                    + " progress=" + team.getProgress(task) + " xp=" + payer.totalExperience + "/" + other.totalExperience
+                    + " bread=" + payer.getMainHandItem().getCount() + "/" + other.getMainHandItem().getCount()
+                    + " payment=" + entry + " open=" + journal.open());
+            check(entry != null && entry.stage() == HandInJournal.Stage.SETTLED, "Unsettled payment");
+        }
+        int expected = Math.min(2, cycles + 1);
+        check(team.getCompletionCount(quest) == expected && !team.isCompleted(quest)
+                && !team.isRewardClaimed(payer.getUUID(), reward) && journal.open().isEmpty(), "Unsettled cycle");
+        snapshot(payer, task, team, 8 - 3 * expected, 0, 0, 7 * expected);
+        snapshot(other, task, team, 8, 0, 0, 0);
+        manager.saveNow();
+        team.markDirty();
+        file.markDirty();
+        file.saveNow();
     }
 
     private static void snapshot(Payer player, ProcessingTask task, TeamData team, int held, int personal, int shared, int xp) {

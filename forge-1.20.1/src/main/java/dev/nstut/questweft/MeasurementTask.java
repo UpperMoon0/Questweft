@@ -34,7 +34,10 @@ public final class MeasurementTask extends Task {
     }
 
     @Override public TaskType getType() { return TaskTypes.TYPES.get(key); }
-    @Override public int autoSubmitOnPlayerTick() { return duration > 0 ? 1 : 20; }
+    @Override public int autoSubmitOnPlayerTick() {
+        var display = Metrics.presentation(key);
+        return duration > 0 ? 1 : display == null ? 20 : display.interval();
+    }
     private Condition condition() { return new Condition(threshold, comparison, duration); }
     @Override public long getMaxProgress() { return condition().maximum(); }
 
@@ -76,6 +79,8 @@ public final class MeasurementTask extends Task {
             return;
         }
         appendReading(list, latest);
+        String recent = hover.recent();
+        if (!recent.isEmpty()) list.add(Component.translatable("questweft.observe.recent", recent));
     }
 
     boolean showLowHint(long value) {
@@ -127,6 +132,8 @@ public final class MeasurementTask extends Task {
     }
 
     private Component quantity(long amount) {
+        var display = Metrics.presentation(key);
+        if (display != null) return display.quantity().apply(amount);
         var unit = Component.translatableWithFallback(label("unit"), "");
         if (amount == 1) unit = Component.translatableWithFallback(label("unit.one"), unit.getString());
         return Component.literal(Long.toString(amount)).append(unit);
@@ -136,7 +143,9 @@ public final class MeasurementTask extends Task {
         super.fillConfigGroup(group);
         var draft = selection.edit(group, key.toString().equals("questweft:items"), true);
         var rule = dev.nstut.questweft.api.EditorRules.forMetric(key);
-        var target = group.addString("filter", filter, v -> filter = v, "", null);
+        var target = group.add("filter", new SearchField(() ->
+                dev.nstut.questweft.api.EditorRules.choicesFor(key).stream()
+                        .map(id -> new SearchField.Choice(id, id)).toList(), false), filter, v -> filter = v, "");
         ConfigValue<ItemStack> picked = switch (rule.kind()) {
             case ITEM -> Picker.item(group, "choose_item", false, id -> filter = Picker.withSide(filter, id));
             case BLOCK -> Picker.item(group, "choose_block", true, id -> filter = Picker.withSide(filter, id));

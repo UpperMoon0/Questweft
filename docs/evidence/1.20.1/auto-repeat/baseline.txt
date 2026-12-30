@@ -1,0 +1,17 @@
+Baseline f35b04fd2259ee74e2eb1930f4413082cca65b81
+966c38ff95c5348dde62597dca3412f9f5c8892dcc7f6882dff7bc24ddfa6e30  first.log
+HAND_IN_LEDGER repeat first held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+[03:51:12] [Server thread/WARN] [de.ns.qu.HandIns/]: Hand-in 81e87f7e-08c1-3c94-961a-01444fb94ebc needs operator review
+java.lang.AssertionError: Automatic reward must settle before any manual claim or retry
+9aa73c9c12aedee770a8e2c5cda85b6924e3e85aa687176f53d814e52d17b733  world-repeat/questweft/hand-ins/81e87f7e-08c1-3c94-961a-01444fb94ebc.receipt
+$81e87f7e-08c1-3c94-961a-01444fb94ebc
+$7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+$94926179-c013-48b6-b49f-103f782a2b5d
+minecraft:bread
+CREDITED
+c823984eb4fb295be2e10bc67ec34e69c99bba378e3df4cd1f01d950213cfced  world-repeat/questweft/hand-ins/9d6b5628-a056-4dd0-b6b7-2ecd5cf0894e.receipt
+$9d6b5628-a056-4dd0-b6b7-2ecd5cf0894e
+$7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+$94926179-c013-48b6-b49f-103f782a2b5d
+	shared_xp
+SETTLED

@@ -7,6 +7,23 @@ import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.*;
 
 class HoverTest {
+    @Test void historyDropsStaleForeignAndDeniedData() {
+        var team = UUID.randomUUID();
+        var hover = new Observation.Hover();
+        long g = hover.begin(10, team).generation();
+        for (int i = 1; i <= 8; i++)
+            hover.receive(new Observation.Reply(10, team, Observation.Status.VALUE, i, 0, 0, g));
+        hover.receive(new Observation.Reply(10, UUID.randomUUID(), Observation.Status.VALUE, 99, 0, 0, g));
+        assertEquals("5 → 6 → 7 → 8", hover.recent());
+        hover.receive(new Observation.Reply(10, team, Observation.Status.DENIED, -1, 0, 0, g));
+        assertEquals("", hover.recent());
+        hover.receive(new Observation.Reply(10, team, Observation.Status.VALUE, 0, 0, 0, g));
+        hover.receive(new Observation.Reply(10, team, Observation.Status.VALUE, 7, 0, 0, g));
+        assertEquals("0 → 7", hover.recent());
+        hover.begin(10, UUID.randomUUID());
+        assertEquals("", hover.recent());
+    }
+
     @Test void watchesFollowThePlayerAndExpireIndependently() {
         var observations = new Observation();
         var team = UUID.randomUUID();

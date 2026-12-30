@@ -1,0 +1,45 @@
+d74820fcc96d216b7599a8f14a83701eb2ebb456e050f1585b964e42f5ecf7e0  forge-1.20.1/src/main/java/dev/nstut/questweft/HandInJournal.java
+d6450100822e412e63bce238299d20dd525441c5ce3ebba4bfa3001f163b1bf3  forge-1.20.1/src/main/java/dev/nstut/questweft/HandIns.java
+7d7f00a8a8b0a27b278f8b2bc472a25b769e4cec4252aa845c6ed295588b971a  forge-1.20.1/src/main/java/dev/nstut/questweft/SharedClaims.java
+9d1d15c25ce1948bb5b36972f1499f09c5d7677e3a87f5b389f6346bcf4d6f65  forge-1.20.1/src/main/java/dev/nstut/questweft/Questweft.java
+cf962a2f689435080b1da6fa99c85199a95854568b57554820d083277091c1fa  forge-1.20.1/src/main/java/dev/nstut/questweft/ProcessingTask.java
+dd4d0cd3c386293ba350dc8f15148971df0d24b2b314ff0b952f5f1c28a7515d  tools/forge-1.20.1/hand-in/java/dev/nstut/questweft/HandInServer.java
+12e435b5f4fac6a8e0e220875e8cc83d1210c368149f7ec421cc331f1d9fe6c4  tools/forge-1.20.1/hand-in/audit.py
+
+17efa9de731225f4b5fec0897967ab95f38f5075b865a4f4125eced487b96d84  first.log
+62401ad41883ae3c923224a09dfd527ac112d2f6f2537afe1578d1da05bcb913  second.log
+86b0bcc880d1c2e98eb2f5a4df6bf7c42bd007a2f396a6804fe01460b80032c2  verify.log
+
+[03:47:06] [Server thread/INFO] [de.ns.qu.HandIns/]: Questweft receipt index ready before gameplay in 1 ms
+[03:47:24] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+HAND_IN_LEDGER repeat first held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+HAND_IN_REPEAT first cycles=1 progress=0 xp=7/0 bread=5/8 payment=Entry[request=Request[operation=81e87f7e-08c1-3c94-961a-01444fb94ebc, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=dacf09d8-6591-4711-99fa-03555767a485, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=SETTLED] open=[]
+HAND_IN_LEDGER repeat first held/personal/team/xp expected=5/0/0/7 actual=5/0/0/7
+HAND_IN_LEDGER repeat first held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+HAND_IN_DISK repeat first bread=5/8 xp=7/0 completed=1 settled=2
+HAND_IN_PASS repeat first
+
+[03:48:03] [Server thread/INFO] [de.ns.qu.HandIns/]: Questweft receipt index ready before gameplay in 13 ms
+[03:48:53] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+HAND_IN_LEDGER repeat second held/personal/team/xp expected=5/0/0/7 actual=5/0/0/7
+HAND_IN_REPEAT second cycles=1 progress=0 xp=7/0 bread=5/8 payment=Entry[request=Request[operation=81e87f7e-08c1-3c94-961a-01444fb94ebc, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=dacf09d8-6591-4711-99fa-03555767a485, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=SETTLED] open=[]
+HAND_IN_REPEAT second cycles=2 progress=0 xp=14/0 bread=2/8 payment=Entry[request=Request[operation=e5dbeb82-82d7-3b55-a631-b9151d7bd4fe, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=dacf09d8-6591-4711-99fa-03555767a485, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=SETTLED] open=[]
+HAND_IN_LEDGER repeat second held/personal/team/xp expected=2/0/0/14 actual=2/0/0/14
+HAND_IN_LEDGER repeat second held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+HAND_IN_DISK repeat second bread=2/8 xp=14/0 completed=2 settled=4
+HAND_IN_PASS repeat second
+
+[03:49:45] [Server thread/INFO] [de.ns.qu.HandIns/]: Questweft receipt index ready before gameplay in 12 ms
+[03:50:17] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+HAND_IN_LEDGER repeat verify held/personal/team/xp expected=2/0/0/14 actual=2/0/0/14
+HAND_IN_REPEAT verify cycles=2 progress=0 xp=14/0 bread=2/8 payment=Entry[request=Request[operation=81e87f7e-08c1-3c94-961a-01444fb94ebc, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=dacf09d8-6591-4711-99fa-03555767a485, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=SETTLED] open=[]
+HAND_IN_REPEAT verify cycles=2 progress=0 xp=14/0 bread=2/8 payment=Entry[request=Request[operation=e5dbeb82-82d7-3b55-a631-b9151d7bd4fe, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=dacf09d8-6591-4711-99fa-03555767a485, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=SETTLED] open=[]
+HAND_IN_LEDGER repeat verify held/personal/team/xp expected=2/0/0/14 actual=2/0/0/14
+HAND_IN_LEDGER repeat verify held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+HAND_IN_DISK repeat verify bread=2/8 xp=14/0 completed=2 settled=4
+HAND_IN_PASS repeat verify
+
+479dcd3ed106ff32b52df9611f58b6593f05af171531c00adce597fcb13f6c24  world-repeat/questweft/hand-ins/81e87f7e-08c1-3c94-961a-01444fb94ebc.receipt
+9a101ef8a5ddfb74b9e7e410ceee2ced541ec4e3ce88acbd1012ed14dc3c6a12  world-repeat/questweft/hand-ins/84004a5a-d602-400f-8712-9b43759baa25.receipt
+b30cb44cd2b51e72611ffd6bbb8314aa8e8f95fc578811162495c6ed380a7952  world-repeat/questweft/hand-ins/ca5bd6d2-bc89-4ea8-80eb-3607657f2af1.receipt
+568a63e3d23bfce1a417215cdf425c175957865a1a65a4e2f3520810cbd48ef2  world-repeat/questweft/hand-ins/e5dbeb82-82d7-3b55-a631-b9151d7bd4fe.receipt

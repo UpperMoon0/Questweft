@@ -51,7 +51,10 @@ public final class CompoundTask extends Task {
 
     @Override public void fillConfigGroup(ConfigGroup group) {
         super.fillConfigGroup(group);
-        group.addString("members", members, v -> configure(v, required), "", null);
+        group.add("members", new SearchField(() -> getQuestFile().collect(Task.class).stream()
+                .filter(t -> !(t instanceof CompoundTask) && t.getQuest() != getQuest())
+                .map(t -> new SearchField.Choice(t.getCodeString(), t.getCodeString() + " " + t.getTitle().getString()))
+                .toList(), true), members, v -> configure(v.strip(), required), "");
         group.add("required", Picker.integer(0, 64), required, v -> configure(members, v), 0);
     }
 

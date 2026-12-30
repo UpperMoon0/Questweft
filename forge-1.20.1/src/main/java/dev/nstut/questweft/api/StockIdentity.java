@@ -31,6 +31,11 @@ public final class StockIdentity {
         if (view == null) return null;
         BiFunction<Object, Object, Object> resolver = RESOLVERS.get(endpoint.getClass());
         Object backing = resolver == null ? view : resolver.apply(endpoint, view);
+        if (backing instanceof dev.nstut.questweft.mixin.SidedInventory sided)
+            return sided.questweft$inventory();
+        // Forge combines handlers without a public physical identity. Require an adapter
+        // to prove what is behind the aggregate before treating it as another store.
+        if (backing instanceof net.minecraftforge.items.wrapper.CombinedInvWrapper) return null;
         if (backing instanceof net.minecraftforge.items.wrapper.InvWrapper)
             return ((net.minecraftforge.items.wrapper.InvWrapper) backing).getInv();
         return backing;

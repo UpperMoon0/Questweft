@@ -1,0 +1,9 @@
+forge-1.20.1/build/receipt-load.Na3bNpHy
+restart receipts=10000 prepare_ns=2539689110
+first shared_xp conflict_ns=79299 total_journal_ns=236003042
+first minecraft:bread conflict_ns=11357 total_journal_ns=28149505
+terminal replay, active payer and team fences, unrelated scope passed
+restart receipts=100000 prepare_ns=18549154355
+first shared_xp conflict_ns=53711 total_journal_ns=2803496725
+first minecraft:bread conflict_ns=8202 total_journal_ns=172721511
+terminal replay, active payer and team fences, unrelated scope passed

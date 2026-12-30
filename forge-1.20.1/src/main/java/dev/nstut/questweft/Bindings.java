@@ -58,7 +58,7 @@ final class Bindings extends SavedData {
     private long generation;
     private int indexedSize;
     // One machine operation may report several kinds of evidence. Snapshot only at
-    // completion, before FTB unlocks dependent quests, and discard at the next tick.
+    // first progress or completion, before FTB unlocks dependent quests. Discard next tick.
     private final Map<UUID, IdentityHashMap<Object, Set<ProcessingTask>>> lockedAtCommit = new HashMap<>();
 
     boolean wasLocked(UUID team, Object operation, ProcessingTask task) {
@@ -66,7 +66,7 @@ final class Bindings extends SavedData {
         return history != null && history.getOrDefault(operation, Collections.emptySet()).contains(task);
     }
 
-    void beforeCompletion(UUID team, Object operation, java.util.function.Predicate<ProcessingTask> locked) {
+    void beforeUnlock(UUID team, Object operation, java.util.function.Predicate<ProcessingTask> locked) {
         IdentityHashMap<Object, Set<ProcessingTask>> history =
                 lockedAtCommit.computeIfAbsent(team, ignored -> new IdentityHashMap<>());
         if (history.containsKey(operation)) return;
@@ -93,6 +93,12 @@ final class Bindings extends SavedData {
         searches.clear();
         totals.clear();
         if (operations.advance(server.getTickCount())) lockedAtCommit.clear();
+    }
+
+    UUID linkedOwner(BlockEntity machine) {
+        var link = location(machine);
+        UUID owner = owners.get(new Position(link));
+        return owner != null && resolve(link) == machine && owner.equals(attributed(machine)) ? owner : null;
     }
 
     UUID owner(BlockEntity entity, ResourceLocation key, Object operation, boolean exclusive) {

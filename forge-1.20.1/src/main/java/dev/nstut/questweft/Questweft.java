@@ -47,6 +47,7 @@ public final class Questweft {
         MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST, Placements::placed);
         MinecraftForge.EVENT_BUS.addListener(Placements::loaded);
         MinecraftForge.EVENT_BUS.addListener(this::commands);
+        MinecraftForge.EVENT_BUS.addListener(HandIns::prepare);
         MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST, this::endTick);
     }
 
@@ -74,6 +75,16 @@ public final class Questweft {
             dev.nstut.questweft.api.Processing.registerSurrender("questweft:hand_in", "minecraft:item/paper");
             dev.nstut.questweft.api.Processing.registerSurrender("questweft:personal_hand_in", "minecraft:item/paper");
             dev.nstut.questweft.api.Processing.register("questweft:efficiency", "minecraft:item/comparator");
+            dev.nstut.questweft.api.Processing.register("questweft:ingredient_consumed", "minecraft:item/raw_iron");
+            Metrics.registerCondition("questweft:furnace_lit", "minecraft:block/furnace_front_on",
+                    entity -> entity instanceof net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity
+                            && entity.getBlockState().hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT)
+                            ? entity : null,
+                    (entity, ignored) -> entity.getBlockState().getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT),
+                    new dev.nstut.questweft.api.EditorRules.Rule(dev.nstut.questweft.api.EditorRules.Kind.NONE,
+                            true, false, "questweft.editor.empty", id -> false));
+            Metrics.present("questweft:furnace_lit", new Metrics.Presentation(5,
+                    n -> Component.translatable("questweft.lit", n)));
             Metrics.register("questweft:items", "minecraft:item/iron_ingot", (StockProbe) (entity, filter, view) -> {
                 filter = Face.resource(filter);
                 var inventory = entity instanceof net.minecraft.world.level.block.entity.ChestBlockEntity chest

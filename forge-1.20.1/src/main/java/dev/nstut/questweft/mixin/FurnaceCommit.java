@@ -49,6 +49,8 @@ public abstract class FurnaceCommit {
         if (amount <= 0) return;
         ItemStack made = output.copy();
         made.setCount(amount);
-        ResourceEvents.produced(furnace, new Object(), recipe.getId(), input, made);
+        Object commit = new Object();
+        ResourceEvents.produced(furnace, commit, recipe.getId(), input, made);
+        ResourceEvents.ingredientConsumed(furnace, commit, recipe.getId(), input, made);
     }
 }
