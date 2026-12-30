@@ -1,0 +1,20 @@
+NeoForge 26.1.2.76 / JDK 25.0.5.1 / run.sh exit 0 / three dedicated processes
+Input SHA-256 before adding Repeat classes
+2d32988ce22509df635f952f1a87aa9578ab95f27cc3c736bd3da16a8a951481  mods/core.jar
+e21a598432714a4964d71669d7e883c2f654828c272ef89cec3b3b94d646519e  mods/ftb-library-neoforge-26.1.2.13.jar
+bc4901beef6d016e00beb9c1ca4915098866c8cab035901534c36439360d9da4  mods/ftb-quests-neoforge-26.1.2.10.jar
+7df9f8c3f38a7e307d8706514c1780bc7bee274097805c7e6de199d48db102eb  mods/ftb-teams-neoforge-26.1.2.5.jar
+54d182f1c1b1cf1410dc34ac6efa6a40bc71563c89efd010050ceac831598d64  Repeat.java
+f000987981b228f04c3c389ed47578737ee2296405018826689d5bafcf047760  config/ftbquests/quests/chapters/0000000000751001.json5
+cc44f23da962e50f59fd00114686a78fc7837d9376b21d05dd88b667aeb6de15  config/ftbquests/quests/data.json5
+
+REPEAT_CYCLE team=3cf87372-4197-411c-958b-35e583e12ee3 phase=0 count=1 held=11,10 xp=0,7 open=[]
+REPEAT_PASS phase=0
+REPEAT_CYCLE team=3cf87372-4197-411c-958b-35e583e12ee3 phase=1 count=2 held=9,9 xp=7,7 open=[]
+REPEAT_PASS phase=1
+REPEAT_RELOADED count=2 held=9,9 xp=7,7 open=0
+REPEAT_REDUCED count=3 xp=9 open=[Entry[request=Request[operation=282fabc3-aa55-3cf5-a73a-d91ea6c62de6, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=3cf87372-4197-411c-958b-35e583e12ee3, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=CREDITED], Entry[request=Request[operation=1566c5dd-53f0-417b-9028-973085070d63, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=3cf87372-4197-411c-958b-35e583e12ee3, quest=7671810, task=7671812, item=shared_xp, amount=7, before=2], stage=PENDING]]
+REPEAT_PASS phase=2
+DISK phase=0 held/XP=[(11, 0), (10, 7)] count=1 receipts=3 grants=['SETTLED']
+DISK phase=1 held/XP=[(9, 7), (9, 7)] count=2 receipts=6 grants=['SETTLED', 'SETTLED']
+DISK phase=2 held/XP=[(6, 9), (9, 7)] count=3 receipts=8 grants=['SETTLED', 'SETTLED', 'PENDING']

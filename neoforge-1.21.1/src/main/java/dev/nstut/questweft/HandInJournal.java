@@ -113,10 +113,13 @@ final class HandInJournal {
             for (var file : files) {
                 String name = file.getFileName().toString();
                 UUID id = UUID.fromString(name.substring(0, name.indexOf('.')));
+                if (!file.equals(file(id)) && !file.equals(guard(id)))
+                    throw new IOException("Noncanonical receipt filename " + name);
                 if (!visited.add(id)) continue;
                 Entry entry;
                 try {
                     entry = read(id);
+                    if (entry == null) throw new IOException("Disappeared receipt " + id);
                 } catch (IOException damage) {
                     // A separate checksummed copy identifies the affected team, payer and task.
                     // It can only fence an operation, never authorize recovery or settlement.

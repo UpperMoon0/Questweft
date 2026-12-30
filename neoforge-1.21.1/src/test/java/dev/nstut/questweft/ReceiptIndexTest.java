@@ -30,6 +30,17 @@ class ReceiptIndexTest {
         assertTrue(new HandInJournal(directory).ready());
     }
 
+    @Test void nonCanonicalFileCannotDisappearFromIndex(@TempDir Path directory) throws IOException {
+        for (String name : java.util.List.of("1-1-1-1-1.receipt", "AAAAAAAA-AAAA-AAAA-AAAA-AAAAAAAAAAAA.guard")) {
+            var path = Files.createFile(directory.resolve(name));
+            var journal = new HandInJournal(directory);
+            assertFalse(journal.ready());
+            var error = assertThrows(IOException.class, () -> journal.conflict(1, UUID.randomUUID(), null));
+            assertTrue(error.getCause().getMessage().contains(name));
+            Files.delete(path);
+        }
+    }
+
     @Test void validGuardIsolatesCorruptionAndTerminalWritesReleaseBothKeys(@TempDir Path directory) throws IOException {
         var team = UUID.randomUUID();
         var payer = UUID.randomUUID();
