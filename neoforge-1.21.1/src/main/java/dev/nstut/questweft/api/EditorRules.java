@@ -20,6 +20,16 @@ public final class EditorRules {
         public String problem(String filter) {
             // Third-party probes own their text syntax, including literal @ characters.
             if (kind == Kind.TEXT) return filter.isEmpty() && !optional ? error : "";
+            int bracket = filter.indexOf('[');
+            if (bracket >= 0 && kind == Kind.ITEM) {
+                var validator = COMPONENTS.get(this);
+                if (validator != null) {
+                    if (bracket == 0) return error;
+                    var problem = problem(filter.substring(0, bracket));
+                    if (!problem.isEmpty()) return problem;
+                    return validator.test(filter) ? "" : error;
+                }
+            }
             int split = filter.indexOf('@');
             if (split >= 0) {
                 if (!sided) return "questweft.editor.unsided";
@@ -76,6 +86,20 @@ public final class EditorRules {
         var result = Map.copyOf(source.get());
         if (result.containsKey("")) throw new IllegalArgumentException("Blank option " + id);
         return result;
+    }
+
+    private static final Map<Rule, Predicate<String>> COMPONENTS = new java.util.IdentityHashMap<>();
+
+    /**
+     * Opt a registered unsided item metric into provider-owned component syntax.
+     * Plain filters still use the item picker. With a bracket suffix the provider
+     * receives the entire filter after registry and item applicability checks.
+     */
+    public static void itemComponents(String metric, Predicate<String> syntax) {
+        Rule rule = forMetric(ResourceLocation.parse(metric));
+        if (rule.kind() != Kind.ITEM || rule.sided()) throw new IllegalArgumentException("Expected unsided item rule " + metric);
+        if (COMPONENTS.putIfAbsent(rule, Objects.requireNonNull(syntax)) != null)
+            throw new IllegalStateException("Duplicate component syntax for " + metric);
     }
 
     private EditorRules() {}

@@ -238,6 +238,19 @@ final class Bindings extends SavedData {
         return add(team, entity) ? "questweft.linked" : "questweft.limit";
     }
 
+    // Resolve only the caller's indexed target. Never load a chunk or expose a backing store.
+    BlockPos highlight(UUID team, int index, Level level, BlockPos viewer) {
+        var links = bindings.get(team);
+        if (links == null || index < 1 || index > links.size()) return null;
+        for (var target : links.values()) {
+            if (--index != 0) continue;
+            if (!level.dimension().equals(target.dimension) || !viewer.closerThan(target.pos, 30)) return null;
+            var entity = resolve(target);
+            return entity != null && team.equals(attributed(entity)) ? target.pos : null;
+        }
+        return null;
+    }
+
     void list(UUID team, java.util.function.Consumer<String> output) {
         var links = bindings.get(team);
         if (links == null) return;

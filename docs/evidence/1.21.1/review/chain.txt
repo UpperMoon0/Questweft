@@ -4,3 +4,5 @@ Questweft linked chain passed 18, partial/self/unlinked/replay rejected
 BUILD SUCCESSFUL in 56s
 Questweft recipe choice cancel and save passed
 BUILD SUCCESSFUL in 1m 44s
+Questweft component subset, missing field, shorthand and wrong value checks passed
+[04:09:04] [Server thread/INFO] [minecraft/GameTestServer]: All 5 required tests passed :)

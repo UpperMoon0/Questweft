@@ -47,3 +47,18 @@ NeoForge 26.1.2.76 RecipesReceivedEvent.getRecipeMap supplies only requested typ
 OnDatapackSyncEvent.sendRecipes requests smelting, blasting and smoking. Other types
 need an upstream sync request or the typed ID. See the matching NeoForge source jar,
 net/neoforged/neoforge/client/event/RecipesReceivedEvent.java and event/OnDatapackSyncEvent.java.
+
+## Link location and component matching
+
+Use `/questweft links`, then `/questweft highlight 1` for the first entry, or substitute
+another index. The server sends particles to the requesting player only, for an authorized
+loaded link in the same dimension less than 30 blocks away. The GameTest checks selection,
+foreign team, invalid index and distance. Rendering the particles needs a visual check.
+
+An unsided item metric can call EditorRules.itemComponents after registering its item rule.
+The bare item passes registry and applicability checks before the provider validates the
+complete text. StackFilter.parse uses the built-in registry and vanilla component parser.
+It limits input to 512 characters and 16 opening delimiters and caches at most 128 results.
+A bare item matches all its stacks. A specified component must match exactly. Additional
+unmentioned components are permitted. A test with bread and minecraft:custom_data={tier:3}
+rejects missing data, tier 4 and an unknown component. It accepts a bare bread filter.

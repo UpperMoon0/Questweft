@@ -119,6 +119,7 @@ public final class Picker {
 
     static String withSide(String filter, String id) {
         int at = filter.indexOf('@');
+        if (filter.indexOf('[') >= 0 && filter.indexOf('[') < at) return id;
         return at < 0 ? id : id + filter.substring(at);
     }
 

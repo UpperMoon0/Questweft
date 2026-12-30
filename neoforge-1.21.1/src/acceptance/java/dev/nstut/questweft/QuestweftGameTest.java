@@ -119,8 +119,14 @@ public class QuestweftGameTest {
         test.assertTrue(bindings.bind(data.getTeamId(), unloaded), "Unable to prepare distant link");
         test.assertTrue(bindings.unavailable(data.getTeamId(), task.selection, dev.nstut.questweft.api.Metrics.Failure.UNKNOWN)
                 == Observation.Status.UNLOADED, "Missing unloaded diagnostic");
+        test.assertTrue(bindings.highlight(data.getTeamId(), 1, level, far) == null, "Unloaded highlight");
         test.assertTrue(chunks.getChunkNow(far.getX() >> 4, far.getZ() >> 4) == null, "Diagnostic loaded distant chunk");
         test.assertTrue(bindings.bind(data.getTeamId(), barrel), "Initial binding failed");
+        test.assertTrue(barrel.getBlockPos().equals(bindings.highlight(data.getTeamId(), 1, level, barrel.getBlockPos()))
+                && bindings.highlight(other.getTeamId(), 1, level, barrel.getBlockPos()) == null
+                && bindings.highlight(data.getTeamId(), 2, level, barrel.getBlockPos()) == null
+                && bindings.highlight(data.getTeamId(), 1, level, barrel.getBlockPos().east(40)) == null,
+                "Highlight ownership, index or distance check failed");
         var mismatch = new Selection();
         mismatch.dimension = "minecraft:the_nether";
         test.assertTrue(bindings.add(data.getTeamId(), unloaded), "Secondary target missing");
@@ -576,6 +582,35 @@ public class QuestweftGameTest {
         var finalItems = new ItemStack(Items.IRON_NUGGET, 18);
         Processing.record(hopper, "questweft:chain_production", new Object(), null, ItemStack.EMPTY, finalItems);
         test.assertTrue(data.getProgress(tasks.get(7)) == 0, "Public single-machine callback forged chain proof");
+        String customKey = "questweft:component_fixture";
+        var componentRule = dev.nstut.questweft.api.EditorRules.forMetric(ResourceLocation.parse(customKey));
+        if (componentRule.kind() == dev.nstut.questweft.api.EditorRules.Kind.TEXT) {
+            dev.nstut.questweft.api.EditorRules.register(customKey,
+                    dev.nstut.questweft.api.EditorRules.Kind.ITEM, false, false, "bad", id -> id.getPath().equals("bread"));
+            dev.nstut.questweft.api.EditorRules.itemComponents(customKey, raw -> raw.endsWith("[name=@sample]"));
+            componentRule = dev.nstut.questweft.api.EditorRules.forMetric(ResourceLocation.parse(customKey));
+        }
+        test.assertTrue(componentRule.problem("bread").isEmpty()
+                && componentRule.problem("minecraft:bread[name=@sample]").isEmpty()
+                && !componentRule.problem("minecraft:bread[").isEmpty()
+                && !componentRule.problem("minecraft:apple[name=@sample]").isEmpty()
+                && !componentRule.problem("missing:bread[name=@sample]").isEmpty()
+                && !componentRule.problem("minecraft:bread@north").isEmpty()
+                && Picker.withSide("bread[name=@sample]", "minecraft:apple").equals("minecraft:apple"),
+                "Component filters lost provider or registry validation");
+        var filterTest = dev.nstut.questweft.api.StackFilter.parse("minecraft:bread[minecraft:custom_data={tier:3}]");
+        var marked = new ItemStack(Items.BREAD);
+        test.assertTrue(filterTest != null && !filterTest.matches(marked), "Missing component matched");
+        var custom = new net.minecraft.nbt.CompoundTag();
+        custom.putInt("tier", 3);
+        marked.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA,
+                net.minecraft.world.item.component.CustomData.of(custom));
+        test.assertTrue(filterTest.matches(marked) && dev.nstut.questweft.api.StackFilter.parse("bread").matches(marked)
+                && dev.nstut.questweft.api.StackFilter.parse("bread[missing:field=2]") == null
+                && dev.nstut.questweft.api.StackFilter.parse("bread[minecraft:custom_data={tier:4}]") != null
+                && !dev.nstut.questweft.api.StackFilter.parse("bread[minecraft:custom_data={tier:4}]").matches(marked),
+                "Component filter accepted invalid or wrong data");
+        System.out.println("Questweft component subset, missing field, shorthand and wrong value checks passed");
         var chainToken = new Object();
         var handle = dev.nstut.questweft.api.CommittedChain.begin(furnace, chainToken, ore, batchIron);
         test.assertTrue(handle != null && dev.nstut.questweft.api.CommittedChain.begin(furnace, chainToken, ore, batchIron) == null,

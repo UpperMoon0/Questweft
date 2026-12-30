@@ -226,6 +226,22 @@ public final class Questweft {
                     ((ProcessingTask) task).status(team.get(), source.getServer(), line);
                     return 1;
                 })))
+                .then(literal("highlight").then(argument("index", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 256))
+                        .executes(context -> {
+                            var source = context.getSource();
+                            var player = source.getPlayerOrException();
+                            var team = ServerQuestFile.getInstance().getTeamData(player);
+                            if (team.isEmpty()) return 0;
+                            var level = player.level();
+                            var pos = Bindings.of(source.getServer()).highlight(team.get().getTeamId(),
+                                    context.getArgument("index", Integer.class), level, player.blockPosition());
+                            if (pos == null || !level.sendParticles(player, net.minecraft.core.particles.ParticleTypes.END_ROD,
+                                    false, false, pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5, 12, 0.22, 0.12, 0.22, 0.01)) {
+                                source.sendFailure(Component.translatable("questweft.highlight.missing"));
+                                return 0;
+                            }
+                            return 1;
+                        })))
                 .then(literal("links").executes(context -> {
                     var source = context.getSource();
                     var team = ServerQuestFile.getInstance().getTeamData(source.getPlayerOrException());
