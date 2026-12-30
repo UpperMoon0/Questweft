@@ -1,0 +1,57 @@
+623fc574f0227fec6cc9e26c3879a605f9b4499c0078ff085291901a5495a6ac  mods/ftb-library-237167.jar
+3f6a674ac0d8678fd0b127e6930199f32848fe47d1689e44c72976bfb24c7385  mods/ftb-quests-289412.jar
+cdffbb810f75db50afce9681374f0604e4c1ed2dcfe768cff5b4e17d5384166b  mods/item-filters-309674.jar
+0515d43cc18c6ec1ebe86dcb496775ce97acc24cd10fc3c108dbf0cb7e315449  mods/questweft-forge-1.12.2-0.0.1.jar
+d1f51fd70f8915c1a9a1fdd4cdd44ca8a1a3474935370a6a717e25fc94a8d40f  mods/workshop.jar
+[04:14:21] [Questweft receipt verification/INFO] [Questweft]: Prepared hand-in index in 26203500 ns, 0 blocking receipts
+[04:14:25] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:furnace:166]: BAKERY FURNACE reload=false tick=1 hot=false ingots=0 goal=0 rival=0 linked=true longHold=0
+[04:14:26] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:unconfirmed:156]: BAKERY UNCERTAIN result=1 held=2 Hand-in 67e94384-f960-3d7e-b463-379efe7ae33c | Do not retry payment. Ask an operator to review hand-in 67e94384-f960-3d7e-b463-379efe7ae33c |
+[04:14:27] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:batches:237]: BAKERY batch=1 newlyUnlocked=0 openCookies=4 all=5 sugar=1 reverse=0
+[04:14:27] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:batches:237]: BAKERY batch=2 newlyUnlocked=4 openCookies=8 all=10 sugar=2 reverse=0
+[04:14:27] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:fluid:187]: BAKERY FLUID invalid=0 corrected=600 replay=600 next=1000
+[04:14:27] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:partial:213]: BAKERY PARTIAL round=1 parent=1 all=0 one=0 open=3
+[04:14:27] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:partial:213]: BAKERY PARTIAL round=2 parent=2 all=3 one=3 open=6
+[04:14:27] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:345]: BAKERY tick=40 active=20 ingots=0 gross=2 fire=true links=5
+[04:14:27] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:330]: BAKERY EDIT furnace hold and hopper reset on new dimension
+[04:14:28] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:345]: BAKERY tick=80 active=20 ingots=0 gross=4 fire=true links=5
+[04:14:31] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:345]: BAKERY tick=120 active=60 ingots=0 gross=4 fire=true links=5
+[04:14:32] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:345]: BAKERY tick=160 active=100 ingots=0 gross=4 fire=true links=5
+[04:14:34] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:345]: BAKERY tick=200 active=100 ingots=0 gross=4 fire=true links=5
+[04:14:35] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:furnace:166]: BAKERY FURNACE reload=false tick=220 hot=true ingots=1 goal=1 rival=0 linked=true longHold=200
+[04:14:35] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:353]: BAKERY goal=1 progress=6 rival=0
+[04:14:35] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:353]: BAKERY goal=2 progress=100 rival=0
+[04:14:35] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:353]: BAKERY goal=3 progress=1 rival=0
+[04:14:35] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:353]: BAKERY goal=4 progress=3 rival=0
+[04:14:35] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:353]: BAKERY goal=5 progress=2 rival=0
+[04:14:35] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:353]: BAKERY goal=6 progress=4 rival=0
+[04:14:35] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:353]: BAKERY goal=7 progress=1 rival=0
+[04:14:35] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:353]: BAKERY goal=8 progress=2 rival=0
+[04:14:35] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:353]: BAKERY goal=9 progress=1 rival=0
+[04:14:35] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:353]: BAKERY goal=10 progress=4 rival=0
+[04:14:35] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:353]: BAKERY goal=11 progress=8 rival=0
+[04:14:35] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:353]: BAKERY goal=12 progress=10 rival=0
+[04:14:35] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:353]: BAKERY goal=13 progress=2 rival=0
+[04:14:35] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:353]: BAKERY goal=14 progress=1 rival=0
+[04:14:35] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:353]: BAKERY goal=15 progress=1000 rival=0
+[04:14:35] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:356]: BAKERY PASS play players=2 bread=2,2 xp=7,7
+[04:15:22] [Questweft receipt verification/INFO] [Questweft]: Prepared hand-in index in 70664333 ns, 1 blocking receipts
+[04:15:24] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:furnace:166]: BAKERY FURNACE reload=true tick=1 hot=true ingots=1 goal=1 rival=0 linked=true longHold=200
+[04:15:24] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:furnace:166]: BAKERY FURNACE reload=true tick=20 hot=true ingots=1 goal=1 rival=0 linked=true longHold=20
+[04:15:34] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:furnace:166]: BAKERY FURNACE reload=true tick=205 hot=true ingots=2 goal=2 rival=0 linked=true longHold=200
+[04:15:44] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:furnace:166]: BAKERY FURNACE reload=true tick=405 hot=false ingots=2 goal=2 rival=0 linked=true longHold=0
+[04:15:44] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:353]: BAKERY goal=1 progress=6 rival=0
+[04:15:44] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:353]: BAKERY goal=2 progress=100 rival=0
+[04:15:44] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:353]: BAKERY goal=3 progress=1 rival=0
+[04:15:44] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:353]: BAKERY goal=4 progress=3 rival=0
+[04:15:44] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:353]: BAKERY goal=5 progress=2 rival=0
+[04:15:44] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:353]: BAKERY goal=6 progress=4 rival=0
+[04:15:44] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:353]: BAKERY goal=7 progress=1 rival=0
+[04:15:44] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:353]: BAKERY goal=8 progress=2 rival=0
+[04:15:44] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:353]: BAKERY goal=9 progress=1 rival=0
+[04:15:44] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:353]: BAKERY goal=10 progress=4 rival=0
+[04:15:44] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:353]: BAKERY goal=11 progress=8 rival=0
+[04:15:44] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:353]: BAKERY goal=12 progress=10 rival=0
+[04:15:44] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:353]: BAKERY goal=13 progress=2 rival=0
+[04:15:44] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:353]: BAKERY goal=14 progress=1 rival=0
+[04:15:44] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:353]: BAKERY goal=15 progress=1000 rival=0
+[04:15:44] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:356]: BAKERY PASS reload players=2 bread=2,2 xp=7,7

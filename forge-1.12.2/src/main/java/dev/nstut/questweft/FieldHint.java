@@ -14,7 +14,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
 
-/** Explain the native editor's red text without replacing its parser or callbacks. */
+/** Explain native validation and preview game time without replacing its parser or callbacks. */
 @Mod.EventBusSubscriber(modid = "questweft", value = Side.CLIENT)
 public final class FieldHint {
     // FTBLib 5.4.7.2 does not expose the value instance of this modal.
@@ -39,14 +39,15 @@ public final class FieldHint {
             return "";
         }
         MeasurementTask task = EditorDraft.find(field.getGroup());
-        if (task == null) return "";
+        if (task == null && !EditorDraft.cancelled(field.getGroup())) return "";
         for (Widget widget : dialog.widgets) {
             if (!(widget instanceof TextBox)) continue;
             TextBox input = (TextBox)widget;
-            if ("filter".equals(field.getId()))
+            if (task != null && "filter".equals(field.getId()))
                 return EditorDraft.problem(task.getType().getRegistryName().toString(), input.getText());
+            String time = TickHint.message(field.getId(), input.getText(), input.isTextValid());
+            if (!time.isEmpty()) return input.isTextValid() ? "§b" + time : time;
             if (input.isTextValid()) return "";
-            if ("duration".equals(field.getId())) return "Use whole ticks, 0 or more (0 = once)";
             if ("threshold".equals(field.getId())) return "Use a whole number, 0 or more, without units";
         }
         return "";

@@ -120,8 +120,8 @@ public class Bakery {
         left.setInventorySlotContents(0, new ItemStack(Items.BREAD, 3));
         right.setInventorySlotContents(0, new ItemStack(Items.BREAD, 3));
         furnace(server, false);
-        oven.setInventorySlotContents(0, new ItemStack(Blocks.IRON_ORE));
-        oven.setInventorySlotContents(1, new ItemStack(Blocks.PLANKS));
+        oven.setInventorySlotContents(0, new ItemStack(Blocks.IRON_ORE, 2));
+        oven.setInventorySlotContents(1, new ItemStack(Blocks.PLANKS, 2));
         ProcessingTask order = (ProcessingTask)data(team, 4).task;
         for (FakePlayer player : new FakePlayer[]{a,c}) {
             player.setHeldItem(EnumHand.MAIN_HAND, new ItemStack(Items.BREAD, 5));
@@ -164,6 +164,7 @@ public class Bakery {
         check(resolved && oven.isBurning() == hot && oven.getWorld().getBlockState(oven.getPos()).getBlock()
                 == (hot ? Blocks.LIT_FURNACE : Blocks.FURNACE), "furnace link or state");
         System.out.println("BAKERY FURNACE reload=" + reload + " tick=" + tick + " hot=" + hot
+                + " ingots="+oven.getStackInSlot(2).getCount()+" goal="+data(team,21).progress+" rival="+data(rival,21).progress
                 + " linked=" + resolved + " longHold=" + data(team,16).progress);
     }
 
@@ -190,6 +191,31 @@ public class Bakery {
         for (FakePlayer player : new FakePlayer[]{a,c})
             check(player.experienceTotal == 7 && player.getHeldItemMainhand().getCount() == 2
                     && order.personalProgress(player) == 3, "player receipt " + player.getName());
+    }
+
+    static void partial() {
+        for (int i=18; i<=19; i++) {
+            Quest q=data(team,i).task.quest;
+            q.dependencies.add(data(team,17).task.quest);
+            q.dependencyRequirement=i==18 ? DependencyRequirement.ALL_STARTED : DependencyRequirement.ONE_STARTED;
+            check(!q.canStartTasks(team), "started dependency was open");
+        }
+        for (int round=1; round<=2; round++) {
+            Object token=new Object();
+            for (String key : new String[]{"questweft:energy_generation","questweft:energy_consumption"}) {
+                Processing.record(left,key,token,null,ItemStack.EMPTY,new ItemStack(Items.BREAD));
+                ProcessingTask.quantity(left,new net.minecraft.util.ResourceLocation(key),token,null,
+                        ItemStack.EMPTY,ItemStack.EMPTY,"water",99);
+            }
+            check(data(team,17).progress==round-1 && data(team,20).progress==(round-1)*3,"wrong type reserved or advanced");
+            ResourceEvents.generated(left,token,1);
+            ResourceEvents.consumed(left,token,3);
+            System.out.println("BAKERY PARTIAL round="+round+" parent="+data(team,17).progress
+                    +" all="+data(team,18).progress+" one="+data(team,19).progress+" open="+data(team,20).progress);
+            check(data(team,17).progress==round && data(team,20).progress==round*3,"typed increment");
+            for (int i=18; i<=19; i++) check(data(team,i).task.quest.canStartTasks(team)
+                    && data(team,i).progress==(round-1)*3,"started goal "+i);
+        }
     }
 
     static void batches() {
@@ -263,6 +289,7 @@ public class Bakery {
         if (!enabled || event.phase != TickEvent.Phase.END) return;
         MinecraftServer server = FMLCommonHandler.instance().getMinecraftServerInstance();
         try {
+            server.getWorld(0).resetUpdateEntityTick();
             if (++tick == 1) setup(server);
             if (reload) {
                 data(team,16).submitTask(a, ItemStack.EMPTY);
@@ -270,7 +297,12 @@ public class Bakery {
                     furnace(server, true);
                     check(data(team,16).progress == 20, "restarted hold");
                 }
-                if (tick < 115) return;
+                if (tick == 205) {
+                    furnace(server,true);
+                    check(oven.getStackInSlot(2).getCount()==2 && data(team,21).progress==2
+                            && data(team,21).isComplete() && data(rival,21).progress==0,"post-restart completion");
+                }
+                if (tick < 405) return;
                 furnace(server, false);
                 check(data(team,16).progress == 0, "cold reading");
                 server.getPlayerList().readPlayerDataFromFile(a);
@@ -279,6 +311,7 @@ public class Bakery {
             } else {
                 for (int i : new int[]{1,2,5,7,16}) data(team,i).submitTask(a, ItemStack.EMPTY);
                 if (tick == 33) batches();
+                if (tick == 35) partial();
                 if (tick == 34) fluid();
                 if (tick == 31 || tick == 32) chains();
                 if (tick == 45) {
@@ -312,6 +345,7 @@ public class Bakery {
                 if (tick % 40 == 0) System.out.println("BAKERY tick="+tick+" active="+data(team,2).progress+" ingots="+data(team,3).progress+" gross="+data(team,6).progress+" fire="+oven.isBurning()+" links="+Bindings.of(server).all(TEAM).size());
                 if (tick < 220) return;
                 furnace(server, true);
+                check(data(team,21).progress==1 && !data(team,21).isComplete() && oven.getStackInSlot(2).getCount()==1,"first ingot");
                 check(first.getStackInSlot(0).getCount()+second.getStackInSlot(0).getCount() == 1, "circulating bread");
                 check(oven.getStackInSlot(2).getItem() == Items.IRON_INGOT, "physical output");
             }

@@ -22,7 +22,7 @@ public final class Bindings extends WorldSavedData {
 
     private final Map<Short, List<UUID>> online = new HashMap<>();
     // One machine operation may report several kinds of evidence. Snapshot only at
-    // completion, before FTB unlocks dependent quests, and discard at the next tick.
+    // first progress or completion, before FTB unlocks dependent quests, and discard at the next tick.
     private final Map<Short, IdentityHashMap<Object, Set<ProcessingTask>>> lockedAtCommit = new HashMap<>();
 
     boolean wasLocked(Short team, Object operation, ProcessingTask task) {
@@ -30,7 +30,7 @@ public final class Bindings extends WorldSavedData {
         return history != null && history.getOrDefault(operation, Collections.emptySet()).contains(task);
     }
 
-    void beforeCompletion(Short team, Object operation, java.util.function.Predicate<ProcessingTask> locked) {
+    void beforeUnlock(Short team, Object operation, java.util.function.Predicate<ProcessingTask> locked) {
         IdentityHashMap<Object, Set<ProcessingTask>> history =
                 lockedAtCommit.computeIfAbsent(team, ignored -> new IdentityHashMap<>());
         if (history.containsKey(operation)) return;
