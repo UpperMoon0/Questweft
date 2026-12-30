@@ -1,0 +1,22 @@
+e240c66919e3920d864de30138f0790072fdd72e3a27b69ba2865ab92153fba3  mods/architectury-forge-1.32.68.jar
+d77c6245e4a2f4c20436b246b46406265acf7215401c8212ece741b65bb1300c  mods/disposable.jar
+adc31eaf425b757d2c3100ac4ec07a09ae9662e4c088de12ae1cf2800a0ff5e9  mods/example.jar
+53e2fedb5709a9f0c4171409e980cf3a44597e6c65ae7de847a1fa666d7b5127  mods/ftb-library-forge-1605.3.5-build.724.jar
+4042e9b94cd5d00625396ab1e565f6cf094f41d68da2ce466f78918673e9a815  mods/ftb-quests-forge-1605.3.7-build.199.jar
+f229515a617f45366684bc630e5802a7afd80d462d2056eee04e07d601f854bd  mods/ftb-teams-forge-1605.3.0-build.157.jar
+5855abf2b4c42dfaac7590bcd22c2f6cab05ad33ee403e62eec2816f01663f05  mods/item-filters-309674-3376819.jar
+a9a7ef8c15c10cf468e91ea1ccaaddf273e1ebf195fdb731c477051eba3cd453  mods/kubejs-238086-3647098.jar
+b1c458a1c7f9dc89e1bd5dc9d6e122b9dbc104bb5d5aabd621d4581f5330d181  mods/q16-rhino.jar
+[04:40:13] [Server thread/INFO] [STDOUT/]: [example.Example:started:69]: POLICY_OK instant=5 progress=2x/4x pairs=even sustained=1 duration=1200 kubejs=true rhino=true
+[04:40:15] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Workshop:migration:100]: LINKED_BATCH roundtrips=7 cadence=7 sustained=1
+[04:40:15] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Workshop:chain:65]: LINKED_BATCH log=1 intermediate=4 sticks=8 rival=0 duplicate=0 relink=0
+[04:40:15] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Workshop:scripting:141]: SCRIPT_BATCH blocked=0 first=1 second=2 replay=0 rival=0
+[04:40:15] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Workshop:tick:217]: WORKSHOP rival and distant owner refused, primary changed to barrel
+[04:40:15] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Workshop:tick:221]: LINKED_BATCH expired=0
+[04:40:18] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Workshop:tick:243]: WORKSHOP blocked cooking reset, first pass=3
+[04:40:22] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Workshop:tick:258]: WORKSHOP gross=6 physical=3 personal debit=3 xp=7 replay refused
+[04:40:40] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Workshop:tick:271]: WORKSHOP ingots=2 production=2 idle furnace inactive, compound=3 rival=0
+[04:41:37] [Server thread/INFO] [STDOUT/]: [example.Example:started:69]: POLICY_OK instant=5 progress=2x/4x pairs=even sustained=1 duration=1200 kubejs=true rhino=true
+[04:41:39] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Workshop:tick:187]: SCRIPT_BATCH restart=2 rival=0
+[04:41:39] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Workshop:tick:190]: LINKED_BATCH restart=8 rival=0
+[04:41:39] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Workshop:tick:191]: WORKSHOP restored all five tasks, primary barrel, rival zero

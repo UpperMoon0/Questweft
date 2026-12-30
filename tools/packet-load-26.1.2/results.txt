@@ -1,0 +1,20 @@
+METER_READY
+METER_START 0 off
+METER_ROW 0 off WeftA 1 0 Snapshot[inbound=Count[packets=284, bytes=617], outbound=Count[packets=49, bytes=7757], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=0, bytes=0], questweftInbound=Count[packets=0, bytes=0], questweftOutbound=Count[packets=0, bytes=0]]
+METER_PROGRESS 0 off grid=0 furnace=0
+METER_START 1 tracked
+METER_ROW 1 tracked WeftA 1 1 Snapshot[inbound=Count[packets=335, bytes=743], outbound=Count[packets=310, bytes=15471], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=246, bytes=14960], questweftInbound=Count[packets=0, bytes=0], questweftOutbound=Count[packets=0, bytes=0]]
+METER_PROGRESS 1 tracked grid=260 furnace=260
+METER_START 2 hover
+METER_ROW 2 hover WeftA 1 1 Snapshot[inbound=Count[packets=295, bytes=1096], outbound=Count[packets=339, bytes=16413], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=243, bytes=14801], questweftInbound=Count[packets=14, bytes=490], questweftOutbound=Count[packets=14, bytes=966]]
+METER_PROGRESS 2 hover grid=260 furnace=260
+METER_START 3 hover
+METER_ROW 3 hover WeftA 1 1 Snapshot[inbound=Count[packets=295, bytes=1070], outbound=Count[packets=352, bytes=16358], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=242, bytes=14755], questweftInbound=Count[packets=13, bytes=455], questweftOutbound=Count[packets=13, bytes=897]]
+METER_PROGRESS 3 hover grid=260 furnace=260
+METER_START 4 tracked
+METER_ROW 4 tracked WeftA 1 1 Snapshot[inbound=Count[packets=277, bytes=610], outbound=Count[packets=340, bytes=15524], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=243, bytes=14801], questweftInbound=Count[packets=0, bytes=0], questweftOutbound=Count[packets=0, bytes=0]]
+METER_PROGRESS 4 tracked grid=260 furnace=260
+METER_START 5 off
+METER_ROW 5 off WeftA 1 0 Snapshot[inbound=Count[packets=276, bytes=609], outbound=Count[packets=101, bytes=748], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=0, bytes=0], questweftInbound=Count[packets=0, bytes=0], questweftOutbound=Count[packets=0, bytes=0]]
+METER_PROGRESS 5 off grid=0 furnace=0
+METER_PASS

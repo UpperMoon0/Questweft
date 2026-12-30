@@ -1,0 +1,13 @@
+[03:58:36] [main/INFO] [KubeJS Server/]: POLICY_SCRIPT_OK
+[03:58:36] [main/INFO] [KubeJS Server/]: Loaded 2/2 KubeJS server scripts in 0.058 s
+[03:58:48] [Server thread/INFO] [STDOUT/]: [example.Example:started:69]: POLICY_OK instant=5 progress=2x/4x pairs=even sustained=1 duration=1200 kubejs=true rhino=true
+[03:58:50] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Workshop:scripting:64]: SCRIPT_BATCH blocked=0 first=1 second=2 replay=0 rival=0
+[03:58:50] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Workshop:tick:135]: WORKSHOP rival and distant owner refused, primary changed to barrel
+[03:58:54] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Workshop:tick:157]: WORKSHOP blocked cooking reset, first pass=3
+[03:58:57] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Workshop:tick:172]: WORKSHOP gross=6 physical=3 personal debit=3 xp=7 replay refused
+[03:59:16] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Workshop:tick:185]: WORKSHOP ingots=2 production=2 idle furnace inactive, compound=3 rival=0
+[03:59:27] [main/INFO] [KubeJS Server/]: POLICY_SCRIPT_OK
+[03:59:27] [main/INFO] [KubeJS Server/]: Loaded 2/2 KubeJS server scripts in 0.018 s
+[03:59:31] [Server thread/INFO] [STDOUT/]: [example.Example:started:69]: POLICY_OK instant=5 progress=2x/4x pairs=even sustained=1 duration=1200 kubejs=true rhino=true
+[03:59:33] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Workshop:tick:110]: SCRIPT_BATCH restart=2 rival=0
+[03:59:33] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Workshop:tick:112]: WORKSHOP restored all five tasks, primary barrel, rival zero

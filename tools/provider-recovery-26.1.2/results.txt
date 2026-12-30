@@ -1,0 +1,44 @@
+Minecraft 26.1.2 · NeoForge 26.1.2.76 · Temurin 25.0.5.1 · Questweft 0.0.1
+Single CPU, 1750 MiB max heap, loopback only, offline, fixed seed 20261229
+SHA-256 of inputs before adding test classes to disposable copy
+62781b2f0815837e617e922849267c9d2dabb0a08c7847ad2660dada281fe795  mods/core.jar
+e21a598432714a4964d71669d7e883c2f654828c272ef89cec3b3b94d646519e  mods/ftb-library-neoforge-26.1.2.13.jar
+bc4901beef6d016e00beb9c1ca4915098866c8cab035901534c36439360d9da4  mods/ftb-quests-neoforge-26.1.2.10.jar
+7df9f8c3f38a7e307d8706514c1780bc7bee274097805c7e6de199d48db102eb  mods/ftb-teams-neoforge-26.1.2.5.jar
+d07414a3ab3813eae3c45dcaf3672d62deca4f903857836153e84bd54485d2c5  Recovery.java
+f9da7ab79fc8be4663b76eb8dfb5984659734a1ee5bb4090742d5425f6c5a355  config/ftbquests/quests/chapters/0000000000751001.json5
+cc44f23da962e50f59fd00114686a78fc7837d9376b21d05dd88b667aeb6de15  config/ftbquests/quests/data.json5
+
+Driver exit 0, disk audit reproduced independently
+STEP 0 exit 71
+PROVIDER_HALT step=0 held=7 progress=0 PENDING
+STEP 1 exit 0
+[04:58:25] [Server thread/INFO] [minecraft/MinecraftServer]: 1 open hand-in receipts
+[04:58:25] [Server thread/INFO] [minecraft/MinecraftServer]: Recorded 1c9a44eb-2e8e-3f3d-a1eb-551da310cce7 as VOID. Inventory, progress and payouts unchanged.
+PROVIDER_REVERSED replay=blocked fresh=blocked operator=VOID restored=8 replacement=CREDITED
+PROVIDER_PASS step=1
+STEP 2 exit 0
+[04:59:20] [Server thread/INFO] [minecraft/MinecraftServer]: 1 open hand-in receipts
+[04:59:20] [Server thread/INFO] [minecraft/MinecraftServer]: Recorded 76e08477-1e78-3194-afd0-e2d5b8920bea as SETTLED. Inventory, progress and payouts unchanged.
+[04:59:20] [Server thread/INFO] [minecraft/MinecraftServer]: 0 open hand-in receipts
+PROVIDER_VERIFIED step=2 held=7 progress=1 VOID SETTLED open=0
+PROVIDER_PASS step=2
+STEP 3 exit 0
+[05:00:30] [Server thread/INFO] [minecraft/MinecraftServer]: 0 open hand-in receipts
+[05:00:30] [Server thread/INFO] [minecraft/MinecraftServer]: 0 open hand-in receipts
+PROVIDER_VERIFIED step=3 held=7 progress=1 VOID SETTLED open=0
+PROVIDER_PASS step=3
+DISK step=0 bread=7 progress=0 ledger=2 receipts={'1c9a44eb-2e8e-3f3d-a1eb-551da310cce7': 'PENDING'}
+DISK step=1 bread=7 progress=1 ledger=4 receipts={'1c9a44eb-2e8e-3f3d-a1eb-551da310cce7': 'VOID', '76e08477-1e78-3194-afd0-e2d5b8920bea': 'CREDITED'}
+DISK step=2 bread=7 progress=1 ledger=4 receipts={'1c9a44eb-2e8e-3f3d-a1eb-551da310cce7': 'VOID', '76e08477-1e78-3194-afd0-e2d5b8920bea': 'SETTLED'}
+DISK step=3 bread=7 progress=1 ledger=4 receipts={'1c9a44eb-2e8e-3f3d-a1eb-551da310cce7': 'VOID', '76e08477-1e78-3194-afd0-e2d5b8920bea': 'SETTLED'}
+
+Server console, open provider rows
+[04:58:25] [Server thread/INFO] [minecraft/MinecraftServer]: PENDING 1c9a44eb-2e8e-3f3d-a1eb-551da310cce7 player=provider team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 quest=751002 task=751003 offer=1 minecraft:bread teamBefore=0
+[04:59:20] [Server thread/INFO] [minecraft/MinecraftServer]: CREDITED 76e08477-1e78-3194-afd0-e2d5b8920bea player=provider team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 quest=751002 task=751003 offer=1 minecraft:bread teamBefore=0
+
+Provider ledger after final restart
+1c9a44eb-2e8e-3f3d-a1eb-551da310cce7 initial 8
+1c9a44eb-2e8e-3f3d-a1eb-551da310cce7 removed 7
+1c9a44eb-2e8e-3f3d-a1eb-551da310cce7 restored 8
+76e08477-1e78-3194-afd0-e2d5b8920bea removed 7

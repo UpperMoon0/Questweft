@@ -1,0 +1,41 @@
+--- StorageOrders.java
++++ StorageOrders.java
+@@ -56 +56 @@
+-    private static boolean requested, submitted, checkpoint, opened, done, replaced;
++    private static boolean recoveredInput, requested, submitted, checkpoint, opened, done, replaced;
+@@ -274,8 +274,27 @@
+-        // Simulate an operator cancelling a stalled CPU on the isolated test network.
+-        // No production path retries or cancels orders.
+-        if (resume && ae && !replaced && aeUptime == 600 && aeBusy && totalAE == 0 && x == 0) {
+-            System.out.println("WEFT_STORAGE stalled " + ledger);
+-            CompoundNBT snapshot = new CompoundNBT();
+-            cpu.getCluster().writeToNBT(snapshot);
+-            System.out.println("WEFT_CPU " + snapshot);
+-            cpu.getCluster().cancel();
++        if (loaded >= 100 && !recoveredInput) {
++            check(!aeBusy && !rsBusy && totalAE == 0 && x == 0 && y == 1 && totalRS == 81,
++                    "Unexpected post-cancellation state " + ledger);
++            IAEItemStack logs = store.extractItems(channel.createStack(new ItemStack(Items.OAK_LOG, 64)),
++                    Actionable.SIMULATE, cpu.getCluster().getActionSource());
++            check(logs != null && logs.getStackSize() == 7, "Expected seven stored logs");
++            check(store.extractItems(channel.createStack(new ItemStack(Items.OAK_PLANKS, 64)),
++                    Actionable.SIMULATE, cpu.getCluster().getActionSource()) == null, "Unexpected planks");
++            BlockPos spot = AE.east(2);
++            net.minecraft.util.math.AxisAlignedBB box = new net.minecraft.util.math.AxisAlignedBB(spot).inflate(2);
++            Class<net.minecraft.entity.item.ItemEntity> item = net.minecraft.entity.item.ItemEntity.class;
++            check(world.getEntitiesOfClass(item, box).isEmpty(), "Unexpected prior drops");
++            check(world.destroyBlock(spot, true), "Could not break assembler");
++            int recovered = 0;
++            for (net.minecraft.entity.item.ItemEntity entity : world.getEntitiesOfClass(item, box)) {
++                ItemStack drop = entity.getItem();
++                System.out.println("WEFT_RECOVERY drop=" + drop);
++                if (drop.getItem() != Items.OAK_LOG) continue;
++                recovered += drop.getCount();
++                check(recovered == 1 && store.injectItems(channel.createStack(drop.copy()), Actionable.MODULATE,
++                        cpu.getCluster().getActionSource()) == null, "Log return failed");
++                entity.remove();
++            }
++            check(recovered == 1, "Expected exactly one stranded log");
++            recoveredInput = true;
++            System.out.println("WEFT_RECOVERY stored=7 returned=1 " + ledger);
++            block(world, spot, "appliedenergistics2:molecular_assembler");

@@ -1,0 +1,8 @@
+{
+  title:"Pay three bread per baker for seven XP",
+  x:-2.0d, y:1.0d,
+  tasks:[{
+    uid:"00771204",type:"questweft:personal_hand_in",
+    scope:"SINGLE",output:"minecraft:bread",count:3L,personal_xp:7
+  }]
+}

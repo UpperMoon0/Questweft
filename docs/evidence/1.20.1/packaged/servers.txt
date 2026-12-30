@@ -1,0 +1,232 @@
+core console-sha256 64417330034a6e190538de67b543bda6501247845579c3d1d51bc6889a6f816e
+47d5eca3d83aae1ac1d4a70116727715bd7ef4c077d228fee873065cbca94687  architectury-forge-9.2.14.jar
+41810281b65336265cae2c88412022d02f2f0a3f28c66a06173d86f98acf14a7  ftb-library-forge-2001.2.13.jar
+9ea9d159a78a2724cfe0457b024680fdb52a2126eff9cfa5280a30578f647a68  ftb-quests-forge-2001.4.22.jar
+b1cb4d82ea9f137a87e12a7aaf3329619294b56f7d70337dfd557a76e10b6e07  ftb-teams-forge-2001.3.2.jar
+9d48cb0a40299d283248fdad8b02c6d175c45b27f9bec48ef63d7ee8a4ee3066  mixinextras-forge-0.4.1.jar
+cfa42ea5427ca8bb615838aa706cea6f354ed3ab9e064d520506dd702b2cfff3  questweft-forge-1.20.1-0.0.1.jar
+[19:17:15] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.4.21, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[19:17:33] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.21, for MC 1.20.1 with MCP 20230612.114412
+[19:17:42] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25786
+[19:17:59] [Server thread/INFO] [minecraft/DedicatedServer]: Done (16.443s)! For help, type "help"
+[19:17:59] [Server thread/INFO] [minecraft/MinecraftServer]: 0 open hand-in receipts
+[19:17:59] [Server thread/INFO] [minecraft/MinecraftServer]: WeftA has 33 [weft]
+[19:18:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[19:18:06] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+
+AE2 console-sha256 10a35c54479e54c3f02ac89f86dd53f5c5fbc393fd7c3d97b8c98f60d634deaf
+b9c5928893a20d3feb0b4393e2c23d756a16d9abee24d9c14c98e6096d53844d  ae2-QRpVsqDI.jar
+47d5eca3d83aae1ac1d4a70116727715bd7ef4c077d228fee873065cbca94687  architectury-forge-9.2.14.jar
+41810281b65336265cae2c88412022d02f2f0a3f28c66a06173d86f98acf14a7  ftb-library-forge-2001.2.13.jar
+9ea9d159a78a2724cfe0457b024680fdb52a2126eff9cfa5280a30578f647a68  ftb-quests-forge-2001.4.22.jar
+b1cb4d82ea9f137a87e12a7aaf3329619294b56f7d70337dfd557a76e10b6e07  ftb-teams-forge-2001.3.2.jar
+f01612808bbd8ea469de26c1970fe6dfb71f4a1fb78311155342fd048a137e95  guideme-UD2nQxJx.jar
+9d48cb0a40299d283248fdad8b02c6d175c45b27f9bec48ef63d7ee8a4ee3066  mixinextras-forge-0.4.1.jar
+c9f5baad4423ffccdb15cd61f3cd02802ab47c1dbccb93cc1bdada9756327a27  questweft-ae2-forge-1.20.1-0.0.1.jar
+cfa42ea5427ca8bb615838aa706cea6f354ed3ab9e064d520506dd702b2cfff3  questweft-forge-1.20.1-0.0.1.jar
+[19:18:30] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.4.21, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[19:18:54] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.21, for MC 1.20.1 with MCP 20230612.114412
+[19:19:08] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25786
+[19:19:24] [Server thread/INFO] [minecraft/DedicatedServer]: Done (15.500s)! For help, type "help"
+[19:19:25] [Server thread/INFO] [minecraft/MinecraftServer]: 0 open hand-in receipts
+[19:19:25] [Server thread/INFO] [minecraft/MinecraftServer]: WeftA has 33 [weft]
+[19:19:29] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[19:19:29] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+
+Create console-sha256 a43ea08d8774ddc339123173438efac8bf838ed5e78b449d262c395474f9f4b9
+86e6b64372aba6d9c56f2c35725ea26d8febf2c75eed9950566e7f2849443b34  Ponder-Forge-1.20.1-1.0.91.jar
+226862d4638b77273f4627fbac871aa0b3af584dde377f4ce2cb0c7cc228cf00  Registrate-MC1.20-1.3.3.jar
+47d5eca3d83aae1ac1d4a70116727715bd7ef4c077d228fee873065cbca94687  architectury-forge-9.2.14.jar
+fe4d77b0764e5de8815d8fc74c03f9c4c1cc1eed1869eb79bcb8d26149e850d6  create-1.20.1-6.0.8-289-slim.jar
+316ca250f19244956b5f0cd75329309ea65a77b4b8da854389b6a9222e7f427c  flywheel-forge-1.20.1-1.0.5.jar
+41810281b65336265cae2c88412022d02f2f0a3f28c66a06173d86f98acf14a7  ftb-library-forge-2001.2.13.jar
+9ea9d159a78a2724cfe0457b024680fdb52a2126eff9cfa5280a30578f647a68  ftb-quests-forge-2001.4.22.jar
+b1cb4d82ea9f137a87e12a7aaf3329619294b56f7d70337dfd557a76e10b6e07  ftb-teams-forge-2001.3.2.jar
+9d48cb0a40299d283248fdad8b02c6d175c45b27f9bec48ef63d7ee8a4ee3066  mixinextras-forge-0.4.1.jar
+12c4c40c36bc0cd9c26c210a8031296eab779ae5d3511c89793d017c79ca3dfe  questweft-create-forge-1.20.1-0.0.1.jar
+cfa42ea5427ca8bb615838aa706cea6f354ed3ab9e064d520506dd702b2cfff3  questweft-forge-1.20.1-0.0.1.jar
+[19:19:45] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.4.21, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[19:20:14] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.21, for MC 1.20.1 with MCP 20230612.114412
+[19:20:35] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25786
+[19:20:46] [Server thread/INFO] [minecraft/DedicatedServer]: Done (10.123s)! For help, type "help"
+[19:20:46] [Server thread/INFO] [minecraft/MinecraftServer]: 0 open hand-in receipts
+[19:20:46] [Server thread/INFO] [minecraft/MinecraftServer]: WeftA has 33 [weft]
+[19:20:49] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[19:20:49] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+
+Mekanism console-sha256 141f584a7d6cca2512b71e6ccee913d14e08c85fbffdece4cf756645779ad5a2
+3b0d191fa4a45e662f9725991d76a30192f30186abb2ba694b873b5f7b9358d2  Mekanism-1.20.1-10.4.16.80.jar
+47d5eca3d83aae1ac1d4a70116727715bd7ef4c077d228fee873065cbca94687  architectury-forge-9.2.14.jar
+41810281b65336265cae2c88412022d02f2f0a3f28c66a06173d86f98acf14a7  ftb-library-forge-2001.2.13.jar
+9ea9d159a78a2724cfe0457b024680fdb52a2126eff9cfa5280a30578f647a68  ftb-quests-forge-2001.4.22.jar
+b1cb4d82ea9f137a87e12a7aaf3329619294b56f7d70337dfd557a76e10b6e07  ftb-teams-forge-2001.3.2.jar
+9d48cb0a40299d283248fdad8b02c6d175c45b27f9bec48ef63d7ee8a4ee3066  mixinextras-forge-0.4.1.jar
+cfa42ea5427ca8bb615838aa706cea6f354ed3ab9e064d520506dd702b2cfff3  questweft-forge-1.20.1-0.0.1.jar
+15f6d26261c2591d0cda40e6ca40c69b6f6b4151d1dabe80e76475a63ebee8c8  questweft-mekanism-forge-1.20.1-0.0.1.jar
+[19:21:00] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.4.21, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[19:21:26] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.21, for MC 1.20.1 with MCP 20230612.114412
+[19:21:49] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25786
+[19:22:06] [Server thread/INFO] [minecraft/DedicatedServer]: Done (15.320s)! For help, type "help"
+[19:22:06] [Server thread/INFO] [minecraft/MinecraftServer]: 0 open hand-in receipts
+[19:22:06] [Server thread/INFO] [minecraft/MinecraftServer]: WeftA has 33 [weft]
+[19:22:08] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[19:22:08] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+
+Refined-Storage console-sha256 7063195f1c48da0b15d938de09867015c69f1a8548c97f3baa286ca5ca9851c1
+47d5eca3d83aae1ac1d4a70116727715bd7ef4c077d228fee873065cbca94687  architectury-forge-9.2.14.jar
+41810281b65336265cae2c88412022d02f2f0a3f28c66a06173d86f98acf14a7  ftb-library-forge-2001.2.13.jar
+9ea9d159a78a2724cfe0457b024680fdb52a2126eff9cfa5280a30578f647a68  ftb-quests-forge-2001.4.22.jar
+b1cb4d82ea9f137a87e12a7aaf3329619294b56f7d70337dfd557a76e10b6e07  ftb-teams-forge-2001.3.2.jar
+9d48cb0a40299d283248fdad8b02c6d175c45b27f9bec48ef63d7ee8a4ee3066  mixinextras-forge-0.4.1.jar
+cfa42ea5427ca8bb615838aa706cea6f354ed3ab9e064d520506dd702b2cfff3  questweft-forge-1.20.1-0.0.1.jar
+3a9be0d2e6a47f85fedaccd778dbb79e4738037692eb3bdbeeda1610a30e2b44  questweft-refined-storage-forge-1.20.1-0.0.1.jar
+afda49a01e5ac8e20706032eb80699cc3b50d3b346478324ead62503cb774acd  refined-storage-ZITLFjjf.jar
+[19:22:19] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.4.21, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[19:22:44] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.21, for MC 1.20.1 with MCP 20230612.114412
+[19:23:21] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25786
+[19:23:49] [Server thread/INFO] [minecraft/DedicatedServer]: Done (26.318s)! For help, type "help"
+[19:23:51] [Server thread/INFO] [minecraft/MinecraftServer]: 0 open hand-in receipts
+[19:23:51] [Server thread/INFO] [minecraft/MinecraftServer]: WeftA has 33 [weft]
+[19:24:00] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[19:24:00] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+
+all console-sha256 7d430074f13c91ea6ce2d20603d20b85e2f77c37770a57310d82de8e22d66d9d
+3b0d191fa4a45e662f9725991d76a30192f30186abb2ba694b873b5f7b9358d2  Mekanism-1.20.1-10.4.16.80.jar
+86e6b64372aba6d9c56f2c35725ea26d8febf2c75eed9950566e7f2849443b34  Ponder-Forge-1.20.1-1.0.91.jar
+226862d4638b77273f4627fbac871aa0b3af584dde377f4ce2cb0c7cc228cf00  Registrate-MC1.20-1.3.3.jar
+b9c5928893a20d3feb0b4393e2c23d756a16d9abee24d9c14c98e6096d53844d  ae2-QRpVsqDI.jar
+47d5eca3d83aae1ac1d4a70116727715bd7ef4c077d228fee873065cbca94687  architectury-forge-9.2.14.jar
+fe4d77b0764e5de8815d8fc74c03f9c4c1cc1eed1869eb79bcb8d26149e850d6  create-1.20.1-6.0.8-289-slim.jar
+316ca250f19244956b5f0cd75329309ea65a77b4b8da854389b6a9222e7f427c  flywheel-forge-1.20.1-1.0.5.jar
+41810281b65336265cae2c88412022d02f2f0a3f28c66a06173d86f98acf14a7  ftb-library-forge-2001.2.13.jar
+9ea9d159a78a2724cfe0457b024680fdb52a2126eff9cfa5280a30578f647a68  ftb-quests-forge-2001.4.22.jar
+b1cb4d82ea9f137a87e12a7aaf3329619294b56f7d70337dfd557a76e10b6e07  ftb-teams-forge-2001.3.2.jar
+f01612808bbd8ea469de26c1970fe6dfb71f4a1fb78311155342fd048a137e95  guideme-UD2nQxJx.jar
+9d48cb0a40299d283248fdad8b02c6d175c45b27f9bec48ef63d7ee8a4ee3066  mixinextras-forge-0.4.1.jar
+c9f5baad4423ffccdb15cd61f3cd02802ab47c1dbccb93cc1bdada9756327a27  questweft-ae2-forge-1.20.1-0.0.1.jar
+12c4c40c36bc0cd9c26c210a8031296eab779ae5d3511c89793d017c79ca3dfe  questweft-create-forge-1.20.1-0.0.1.jar
+cfa42ea5427ca8bb615838aa706cea6f354ed3ab9e064d520506dd702b2cfff3  questweft-forge-1.20.1-0.0.1.jar
+15f6d26261c2591d0cda40e6ca40c69b6f6b4151d1dabe80e76475a63ebee8c8  questweft-mekanism-forge-1.20.1-0.0.1.jar
+3a9be0d2e6a47f85fedaccd778dbb79e4738037692eb3bdbeeda1610a30e2b44  questweft-refined-storage-forge-1.20.1-0.0.1.jar
+afda49a01e5ac8e20706032eb80699cc3b50d3b346478324ead62503cb774acd  refined-storage-ZITLFjjf.jar
+[19:24:27] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.4.21, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[19:25:05] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.21, for MC 1.20.1 with MCP 20230612.114412
+[19:25:49] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25786
+[19:26:20] [Server thread/INFO] [minecraft/DedicatedServer]: Done (30.593s)! For help, type "help"
+[19:26:20] [Server thread/INFO] [minecraft/MinecraftServer]: 0 open hand-in receipts
+[19:26:20] [Server thread/INFO] [minecraft/MinecraftServer]: WeftA has 33 [weft]
+[19:26:33] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[19:26:33] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+
+previous console-sha256 4dd6947eb54c63b2291f8b4191c4fd60cda8190e1dd0609e820d924909f0ca6e
+3b0d191fa4a45e662f9725991d76a30192f30186abb2ba694b873b5f7b9358d2  Mekanism-1.20.1-10.4.16.80.jar
+86e6b64372aba6d9c56f2c35725ea26d8febf2c75eed9950566e7f2849443b34  Ponder-Forge-1.20.1-1.0.91.jar
+226862d4638b77273f4627fbac871aa0b3af584dde377f4ce2cb0c7cc228cf00  Registrate-MC1.20-1.3.3.jar
+b9c5928893a20d3feb0b4393e2c23d756a16d9abee24d9c14c98e6096d53844d  ae2-QRpVsqDI.jar
+47d5eca3d83aae1ac1d4a70116727715bd7ef4c077d228fee873065cbca94687  architectury-forge-9.2.14.jar
+fe4d77b0764e5de8815d8fc74c03f9c4c1cc1eed1869eb79bcb8d26149e850d6  create-1.20.1-6.0.8-289-slim.jar
+316ca250f19244956b5f0cd75329309ea65a77b4b8da854389b6a9222e7f427c  flywheel-forge-1.20.1-1.0.5.jar
+41810281b65336265cae2c88412022d02f2f0a3f28c66a06173d86f98acf14a7  ftb-library-forge-2001.2.13.jar
+9ea9d159a78a2724cfe0457b024680fdb52a2126eff9cfa5280a30578f647a68  ftb-quests-forge-2001.4.22.jar
+b1cb4d82ea9f137a87e12a7aaf3329619294b56f7d70337dfd557a76e10b6e07  ftb-teams-forge-2001.3.2.jar
+f01612808bbd8ea469de26c1970fe6dfb71f4a1fb78311155342fd048a137e95  guideme-UD2nQxJx.jar
+9d48cb0a40299d283248fdad8b02c6d175c45b27f9bec48ef63d7ee8a4ee3066  mixinextras-forge-0.4.1.jar
+85d6259e0aa354b09063a8710f1eab6572bf24cc823f563809a64c3b0d59427b  questweft-ae2-forge-1.20.1-0.0.1.jar
+9487f0a543f10285cd8660fed79ceb0bccb4b04fab1469007065f56ecacaf76e  questweft-create-forge-1.20.1-0.0.1.jar
+bf0758791963f3fee6cd743594d270a6537e5ff6fd3eea166ea7ec1cf1208a1f  questweft-forge-1.20.1-0.0.1.jar
+f941b6a55489820158b30d68daa26724094009b0e3d0d4488a48b1b11990991b  questweft-mekanism-forge-1.20.1-0.0.1.jar
+4c4a8d3a64ded9a3d43d516b5555a7a66f99c6b7026dbd8c02c2b46ffefda1e8  questweft-refined-storage-forge-1.20.1-0.0.1.jar
+afda49a01e5ac8e20706032eb80699cc3b50d3b346478324ead62503cb774acd  refined-storage-ZITLFjjf.jar
+[19:26:53] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.4.21, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[19:27:39] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.21, for MC 1.20.1 with MCP 20230612.114412
+[19:28:45] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25786
+[19:29:11] [Server thread/INFO] [minecraft/DedicatedServer]: Done (25.138s)! For help, type "help"
+[19:29:12] [Server thread/INFO] [minecraft/MinecraftServer]: 0 open hand-in receipts
+[19:29:12] [Server thread/INFO] [minecraft/MinecraftServer]: WeftA has 33 [weft]
+[19:29:19] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[19:29:19] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[19:29:11] [Server thread/INFO] [FTB Quests/]: Loaded 1 chapter groups, 1 chapters, 7 quests, 0 reward tables
+factory_goals.snbt d461e7523d9e4eaebf005d83042e1225d6a7a00bf90508b872712183bd365920
+
+upgrade console-sha256 a9ef7a491ea68ef70b4f2544222c390f800b39f4960ea76b3561da9826e21467
+3b0d191fa4a45e662f9725991d76a30192f30186abb2ba694b873b5f7b9358d2  Mekanism-1.20.1-10.4.16.80.jar
+86e6b64372aba6d9c56f2c35725ea26d8febf2c75eed9950566e7f2849443b34  Ponder-Forge-1.20.1-1.0.91.jar
+226862d4638b77273f4627fbac871aa0b3af584dde377f4ce2cb0c7cc228cf00  Registrate-MC1.20-1.3.3.jar
+b9c5928893a20d3feb0b4393e2c23d756a16d9abee24d9c14c98e6096d53844d  ae2-QRpVsqDI.jar
+47d5eca3d83aae1ac1d4a70116727715bd7ef4c077d228fee873065cbca94687  architectury-forge-9.2.14.jar
+fe4d77b0764e5de8815d8fc74c03f9c4c1cc1eed1869eb79bcb8d26149e850d6  create-1.20.1-6.0.8-289-slim.jar
+316ca250f19244956b5f0cd75329309ea65a77b4b8da854389b6a9222e7f427c  flywheel-forge-1.20.1-1.0.5.jar
+41810281b65336265cae2c88412022d02f2f0a3f28c66a06173d86f98acf14a7  ftb-library-forge-2001.2.13.jar
+9ea9d159a78a2724cfe0457b024680fdb52a2126eff9cfa5280a30578f647a68  ftb-quests-forge-2001.4.22.jar
+b1cb4d82ea9f137a87e12a7aaf3329619294b56f7d70337dfd557a76e10b6e07  ftb-teams-forge-2001.3.2.jar
+f01612808bbd8ea469de26c1970fe6dfb71f4a1fb78311155342fd048a137e95  guideme-UD2nQxJx.jar
+9d48cb0a40299d283248fdad8b02c6d175c45b27f9bec48ef63d7ee8a4ee3066  mixinextras-forge-0.4.1.jar
+c9f5baad4423ffccdb15cd61f3cd02802ab47c1dbccb93cc1bdada9756327a27  questweft-ae2-forge-1.20.1-0.0.1.jar
+12c4c40c36bc0cd9c26c210a8031296eab779ae5d3511c89793d017c79ca3dfe  questweft-create-forge-1.20.1-0.0.1.jar
+cfa42ea5427ca8bb615838aa706cea6f354ed3ab9e064d520506dd702b2cfff3  questweft-forge-1.20.1-0.0.1.jar
+15f6d26261c2591d0cda40e6ca40c69b6f6b4151d1dabe80e76475a63ebee8c8  questweft-mekanism-forge-1.20.1-0.0.1.jar
+3a9be0d2e6a47f85fedaccd778dbb79e4738037692eb3bdbeeda1610a30e2b44  questweft-refined-storage-forge-1.20.1-0.0.1.jar
+afda49a01e5ac8e20706032eb80699cc3b50d3b346478324ead62503cb774acd  refined-storage-ZITLFjjf.jar
+[19:29:40] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.4.21, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[19:30:38] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.21, for MC 1.20.1 with MCP 20230612.114412
+[19:31:32] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25786
+[19:31:58] [Server thread/INFO] [minecraft/DedicatedServer]: Done (25.211s)! For help, type "help"
+[19:31:59] [Server thread/INFO] [minecraft/MinecraftServer]: 0 open hand-in receipts
+[19:31:59] [Server thread/INFO] [minecraft/MinecraftServer]: WeftA has 33 [weft]
+[19:32:03] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[19:32:03] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[19:31:58] [Server thread/INFO] [FTB Quests/]: Loaded 1 chapter groups, 1 chapters, 7 quests, 0 reward tables
+factory_goals.snbt d461e7523d9e4eaebf005d83042e1225d6a7a00bf90508b872712183bd365920
+
+rollback console-sha256 8d397b20bf2ab1b324f128cdaba6346bf5944d00ecd9175ed223711d55c4434d
+3b0d191fa4a45e662f9725991d76a30192f30186abb2ba694b873b5f7b9358d2  Mekanism-1.20.1-10.4.16.80.jar
+86e6b64372aba6d9c56f2c35725ea26d8febf2c75eed9950566e7f2849443b34  Ponder-Forge-1.20.1-1.0.91.jar
+226862d4638b77273f4627fbac871aa0b3af584dde377f4ce2cb0c7cc228cf00  Registrate-MC1.20-1.3.3.jar
+b9c5928893a20d3feb0b4393e2c23d756a16d9abee24d9c14c98e6096d53844d  ae2-QRpVsqDI.jar
+47d5eca3d83aae1ac1d4a70116727715bd7ef4c077d228fee873065cbca94687  architectury-forge-9.2.14.jar
+fe4d77b0764e5de8815d8fc74c03f9c4c1cc1eed1869eb79bcb8d26149e850d6  create-1.20.1-6.0.8-289-slim.jar
+316ca250f19244956b5f0cd75329309ea65a77b4b8da854389b6a9222e7f427c  flywheel-forge-1.20.1-1.0.5.jar
+41810281b65336265cae2c88412022d02f2f0a3f28c66a06173d86f98acf14a7  ftb-library-forge-2001.2.13.jar
+9ea9d159a78a2724cfe0457b024680fdb52a2126eff9cfa5280a30578f647a68  ftb-quests-forge-2001.4.22.jar
+b1cb4d82ea9f137a87e12a7aaf3329619294b56f7d70337dfd557a76e10b6e07  ftb-teams-forge-2001.3.2.jar
+f01612808bbd8ea469de26c1970fe6dfb71f4a1fb78311155342fd048a137e95  guideme-UD2nQxJx.jar
+9d48cb0a40299d283248fdad8b02c6d175c45b27f9bec48ef63d7ee8a4ee3066  mixinextras-forge-0.4.1.jar
+85d6259e0aa354b09063a8710f1eab6572bf24cc823f563809a64c3b0d59427b  questweft-ae2-forge-1.20.1-0.0.1.jar
+9487f0a543f10285cd8660fed79ceb0bccb4b04fab1469007065f56ecacaf76e  questweft-create-forge-1.20.1-0.0.1.jar
+bf0758791963f3fee6cd743594d270a6537e5ff6fd3eea166ea7ec1cf1208a1f  questweft-forge-1.20.1-0.0.1.jar
+f941b6a55489820158b30d68daa26724094009b0e3d0d4488a48b1b11990991b  questweft-mekanism-forge-1.20.1-0.0.1.jar
+4c4a8d3a64ded9a3d43d516b5555a7a66f99c6b7026dbd8c02c2b46ffefda1e8  questweft-refined-storage-forge-1.20.1-0.0.1.jar
+afda49a01e5ac8e20706032eb80699cc3b50d3b346478324ead62503cb774acd  refined-storage-ZITLFjjf.jar
+[19:32:21] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.4.21, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[19:33:09] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.21, for MC 1.20.1 with MCP 20230612.114412
+[19:34:00] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25786
+[19:34:43] [Server thread/INFO] [minecraft/DedicatedServer]: Done (41.987s)! For help, type "help"
+[19:34:43] [Server thread/INFO] [minecraft/MinecraftServer]: 0 open hand-in receipts
+[19:34:43] [Server thread/INFO] [minecraft/MinecraftServer]: WeftA has 33 [weft]
+[19:34:46] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[19:34:46] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[19:34:43] [Server thread/INFO] [FTB Quests/]: Loaded 1 chapter groups, 1 chapters, 7 quests, 0 reward tables
+factory_goals.snbt d461e7523d9e4eaebf005d83042e1225d6a7a00bf90508b872712183bd365920
+
+kube console-sha256 23040c39e6cd544c840d31e46ea84d677b23edf6d1458d400c769ff247ebdced
+47d5eca3d83aae1ac1d4a70116727715bd7ef4c077d228fee873065cbca94687  architectury-forge-9.2.14.jar
+41810281b65336265cae2c88412022d02f2f0a3f28c66a06173d86f98acf14a7  ftb-library-forge-2001.2.13.jar
+9ea9d159a78a2724cfe0457b024680fdb52a2126eff9cfa5280a30578f647a68  ftb-quests-forge-2001.4.22.jar
+b1cb4d82ea9f137a87e12a7aaf3329619294b56f7d70337dfd557a76e10b6e07  ftb-teams-forge-2001.3.2.jar
+e9cc7fb745d5edeca7c0edb3cbf2313ff080f705ba18b7865e4d64f7be831e08  kubejs-forge-2001.6.5-build.26.jar
+9d48cb0a40299d283248fdad8b02c6d175c45b27f9bec48ef63d7ee8a4ee3066  mixinextras-forge-0.4.1.jar
+b3e755482e358b090ec3b1aa3322d17cab2ad98802a841743b20961392179f49  questweft-forge-1.20.1-0.0.1.jar
+b9302053f7ac8b25738423f12cae937663d681b7d2f46d109b6e0b5812e52cbf  rhino-forge-2001.2.2-build.17.jar
+[19:32:33] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.4.21, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[19:33:03] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.21, for MC 1.20.1 with MCP 20230612.114412
+[19:33:20] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25787
+[19:33:41] [Server thread/INFO] [minecraft/DedicatedServer]: Done (20.470s)! For help, type "help"
+[19:33:50] [Server thread/INFO] [minecraft/MinecraftServer]: 0 open hand-in receipts
+[19:33:50] [Server thread/INFO] [minecraft/MinecraftServer]: WeftA has 33 [weft]
+[19:33:50] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[19:33:50] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[19:33:08] [modloading-worker-0/INFO] [KubeJS Startup/]: startup.js#5: WEFT_REGISTERED fixture types
+[19:33:08] [modloading-worker-0/INFO] [KubeJS Startup/]: Loaded 1/1 KubeJS startup scripts in 2.554 s with 0 errors and 0 warnings
+[19:33:13] [main/INFO] [KubeJS Server/]: Loaded 1/1 KubeJS server scripts in 0.049 s with 0 errors and 0 warnings
+[19:33:41] [Server thread/INFO] [FTB Quests/]: Loaded 1 chapter groups, 1 chapters, 2 quests, 0 reward tables
+[19:33:41] [Server thread/INFO] [KubeJS Server/]: server.js#19: WEFT_SCRIPT_PASS unbound barrel, distinct tokens and exact units

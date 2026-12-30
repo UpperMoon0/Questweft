@@ -1,0 +1,82 @@
+--- WeftA-first
+[15:38:25] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:exerciseTree:266]: AUTHOR_TREE_WAIT step=0 cursor=-1,-1 wheel=0 captures=0
+[15:38:27] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:tick:74]: AUTHOR_WAIT first canEdit=true quests=0 sent=0 offline=5 powered=false hovered=0 activated=false live=0 captures=0
+[15:38:28] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:exerciseTree:266]: AUTHOR_TREE_WAIT step=0 cursor=-1,-1 wheel=0 captures=0
+[15:38:31] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:exerciseTree:266]: AUTHOR_TREE_WAIT step=0 cursor=-1,-1 wheel=0 captures=0
+[15:38:32] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:tick:74]: AUTHOR_WAIT first canEdit=true quests=0 sent=0 offline=5 powered=false hovered=0 activated=false live=0 captures=0
+[15:38:33] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:checkMenu:241]: AUTHOR_MENU_ROWS tree=true rows=166 other=15 height=232 content=2163
+[15:38:33] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:exerciseTree:290]: AUTHOR_TREE_SELECT right-click x=2.0 y=1.5 cancel=true
+[15:38:34] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:exerciseTree:299]: AUTHOR_MENU_EDGE step=2 title=Image scroll=1931.0 wheel=50
+[15:38:34] [IO-Worker-10/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:lambda$photo$0:225]: AUTHOR_MENU_CAPTURE Saved screenshot as menu-last.png
+[15:38:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:exerciseTree:299]: AUTHOR_MENU_EDGE step=3 title=Item scroll=0.0 wheel=100
+[15:38:35] [IO-Worker-10/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:lambda$photo$0:225]: AUTHOR_MENU_CAPTURE Saved screenshot as menu-first.png
+[15:38:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:exerciseTree:313]: AUTHOR_MENU_HIT x=231 y=221 hover=true scroll=117.0
+[15:38:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:427]: AUTHOR_REJECT questweft:items numeric suffix, lone minus and minecraft:bread@invalid retained draft questweft.editor.face
+[15:38:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:444]: AUTHOR_SEARCH questweft:items Bread -> minecraft:bread
+[15:38:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:exerciseTree:324]: AUTHOR_MENU_ACTION cancel x=370 y=10
+[15:38:35] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:exerciseTree:327]: AUTHOR_CANCEL questweft:items >= 10 items bread for 1200 ticks
+[15:38:35] [IO-Worker-10/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:lambda$photo$0:225]: AUTHOR_MENU_CAPTURE Saved screenshot as cancel-action.png
+[15:38:36] [IO-Worker-10/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:lambda$photo$0:225]: AUTHOR_MENU_CAPTURE Saved screenshot as cancelled.png
+[15:38:36] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:checkMenu:241]: AUTHOR_MENU_ROWS tree=true rows=166 other=15 height=232 content=2163
+[15:38:36] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:exerciseTree:290]: AUTHOR_TREE_SELECT right-click x=2.0 y=1.5 cancel=false
+[15:38:37] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:exerciseTree:313]: AUTHOR_MENU_HIT x=231 y=221 hover=true scroll=117.0
+[15:38:37] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:421]: AUTHOR_MISSING absent_provider:bread retained LINKED 10 1200 Target unavailable. Check the provider and selected resource.
+[15:38:37] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:427]: AUTHOR_REJECT questweft:items numeric suffix, lone minus and minecraft:bread@invalid retained draft questweft.editor.face
+[15:38:37] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:444]: AUTHOR_SEARCH questweft:items Bread -> minecraft:bread
+[15:38:37] [IO-Worker-10/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:lambda$photo$0:225]: AUTHOR_MENU_CAPTURE Saved screenshot as placement.png
+[15:38:37] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:exerciseTree:324]: AUTHOR_MENU_ACTION accept x=390 y=10
+[15:38:37] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:exerciseTree:327]: AUTHOR_SEND questweft:items >= 10 items bread for 1200 ticks
+[15:38:37] [IO-Worker-10/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:lambda$photo$0:225]: AUTHOR_MENU_CAPTURE Saved screenshot as draft.png
+[15:38:37] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:tick:74]: AUTHOR_WAIT first canEdit=true quests=1 sent=1 offline=5 powered=false hovered=0 activated=false live=0 captures=0
+[15:38:38] [IO-Worker-10/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:lambda$photo$0:225]: AUTHOR_MENU_CAPTURE Saved screenshot as saved.png
+[15:38:38] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:checkMenu:241]: AUTHOR_MENU_ROWS tree=false rows=165 other=15 height=232 content=2150
+[15:38:39] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:exerciseTree:299]: AUTHOR_MENU_EDGE step=10 title=AE2 · Busy crafting CPUs scroll=1918.0 wheel=156
+[15:38:39] [IO-Worker-10/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:lambda$photo$0:225]: AUTHOR_MENU_CAPTURE Saved screenshot as add-task.png
+[15:38:39] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:exerciseTree:374]: AUTHOR_MENU_TRACK top
+[15:38:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:exerciseTree:390]: AUTHOR_TREE_PASS captures=8 wheel=156
+[15:38:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:tick:91]: AUTHOR_TREE_SYNC quest=22FD180F96AC77A8 task=1B9E620C00CCAA16 x=2.0 y=1.5
+[15:38:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:verify:181]: AUTHOR_REOPEN first questweft:items quest=22FD180F96AC77A8 task=1B9E620C00CCAA16 LINKED SUM MINIMUM >= 10 items bread for 1200 ticks
+[15:38:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:427]: AUTHOR_REJECT questweft_create:rpm numeric suffix, lone minus and create:millstone@north retained draft questweft.editor.unsided
+[15:38:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:444]: AUTHOR_SEARCH questweft_create:rpm Millstone -> create:millstone
+[15:38:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:455]: AUTHOR_SEND questweft_create:rpm >= 32 RPM create:millstone for 1200 ticks
+[15:38:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:verify:181]: AUTHOR_REOPEN first questweft_create:rpm quest=269A83C8E5A7590A task=21A41BB737C0CA2F LINKED SUM MINIMUM >= 32 RPM create:millstone for 1200 ticks
+[15:38:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:427]: AUTHOR_REJECT questweft_mekanism:machine_active numeric suffix, lone minus and mekanism:basic_smelting_factory@north retained draft questweft.editor.unsided
+[15:38:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:444]: AUTHOR_SEARCH questweft_mekanism:machine_active Basic Smelting Factory -> mekanism:basic_smelting_factory
+[15:38:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:455]: AUTHOR_SEND questweft_mekanism:machine_active >= 1 active machine mekanism:basic_smelting_factory for 1200 ticks
+[15:38:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:verify:181]: AUTHOR_REOPEN first questweft_mekanism:machine_active quest=11C3545266F904E2 task=4CAC1F7B47C1854B LINKED SUM MINIMUM >= 1 active machine mekanism:basic_smelting_factory for 1200 ticks
+[15:38:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:427]: AUTHOR_REJECT questweft_ae2:controller numeric suffix, lone minus and minecraft:bread retained draft questweft.editor.empty
+[15:38:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:455]: AUTHOR_SEND questweft_ae2:controller >= 1 for 1200 ticks
+[15:38:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:verify:181]: AUTHOR_REOPEN first questweft_ae2:controller quest=58A40B87BB3D6814 task=11F810D993F507E1 LINKED SUM MINIMUM >= 1 for 1200 ticks
+[15:38:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:427]: AUTHOR_REJECT questweft_refined_storage:disk_percent numeric suffix, lone minus and minecraft:bread retained draft questweft.editor.disk
+[15:38:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:444]: AUTHOR_SEARCH questweft_refined_storage:disk_percent 1k Storage Disk -> refinedstorage:1k_storage_disk
+[15:38:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:455]: AUTHOR_SEND questweft_refined_storage:disk_percent >= 50% refinedstorage:1k_storage_disk for 1200 ticks
+[15:38:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:verify:181]: AUTHOR_REOPEN first questweft_refined_storage:disk_percent quest=61CDF0BC7A08D7F0 task=31A1DF93477E0436 LINKED SUM MINIMUM >= 50% refinedstorage:1k_storage_disk for 1200 ticks
+[15:38:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:427]: AUTHOR_REJECT questweft:infrastructure numeric suffix, lone minus and minecraft:stone retained draft questweft.editor.infrastructure
+[15:38:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:444]: AUTHOR_SEARCH questweft:infrastructure Barrel -> minecraft:barrel
+[15:38:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:455]: AUTHOR_SEND questweft:infrastructure >= 1 barrel for 1200 ticks
+[15:38:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:verify:181]: AUTHOR_REOPEN first questweft:infrastructure quest=358F6046C95804D1 task=610F45B47FCA807D LINKED SUM MINIMUM >= 1 barrel for 1200 ticks
+[15:38:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:427]: AUTHOR_REJECT questweft_ae2:online numeric suffix, lone minus and minecraft:bread retained draft questweft.editor.empty
+[15:38:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:455]: AUTHOR_SEND questweft_ae2:online >= 1 network for 1200 ticks
+[15:38:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:verify:181]: AUTHOR_REOPEN first questweft_ae2:online quest=6D791F873F340802 task=5C9F5F78DCF998CD LINKED SUM MINIMUM >= 1 network for 1200 ticks
+[15:38:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:427]: AUTHOR_REJECT questweft_refined_storage:online numeric suffix, lone minus and minecraft:bread retained draft questweft.editor.empty
+[15:38:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:455]: AUTHOR_SEND questweft_refined_storage:online >= 1 network for 1200 ticks
+[15:38:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:verify:181]: AUTHOR_REOPEN first questweft_refined_storage:online quest=2657A273CE7E1BB5 task=3A1945B965663D06 LINKED SUM MINIMUM >= 1 network for 1200 ticks
+[15:38:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:427]: AUTHOR_REJECT questweft_refined_storage:controller numeric suffix, lone minus and minecraft:bread retained draft questweft.editor.empty
+[15:38:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:create:455]: AUTHOR_SEND questweft_refined_storage:controller >= 1 for 1200 ticks
+[15:38:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:verify:181]: AUTHOR_REOPEN first questweft_refined_storage:controller quest=674C476379D21DB4 task=5475203013462842 LINKED SUM MINIMUM >= 1 for 1200 ticks
+[15:38:40] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:mark:48]: WEFT_AUTHOR authored
+--- server-first
+[15:37:42] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:mark:48]: WEFT_AUTHOR boot1
+[15:38:20] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:116]: WEFT_ID 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 edit=true
+[15:38:20] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:mark:48]: WEFT_AUTHOR editor
+[15:38:35] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:mark:48]: WEFT_AUTHOR cancelled
+[15:38:40] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS authored 1B9E620C00CCAA16 questweft:items {filter:"minecraft:bread",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:10L,radius:16,dimension:""}
+[15:38:40] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS authored 21A41BB737C0CA2F questweft_create:rpm {filter:"create:millstone",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:32L,radius:16,dimension:""}
+[15:38:40] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS authored 4CAC1F7B47C1854B questweft_mekanism:machine_active {filter:"mekanism:basic_smelting_factory",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:1L,radius:16,dimension:""}
+[15:38:40] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS authored 11F810D993F507E1 questweft_ae2:controller {filter:"",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:1L,radius:16,dimension:""}
+[15:38:40] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS authored 31A1DF93477E0436 questweft_refined_storage:disk_percent {filter:"refinedstorage:1k_storage_disk",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:50L,radius:16,dimension:""}
+[15:38:40] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS authored 610F45B47FCA807D questweft:infrastructure {filter:"minecraft:barrel",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:1L,radius:16,dimension:""}
+[15:38:40] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS authored 5C9F5F78DCF998CD questweft_ae2:online {filter:"",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:1L,radius:16,dimension:""}
+[15:38:40] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS authored 3A1945B965663D06 questweft_refined_storage:online {filter:"",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:1L,radius:16,dimension:""}
+[15:38:40] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:checkTasks:62]: WEFT_TERMS authored 5475203013462842 questweft_refined_storage:controller {filter:"",duration:1200,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:1L,radius:16,dimension:""}
+[15:38:41] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:mark:48]: WEFT_AUTHOR saved

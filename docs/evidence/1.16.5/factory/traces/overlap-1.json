@@ -1,0 +1,101 @@
+[
+  {
+    "phase": "steady",
+    "sample": 113,
+    "elapsed_ns": 150195354,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 4,
+    "top_frames": [
+      [
+        "java.util.ArrayList.ensureExplicitCapacity",
+        2
+      ],
+      [
+        "dev.nstut.questweft.FactoryLoad.pre",
+        1
+      ],
+      [
+        "java.util.ArrayList.rangeCheck",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 156,
+    "elapsed_ns": 72739172,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 4,
+    "top_frames": [
+      [
+        "java.util.ArrayList.ensureExplicitCapacity",
+        1
+      ],
+      [
+        "java.util.concurrent.CompletableFuture.reportJoin",
+        1
+      ],
+      [
+        "net.minecraft.world.raid.RaidManager.func_215171_a",
+        1
+      ],
+      [
+        "it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap.keySet",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "save",
+    "sample": 271,
+    "elapsed_ns": 497078378,
+    "io_ns": 495376916,
+    "gc_overlap_ns": [
+      12736734
+    ],
+    "server_samples": 1,
+    "top_frames": [
+      [
+        "java.util.HashMap.resize",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "reload",
+    "sample": 381,
+    "elapsed_ns": 3311908694,
+    "io_ns": 3310021176,
+    "gc_overlap_ns": [
+      10303304,
+      20903833,
+      26319565,
+      26570252,
+      38108129,
+      24062063,
+      33978017,
+      27194409
+    ],
+    "server_samples": 4,
+    "top_frames": [
+      [
+        "java.util.WeakHashMap.transfer",
+        1
+      ],
+      [
+        "net.minecraft.util.ResourceLocation.func_240909_b_",
+        1
+      ],
+      [
+        "java.util.HashMap.resize",
+        1
+      ],
+      [
+        "org.apache.logging.log4j.LogManager.getLogger",
+        1
+      ]
+    ]
+  }
+]

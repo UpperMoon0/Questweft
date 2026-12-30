@@ -1,0 +1,18 @@
+Questweft GameTest world clock restored from level.dat at 4177
+Questweft delivery + job first=1 open=1 gated=0 second gated=1
+Questweft interrupted debit refused credit and replay
+Questweft exclusive debit checks passed
+Questweft host 7 XP, guest 14 XP, missing host proof rejected
+Questweft absent chunk stayed unloaded and conflicting ownership denied
+Questweft alias deduplication and rival ownership passed, authorized proxy with denied backing
+Questweft cross-type sequence guard passed
+Questweft unlinked and restored target preserved rolling output of two
+Questweft cross-process rolling history restored
+Questweft cross-process team snapshot restored
+Questweft 39 good samples, one measured miss, resumed at 40
+Questweft linked removal and explicit unlink passed
+Questweft factory 256 barrels, 32 tasks twice per tick for 100 ticks, 25600 reads, mean ns 6488536, max ns 148054131
+Questweft recirculation passed
+Questweft blocked and successful hopper pushes passed
+[03:49:23] [Server thread/INFO] [minecraft/GameTestServer]: All 5 required tests passed :)
+BUILD SUCCESSFUL in 1m 53s

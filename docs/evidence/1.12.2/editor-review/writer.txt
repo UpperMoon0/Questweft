@@ -1,0 +1,113 @@
+writer AUTHOR_READY quests=0
+writer AUTHOR_ROLE WeftA edit=true uuid=7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+writer AUTHOR_CANCEL packets=0 quests=0
+writer AUTHOR_PACKET MessageCreateTaskAt 1
+writer AUTHOR_STORED fdbbcc5e questweft:items x=-4.0 y=0.0 {filter:"minecraft:bread",duration:100,corners:"",comparison:"MINIMUM",scope:"SINGLE",grace:0,aggregation:"SUM",threshold:64L,radius:16,dimension:""}
+writer AUTHOR_PACKET MessageCreateTaskAt 2
+writer AUTHOR_STORED edfbe48d questweft_create:rpm x=-2.0 y=0.0 {filter:"create:millstone",duration:100,corners:"",comparison:"MINIMUM",scope:"SINGLE",grace:0,aggregation:"SUM",threshold:16L,radius:16,dimension:""}
+writer AUTHOR_PACKET MessageCreateTaskAt 3
+writer AUTHOR_STORED f0fe38a1 questweft_mekanism:machine_active x=0.0 y=0.0 {filter:"mekanism:machineblock",duration:100,corners:"",comparison:"MINIMUM",scope:"SINGLE",grace:0,aggregation:"SUM",threshold:1L,radius:16,dimension:""}
+writer AUTHOR_PACKET MessageCreateTaskAt 4
+writer AUTHOR_STORED ce8868c9 questweft_ae2:item_stock x=2.0 y=0.0 {filter:"minecraft:iron_ingot",duration:100,corners:"",comparison:"MINIMUM",scope:"SINGLE",grace:0,aggregation:"SUM",threshold:128L,radius:16,dimension:""}
+writer AUTHOR_PACKET MessageCreateTaskAt 5
+writer AUTHOR_STORED 34d9efb4 questweft_refined_storage:disks x=4.0 y=0.0 {filter:"refinedstorage:storage_disk@1",duration:100,corners:"",comparison:"MINIMUM",scope:"SINGLE",grace:0,aggregation:"SUM",threshold:2L,radius:16,dimension:""}
+writer AUTHOR_EXIT packets=5 quests=5
+writer AUTHOR_EXIT packets=5 quests=5
+writer AUTHOR_EXIT packets=5 quests=5
+writer AUTHOR_EXIT packets=5 quests=5
+writer AUTHOR_EXIT packets=5 quests=5
+writer AUTHOR_EXIT packets=5 quests=5
+writer AUTHOR_EXIT packets=5 quests=5
+writer AUTHOR_EXIT packets=5 quests=5
+writer AUTHOR_EXIT packets=5 quests=5
+writer AUTHOR_EXIT packets=5 quests=5
+writer AUTHOR_EXIT packets=5 quests=5
+writer AUTHOR_EXIT packets=5 quests=5
+writer AUTHOR_WHEEL steps=0 height=472
+writer AUTHOR_MENU questweft:items grid=-4,0 row=26 click=588,351
+writer AUTHOR_ONCE MINIMUM 64 items (once)
+writer AUTHOR_HINT duration-time 5 seconds at 20 TPS
+writer AUTHOR_HINT interval 0.2 seconds at 20 TPS
+writer AUTHOR_HINT duration Use whole ticks (0 to 2147483647)
+writer FULL_EDITOR_INVALID_NUMBER questweft:items duration=-1
+writer AUTHOR_HINT threshold Use a whole number, 0 or more, without units
+writer FULL_EDITOR_INVALID_NUMBER questweft:items threshold=7mB
+writer AUTHOR_PRESERVED MINIMUM 64 items for 100 ticks
+writer AUTHOR_WHEEL steps=0 height=472
+writer AUTHOR_MENU questweft:fluid grid=-4,0 row=27 click=588,364
+writer AUTHOR_MATCH Water
+writer AUTHOR_SELECTED questweft:fluid water MINIMUM 1 mB (once)
+writer AUTHOR_WHEEL steps=29 height=472
+writer AUTHOR_MENU questweft_mekanism:chemical_consumption grid=-4,0 row=79 click=588,460
+writer AUTHOR_MATCH Oxygen [oxygen]
+writer AUTHOR_SELECTED questweft_mekanism:chemical_consumption oxygen Gas consumed by a crystallizer (mB) → oxygen × 1
+writer AUTHOR_WHEEL steps=50 height=472
+writer AUTHOR_MENU questweft_ae2:assembly grid=-4,0 row=111 click=588,456
+writer AUTHOR_MATCH PlaStick [mekanism:polyethene_3]
+writer AUTHOR_MATCH Carrot on a Stick [minecraft:carrot_on_a_stick]
+writer AUTHOR_MATCH Stick [minecraft:stick]
+writer AUTHOR_SELECTED questweft_ae2:assembly minecraft:stick AE2 · Molecular assembler crafts [minecraft:stick] × 1
+writer AUTHOR_WHEEL steps=0 height=472
+writer AUTHOR_MENU questweft:items grid=-4,0 row=26 click=588,351
+writer FULL_EDITOR_PICK questweft:items query=bread selected=minecraft:bread
+writer AUTHOR_ECHO fdbbcc5e questweft:items {filter:"minecraft:bread",duration:100,corners:"",comparison:"MINIMUM",scope:"SINGLE",grace:0,aggregation:"SUM",threshold:64L,radius:16,dimension:""}
+writer AUTHOR_WHEEL steps=0 height=472
+writer AUTHOR_MENU questweft:compound grid=-2,0 row=14 click=588,195
+writer AUTHOR_MATCH Item stock minecraft:bread MINIMUM 64 items for 100 ticks [fdbbcc5e]
+writer AUTHOR_SELECTED questweft:compound fdbbcc5e Complete 1 selected tasks
+writer AUTHOR_WHEEL steps=52 height=472
+writer AUTHOR_MENU questweft_ae2:fluid_stock grid=-2,0 row=115 click=588,468
+writer AUTHOR_MATCH Water
+writer AUTHOR_SELECTED questweft_ae2:fluid_stock water MINIMUM 1 mB (once)
+writer AUTHOR_WHEEL steps=71 height=472
+writer AUTHOR_MENU questweft_refined_storage:fluid_stock grid=-2,0 row=144 click=588,465
+writer AUTHOR_MATCH Water
+writer AUTHOR_SELECTED questweft_refined_storage:fluid_stock water MINIMUM 1 mB (once)
+writer AUTHOR_WHEEL steps=41 height=472
+writer AUTHOR_MENU questweft_mekanism:chemical_stock grid=-2,0 row=98 click=588,467
+writer AUTHOR_MATCH Oxygen [oxygen]
+writer AUTHOR_SELECTED questweft_mekanism:chemical_stock oxygen MINIMUM 1 mB (once)
+writer AUTHOR_WHEEL steps=5 height=472
+writer AUTHOR_MENU questweft_create:rpm grid=-2,0 row=42 click=588,459
+writer AUTHOR_INCOMPATIBLE questweft_create:rpm minecraft:stone Choose a compatible Create block for rpm
+writer AUTHOR_INCOMPATIBLE questweft_create:rpm minecraft:chest Choose a compatible Create block for rpm
+writer FULL_EDITOR_PICK questweft_create:rpm query=millstone selected=create:millstone
+writer AUTHOR_ECHO edfbe48d questweft_create:rpm {filter:"create:millstone",duration:100,corners:"",comparison:"MINIMUM",scope:"SINGLE",grace:0,aggregation:"SUM",threshold:16L,radius:16,dimension:""}
+writer AUTHOR_WHEEL steps=31 height=472
+writer AUTHOR_MENU questweft_mekanism:machine_active grid=0,0 row=82 click=588,459
+writer AUTHOR_INCOMPATIBLE questweft_mekanism:machine_active minecraft:stone Choose a compatible Mekanism block for machine active
+writer AUTHOR_INCOMPATIBLE questweft_mekanism:machine_active minecraft:chest Choose a compatible Mekanism block for machine active
+writer FULL_EDITOR_PICK questweft_mekanism:machine_active query=crusher selected=mekanism:machineblock
+writer AUTHOR_ECHO f0fe38a1 questweft_mekanism:machine_active {filter:"mekanism:machineblock",duration:100,corners:"",comparison:"MINIMUM",scope:"SINGLE",grace:0,aggregation:"SUM",threshold:1L,radius:16,dimension:""}
+writer AUTHOR_WHEEL steps=52 height=472
+writer AUTHOR_MENU questweft_ae2:item_stock grid=2,0 row=114 click=588,455
+writer FULL_EDITOR_PICK questweft_ae2:item_stock query=iron ingot selected=minecraft:iron_ingot
+writer AUTHOR_ECHO ce8868c9 questweft_ae2:item_stock {filter:"minecraft:iron_ingot",duration:100,corners:"",comparison:"MINIMUM",scope:"SINGLE",grace:0,aggregation:"SUM",threshold:128L,radius:16,dimension:""}
+writer AUTHOR_WHEEL steps=76 height=472
+writer AUTHOR_MENU questweft_refined_storage:disks grid=4,0 row=152 click=588,469
+writer FULL_EDITOR_PICK questweft_refined_storage:disks query=4k storage disk selected=refinedstorage:storage_disk@1
+writer AUTHOR_ECHO 34d9efb4 questweft_refined_storage:disks {filter:"refinedstorage:storage_disk@1",duration:100,corners:"",comparison:"MINIMUM",scope:"SINGLE",grace:0,aggregation:"SUM",threshold:2L,radius:16,dimension:""}
+writer AUTHOR_SUCCESS writer
+writer 17573e0c3b2ff9d071a719a06a84c8cd89ca26d1ea3bd7f6e9f3842c4df88ea1 Ce6I4WUE.jar
+writer ebdf868db673b2a22233e5e08e7c14ad937b10e2997c4c28a4511ffdd2544f8d KDvYkUg3.jar
+writer 315fb3b2109ab44371766de5f37aeaa1d940e2e560cdfece1741387b34afe288 KPid9MeX.jar
+writer 2bc1f1b8601abd40180eab9666e34a947d1be9e9b878ffd788d4b44e7713313c OFVYKsAk.jar
+writer e7f7fbf6caaf6206dbd958fb8f9185f874a405289e62ae3e97209b455a89fb1a applied-energistics-2-223794.jar
+writer b59b62420f3659f354a490c4d256d42d267111d42af86ca20fafc09980708e8a diagnostics.jar
+writer 623fc574f0227fec6cc9e26c3879a605f9b4499c0078ff085291901a5495a6ac ftb-library-237167.jar
+writer 3f6a674ac0d8678fd0b127e6930199f32848fe47d1689e44c72976bfb24c7385 ftb-quests-289412.jar
+writer cdffbb810f75db50afce9681374f0604e4c1ed2dcfe768cff5b4e17d5384166b item-filters-309674.jar
+writer 1539b9c706519c5bd6e1dcc84fdb6fd7169888296de279187cc86c5a29ed03e7 melonlib-1027035.jar
+writer 9293907825d431db479afd87fcc70b5d09b672231c2f66db2f41e74de02e4891 mysticallib-277064.jar
+writer 709601f397b2380083f5b75af579687d7c2d3688068593d985cf976ed88eb169 questweft-create-forge-1.12.2-0.0.1.jar
+writer dbf8d6523a75d67d6261bdcdaa10a384102bddd36273aaa4fac6702046ec5a99 questweft-forge-1.12.2-0.0.1.jar
+writer 2105466bc2c69d2baa2c693287665666423560dcb3185b640ade8c5a890094ff questweft-mekanism-forge-1.12.2-0.0.1.jar
+writer 648e5b95f15512a3b4af5478a213a94e3c0039fd1ac462b55c071864c4399fe8 questweft_ae2-forge-1.12.2-0.0.1.jar
+writer 883c0617ab5eec1fc367d963c65e1a85aab8f0a0e72ac0bd92ae3f7c9ffb26b0 questweft_refined_storage-forge-1.12.2-0.0.1.jar
+03a643b0b5e22424299850e57367063651c462b857d82255d070eb733061f6d2 00dc78c1.snbt
+b20a9ecddd4e65192e11c397bf6dbf5efacbb47d0546cc9ae2225d09ffb7e315 4051d328.snbt
+68f9de6de180d71f4c32a10367ff02f2f1a79893c827d684da5cd781bb2ef3e8 40a34b7d.snbt
+b1df378519bb1746b729494ceffbd4bf87ae239df9b88b10dc86390c88941ffe 64bc2948.snbt
+f662dba45f441ca1a7f13e5474b40788c1eeb8f03aabb1baeb7c31b74baba811 a94f5e7b.snbt
+91a05f37e438975d3699d8c76bf5662f4e219fde3ffcd04a0236318c3fdf23e7 chapter.snbt
+WRITER_AUDIT_OK

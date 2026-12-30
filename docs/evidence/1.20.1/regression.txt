@@ -1,0 +1,44 @@
+cfa42ea5427ca8bb615838aa706cea6f354ed3ab9e064d520506dd702b2cfff3  forge-1.20.1/build/libs/questweft-forge-1.20.1-0.0.1.jar
+dev/nstut/questweft/MissingProviderTask.class
+dev/nstut/questweft/TaskPages.class
+dev/nstut/questweft/mixin/PreserveProviderTask.class
+dev/nstut/questweft/mixin/TaskMenu.class
+BUILD SUCCESSFUL in 50s
+dev.nstut.questweft.BestWindowTest 3
+dev.nstut.questweft.ConditionTest 5
+dev.nstut.questweft.HandInJournalTest 1
+dev.nstut.questweft.HopperDeltaTest 4
+dev.nstut.questweft.HoverTest 3
+dev.nstut.questweft.KubeEventsTest 1
+dev.nstut.questweft.MetricFailureTest 2
+dev.nstut.questweft.MissingProviderTaskTest 2
+dev.nstut.questweft.OperationLedgerTest 3
+dev.nstut.questweft.PersonalOrderTest 2
+dev.nstut.questweft.PickerTest 3
+dev.nstut.questweft.SelectionTest 4
+dev.nstut.questweft.StockViewsTest 2
+dev.nstut.questweft.WindowTest 20
+tests 55
+errors 0
+failures 0
+skipped 0
+Hand-in journal interrupted with exit 71
+Hand-in journal reconcile passed
+Orphan guard blocked same operation, team and payer, unrelated reward allowed
+Hand-in journal verify passed
+UUID replay passed for 10000 player pairs, exclusive events and payment bounds
+Questweft interrupted debit refused credit and replay
+Questweft exclusive debit checks passed
+Questweft host 7 XP, guest 14 XP, missing host proof rejected
+Questweft maximum disk 90/75 no low hint, zero vs unknown, grace 61/59 passed
+Questweft absent chunk stayed unloaded and conflicting ownership denied
+Questweft linked removal and explicit unlink passed
+Questweft alias deduplication, authorized proxy and denied backing passed
+Questweft unlinked and restored target preserved rolling output of two
+Questweft 39 good samples, one measured miss, resumed at 40
+Questweft recirculation passed
+Questweft blocked and successful hopper pushes passed
+Questweft filter, offline drive and repair passed for questweft_ae2
+Questweft filter, offline drive and repair passed for questweft_refined_storage
+[15:56:10] [Server thread/INFO] [minecraft/GameTestServer]: All 8 required tests passed :)
+BUILD SUCCESSFUL in 2m 29s

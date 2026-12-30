@@ -1,0 +1,19 @@
+--- StorageOrders.java
++++ StorageOrders.java
+@@ -132,2 +132 @@
+-            // Leave the assembler disconnected until the checkpoint has been read back.
+-            // This keeps all input in the CPU rather than in a partially saved craft.
++            block(world, AE.east(2), "appliedenergistics2:molecular_assembler");
+@@ -250,5 +248,0 @@
+-                if (ae) {
+-                    CompoundNBT pending = new CompoundNBT();
+-                    cpu.getCluster().writeToNBT(pending);
+-                    System.out.println("WEFT_CHECKPOINT " + pending);
+-                }
+@@ -266,6 +259,0 @@
+-        }
+-        if (ae && world.isEmptyBlock(AE.east(2))) {
+-            CompoundNBT pending = new CompoundNBT();
+-            cpu.getCluster().writeToNBT(pending);
+-            System.out.println("WEFT_RECONNECT " + pending);
+-            block(world, AE.east(2), "appliedenergistics2:molecular_assembler");

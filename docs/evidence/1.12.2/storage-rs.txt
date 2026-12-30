@@ -1,0 +1,61 @@
+17573e0c3b2ff9d071a719a06a84c8cd89ca26d1ea3bd7f6e9f3842c4df88ea1  mods/Ce6I4WUE.jar
+ebdf868db673b2a22233e5e08e7c14ad937b10e2997c4c28a4511ffdd2544f8d  mods/KDvYkUg3.jar
+315fb3b2109ab44371766de5f37aeaa1d940e2e560cdfece1741387b34afe288  mods/KPid9MeX.jar
+2bc1f1b8601abd40180eab9666e34a947d1be9e9b878ffd788d4b44e7713313c  mods/OFVYKsAk.jar
+e7f7fbf6caaf6206dbd958fb8f9185f874a405289e62ae3e97209b455a89fb1a  mods/applied-energistics-2-223794.jar
+623fc574f0227fec6cc9e26c3879a605f9b4499c0078ff085291901a5495a6ac  mods/ftb-library-237167.jar
+3f6a674ac0d8678fd0b127e6930199f32848fe47d1689e44c72976bfb24c7385  mods/ftb-quests-289412.jar
+e458fe39aba9ba28122496e54f826e4f61df515ed1f8d0c70cc9e56f67a5404a  mods/ftb-utilities-237102.jar
+cdffbb810f75db50afce9681374f0604e4c1ed2dcfe768cff5b4e17d5384166b  mods/item-filters-309674.jar
+1539b9c706519c5bd6e1dcc84fdb6fd7169888296de279187cc86c5a29ed03e7  mods/melonlib-1027035.jar
+9293907825d431db479afd87fcc70b5d09b672231c2f66db2f41e74de02e4891  mods/mysticallib-277064.jar
+e7b92557a5ef2df0e9645dc4ae44221b29140ae948546aecbf0b69ed11f9dd8a  mods/questweft-create-forge-1.12.2-0.0.1.jar
+16934b663c71545d2c405fe161c5157664e89d03ae5f13475f3918ecc4797d56  mods/questweft-forge-1.12.2-0.0.1.jar
+4597a116e254893b92ad0524b65a215d941e822ce4c2d654f8200fb49abdd27d  mods/questweft-mekanism-forge-1.12.2-0.0.1.jar
+0f8c84393353cf478db4c9d03d9c683343abe15b30e7fc57ddeb7ea4efac3501  mods/questweft_ae2-forge-1.12.2-0.0.1.jar
+f6d7575a8001d30647be012dd8b29b2000ad50ad1b79fa7c950b3205d2815bf8  mods/questweft_refined_storage-forge-1.12.2-0.0.1.jar
+3eac4df22792689d4de1a761f56e718b1ae98daab2b2e0a36f4be426d2ad4a5e  mods/storage.jar
+ff578d670d2c720a72f8fff31ea3d6868595c7e980ecdecba3254f307ef2c2a9  forge-1.12.2-14.23.5.2864.jar
+fe1f9274e6dad9191bf6e6e8e36ee6ebc737f373603df0946aafcded0d53167e  minecraft_server.1.12.2.jar
+Provider rs
+Starting seed in seed.nV0W9p
+Exit 0
+[14:15:38] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:snapshot:144]: STORAGE seed ready t=25 online=25 jobs=0 ingots=0 internal=0 delivered=0 fullSlots=27 team=0 rival=0
+[14:15:38] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:snapshot:144]: STORAGE seed seed t=25 online=25 jobs=0 ingots=4 internal=0 delivered=0 fullSlots=27 team=0 rival=0
+[14:15:39] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:stop:165]: STORAGE seed saved
+Starting force in force.3uarXn
+Exit 72
+[14:16:00] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:snapshot:144]: STORAGE force ready t=25 online=26 jobs=0 ingots=4 internal=0 delivered=0 fullSlots=27 team=0 rival=0
+[14:16:00] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:snapshot:140]: STORAGE force task=a995a780-9985-4cdb-9586-7d75104c7375 requested=36 percent=0
+[14:16:00] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:snapshot:144]: STORAGE force blocked t=29 online=30 jobs=1 ingots=0 internal=0 delivered=0 fullSlots=27 team=0 rival=0
+[14:16:00] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:stop:165]: STORAGE force saved
+Starting resume in force.3uarXn
+Exit 0
+[14:16:22] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:snapshot:140]: STORAGE resume task=a995a780-9985-4cdb-9586-7d75104c7375 requested=36 percent=0
+[14:16:22] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:snapshot:144]: STORAGE resume blocked t=4 online=5 jobs=1 ingots=0 internal=0 delivered=0 fullSlots=27 team=0 rival=0
+[14:16:27] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:snapshot:144]: STORAGE resume crafted t=100 online=101 jobs=0 ingots=0 internal=36 delivered=0 fullSlots=27 team=1 rival=0
+[14:16:28] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:snapshot:144]: STORAGE resume drained t=120 online=121 jobs=0 ingots=0 internal=0 delivered=36 fullSlots=26 team=1 rival=0
+[14:16:28] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:tick:216]: STORAGE PASS resume
+STORAGE force restored task=a995a780-9985-4cdb-9586-7d75104c7375
+Starting clean in clean.AadjXi
+Exit 0
+[14:16:50] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:snapshot:144]: STORAGE clean ready t=25 online=26 jobs=0 ingots=4 internal=0 delivered=0 fullSlots=27 team=0 rival=0
+[14:16:50] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:snapshot:140]: STORAGE clean task=e34ba8d9-807f-41e1-8b5e-02b7f032f9cf requested=36 percent=0
+[14:16:50] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:snapshot:144]: STORAGE clean blocked t=29 online=30 jobs=1 ingots=0 internal=0 delivered=0 fullSlots=27 team=0 rival=0
+[14:16:50] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:stop:165]: STORAGE clean saved
+Starting resume in clean.AadjXi
+Exit 0
+[14:17:10] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:snapshot:140]: STORAGE resume task=e34ba8d9-807f-41e1-8b5e-02b7f032f9cf requested=36 percent=0
+[14:17:10] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:snapshot:144]: STORAGE resume blocked t=4 online=5 jobs=1 ingots=0 internal=0 delivered=0 fullSlots=27 team=0 rival=0
+[14:17:15] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:snapshot:144]: STORAGE resume crafted t=100 online=101 jobs=0 ingots=0 internal=36 delivered=0 fullSlots=27 team=1 rival=0
+[14:17:16] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:snapshot:144]: STORAGE resume drained t=120 online=121 jobs=0 ingots=0 internal=0 delivered=36 fullSlots=26 team=1 rival=0
+[14:17:16] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:tick:216]: STORAGE PASS resume
+STORAGE clean restored task=e34ba8d9-807f-41e1-8b5e-02b7f032f9cf
+Starting baseline in baseline.6KEpX3
+Exit 0
+[14:17:37] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:snapshot:144]: STORAGE baseline ready t=25 online=26 jobs=0 ingots=4 internal=0 delivered=0 fullSlots=27 team=0 rival=0
+[14:17:38] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:snapshot:140]: STORAGE baseline task=ee4a0b59-bc13-4c33-9fb7-000cadee56e2 requested=36 percent=0
+[14:17:38] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:snapshot:144]: STORAGE baseline blocked t=29 online=30 jobs=1 ingots=0 internal=0 delivered=0 fullSlots=27 team=0 rival=0
+[14:17:41] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:snapshot:144]: STORAGE baseline crafted t=100 online=101 jobs=0 ingots=0 internal=36 delivered=0 fullSlots=27 team=1 rival=0
+[14:17:42] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:snapshot:144]: STORAGE baseline drained t=120 online=121 jobs=0 ingots=0 internal=0 delivered=36 fullSlots=26 team=1 rival=0
+[14:17:42] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.StorageFixture:tick:216]: STORAGE PASS baseline

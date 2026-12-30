@@ -1,0 +1,73 @@
+CLIENT26_PASS
+DIAG_BEGIN 0 missing 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+DIAG_HOVER missing [Items in stock ≥ 4 items bread for 6000 ticks, 0:00 / 5:00 [0%], 6000 of 6000 ticks left · Grace remaining 200 ticks, Missing target. Use the linker on the machine.]
+missing.png 926faeb17810f4d424fc34711c81a27a16732c118c9dadb7cccc32d26b670ca9
+DIAG_BEGIN 1 zero 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+DIAG_HOVER zero [Items in stock ≥ 4 items bread for 6000 ticks, 0:00 / 5:00 [0%], 6000 of 6000 ticks left · Grace remaining 200 ticks, Current 0 items · Target 4 items, Check the selected item and the input side.]
+zero.png 72c317ec1dc4c7f3f5d26c5c2154348bb6c2e9a370ef76130331d65f6b79a3e7
+DIAG_BEGIN 2 private 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+DIAG_HOVER private [Items in stock ≥ 4 items bread for 6000 ticks, 0:00 / 5:00 [0%], 6000 of 6000 ticks left · Grace remaining 200 ticks, Access blocked. Ask the team owner to check permissions.]
+private.png dfb8aa591d23f363761e3efc2bf1c8ca73e2e36fe0de94be5c9faaa0b58691a2
+DIAG_BEGIN 3 recovered 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+DIAG_HOVER recovered [Items in stock ≥ 4 items bread for 6000 ticks, 0:01 / 5:00 [1%], 5982 of 6000 ticks left · Grace remaining 200 ticks, Current 8 items · Target 4 items]
+recovered.png 15ddb8a41cf583327b334eca0fb22bc8de4b72664d6cf23a701335a75c37f7a0
+DIAG_BEGIN 4 remote 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+DIAG_HOVER remote [Items in stock ≥ 4 items bread for 6000 ticks, 0:00 / 5:00 [1%], 5999 of 6000 ticks left · Grace remaining 200 ticks, Current 9 items · Target 4 items]
+remote.png 1fe272c31e1736e6180510528d2d705cbd93a8de6c0b40706c5037a38b40d293
+DIAG_BEGIN 5 unloaded 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+DIAG_HOVER unloaded [Items in stock ≥ 4 items bread for 6000 ticks, 0:00 / 5:00 [0%], 6000 of 6000 ticks left · Grace remaining 200 ticks, Target unloaded. Return to the area.]
+unloaded.png 15d20d42534a26380bd73d9df9189562febe47650e84e225cb95ee07eda0282f
+DIAG_BEGIN 6 loaded 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+DIAG_HOVER loaded [Items in stock ≥ 4 items bread for 6000 ticks, 0:01 / 5:00 [1%], 5991 of 6000 ticks left · Grace remaining 200 ticks, Current 9 items · Target 4 items]
+loaded.png b4a4cfb044b591655d9e84cb2ccec745450918e027ea5e02240ff1f00c9e04c4
+DIAG_BEGIN 7 network 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+DIAG_HOVER network [Refined Storage · Storage network online ≥ 1 network for 6000 ticks, 0:00 / 5:00 [1%], 5997 of 6000 ticks left · Grace remaining 200 ticks, Current 1 network · Target 1 network]
+network.png 9a56e095c0ffe95b9cdc7fa7d5635554f96d093e55580e508d8779d24056c0ad
+DIAG_BEGIN 8 offline 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+DIAG_HOVER offline [Refined Storage · Storage network online ≥ 1 network for 6000 ticks, 0:00 / 5:00 [0%], 6000 of 6000 ticks left · Grace remaining 200 ticks, Network unavailable. Check power and reconnect the device.]
+offline.png 3aa1e3082e59460a5eba902cc5d04cc887a173cb72b023d300c21a96be0ee1bd
+DIAG_BEGIN 9 repaired 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+DIAG_HOVER repaired [Refined Storage · Storage network online ≥ 1 network for 6000 ticks, 0:01 / 5:00 [1%], 5986 of 6000 ticks left · Grace remaining 200 ticks, Current 1 network · Target 1 network]
+repaired.png 0f2bf5b525edec7a672cdb033795e062811863c766bc93ad948257dca816f290
+DIAG_BEGIN 10 blocked 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+DIAG_HOVER blocked [Items in stock ≥ 4 items bread for 6000 ticks, Complete the earlier tasks and prerequisites first.]
+blocked.png 44e6d2e9c6cb9921d5bc8724c9744d9e41e273d409b47ee35ebd1d54630f0762
+DIAG_BEGIN 11 unblocked 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+DIAG_HOVER unblocked [Items in stock ≥ 4 items bread for 6000 ticks, 0:01 / 5:00 [1%], 5996 of 6000 ticks left · Grace remaining 200 ticks, Current 8 items · Target 4 items]
+unblocked.png 59785e9b79ba56f183c23ba62267fd3102d0f050392c0aecd66ec234a4b8501a
+DIAG_BEGIN 12 slow 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+DIAG_HOVER slow [Items manufactured minecraft:raw_iron → minecraft:iron_ingot 2 / 600t × 200t, 0:00 / 201 [0%], Last 600 ticks: 0 / 2 items credited., 200 sustained ticks remaining, No current credit. Check /questweft links, scope, machine activity and recipe filters.]
+slow.png 9deba731a65a00b056b6a3b7d41f0943ed0c75d67532a23acb3b7ce79e0a3a0b
+DIAG_BEGIN 13 smelt 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+DIAG_HOVER smelt [Items manufactured minecraft:raw_iron → minecraft:iron_ingot 2 / 600t × 200t, 0:00 / 201 [1%], Last 600 ticks: 1 / 2 items credited., 200 sustained ticks remaining]
+smelt.png ce9d598d62c2035ad4d684a35578e3eaec4b345ce31faf77b18290fb4bf3b17a
+DIAG_BEGIN 14 other-team 825aeb94-1e3d-361c-9365-6e51a5ac3ebb team=825aeb94-1e3d-361c-9365-6e51a5ac3ebb
+DIAG_HOVER other-team [Items in stock ≥ 4 items bread for 6000 ticks, 0:00 / 5:00 [0%], 6000 of 6000 ticks left · Grace remaining 200 ticks, Missing target. Use the linker on the machine.]
+other-team.png c3a38423f94fdf031e97c81d70616fe613c40880c53d5ba32cee8aaf66327f0f
+DIAG_BEGIN 15 other-stock 825aeb94-1e3d-361c-9365-6e51a5ac3ebb team=825aeb94-1e3d-361c-9365-6e51a5ac3ebb
+DIAG_HOVER other-stock [Items in stock ≥ 4 items bread for 6000 ticks, 0:00 / 5:00 [0%], 6000 of 6000 ticks left · Grace remaining 200 ticks, Current 3 items · Target 4 items, Check the selected item and the input side.]
+other-stock.png d55146908a9a6563d59c679b95150635e4b843033ca26f330b72719f78a41a2b
+DIAG_BEGIN 16 rejoin 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+DIAG_HOVER rejoin [Items in stock ≥ 4 items bread for 6000 ticks, 0:01 / 5:00 [1%], 5988 of 6000 ticks left · Grace remaining 200 ticks, Current 8 items · Target 4 items]
+rejoin.png 3cf9a66aa3be7353b3ba109f520d8e71910afe81eeed1a8b523987058c8debf5
+DIAG_BEGIN 17 restored 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+DIAG_HOVER restored [Items in stock ≥ 4 items bread for 6000 ticks, 0:01 / 5:00 [1%], 5991 of 6000 ticks left · Grace remaining 200 ticks, Current 12 items · Target 4 items]
+restored.png ed6b5db7fa83b74e695624a55dae1fb639b3e0da636c549b9be06f5d441bae5a
+DIAG_BEGIN 18 grace 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+DIAG_HOVER grace [Items in stock ≥ 4 items bread for 6000 ticks, 0:03 / 5:00 [1%], 5923 of 6000 ticks left · Grace remaining 180 ticks, Current 2 items · Target 4 items, Check the selected item and the input side.]
+grace.png 49a8e9fc51d3df08d029f69f66f39da738864ddf96b162a2e88ca9054c093f94
+DIAG_BEGIN 19 expired 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+DIAG_HOVER expired [Items in stock ≥ 4 items bread for 6000 ticks, 0:00 / 5:00 [0%], 6000 of 6000 ticks left · Grace remaining 200 ticks, Current 2 items · Target 4 items, Check the selected item and the input side.]
+expired.png 9141a82318ed33a65579e5ce28f8901cc1ab70e3e5dd11f0c6246d8bf7b492c0
+DIAG_BEGIN 20 resumed 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+DIAG_HOVER resumed [Items in stock ≥ 4 items bread for 6000 ticks, 0:01 / 5:00 [1%], 5994 of 6000 ticks left · Grace remaining 200 ticks, Current 7 items · Target 4 items]
+resumed.png 976dc1694b7711f56dfd4f4f4150085c336b6cbdd4610e680b7f3889530d29db
+DIAG_BEGIN 21 stale 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+DIAG_HOVER stale [Items in stock ≥ 4 items bread for 6000 ticks, 0:05 / 5:00 [1%], Waiting for a reading…]
+stale.png c0c0fa3b0e65b6bf0e9c1fb2b22606de157359e13230630e4c80f65911ad897b
+DIAG_BEGIN 22 fresh 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+DIAG_HOVER fresh [Items in stock ≥ 4 items bread for 6000 ticks, 0:01 / 5:00 [1%], 5986 of 6000 ticks left · Grace remaining 200 ticks, Current 13 items · Target 4 items]
+fresh.png 2862f4cf5a75211e245d844860c82a1a26dbc4f70cb5e7e1ff93f3c9346c6110
+DIAG_GRACE grace 60
+DIAG_GRACE expired 0
+DIAG_GRACE resumed 40

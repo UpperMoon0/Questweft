@@ -1,0 +1,20 @@
+ebbfc3a5a45b768652274316040ff3dcc0b71681d360670da214b8e590844839 cooldown.jar
+623fc574f0227fec6cc9e26c3879a605f9b4499c0078ff085291901a5495a6ac ftb-library-237167.jar
+3f6a674ac0d8678fd0b127e6930199f32848fe47d1689e44c72976bfb24c7385 ftb-quests-289412.jar
+cdffbb810f75db50afce9681374f0604e4c1ed2dcfe768cff5b4e17d5384166b item-filters-309674.jar
+dbf8d6523a75d67d6261bdcdaa10a384102bddd36273aaa4fac6702046ec5a99 questweft-forge-1.12.2-0.0.1.jar
+partial-claim round=1 tick=1 progress=3 window=0 xp=0,3 bread=5,4
+unloaded round=1 tick=31 progress=3 window=4 xp=0,3 bread=5,4
+restart round=2 tick=1 progress=3 window=4 xp=0,3 bread=5,4
+reset round=2 tick=21 progress=0 window=4 xp=5,3 bread=5,4
+repaid round=2 tick=21 progress=3 window=4 xp=5,3 bread=2,4
+second-cycle round=2 tick=21 progress=0 window=7 xp=8,8 bread=2,4
+rollback round=2 tick=21 progress=0 window=2 xp=8,8 bread=2,4
+age-99 round=2 tick=21 progress=0 window=2 xp=8,8 bread=2,4
+age-100 round=2 tick=21 progress=0 window=0 xp=8,8 bread=2,4
+manual-reset round=2 tick=21 progress=0 window=1 xp=8,8 bread=2,4
+WeftA 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 saved XP and bread (8, 2)
+WeftC 35965539-d250-36c3-8eaf-78c752a5e3f3 saved XP and bread (8, 4)
+alpha saved progress {'0075100d': 1} no active team claims
+rival saved progress {} no active team claims
+PASS three settled payments and four settled shared rewards

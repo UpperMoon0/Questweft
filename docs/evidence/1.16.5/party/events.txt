@@ -1,0 +1,9 @@
+[04:37:13] [Server thread/INFO] [minecraft/DedicatedServer]: Done (35.618s)! For help, type "help"
+[04:37:13] [Server thread/INFO] [FTB Quests/]: Loaded 1 chapter groups, 2 chapters, 6 quests, 0 reward tables
+[04:37:16] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PartyCheck:tick:130]: PARTY_CHECK joined promoted demoted with real FTB party
+[04:37:16] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PartyCheck:tick:151]: PARTY_CHECK opaque aliases stock=32 rival=0 partial=1+2 bar=2
+[04:37:16] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PartyCheck:tick:155]: PARTY_CHECK rival backing denied before reading wrapper
+[04:37:16] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PartyCheck:tick:160]: PARTY_CHECK ambiguous backing denied
+[04:37:16] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PartyCheck:tick:175]: PARTY_CHECK restored=32 transfer leave stale-rejected rejoin xp=7/7/0 bread=2/2/5
+[04:37:16] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PartyCheck:tick:189]: PARTY_CHECK disband recreated distinct party relinked fresh claim, no repeat payout
+[04:37:16] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server

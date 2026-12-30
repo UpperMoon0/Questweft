@@ -1,0 +1,36 @@
+[04:42:43] [main/ERROR] [minecraft/DimensionGeneratorSettings]: No key layers in MapLike[{}]; No key structures in MapLike[{}]; Not a registry ops
+[04:42:47] [main/INFO] [minecraft/SimpleReloadableResourceManager]: Reloading ResourceManager: Default, architectury-forge-1.32.68.jar, ftb-library-forge-1605.3.5-build.724.jar, item-filters-309674-3376819.jar, Mekanism.jar, ftb-teams-forge-1605.3.0-build.157.jar, ftb-quests-forge-1605.3.7-build.199.jar, questweft-forge-1.16.5-0.0.1.jar, questweft-mekanism-forge-1.16.5-0.0.1.jar, forge-1.16.5-36.2.42-universal.jar, flywheel-486392-3459739.jar, Create.jar, questweft-create-forge-1.16.5-0.0.1.jar, Refined-Storage.jar, questweft-refined-storage-forge-1.16.5-0.0.1.jar, AE2.jar, questweft-ae2-forge-1.16.5-0.0.1.jar
+[04:43:09] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.16.5
+[04:43:10] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25816
+[04:43:12] [Server thread/INFO] [de.ns.qu.HandIns/]: Questweft prepared hand-in history before gameplay in 19170 us
+[04:43:49] [Server thread/INFO] [minecraft/DedicatedServer]: Done (38.387s)! For help, type "help"
+[04:43:49] [Server thread/INFO] [FTB Quests/]: Loading quests from /workspace/scratch/p116/server/config/ftbquests/quests
+[04:43:49] [Server thread/INFO] [FTB Quests/]: Loaded 1 chapter groups, 5 chapters, 7 quests, 0 reward tables
+[04:44:01] [Server thread/INFO] [minecraft/DedicatedServer]: Saved the game
+[04:47:09] [Server thread/INFO] [minecraft/PlayerList]: WeftA[/127.0.0.1:49460] logged in with entity id 1 at (5.5, 4.0, -59.5)
+[04:47:10] [Server thread/INFO] [minecraft/DedicatedServer]: WeftA joined the game
+[04:47:16] [Server thread/INFO] [minecraft/DedicatedServer]: Made WeftA a server operator
+[04:47:16] [Server thread/INFO] [minecraft/DedicatedServer]: Set WeftA's game mode to Creative Mode
+[04:47:16] [Server thread/INFO] [minecraft/DedicatedServer]: Teleported WeftA to 0.5, 5.0, 0.5
+[04:47:17] [Server thread/INFO] [minecraft/DedicatedServer]: Changed the block at 0, 4, 2
+[04:47:17] [Server thread/INFO] [minecraft/DedicatedServer]: Changed the block at 2, 4, 2
+[04:47:17] [Server thread/INFO] [minecraft/DedicatedServer]: Changed the block at 4, 4, 2
+[04:47:17] [Server thread/INFO] [minecraft/DedicatedServer]: Changed the block at 6, 4, 2
+[04:47:17] [Server thread/INFO] [minecraft/DedicatedServer]: Bound the selected location to the team of WeftA.
+[04:47:17] [Server thread/INFO] [minecraft/DedicatedServer]: Linked 2, 4, 2 to your team.
+[04:47:17] [Server thread/INFO] [minecraft/DedicatedServer]: Linked 4, 4, 2 to your team.
+[04:47:17] [Server thread/INFO] [minecraft/DedicatedServer]: Linked 6, 4, 2 to your team.
+[04:47:17] [Server thread/INFO] [minecraft/DedicatedServer]: Editing Mode for WeftA Enabled
+[04:47:17] [Server thread/INFO] [minecraft/DedicatedServer]: Gave 1 [Quest Book] to WeftA
+[04:47:18] [Server thread/INFO] [minecraft/DedicatedServer]: Saved the game
+[04:47:24] [Server thread/INFO] [minecraft/DedicatedServer]: Modified block data of 4, 4, 2
+[04:47:24] [Server thread/INFO] [minecraft/DedicatedServer]: Modified block data of 6, 4, 2
+[04:47:53] [Server thread/INFO] [minecraft/DedicatedServer]: 4, 4, 2 has the following block data: [{Slot: 0b, id: "minecraft:iron_ore", Count: 2b}]
+[04:47:53] [Server thread/INFO] [minecraft/DedicatedServer]: 6, 4, 2 has the following block data: [{Slot: 0b, id: "minecraft:iron_ore", Count: 2b}]
+[04:47:54] [Server thread/INFO] [minecraft/DedicatedServer]: Saved the game
+[04:48:07] [Server thread/INFO] [minecraft/DedicatedServer]: 4, 4, 2 has the following block data: {CookTime: 870, ForgeData: {}, x: 4, BurnTime: 731, y: 4, z: 2, Items: [{Slot: 0b, id: "minecraft:iron_ore", Count: 2b}], id: "minecraft:furnace", CookTimeTotal: 0, RecipesUsed: {}}
+[04:48:19] [Server thread/INFO] [minecraft/DedicatedServer]: Modified block data of 4, 4, 2
+[04:48:19] [Server thread/INFO] [minecraft/DedicatedServer]: Modified block data of 6, 4, 2
+[04:51:08] [Server thread/INFO] [minecraft/DedicatedServer]: 4, 4, 2 has the following block data: [{Slot: 2b, id: "minecraft:iron_ingot", Count: 2b}]
+[04:51:08] [Server thread/INFO] [minecraft/DedicatedServer]: 6, 4, 2 has the following block data: [{Slot: 2b, id: "minecraft:iron_ingot", Count: 2b}]
+[04:51:08] [Server thread/INFO] [minecraft/DedicatedServer]: Saved the game

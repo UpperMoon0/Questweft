@@ -1,0 +1,66 @@
+writer
+26522e88a8976a33039ed14098ccafca9a0128a7f61a9c89cb23577efda73930  mods/questweft-forge-1.12.2-0.0.1.jar
+AUTHOR_READY quests=0
+AUTHOR_ROLE WeftA edit=true uuid=7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+AUTHOR_CANCEL packets=0 quests=0
+AUTHOR_PACKET MessageCreateTaskAt 1
+AUTHOR_STORED 6a4567b7 questweft:items x=-4.0 y=0.0 {filter:"minecraft:bread",duration:100,corners:"",comparison:"MINIMUM",scope:"SINGLE",grace:0,aggregation:"SUM",threshold:64L,radius:16,dimension:""}
+AUTHOR_PACKET MessageCreateTaskAt 2
+AUTHOR_STORED 33e10374 questweft_create:rpm x=-2.0 y=0.0 {filter:"create:millstone",duration:100,corners:"",comparison:"MINIMUM",scope:"SINGLE",grace:0,aggregation:"SUM",threshold:16L,radius:16,dimension:""}
+AUTHOR_PACKET MessageCreateTaskAt 3
+AUTHOR_STORED 1a27e38c questweft_mekanism:machine_active x=0.0 y=0.0 {filter:"mekanism:machineblock",duration:100,corners:"",comparison:"MINIMUM",scope:"SINGLE",grace:0,aggregation:"SUM",threshold:1L,radius:16,dimension:""}
+AUTHOR_PACKET MessageCreateTaskAt 4
+AUTHOR_STORED 3baa1283 questweft_ae2:item_stock x=2.0 y=0.0 {filter:"minecraft:iron_ingot",duration:100,corners:"",comparison:"MINIMUM",scope:"SINGLE",grace:0,aggregation:"SUM",threshold:128L,radius:16,dimension:""}
+AUTHOR_PACKET MessageCreateTaskAt 5
+AUTHOR_STORED 8a1e3f58 questweft_refined_storage:disks x=4.0 y=0.0 {filter:"refinedstorage:storage_disk@1",duration:100,corners:"",comparison:"MINIMUM",scope:"SINGLE",grace:0,aggregation:"SUM",threshold:2L,radius:16,dimension:""}
+AUTHOR_EXIT packets=5 quests=5
+AUTHOR_WHEEL steps=0 height=472
+AUTHOR_MENU questweft:items grid=-4,0 row=24 click=585,325
+AUTHOR_WHEEL steps=0 height=472
+AUTHOR_MENU questweft:items grid=-4,0 row=24 click=585,325
+AUTHOR_ECHO 6a4567b7 questweft:items {filter:"minecraft:bread",duration:100,corners:"",comparison:"MINIMUM",scope:"SINGLE",grace:0,aggregation:"SUM",threshold:64L,radius:16,dimension:""}
+AUTHOR_WHEEL steps=3 height=472
+AUTHOR_MENU questweft_create:rpm grid=-2,0 row=40 click=585,473
+AUTHOR_ECHO 33e10374 questweft_create:rpm {filter:"create:millstone",duration:100,corners:"",comparison:"MINIMUM",scope:"SINGLE",grace:0,aggregation:"SUM",threshold:16L,radius:16,dimension:""}
+AUTHOR_WHEEL steps=29 height=472
+AUTHOR_MENU questweft_mekanism:machine_active grid=0,0 row=80 click=585,473
+AUTHOR_ECHO 1a27e38c questweft_mekanism:machine_active {filter:"mekanism:machineblock",duration:100,corners:"",comparison:"MINIMUM",scope:"SINGLE",grace:0,aggregation:"SUM",threshold:1L,radius:16,dimension:""}
+AUTHOR_WHEEL steps=50 height=472
+AUTHOR_MENU questweft_ae2:item_stock grid=2,0 row=112 click=585,469
+AUTHOR_ECHO 3baa1283 questweft_ae2:item_stock {filter:"minecraft:iron_ingot",duration:100,corners:"",comparison:"MINIMUM",scope:"SINGLE",grace:0,aggregation:"SUM",threshold:128L,radius:16,dimension:""}
+AUTHOR_WHEEL steps=73 height=472
+AUTHOR_MENU questweft_refined_storage:disks grid=4,0 row=147 click=585,464
+AUTHOR_ECHO 8a1e3f58 questweft_refined_storage:disks {filter:"refinedstorage:storage_disk@1",duration:100,corners:"",comparison:"MINIMUM",scope:"SINGLE",grace:0,aggregation:"SUM",threshold:2L,radius:16,dimension:""}
+AUTHOR_SUCCESS writer
+reader
+26522e88a8976a33039ed14098ccafca9a0128a7f61a9c89cb23577efda73930  mods/questweft-forge-1.12.2-0.0.1.jar
+AUTHOR_READY quests=5
+AUTHOR_ROLE WeftB edit=false uuid=825aeb94-1e3d-361c-9365-6e51a5ac3ebb
+DIAG_IDLE_OK
+AUTHOR_PROGRESS 6a4567b7 questweft:items phase=0 progress=0 Item stock minecraft:bread MINIMUM 64 items for 100 ticks | 0 / 100 [0%] | Current: 63 items | MINIMUM 64 items | 100 / 100 ticks left
+AUTHOR_PROGRESS 6a4567b7 questweft:items phase=1 progress=20 Item stock minecraft:bread MINIMUM 64 items for 100 ticks | 20 / 100 [20%] | Current: 65 items | MINIMUM 64 items | 80 / 100 ticks left
+AUTHOR_HELD 6a4567b7 questweft:items progress=100
+AUTHOR_PROGRESS 33e10374 questweft_create:rpm phase=0 progress=0 Rotation speed (RPM) create:millstone MINIMUM 16 RPM for 100 ticks | 0 / 100 [0%] | Current: 0 RPM | MINIMUM 16 RPM | 100 / 100 ticks left | Check the filter and input side.
+AUTHOR_PROGRESS 33e10374 questweft_create:rpm phase=1 progress=1 Rotation speed (RPM) create:millstone MINIMUM 16 RPM for 100 ticks | 1 / 100 [1%] | Current: 16 RPM | MINIMUM 16 RPM | 85 / 100 ticks left
+AUTHOR_HELD 33e10374 questweft_create:rpm progress=100
+AUTHOR_PROGRESS 1a27e38c questweft_mekanism:machine_active phase=0 progress=0 Active Mekanism machine mekanism:machineblock MINIMUM 1 active for 100 ticks | 0 / 100 [0%] | Current: 0 active | MINIMUM 1 active | 100 / 100 ticks left | Check the filter and input side.
+AUTHOR_PROGRESS 1a27e38c questweft_mekanism:machine_active phase=1 progress=1 Active Mekanism machine mekanism:machineblock MINIMUM 1 active for 100 ticks | 1 / 100 [1%] | Current: 1 active | MINIMUM 1 active | 85 / 100 ticks left
+AUTHOR_HELD 1a27e38c questweft_mekanism:machine_active progress=100
+AUTHOR_PROGRESS 3baa1283 questweft_ae2:item_stock phase=0 progress=0 AE2 · Stored items minecraft:iron_ingot MINIMUM 128 items for 100 ticks | 0 / 100 [0%] | Current: 0 items | MINIMUM 128 items | 100 / 100 ticks left | Check the filter and input side.
+AUTHOR_PROGRESS 3baa1283 questweft_ae2:item_stock phase=1 progress=1 AE2 · Stored items minecraft:iron_ingot MINIMUM 128 items for 100 ticks | 1 / 100 [1%] | Current: 192 items | MINIMUM 128 items | 86 / 100 ticks left
+AUTHOR_HELD 3baa1283 questweft_ae2:item_stock progress=100
+AUTHOR_PROGRESS 8a1e3f58 questweft_refined_storage:disks phase=0 progress=0 Refined Storage · Installed disks by type refinedstorage:storage_disk@1 MINIMUM 2 disks for 100 ticks | 0 / 100 [0%] | Current: 0 disks | MINIMUM 2 disks | 100 / 100 ticks left | Check the filter and input side.
+AUTHOR_PROGRESS 8a1e3f58 questweft_refined_storage:disks phase=1 progress=1 Refined Storage · Installed disks by type refinedstorage:storage_disk@1 MINIMUM 2 disks for 100 ticks | 1 / 100 [1%] | Current: 3 disks | MINIMUM 2 disks | 85 / 100 ticks left
+AUTHOR_HELD 8a1e3f58 questweft_refined_storage:disks progress=100
+AUTHOR_SUCCESS reader
+missing
+26522e88a8976a33039ed14098ccafca9a0128a7f61a9c89cb23577efda73930  mods/questweft-forge-1.12.2-0.0.1.jar
+AUTHOR_MISSING unknown=1
+AUTHOR_READY quests=5
+AUTHOR_ROLE WeftA edit=true uuid=7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+AUTHOR_CANCEL packets=0 quests=5
+AUTHOR_EXIT packets=0 quests=5
+AUTHOR_WHEEL steps=0 height=472
+AUTHOR_MENU questweft:items grid=6,0 row=24 click=585,325
+AUTHOR_REJECT Choose a registered item
+AUTHOR_SUCCESS missing

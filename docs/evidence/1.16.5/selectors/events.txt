@@ -1,0 +1,42 @@
+WeftA-first [05:20:57] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:selectors:235]: WEFT_SELECTOR cancelled=unchanged
+WeftA-first [05:20:58] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:selectors:243]: WEFT_SELECTOR row=0 value=minecraft:bread
+WeftA-first [05:20:58] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:selected:69]: WEFT_SELECTOR send 0000000000000000 questweft:item_production minecraft:bread
+WeftA-first [05:20:58] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:selectors:243]: WEFT_SELECTOR row=1 value=mekanism:hydrogen
+WeftA-first [05:20:59] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:selected:69]: WEFT_SELECTOR send 0000000000000000 questweft_mekanism:chemical_stock mekanism:hydrogen
+WeftA-first [05:20:59] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:selectors:243]: WEFT_SELECTOR row=2 value=mekanism:induction_casing
+WeftA-first [05:20:59] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:selected:69]: WEFT_SELECTOR send 0000000000000000 questweft_mekanism:matrix_formed mekanism:induction_casing
+WeftA-first [05:20:59] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.AuthorClient:selectors:208]: WEFT_SELECTOR invalid=blocked
+WeftA-first [05:21:00] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:selected:69]: WEFT_SELECTOR send 0000000000000000 policy_example:furnaces pairs
+WeftA-first [05:21:02] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:selected:69]: WEFT_SELECTOR echo 648ABDF195A942B8 questweft:item_production minecraft:bread
+WeftA-first [05:21:02] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:selected:69]: WEFT_SELECTOR echo 40FE65DCBA79C4E3 questweft_mekanism:chemical_stock mekanism:hydrogen
+WeftA-first [05:21:02] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:selected:69]: WEFT_SELECTOR echo 2999F5906138F6ED questweft_mekanism:matrix_formed mekanism:induction_casing
+WeftA-first [05:21:02] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:selected:69]: WEFT_SELECTOR echo 7293FDEE3B7370B4 policy_example:furnaces pairs
+WeftA-first [05:21:02] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:mark:48]: WEFT_AUTHOR authored
+server-first [05:19:10] [Server thread/INFO] [STDOUT/]: [example.Example:started:69]: POLICY_OK instant=5 progress=2x/4x pairs=even sustained=1 duration=1200 kubejs=false rhino=false
+server-first [05:19:11] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:mark:48]: WEFT_AUTHOR boot1
+server-first [05:20:47] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:153]: WEFT_ID 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 edit=true
+server-first [05:20:47] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:mark:48]: WEFT_AUTHOR editor
+server-first [05:21:02] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:selected:69]: WEFT_SELECTOR authored 648ABDF195A942B8 questweft:item_production minecraft:bread
+server-first [05:21:02] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:selected:69]: WEFT_SELECTOR authored 40FE65DCBA79C4E3 questweft_mekanism:chemical_stock mekanism:hydrogen
+server-first [05:21:02] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:selected:69]: WEFT_SELECTOR authored 2999F5906138F6ED questweft_mekanism:matrix_formed mekanism:induction_casing
+server-first [05:21:02] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:selected:69]: WEFT_SELECTOR authored 7293FDEE3B7370B4 policy_example:furnaces pairs
+server-first [05:21:05] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:mark:48]: WEFT_AUTHOR saved
+server-restart [05:21:57] [Server thread/INFO] [STDOUT/]: [example.Example:started:69]: POLICY_OK instant=5 progress=2x/4x pairs=even sustained=1 duration=1200 kubejs=false rhino=false
+server-restart [05:21:58] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:selected:69]: WEFT_SELECTOR reloaded 648ABDF195A942B8 questweft:item_production minecraft:bread
+server-restart [05:21:58] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:selected:69]: WEFT_SELECTOR reloaded 40FE65DCBA79C4E3 questweft_mekanism:chemical_stock mekanism:hydrogen
+server-restart [05:21:58] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:selected:69]: WEFT_SELECTOR reloaded 2999F5906138F6ED questweft_mekanism:matrix_formed mekanism:induction_casing
+server-restart [05:21:58] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:selected:69]: WEFT_SELECTOR reloaded 7293FDEE3B7370B4 policy_example:furnaces pairs
+server-restart [05:21:58] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:mark:48]: WEFT_AUTHOR boot2
+server-restart [05:23:09] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:153]: WEFT_ID 825aeb94-1e3d-361c-9365-6e51a5ac3ebb team=825aeb94-1e3d-361c-9365-6e51a5ac3ebb edit=false
+server-restart [05:23:09] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:mark:48]: WEFT_AUTHOR reader
+server-restart [05:23:20] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:selected:69]: WEFT_SELECTOR after-denial 648ABDF195A942B8 questweft:item_production minecraft:bread
+server-restart [05:23:20] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:selected:69]: WEFT_SELECTOR after-denial 40FE65DCBA79C4E3 questweft_mekanism:chemical_stock mekanism:hydrogen
+server-restart [05:23:20] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:selected:69]: WEFT_SELECTOR after-denial 2999F5906138F6ED questweft_mekanism:matrix_formed mekanism:induction_casing
+server-restart [05:23:20] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:selected:69]: WEFT_SELECTOR after-denial 7293FDEE3B7370B4 policy_example:furnaces pairs
+server-restart [05:23:20] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:tick:165]: WEFT_SELECTOR highlight=1
+server-restart [05:23:22] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:mark:48]: WEFT_AUTHOR verified
+WeftB-restart [05:23:20] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:selected:69]: WEFT_SELECTOR reader 648ABDF195A942B8 questweft:item_production minecraft:bread
+WeftB-restart [05:23:20] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:selected:69]: WEFT_SELECTOR reader 40FE65DCBA79C4E3 questweft_mekanism:chemical_stock mekanism:hydrogen
+WeftB-restart [05:23:20] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:selected:69]: WEFT_SELECTOR reader 2999F5906138F6ED questweft_mekanism:matrix_formed mekanism:induction_casing
+WeftB-restart [05:23:20] [Render thread/INFO] [STDOUT/]: [dev.nstut.questweft.Author:selected:69]: WEFT_SELECTOR reader 7293FDEE3B7370B4 policy_example:furnaces pairs
+DISK unchanged=4 providerClasses=identical

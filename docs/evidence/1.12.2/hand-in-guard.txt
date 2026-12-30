@@ -1,0 +1,98 @@
+== cancel ==
+hand-in.jar SHA-256 ffca4b231f1607a434db302ba19ca216d6b9983af016a184db1018b4047ee94f
+-- crash --
+[14:58:27] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:snapshot:198]: HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=8 personal=0 progress=0 xp=0
+[14:58:27] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:denied:334]: HAND_IN_PERMISSION 5c7c18f0-5e40-4591-bed8-41d2f5d21893 rival=list,settled,void denied
+[14:58:27] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:snapshot:198]: HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=0 progress=3 xp=0
+[14:58:27] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:cancelled:353]: HAND_IN_CANCEL payment=CREDITED xp=PENDING operation=5c7c18f0-5e40-4591-bed8-41d2f5d21893
+[14:58:27] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:interrupt:93]: HAND_IN_HALT cancel operation=5794de01-a6e7-33d5-829f-104e567c5e8d
+HAND_IN_DISK cancel crash bread=5 personal=0 progress=3 xp=0 claims=1 payerTeam=alpha rival=0
+-- recover --
+[14:58:33] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:denied:334]: HAND_IN_PERMISSION 5c7c18f0-5e40-4591-bed8-41d2f5d21893 rival=list,settled,void denied
+[14:58:33] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:snapshot:198]: HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=0 progress=3 xp=0
+[14:58:33] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:cancelled:353]: HAND_IN_CANCEL payment=CREDITED xp=PENDING operation=5c7c18f0-5e40-4591-bed8-41d2f5d21893
+[14:58:33] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:tick:149]: HAND_IN_PASS cancel recover
+HAND_IN_DISK cancel recover bread=5 personal=0 progress=3 xp=0 claims=1 payerTeam=alpha rival=0
+-- verify --
+[14:58:40] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:denied:334]: HAND_IN_PERMISSION 5c7c18f0-5e40-4591-bed8-41d2f5d21893 rival=list,settled,void denied
+[14:58:40] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:snapshot:198]: HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=0 progress=3 xp=0
+[14:58:40] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:cancelled:353]: HAND_IN_CANCEL payment=CREDITED xp=PENDING operation=5c7c18f0-5e40-4591-bed8-41d2f5d21893
+[14:58:40] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:tick:149]: HAND_IN_PASS cancel verify
+HAND_IN_DISK cancel verify bread=5 personal=0 progress=3 xp=0 claims=1 payerTeam=alpha rival=0
+
+== provider ==
+hand-in.jar SHA-256 ffca4b231f1607a434db302ba19ca216d6b9983af016a184db1018b4047ee94f
+-- crash --
+[14:58:50] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:snapshot:198]: HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=8 personal=0 progress=0 xp=0
+[14:58:50] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:snapshot:198]: HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=8 personal=0 progress=0 xp=0
+[14:58:50] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:run:234]: HAND_IN_DECLINED operation=59e6b9e2-72ec-341f-8436-0ca9b264e57e stage=VOID
+[14:58:50] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:interrupt:93]: HAND_IN_HALT provider operation=79580505-c7fa-3c6b-8887-f4f96ad5ecf1
+HAND_IN_DISK provider crash bread=5 personal=0 progress=0 xp=0 claims=0 payerTeam=alpha rival=0
+-- recover --
+[14:58:58] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:run:273]: HAND_IN_RECEIPT operation=79580505-c7fa-3c6b-8887-f4f96ad5ecf1 stage=PENDING quest=7671810 task=7671811 amount=3 payerTeam=31
+[14:58:58] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:snapshot:198]: HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=0 progress=0 xp=0
+[14:58:58] [Server thread/INFO] [minecraft/DedicatedServer]: PENDING 79580505-c7fa-3c6b-8887-f4f96ad5ecf1 player=provider teamUID=31 quest=751002 task=751003 offer=3 minecraft:bread before=0
+[14:58:58] [Server thread/INFO] [minecraft/DedicatedServer]: Recorded 79580505-c7fa-3c6b-8887-f4f96ad5ecf1 as SETTLED. Inventory, progress and payouts unchanged.
+[14:58:58] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:snapshot:198]: HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=0 progress=3 xp=0
+[14:58:58] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:tick:149]: HAND_IN_PASS provider recover
+HAND_IN_DISK provider recover bread=5 personal=0 progress=3 xp=0 claims=0 payerTeam=alpha rival=0
+-- verify --
+[14:59:06] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:run:273]: HAND_IN_RECEIPT operation=79580505-c7fa-3c6b-8887-f4f96ad5ecf1 stage=SETTLED quest=7671810 task=7671811 amount=3 payerTeam=31
+[14:59:06] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:snapshot:198]: HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=0 progress=3 xp=0
+[14:59:06] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:snapshot:198]: HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=0 progress=3 xp=0
+[14:59:06] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:tick:149]: HAND_IN_PASS provider verify
+HAND_IN_DISK provider verify bread=5 personal=0 progress=3 xp=0 claims=0 payerTeam=alpha rival=0
+
+== damaged ==
+hand-in.jar SHA-256 ffca4b231f1607a434db302ba19ca216d6b9983af016a184db1018b4047ee94f
+-- crash --
+[14:59:22] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:snapshot:198]: HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=8 personal=0 progress=0 xp=0
+[14:59:22] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:interrupt:93]: HAND_IN_HALT damaged operation=7f2bc99f-23a2-3980-8e76-4e41c99418bc
+HAND_IN_CONTROL alpha=0
+HAND_IN_DISK damaged crash bread=5 personal=3 progress=0 xp=0 claims=0 payerTeam=alpha rival=0
+HAND_IN_FAULT damaged operation=7f2bc99f-23a2-3980-8e76-4e41c99418bc
+-- recover --
+[14:59:30] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:denied:334]: HAND_IN_PERMISSION 7f2bc99f-23a2-3980-8e76-4e41c99418bc rival=list,settled,void denied
+[14:59:30] [Server thread/INFO] [minecraft/DedicatedServer]: DAMAGED 7f2bc99f-23a2-3980-8e76-4e41c99418bc player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 teamUID=31 quest=751002 task=751003 offer=3 minecraft:bread before=0
+[14:59:30] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:snapshot:198]: HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=3 progress=0 xp=0
+[14:59:30] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:snapshot:198]: HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=4 personal=3 progress=0 xp=0
+[14:59:30] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:damaged:384]: HAND_IN_DAMAGE damaged original=blocked new=blocked control=SETTLED
+[14:59:30] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:tick:149]: HAND_IN_PASS damaged recover
+HAND_IN_CONTROL alpha=1
+HAND_IN_DISK damaged recover bread=4 personal=3 progress=0 xp=0 claims=0 payerTeam=alpha rival=0
+-- verify --
+[14:59:38] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:denied:334]: HAND_IN_PERMISSION 7f2bc99f-23a2-3980-8e76-4e41c99418bc rival=list,settled,void denied
+[14:59:38] [Server thread/INFO] [minecraft/DedicatedServer]: DAMAGED 7f2bc99f-23a2-3980-8e76-4e41c99418bc player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 teamUID=31 quest=751002 task=751003 offer=3 minecraft:bread before=0
+[14:59:38] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:snapshot:198]: HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=4 personal=3 progress=0 xp=0
+[14:59:38] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:snapshot:198]: HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=4 personal=3 progress=0 xp=0
+[14:59:38] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:damaged:384]: HAND_IN_DAMAGE damaged original=blocked new=blocked control=SETTLED
+[14:59:38] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:tick:149]: HAND_IN_PASS damaged verify
+HAND_IN_CONTROL alpha=1
+HAND_IN_DISK damaged verify bread=4 personal=3 progress=0 xp=0 claims=0 payerTeam=alpha rival=0
+
+== orphan ==
+hand-in.jar SHA-256 ffca4b231f1607a434db302ba19ca216d6b9983af016a184db1018b4047ee94f
+-- crash --
+[14:59:46] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:snapshot:198]: HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=8 personal=0 progress=0 xp=0
+[14:59:46] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:interrupt:93]: HAND_IN_HALT orphan operation=407167bb-84aa-3b62-87fb-3415f7e34cb8
+HAND_IN_CONTROL alpha=0
+HAND_IN_DISK orphan crash bread=5 personal=3 progress=0 xp=0 claims=0 payerTeam=alpha rival=0
+HAND_IN_FAULT orphan operation=407167bb-84aa-3b62-87fb-3415f7e34cb8
+-- recover --
+[14:59:53] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:denied:334]: HAND_IN_PERMISSION 407167bb-84aa-3b62-87fb-3415f7e34cb8 rival=list,settled,void denied
+[14:59:53] [Server thread/INFO] [minecraft/DedicatedServer]: DAMAGED 407167bb-84aa-3b62-87fb-3415f7e34cb8 player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 teamUID=31 quest=751002 task=751003 offer=3 minecraft:bread before=0
+[14:59:53] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:snapshot:198]: HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=5 personal=3 progress=0 xp=0
+[14:59:53] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:snapshot:198]: HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=4 personal=3 progress=0 xp=0
+[14:59:53] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:damaged:384]: HAND_IN_DAMAGE orphan original=blocked new=blocked control=SETTLED
+[14:59:53] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:tick:149]: HAND_IN_PASS orphan recover
+HAND_IN_CONTROL alpha=1
+HAND_IN_DISK orphan recover bread=4 personal=3 progress=0 xp=0 claims=0 payerTeam=alpha rival=0
+-- verify --
+[15:00:00] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:denied:334]: HAND_IN_PERMISSION 407167bb-84aa-3b62-87fb-3415f7e34cb8 rival=list,settled,void denied
+[15:00:00] [Server thread/INFO] [minecraft/DedicatedServer]: DAMAGED 407167bb-84aa-3b62-87fb-3415f7e34cb8 player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 teamUID=31 quest=751002 task=751003 offer=3 minecraft:bread before=0
+[15:00:00] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:snapshot:198]: HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=4 personal=3 progress=0 xp=0
+[15:00:00] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:snapshot:198]: HAND_IN_STATE payer=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 bread=4 personal=3 progress=0 xp=0
+[15:00:00] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:damaged:384]: HAND_IN_DAMAGE orphan original=blocked new=blocked control=SETTLED
+[15:00:00] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.HandInServer:tick:149]: HAND_IN_PASS orphan verify
+HAND_IN_CONTROL alpha=1
+HAND_IN_DISK orphan verify bread=4 personal=3 progress=0 xp=0 claims=0 payerTeam=alpha rival=0

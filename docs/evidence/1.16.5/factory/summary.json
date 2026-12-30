@@ -1,0 +1,940 @@
+{
+  "runs": [
+    {
+      "file": "off-1.csv",
+      "mode": "off",
+      "repeat": 1,
+      "controls": {
+        "hardware": "Shared AMD EPYC 9V45 Cloud instance, cgroup 4 CPUs and 16 GiB",
+        "jvm": "Amazon Corretto 8u514, -Xmx2304m -XX:ActiveProcessorCount=2 -XX:TieredStopAtLevel=1 -XX:StartFlightRecording=settings=profile,filename=profile.jfr,dumponexit=true",
+        "minecraft": "1.16.5",
+        "loader": "Forge 36.2.42",
+        "commits": {
+          "core": "c933b75",
+          "create": "894cde4",
+          "mekanism": "06a8fe1",
+          "ae2": "ede06fe",
+          "refined_storage": "1b753d0"
+        },
+        "activity": "Two offline Forge FakePlayers, zero sockets, switch held cobblestone and iron ore every 20 ticks. One Create millstone and one Mekanism smelting factory.",
+        "chunk_plan": "Force overworld chunk 100,100 for the active interval and release before cooldown. Seed 1048576.",
+        "script_sha256": "fa994c832078a02b487d6138cac9fb07b5644c1d3ccc85ee4ecfc8886093a4dc",
+        "offline_players": {
+          "WeftA": "7bbdb0b1-1967-335b-be5d-3c1a10fe3328",
+          "WeftB": "825aeb94-1e3d-361c-9365-6e51a5ac3ebb"
+        },
+        "dependencies": "157b1558870bd4ea5af218c61b4f630e0b3fff3219faa796d1cad1f8e733673f",
+        "world_sha256": "6cafcb22e2fe40d242d466140148230b78d72c70bc1fddae3144eb8f5f2aaa76"
+      },
+      "counts": {
+        "players": 2,
+        "machines": 2,
+        "loaded_chunks": 1,
+        "forced_chunks": 1,
+        "teams": 0,
+        "subscriptions": 0
+      },
+      "output": 5,
+      "credited": {},
+      "baseline": [
+        0,
+        0
+      ],
+      "schedule": [
+        [
+          "baseline",
+          10
+        ],
+        [
+          "warmup",
+          40
+        ],
+        [
+          "steady",
+          220
+        ],
+        [
+          "save",
+          1
+        ],
+        [
+          "steady",
+          109
+        ],
+        [
+          "reload",
+          1
+        ],
+        [
+          "steady",
+          109
+        ],
+        [
+          "cooldown",
+          10
+        ]
+      ],
+      "overlapping_targets": 0,
+      "phases": {
+        "baseline": {
+          "samples": 10,
+          "median_ms": 0.8917435,
+          "p95_ms": 22.029972,
+          "p99_ms": 22.029972,
+          "worst_ms": 22.029972,
+          "worst_tick": 1,
+          "over_50_ms": 0,
+          "packets": 0,
+          "heap_after_gc_bytes": []
+        },
+        "warmup": {
+          "samples": 40,
+          "median_ms": 1.308618,
+          "p95_ms": 4.165353,
+          "p99_ms": 62.923922,
+          "worst_ms": 62.923922,
+          "worst_tick": 11,
+          "over_50_ms": 1,
+          "packets": 0,
+          "heap_after_gc_bytes": []
+        },
+        "steady": {
+          "samples": 438,
+          "median_ms": 1.281783,
+          "p95_ms": 2.195716,
+          "p99_ms": 4.936929,
+          "worst_ms": 49.118633,
+          "worst_tick": 51,
+          "over_50_ms": 0,
+          "packets": 0,
+          "heap_after_gc_bytes": [
+            349783088
+          ]
+        },
+        "save": {
+          "samples": 1,
+          "median_ms": 436.039666,
+          "p95_ms": 436.039666,
+          "p99_ms": 436.039666,
+          "worst_ms": 436.039666,
+          "worst_tick": 271,
+          "over_50_ms": 1,
+          "packets": 0,
+          "heap_after_gc_bytes": []
+        },
+        "reload": {
+          "samples": 1,
+          "median_ms": 2570.216964,
+          "p95_ms": 2570.216964,
+          "p99_ms": 2570.216964,
+          "worst_ms": 2570.216964,
+          "worst_tick": 381,
+          "over_50_ms": 1,
+          "packets": 0,
+          "heap_after_gc_bytes": []
+        },
+        "cooldown": {
+          "samples": 10,
+          "median_ms": 0.689302,
+          "p95_ms": 1.608197,
+          "p99_ms": 1.608197,
+          "worst_ms": 1.608197,
+          "worst_tick": 491,
+          "over_50_ms": 0,
+          "packets": 0,
+          "heap_after_gc_bytes": [
+            359450696
+          ]
+        }
+      }
+    },
+    {
+      "file": "off-2.csv",
+      "mode": "off",
+      "repeat": 2,
+      "controls": {
+        "hardware": "Shared AMD EPYC 9V45 Cloud instance, cgroup 4 CPUs and 16 GiB",
+        "jvm": "Amazon Corretto 8u514, -Xmx2304m -XX:ActiveProcessorCount=2 -XX:TieredStopAtLevel=1 -XX:StartFlightRecording=settings=profile,filename=profile.jfr,dumponexit=true",
+        "minecraft": "1.16.5",
+        "loader": "Forge 36.2.42",
+        "commits": {
+          "core": "c933b75",
+          "create": "894cde4",
+          "mekanism": "06a8fe1",
+          "ae2": "ede06fe",
+          "refined_storage": "1b753d0"
+        },
+        "activity": "Two offline Forge FakePlayers, zero sockets, switch held cobblestone and iron ore every 20 ticks. One Create millstone and one Mekanism smelting factory.",
+        "chunk_plan": "Force overworld chunk 100,100 for the active interval and release before cooldown. Seed 1048576.",
+        "script_sha256": "fa994c832078a02b487d6138cac9fb07b5644c1d3ccc85ee4ecfc8886093a4dc",
+        "offline_players": {
+          "WeftA": "7bbdb0b1-1967-335b-be5d-3c1a10fe3328",
+          "WeftB": "825aeb94-1e3d-361c-9365-6e51a5ac3ebb"
+        },
+        "dependencies": "157b1558870bd4ea5af218c61b4f630e0b3fff3219faa796d1cad1f8e733673f",
+        "world_sha256": "6cafcb22e2fe40d242d466140148230b78d72c70bc1fddae3144eb8f5f2aaa76"
+      },
+      "counts": {
+        "players": 2,
+        "machines": 2,
+        "loaded_chunks": 1,
+        "forced_chunks": 1,
+        "teams": 0,
+        "subscriptions": 0
+      },
+      "output": 5,
+      "credited": {},
+      "baseline": [
+        0,
+        0
+      ],
+      "schedule": [
+        [
+          "baseline",
+          10
+        ],
+        [
+          "warmup",
+          40
+        ],
+        [
+          "steady",
+          220
+        ],
+        [
+          "save",
+          1
+        ],
+        [
+          "steady",
+          109
+        ],
+        [
+          "reload",
+          1
+        ],
+        [
+          "steady",
+          109
+        ],
+        [
+          "cooldown",
+          10
+        ]
+      ],
+      "overlapping_targets": 0,
+      "phases": {
+        "baseline": {
+          "samples": 10,
+          "median_ms": 1.6708555,
+          "p95_ms": 31.356027,
+          "p99_ms": 31.356027,
+          "worst_ms": 31.356027,
+          "worst_tick": 1,
+          "over_50_ms": 0,
+          "packets": 0,
+          "heap_after_gc_bytes": []
+        },
+        "warmup": {
+          "samples": 40,
+          "median_ms": 2.6254505,
+          "p95_ms": 7.765716,
+          "p99_ms": 128.618346,
+          "worst_ms": 128.618346,
+          "worst_tick": 17,
+          "over_50_ms": 2,
+          "packets": 0,
+          "heap_after_gc_bytes": []
+        },
+        "steady": {
+          "samples": 438,
+          "median_ms": 1.4927895,
+          "p95_ms": 3.51382,
+          "p99_ms": 5.191035,
+          "worst_ms": 32.89781,
+          "worst_tick": 51,
+          "over_50_ms": 0,
+          "packets": 0,
+          "heap_after_gc_bytes": [
+            347354664
+          ]
+        },
+        "save": {
+          "samples": 1,
+          "median_ms": 544.102788,
+          "p95_ms": 544.102788,
+          "p99_ms": 544.102788,
+          "worst_ms": 544.102788,
+          "worst_tick": 271,
+          "over_50_ms": 1,
+          "packets": 0,
+          "heap_after_gc_bytes": []
+        },
+        "reload": {
+          "samples": 1,
+          "median_ms": 3052.375633,
+          "p95_ms": 3052.375633,
+          "p99_ms": 3052.375633,
+          "worst_ms": 3052.375633,
+          "worst_tick": 381,
+          "over_50_ms": 1,
+          "packets": 0,
+          "heap_after_gc_bytes": []
+        },
+        "cooldown": {
+          "samples": 10,
+          "median_ms": 0.75812,
+          "p95_ms": 1.280597,
+          "p99_ms": 1.280597,
+          "worst_ms": 1.280597,
+          "worst_tick": 495,
+          "over_50_ms": 0,
+          "packets": 0,
+          "heap_after_gc_bytes": [
+            347690360
+          ]
+        }
+      }
+    },
+    {
+      "file": "one-1.csv",
+      "mode": "one",
+      "repeat": 1,
+      "controls": {
+        "hardware": "Shared AMD EPYC 9V45 Cloud instance, cgroup 4 CPUs and 16 GiB",
+        "jvm": "Amazon Corretto 8u514, -Xmx2304m -XX:ActiveProcessorCount=2 -XX:TieredStopAtLevel=1 -XX:StartFlightRecording=settings=profile,filename=profile.jfr,dumponexit=true",
+        "minecraft": "1.16.5",
+        "loader": "Forge 36.2.42",
+        "commits": {
+          "core": "c933b75",
+          "create": "894cde4",
+          "mekanism": "06a8fe1",
+          "ae2": "ede06fe",
+          "refined_storage": "1b753d0"
+        },
+        "activity": "Two offline Forge FakePlayers, zero sockets, switch held cobblestone and iron ore every 20 ticks. One Create millstone and one Mekanism smelting factory.",
+        "chunk_plan": "Force overworld chunk 100,100 for the active interval and release before cooldown. Seed 1048576.",
+        "script_sha256": "fa994c832078a02b487d6138cac9fb07b5644c1d3ccc85ee4ecfc8886093a4dc",
+        "offline_players": {
+          "WeftA": "7bbdb0b1-1967-335b-be5d-3c1a10fe3328",
+          "WeftB": "825aeb94-1e3d-361c-9365-6e51a5ac3ebb"
+        },
+        "dependencies": "157b1558870bd4ea5af218c61b4f630e0b3fff3219faa796d1cad1f8e733673f",
+        "world_sha256": "6cafcb22e2fe40d242d466140148230b78d72c70bc1fddae3144eb8f5f2aaa76"
+      },
+      "counts": {
+        "players": 2,
+        "machines": 2,
+        "loaded_chunks": 1,
+        "forced_chunks": 1,
+        "teams": 1,
+        "subscriptions": 16
+      },
+      "output": 5,
+      "credited": {
+        "WeftA": 5
+      },
+      "baseline": [
+        0,
+        0
+      ],
+      "schedule": [
+        [
+          "baseline",
+          10
+        ],
+        [
+          "warmup",
+          40
+        ],
+        [
+          "steady",
+          220
+        ],
+        [
+          "save",
+          1
+        ],
+        [
+          "steady",
+          109
+        ],
+        [
+          "reload",
+          1
+        ],
+        [
+          "steady",
+          109
+        ],
+        [
+          "cooldown",
+          10
+        ]
+      ],
+      "overlapping_targets": 0,
+      "phases": {
+        "baseline": {
+          "samples": 10,
+          "median_ms": 1.227755,
+          "p95_ms": 32.298303,
+          "p99_ms": 32.298303,
+          "worst_ms": 32.298303,
+          "worst_tick": 1,
+          "over_50_ms": 0,
+          "packets": 0,
+          "heap_after_gc_bytes": []
+        },
+        "warmup": {
+          "samples": 40,
+          "median_ms": 2.265005,
+          "p95_ms": 6.676889,
+          "p99_ms": 151.523121,
+          "worst_ms": 151.523121,
+          "worst_tick": 11,
+          "over_50_ms": 1,
+          "packets": 0,
+          "heap_after_gc_bytes": []
+        },
+        "steady": {
+          "samples": 438,
+          "median_ms": 1.7981435,
+          "p95_ms": 3.815858,
+          "p99_ms": 21.394074,
+          "worst_ms": 43.616329,
+          "worst_tick": 108,
+          "over_50_ms": 0,
+          "packets": 0,
+          "heap_after_gc_bytes": [
+            347322272
+          ]
+        },
+        "save": {
+          "samples": 1,
+          "median_ms": 604.236453,
+          "p95_ms": 604.236453,
+          "p99_ms": 604.236453,
+          "worst_ms": 604.236453,
+          "worst_tick": 271,
+          "over_50_ms": 1,
+          "packets": 0,
+          "heap_after_gc_bytes": []
+        },
+        "reload": {
+          "samples": 1,
+          "median_ms": 3186.145351,
+          "p95_ms": 3186.145351,
+          "p99_ms": 3186.145351,
+          "worst_ms": 3186.145351,
+          "worst_tick": 381,
+          "over_50_ms": 1,
+          "packets": 0,
+          "heap_after_gc_bytes": []
+        },
+        "cooldown": {
+          "samples": 10,
+          "median_ms": 0.912618,
+          "p95_ms": 1.041947,
+          "p99_ms": 1.041947,
+          "worst_ms": 1.041947,
+          "worst_tick": 498,
+          "over_50_ms": 0,
+          "packets": 0,
+          "heap_after_gc_bytes": [
+            347429168
+          ]
+        }
+      }
+    },
+    {
+      "file": "one-2.csv",
+      "mode": "one",
+      "repeat": 2,
+      "controls": {
+        "hardware": "Shared AMD EPYC 9V45 Cloud instance, cgroup 4 CPUs and 16 GiB",
+        "jvm": "Amazon Corretto 8u514, -Xmx2304m -XX:ActiveProcessorCount=2 -XX:TieredStopAtLevel=1 -XX:StartFlightRecording=settings=profile,filename=profile.jfr,dumponexit=true",
+        "minecraft": "1.16.5",
+        "loader": "Forge 36.2.42",
+        "commits": {
+          "core": "c933b75",
+          "create": "894cde4",
+          "mekanism": "06a8fe1",
+          "ae2": "ede06fe",
+          "refined_storage": "1b753d0"
+        },
+        "activity": "Two offline Forge FakePlayers, zero sockets, switch held cobblestone and iron ore every 20 ticks. One Create millstone and one Mekanism smelting factory.",
+        "chunk_plan": "Force overworld chunk 100,100 for the active interval and release before cooldown. Seed 1048576.",
+        "script_sha256": "fa994c832078a02b487d6138cac9fb07b5644c1d3ccc85ee4ecfc8886093a4dc",
+        "offline_players": {
+          "WeftA": "7bbdb0b1-1967-335b-be5d-3c1a10fe3328",
+          "WeftB": "825aeb94-1e3d-361c-9365-6e51a5ac3ebb"
+        },
+        "dependencies": "157b1558870bd4ea5af218c61b4f630e0b3fff3219faa796d1cad1f8e733673f",
+        "world_sha256": "6cafcb22e2fe40d242d466140148230b78d72c70bc1fddae3144eb8f5f2aaa76"
+      },
+      "counts": {
+        "players": 2,
+        "machines": 2,
+        "loaded_chunks": 1,
+        "forced_chunks": 1,
+        "teams": 1,
+        "subscriptions": 16
+      },
+      "output": 5,
+      "credited": {
+        "WeftA": 5
+      },
+      "baseline": [
+        0,
+        0
+      ],
+      "schedule": [
+        [
+          "baseline",
+          10
+        ],
+        [
+          "warmup",
+          40
+        ],
+        [
+          "steady",
+          220
+        ],
+        [
+          "save",
+          1
+        ],
+        [
+          "steady",
+          109
+        ],
+        [
+          "reload",
+          1
+        ],
+        [
+          "steady",
+          109
+        ],
+        [
+          "cooldown",
+          10
+        ]
+      ],
+      "overlapping_targets": 0,
+      "phases": {
+        "baseline": {
+          "samples": 10,
+          "median_ms": 1.509281,
+          "p95_ms": 35.52356,
+          "p99_ms": 35.52356,
+          "worst_ms": 35.52356,
+          "worst_tick": 1,
+          "over_50_ms": 0,
+          "packets": 0,
+          "heap_after_gc_bytes": []
+        },
+        "warmup": {
+          "samples": 40,
+          "median_ms": 2.617598,
+          "p95_ms": 5.344941,
+          "p99_ms": 85.404275,
+          "worst_ms": 85.404275,
+          "worst_tick": 11,
+          "over_50_ms": 1,
+          "packets": 0,
+          "heap_after_gc_bytes": []
+        },
+        "steady": {
+          "samples": 438,
+          "median_ms": 1.6300065,
+          "p95_ms": 3.994034,
+          "p99_ms": 10.421554,
+          "worst_ms": 65.541536,
+          "worst_tick": 347,
+          "over_50_ms": 1,
+          "packets": 0,
+          "heap_after_gc_bytes": [
+            347839464
+          ]
+        },
+        "save": {
+          "samples": 1,
+          "median_ms": 495.874351,
+          "p95_ms": 495.874351,
+          "p99_ms": 495.874351,
+          "worst_ms": 495.874351,
+          "worst_tick": 271,
+          "over_50_ms": 1,
+          "packets": 0,
+          "heap_after_gc_bytes": []
+        },
+        "reload": {
+          "samples": 1,
+          "median_ms": 3142.87775,
+          "p95_ms": 3142.87775,
+          "p99_ms": 3142.87775,
+          "worst_ms": 3142.87775,
+          "worst_tick": 381,
+          "over_50_ms": 1,
+          "packets": 0,
+          "heap_after_gc_bytes": []
+        },
+        "cooldown": {
+          "samples": 10,
+          "median_ms": 0.662726,
+          "p95_ms": 0.930792,
+          "p99_ms": 0.930792,
+          "worst_ms": 0.930792,
+          "worst_tick": 491,
+          "over_50_ms": 0,
+          "packets": 0,
+          "heap_after_gc_bytes": [
+            348413592
+          ]
+        }
+      }
+    },
+    {
+      "file": "overlap-1.csv",
+      "mode": "overlap",
+      "repeat": 1,
+      "controls": {
+        "hardware": "Shared AMD EPYC 9V45 Cloud instance, cgroup 4 CPUs and 16 GiB",
+        "jvm": "Amazon Corretto 8u514, -Xmx2304m -XX:ActiveProcessorCount=2 -XX:TieredStopAtLevel=1 -XX:StartFlightRecording=settings=profile,filename=profile.jfr,dumponexit=true",
+        "minecraft": "1.16.5",
+        "loader": "Forge 36.2.42",
+        "commits": {
+          "core": "c933b75",
+          "create": "894cde4",
+          "mekanism": "06a8fe1",
+          "ae2": "ede06fe",
+          "refined_storage": "1b753d0"
+        },
+        "activity": "Two offline Forge FakePlayers, zero sockets, switch held cobblestone and iron ore every 20 ticks. One Create millstone and one Mekanism smelting factory.",
+        "chunk_plan": "Force overworld chunk 100,100 for the active interval and release before cooldown. Seed 1048576.",
+        "script_sha256": "fa994c832078a02b487d6138cac9fb07b5644c1d3ccc85ee4ecfc8886093a4dc",
+        "offline_players": {
+          "WeftA": "7bbdb0b1-1967-335b-be5d-3c1a10fe3328",
+          "WeftB": "825aeb94-1e3d-361c-9365-6e51a5ac3ebb"
+        },
+        "dependencies": "157b1558870bd4ea5af218c61b4f630e0b3fff3219faa796d1cad1f8e733673f",
+        "world_sha256": "6cafcb22e2fe40d242d466140148230b78d72c70bc1fddae3144eb8f5f2aaa76"
+      },
+      "counts": {
+        "players": 2,
+        "machines": 2,
+        "loaded_chunks": 1,
+        "forced_chunks": 1,
+        "teams": 2,
+        "subscriptions": 32
+      },
+      "output": 5,
+      "credited": {
+        "WeftA": 5,
+        "WeftB": 0
+      },
+      "baseline": [
+        0,
+        0
+      ],
+      "schedule": [
+        [
+          "baseline",
+          10
+        ],
+        [
+          "warmup",
+          40
+        ],
+        [
+          "steady",
+          220
+        ],
+        [
+          "save",
+          1
+        ],
+        [
+          "steady",
+          109
+        ],
+        [
+          "reload",
+          1
+        ],
+        [
+          "steady",
+          109
+        ],
+        [
+          "cooldown",
+          10
+        ]
+      ],
+      "overlapping_targets": 2,
+      "phases": {
+        "baseline": {
+          "samples": 10,
+          "median_ms": 1.408255,
+          "p95_ms": 24.416233,
+          "p99_ms": 24.416233,
+          "worst_ms": 24.416233,
+          "worst_tick": 1,
+          "over_50_ms": 0,
+          "packets": 0,
+          "heap_after_gc_bytes": []
+        },
+        "warmup": {
+          "samples": 40,
+          "median_ms": 2.0767415,
+          "p95_ms": 4.927104,
+          "p99_ms": 139.021437,
+          "worst_ms": 139.021437,
+          "worst_tick": 11,
+          "over_50_ms": 1,
+          "packets": 0,
+          "heap_after_gc_bytes": []
+        },
+        "steady": {
+          "samples": 438,
+          "median_ms": 1.736988,
+          "p95_ms": 3.369997,
+          "p99_ms": 15.899504,
+          "worst_ms": 150.195354,
+          "worst_tick": 113,
+          "over_50_ms": 2,
+          "packets": 0,
+          "heap_after_gc_bytes": [
+            347471264
+          ]
+        },
+        "save": {
+          "samples": 1,
+          "median_ms": 497.078378,
+          "p95_ms": 497.078378,
+          "p99_ms": 497.078378,
+          "worst_ms": 497.078378,
+          "worst_tick": 271,
+          "over_50_ms": 1,
+          "packets": 0,
+          "heap_after_gc_bytes": []
+        },
+        "reload": {
+          "samples": 1,
+          "median_ms": 3311.908694,
+          "p95_ms": 3311.908694,
+          "p99_ms": 3311.908694,
+          "worst_ms": 3311.908694,
+          "worst_tick": 381,
+          "over_50_ms": 1,
+          "packets": 0,
+          "heap_after_gc_bytes": []
+        },
+        "cooldown": {
+          "samples": 10,
+          "median_ms": 1.447498,
+          "p95_ms": 11.476652,
+          "p99_ms": 11.476652,
+          "worst_ms": 11.476652,
+          "worst_tick": 497,
+          "over_50_ms": 0,
+          "packets": 0,
+          "heap_after_gc_bytes": [
+            349241064
+          ]
+        }
+      }
+    },
+    {
+      "file": "overlap-2.csv",
+      "mode": "overlap",
+      "repeat": 2,
+      "controls": {
+        "hardware": "Shared AMD EPYC 9V45 Cloud instance, cgroup 4 CPUs and 16 GiB",
+        "jvm": "Amazon Corretto 8u514, -Xmx2304m -XX:ActiveProcessorCount=2 -XX:TieredStopAtLevel=1 -XX:StartFlightRecording=settings=profile,filename=profile.jfr,dumponexit=true",
+        "minecraft": "1.16.5",
+        "loader": "Forge 36.2.42",
+        "commits": {
+          "core": "c933b75",
+          "create": "894cde4",
+          "mekanism": "06a8fe1",
+          "ae2": "ede06fe",
+          "refined_storage": "1b753d0"
+        },
+        "activity": "Two offline Forge FakePlayers, zero sockets, switch held cobblestone and iron ore every 20 ticks. One Create millstone and one Mekanism smelting factory.",
+        "chunk_plan": "Force overworld chunk 100,100 for the active interval and release before cooldown. Seed 1048576.",
+        "script_sha256": "fa994c832078a02b487d6138cac9fb07b5644c1d3ccc85ee4ecfc8886093a4dc",
+        "offline_players": {
+          "WeftA": "7bbdb0b1-1967-335b-be5d-3c1a10fe3328",
+          "WeftB": "825aeb94-1e3d-361c-9365-6e51a5ac3ebb"
+        },
+        "dependencies": "157b1558870bd4ea5af218c61b4f630e0b3fff3219faa796d1cad1f8e733673f",
+        "world_sha256": "6cafcb22e2fe40d242d466140148230b78d72c70bc1fddae3144eb8f5f2aaa76"
+      },
+      "counts": {
+        "players": 2,
+        "machines": 2,
+        "loaded_chunks": 1,
+        "forced_chunks": 1,
+        "teams": 2,
+        "subscriptions": 32
+      },
+      "output": 5,
+      "credited": {
+        "WeftA": 5,
+        "WeftB": 0
+      },
+      "baseline": [
+        0,
+        0
+      ],
+      "schedule": [
+        [
+          "baseline",
+          10
+        ],
+        [
+          "warmup",
+          40
+        ],
+        [
+          "steady",
+          220
+        ],
+        [
+          "save",
+          1
+        ],
+        [
+          "steady",
+          109
+        ],
+        [
+          "reload",
+          1
+        ],
+        [
+          "steady",
+          109
+        ],
+        [
+          "cooldown",
+          10
+        ]
+      ],
+      "overlapping_targets": 2,
+      "phases": {
+        "baseline": {
+          "samples": 10,
+          "median_ms": 1.674855,
+          "p95_ms": 21.531965,
+          "p99_ms": 21.531965,
+          "worst_ms": 21.531965,
+          "worst_tick": 1,
+          "over_50_ms": 0,
+          "packets": 0,
+          "heap_after_gc_bytes": []
+        },
+        "warmup": {
+          "samples": 40,
+          "median_ms": 2.544609,
+          "p95_ms": 8.027929,
+          "p99_ms": 100.368374,
+          "worst_ms": 100.368374,
+          "worst_tick": 11,
+          "over_50_ms": 1,
+          "packets": 0,
+          "heap_after_gc_bytes": []
+        },
+        "steady": {
+          "samples": 438,
+          "median_ms": 1.6127865,
+          "p95_ms": 3.226897,
+          "p99_ms": 12.471494,
+          "worst_ms": 47.151466,
+          "worst_tick": 404,
+          "over_50_ms": 0,
+          "packets": 0,
+          "heap_after_gc_bytes": [
+            347856600
+          ]
+        },
+        "save": {
+          "samples": 1,
+          "median_ms": 509.00263,
+          "p95_ms": 509.00263,
+          "p99_ms": 509.00263,
+          "worst_ms": 509.00263,
+          "worst_tick": 271,
+          "over_50_ms": 1,
+          "packets": 0,
+          "heap_after_gc_bytes": []
+        },
+        "reload": {
+          "samples": 1,
+          "median_ms": 2941.684514,
+          "p95_ms": 2941.684514,
+          "p99_ms": 2941.684514,
+          "worst_ms": 2941.684514,
+          "worst_tick": 381,
+          "over_50_ms": 1,
+          "packets": 0,
+          "heap_after_gc_bytes": []
+        },
+        "cooldown": {
+          "samples": 10,
+          "median_ms": 0.8746165,
+          "p95_ms": 11.315277,
+          "p99_ms": 11.315277,
+          "worst_ms": 11.315277,
+          "worst_tick": 492,
+          "over_50_ms": 0,
+          "packets": 0,
+          "heap_after_gc_bytes": [
+            349570008
+          ]
+        }
+      }
+    }
+  ],
+  "steady_difference_from_off": {
+    "1": {
+      "one": {
+        "median_ms": 0.5163605,
+        "p95_ms": 1.620142,
+        "p99_ms": 16.457145,
+        "worst_ms": -5.502304000000002,
+        "over_50_ms": 0,
+        "packets": 0
+      },
+      "overlap": {
+        "median_ms": 0.4552050000000001,
+        "p95_ms": 1.1742810000000001,
+        "p99_ms": 10.962575000000001,
+        "worst_ms": 101.076721,
+        "over_50_ms": 2,
+        "packets": 0
+      }
+    },
+    "2": {
+      "one": {
+        "median_ms": 0.13721699999999992,
+        "p95_ms": 0.48021400000000014,
+        "p99_ms": 5.230519,
+        "worst_ms": 32.643725999999994,
+        "over_50_ms": 1,
+        "packets": 0
+      },
+      "overlap": {
+        "median_ms": 0.11999699999999991,
+        "p95_ms": -0.2869229999999998,
+        "p99_ms": 7.280459,
+        "worst_ms": 14.253656,
+        "over_50_ms": 0,
+        "packets": 0
+      }
+    }
+  }
+}

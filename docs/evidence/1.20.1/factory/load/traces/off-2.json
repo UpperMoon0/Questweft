@@ -1,0 +1,107 @@
+[
+  {
+    "phase": "steady",
+    "sample": 100,
+    "elapsed_ns": 191589577,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 0,
+    "top_frames": []
+  },
+  {
+    "phase": "steady",
+    "sample": 401,
+    "elapsed_ns": 63592633,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 2,
+    "top_frames": [
+      [
+        "java.util.HashMap$HashIterator.nextNode",
+        1
+      ],
+      [
+        "net.minecraft.world.level.entity.PersistentEntitySectionManager.m_202165_",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 454,
+    "elapsed_ns": 57964918,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 1,
+    "top_frames": [
+      [
+        "net.minecraft.world.level.entity.PersistentEntitySectionManager.m_202165_",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "save",
+    "sample": 271,
+    "elapsed_ns": 192168826,
+    "io_ns": 187064742,
+    "gc_overlap_ns": [],
+    "server_samples": 7,
+    "top_frames": [
+      [
+        "net.minecraft.server.level.ChunkMap$$Lambda$13178+<class>.1246945924.test",
+        1
+      ],
+      [
+        "java.util.ArrayList.grow",
+        1
+      ],
+      [
+        "net.minecraft.server.level.ChunkMap.m_140353_",
+        1
+      ],
+      [
+        "java.lang.StringLatin1.compareTo",
+        1
+      ],
+      [
+        "java.util.Objects.requireNonNull",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "reload",
+    "sample": 381,
+    "elapsed_ns": 7080863678,
+    "io_ns": 7072216963,
+    "gc_overlap_ns": [
+      26579236,
+      59304892,
+      73266965
+    ],
+    "server_samples": 64,
+    "top_frames": [
+      [
+        "net.minecraft.world.phys.shapes.IndirectMerger.<init>",
+        14
+      ],
+      [
+        "java.lang.StringBuilder.toString",
+        5
+      ],
+      [
+        "net.minecraft.world.phys.shapes.DiscreteCubeMerger.m_6200_",
+        4
+      ],
+      [
+        "java.util.HashMap.getNode",
+        2
+      ],
+      [
+        "net.minecraft.world.phys.shapes.DiscreteVoxelShape.m_82850_",
+        2
+      ]
+    ]
+  }
+]

@@ -1,0 +1,91 @@
+{
+	id: "000000000071A001"
+	group: ""
+	order_index: 0
+	filename: "000000000071A001"
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			x: 0.0d
+			y: 1.0d
+			id: "0E678F048DFEAE98"
+			tasks: [{
+				id: "648ABDF195A942B8"
+				type: "questweft:item_production"
+				scope: "SINGLE"
+				aggregation: "SUM"
+				dimension: ""
+				radius: 16
+				corners: ""
+				renew: false
+				window: 0
+				sustain: 0
+				batches: 1
+				consecutive: false
+				best: false
+				recipe: "minecraft:bread"
+				input: ""
+				output: ""
+				count: 1L
+			}]
+		}
+		{
+			x: 2.0d
+			y: 1.0d
+			id: "1240302FFB2A2690"
+			tasks: [{
+				id: "40FE65DCBA79C4E3"
+				type: "questweft_mekanism:chemical_stock"
+				scope: "SINGLE"
+				aggregation: "SUM"
+				dimension: ""
+				radius: 16
+				corners: ""
+				filter: "mekanism:hydrogen"
+				threshold: 1L
+				duration: 0
+				grace: 0
+				comparison: "MINIMUM"
+			}]
+		}
+		{
+			x: 4.0d
+			y: 1.0d
+			id: "2CE2167558B7FEAF"
+			tasks: [{
+				id: "2999F5906138F6ED"
+				type: "questweft_mekanism:matrix_formed"
+				scope: "SINGLE"
+				aggregation: "SUM"
+				dimension: ""
+				radius: 16
+				corners: ""
+				filter: "mekanism:induction_casing"
+				threshold: 1L
+				duration: 0
+				grace: 0
+				comparison: "MINIMUM"
+			}]
+		}
+		{
+			x: 6.0d
+			y: 1.0d
+			id: "7515D1191B054389"
+			tasks: [{
+				id: "7293FDEE3B7370B4"
+				type: "policy_example:furnaces"
+				scope: "SINGLE"
+				aggregation: "SUM"
+				dimension: ""
+				radius: 16
+				corners: ""
+				filter: "pairs"
+				threshold: 1L
+				duration: 0
+				grace: 0
+				comparison: "MINIMUM"
+			}]
+		}
+	]
+}

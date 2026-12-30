@@ -1,0 +1,83 @@
+{
+    id: "000000000072B000"
+    group: ""
+    title: "First workshop"
+    order_index: 1
+    filename: "000000000072B000"
+    quests: [
+        {
+            id: "000000000072B001"
+            x: -3.0d
+            y: 0.0d
+            title: "Warm up"
+            description: ["Keep one linked furnace cooking continuously for 100 ticks. A lit but blocked furnace does not count."]
+            tasks: [{
+                id: "000000000072B101"
+                type: "questweft:cooking"
+                scope: "LINKED"
+                filter: "minecraft:furnace"
+                threshold: 1L
+                duration: 100
+                comparison: "MINIMUM"
+            }]
+        }
+        {
+            id: "000000000072B002"
+            x: 0.0d
+            y: 0.0d
+            title: "First ingots"
+            description: ["Smelt two iron ore in your linked furnace. Taking ingots from a chest does not count."]
+            tasks: [{
+                id: "000000000072B102"
+                type: "questweft:item_production"
+                scope: "LINKED"
+                input: "minecraft:iron_ore"
+                output: "minecraft:iron_ingot"
+                count: 1L
+                batches: 2
+            }]
+        }
+        {
+            id: "000000000072B003"
+            x: 3.0d
+            y: 0.0d
+            title: "Passing through"
+            description: ["Point a linked hopper into a barrel and let it push three bread twice. Each accepted push counts."]
+            tasks: [{
+                id: "000000000072B103"
+                type: "questweft:item_throughput"
+                scope: "LINKED"
+                output: "minecraft:bread"
+                count: 6L
+            }]
+        }
+        {
+            id: "000000000072B004"
+            x: -3.0d
+            y: 2.0d
+            title: "Packed lunch"
+            description: ["Make your linked barrel primary. Hold three bread. Run /questweft personal 72B104 3 to surrender them for seven XP."]
+            tasks: [{
+                id: "000000000072B104"
+                type: "questweft:personal_hand_in"
+                scope: "LINKED"
+                output: "minecraft:bread"
+                count: 3L
+                personal_xp: 7
+            }]
+        }
+        {
+            id: "000000000072B005"
+            x: 0.0d
+            y: 2.0d
+            title: "Workshop ready"
+            description: ["Complete Warm up, First ingots and Passing through."]
+            tasks: [{
+                id: "000000000072B105"
+                type: "questweft:compound"
+                members: "72B101,72B102,72B103"
+                required: 3
+            }]
+        }
+    ]
+}

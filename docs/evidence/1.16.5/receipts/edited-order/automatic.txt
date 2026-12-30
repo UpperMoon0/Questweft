@@ -1,0 +1,23 @@
+world-auto/level.dat
+[05:00:36] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.HandInServer:snapshot:441]: HAND_IN_LEDGER auto crash held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+[05:00:37] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.HandInServer:automatic:282]: HAND_IN_COMMAND paid and restored context deb4e3a6-979f-3468-a744-0e890b6b93be
+[05:00:37] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.HandInServer:describe:432]: HAND_IN_RECEIPT stage=SETTLED operation=deb4e3a6-979f-3468-a744-0e890b6b93be player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 quest=7671810 task=7671811 item=minecraft:bread amount=3
+[05:00:37] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.HandInServer:shared:312]: HAND_IN_COOLDOWN immediate repeat refused without receipt
+[05:00:37] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.HandInServer:snapshot:441]: HAND_IN_LEDGER auto crash held/personal/team/xp expected=5/0/3/7 actual=5/0/3/7
+[05:00:37] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.HandInServer:interrupt:45]: HAND_IN_HALT auto operation=deb4e3a6-979f-3468-a744-0e890b6b93be
+HAND_IN_DISK auto crash bread=5 personal=0 team=3 xp=7 claims=1
+[05:02:03] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.HandInServer:describe:432]: HAND_IN_RECEIPT stage=SETTLED operation=deb4e3a6-979f-3468-a744-0e890b6b93be player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 quest=7671810 task=7671811 item=minecraft:bread amount=3
+[05:02:03] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.HandInServer:snapshot:441]: HAND_IN_LEDGER auto recover held/personal/team/xp expected=5/0/3/7 actual=5/0/3/7
+[05:02:03] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.HandInServer:automatic:282]: HAND_IN_COMMAND paid and restored context a546cabc-633a-3d02-b459-54ffa2c98f44
+[05:02:03] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.HandInServer:describe:432]: HAND_IN_RECEIPT stage=SETTLED operation=a546cabc-633a-3d02-b459-54ffa2c98f44 player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 quest=7671810 task=7671811 item=minecraft:bread amount=3
+[05:02:03] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.HandInServer:snapshot:441]: HAND_IN_LEDGER auto recover held/personal/team/xp expected=2/0/3/14 actual=2/0/3/14
+[05:02:03] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.HandInServer:tick:94]: HAND_IN_PASS auto recover
+HAND_IN_DISK auto recover bread=2 personal=0 team=3 xp=14 claims=1
+[05:03:36] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.HandInServer:describe:432]: HAND_IN_RECEIPT stage=SETTLED operation=deb4e3a6-979f-3468-a744-0e890b6b93be player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 quest=7671810 task=7671811 item=minecraft:bread amount=3
+[05:03:36] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.HandInServer:snapshot:441]: HAND_IN_LEDGER auto verify held/personal/team/xp expected=2/0/3/14 actual=2/0/3/14
+[05:03:36] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.HandInServer:tick:94]: HAND_IN_PASS auto verify
+HAND_IN_DISK auto verify bread=2 personal=0 team=3 xp=14 claims=1
+HAND_IN_DISK auto verify bread=2 personal=0 team=3 xp=14 claims=1
+HAND_IN_JOURNAL auto payments=2 claims=2 pending=0
+HAND_IN_DISK mismatch verify bread=5 personal=0 team=3 xp=4 claims=1
+HAND_IN_JOURNAL mismatch payments=1 claims=2 pending=1

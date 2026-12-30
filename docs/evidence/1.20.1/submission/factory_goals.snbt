@@ -1,0 +1,145 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "factory_goals"
+	group: ""
+	id: "0000000000201300"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			id: "09892DACAD0CBC21"
+			tasks: [{
+				aggregation: "SUM"
+				comparison: "MINIMUM"
+				corners: ""
+				dimension: ""
+				duration: 1200
+				filter: "minecraft:bread"
+				grace: 100
+				id: "19A2EE1584EF094F"
+				radius: 16
+				scope: "SINGLE"
+				threshold: 33L
+				type: "questweft:items"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			id: "311DA6892D4A0509"
+			tasks: [{
+				aggregation: "SUM"
+				comparison: "MINIMUM"
+				corners: ""
+				dimension: ""
+				duration: 1200
+				filter: "minecraft:barrel"
+				grace: 0
+				id: "435BD76B7D6451AA"
+				radius: 16
+				scope: "SINGLE"
+				threshold: 1L
+				type: "questweft:infrastructure"
+			}]
+			x: 1.0d
+			y: 0.0d
+		}
+		{
+			id: "1D2D933139661A32"
+			tasks: [{
+				aggregation: "SUM"
+				comparison: "MINIMUM"
+				corners: ""
+				dimension: ""
+				duration: 1200
+				filter: ""
+				grace: 0
+				id: "53B104318990F716"
+				radius: 16
+				scope: "SINGLE"
+				threshold: 1L
+				type: "questweft_ae2:online"
+			}]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			id: "298620D2FC818544"
+			tasks: [{
+				aggregation: "SUM"
+				comparison: "MINIMUM"
+				corners: ""
+				dimension: ""
+				duration: 1200
+				filter: ""
+				grace: 0
+				id: "59E72AFA5C92125A"
+				radius: 16
+				scope: "SINGLE"
+				threshold: 1L
+				type: "questweft_refined_storage:online"
+			}]
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			id: "199B4B7F8B3B66E1"
+			tasks: [{
+				aggregation: "SUM"
+				comparison: "MINIMUM"
+				corners: ""
+				dimension: ""
+				duration: 1200
+				filter: "refinedstorage:1k_storage_disk"
+				grace: 0
+				id: "7BEE388F4621214D"
+				radius: 16
+				scope: "SINGLE"
+				threshold: 33L
+				type: "questweft_refined_storage:disk_percent"
+			}]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			id: "2745F7CEA0E00904"
+			tasks: [{
+				aggregation: "SUM"
+				comparison: "MINIMUM"
+				corners: ""
+				dimension: ""
+				duration: 1200
+				filter: "create:millstone"
+				grace: 0
+				id: "1FAE7FF5E00499B7"
+				radius: 16
+				scope: "SINGLE"
+				threshold: 33L
+				type: "questweft_create:rpm"
+			}]
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			id: "31769C7520066672"
+			tasks: [{
+				aggregation: "SUM"
+				comparison: "MINIMUM"
+				corners: ""
+				dimension: ""
+				duration: 1200
+				filter: "mekanism:basic_smelting_factory"
+				grace: 0
+				id: "23E72E6200EFCB62"
+				radius: 16
+				scope: "SINGLE"
+				threshold: 1L
+				type: "questweft_mekanism:machine_active"
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+	]
+	title: "Factory goals"
+}

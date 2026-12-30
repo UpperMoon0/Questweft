@@ -1,0 +1,188 @@
+[
+  {
+    "phase": "steady",
+    "sample": 51,
+    "elapsed_ns": 170449533,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 2,
+    "top_frames": [
+      [
+        "mekanism.common.recipe.MekanismRecipeType.getRecipesUncached",
+        1
+      ],
+      [
+        "java.util.concurrent.CompletableFuture.reportJoin",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 67,
+    "elapsed_ns": 86989416,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 0,
+    "top_frames": []
+  },
+  {
+    "phase": "steady",
+    "sample": 104,
+    "elapsed_ns": 83998481,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 3,
+    "top_frames": [
+      [
+        "net.minecraft.server.level.ServerChunkCache.tick",
+        1
+      ],
+      [
+        "net.minecraft.server.level.ServerLevel.tickCustomSpawners",
+        1
+      ],
+      [
+        "dev.ftb.mods.ftbquests.util.DeferredInventoryDetection.tick",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 211,
+    "elapsed_ns": 58438445,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 4,
+    "top_frames": [
+      [
+        "net.minecraft.world.level.chunk.PalettedContainer.swapPalette",
+        1
+      ],
+      [
+        "org.objectweb.asm.Type.equals",
+        1
+      ],
+      [
+        "java.io.InputStream.readNBytes",
+        1
+      ],
+      [
+        "mekanism.common.lib.transmitter.TransmitterNetworkRegistry.onTick",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 234,
+    "elapsed_ns": 56775326,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 1,
+    "top_frames": [
+      [
+        "net.minecraft.core.RegistryAccess$ImmutableRegistryAccess.registry",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 301,
+    "elapsed_ns": 51255782,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 1,
+    "top_frames": [
+      [
+        "java.lang.invoke.LambdaForm$DMH.<class>.invokeStatic",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 483,
+    "elapsed_ns": 221647669,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 3,
+    "top_frames": [
+      [
+        "net.neoforged.bus.LockHelper.get",
+        1
+      ],
+      [
+        "net.minecraft.server.MinecraftServer.buildServerStatus",
+        1
+      ],
+      [
+        "com.mojang.serialization.codecs.RecordCodecBuilder$Instance$6.encode",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "save",
+    "sample": 271,
+    "elapsed_ns": 386589205,
+    "io_ns": 376442242,
+    "gc_overlap_ns": [],
+    "server_samples": 2,
+    "top_frames": [
+      [
+        "jdk.internal.org.objectweb.asm.ClassWriter.<init>",
+        1
+      ],
+      [
+        "it.unimi.dsi.fastutil.longs.Long2ObjectLinkedOpenHashMap$MapIterator.nextEntry",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "reload",
+    "sample": 381,
+    "elapsed_ns": 15690686665,
+    "io_ns": 15684294181,
+    "gc_overlap_ns": [
+      394548663,
+      127960515,
+      68468573,
+      112190230,
+      115771199,
+      114453202,
+      108567748,
+      224786832,
+      110195670,
+      95783569,
+      56962519,
+      89794630
+    ],
+    "server_samples": 57,
+    "top_frames": [
+      [
+        "net.minecraft.world.phys.shapes.IndirectMerger.<init>",
+        7
+      ],
+      [
+        "java.lang.StringBuilder.<init>",
+        4
+      ],
+      [
+        "com.google.gson.internal.LinkedTreeMap.find",
+        2
+      ],
+      [
+        "net.minecraft.world.phys.shapes.DiscreteCubeMerger.forMergedIndexes",
+        2
+      ],
+      [
+        "com.google.common.cache.LocalCache$Segment.get",
+        2
+      ]
+    ]
+  }
+]

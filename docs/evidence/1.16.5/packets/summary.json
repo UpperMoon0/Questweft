@@ -1,0 +1,305 @@
+{
+  "off-1": {
+    "players": {
+      "WeftA": {
+        "in": 37,
+        "out": 722
+      },
+      "WeftB": {
+        "in": 36,
+        "out": 725
+      }
+    },
+    "phases": {
+      "baseline": {
+        "in": 3,
+        "out": 103
+      },
+      "warmup": {
+        "in": 4,
+        "out": 177
+      },
+      "steady": {
+        "in": 41,
+        "out": 1156
+      },
+      "save": {
+        "in": 2,
+        "out": 0
+      },
+      "reload": {
+        "in": 20,
+        "out": 6
+      },
+      "cooldown": {
+        "in": 3,
+        "out": 5
+      }
+    },
+    "custom": {
+      "out create:network": 50,
+      "out fml:play": 2
+    },
+    "ticks_by_polls": {
+      "0": 500
+    },
+    "output": [
+      1,
+      4
+    ]
+  },
+  "one-1": {
+    "players": {
+      "WeftA": {
+        "in": 28,
+        "out": 176
+      },
+      "WeftB": {
+        "in": 29,
+        "out": 176
+      }
+    },
+    "phases": {
+      "baseline": {
+        "in": 0,
+        "out": 2
+      },
+      "warmup": {
+        "in": 4,
+        "out": 68
+      },
+      "steady": {
+        "in": 43,
+        "out": 276
+      },
+      "save": {
+        "in": 2,
+        "out": 0
+      },
+      "reload": {
+        "in": 8,
+        "out": 6
+      },
+      "cooldown": {
+        "in": 0,
+        "out": 0
+      }
+    },
+    "custom": {
+      "out create:network": 50,
+      "out architectury:network": 22,
+      "out fml:play": 2
+    },
+    "ticks_by_polls": {
+      "0": 20,
+      "4": 480
+    },
+    "output": [
+      1,
+      4
+    ]
+  },
+  "overlap-1": {
+    "players": {
+      "WeftA": {
+        "in": 33,
+        "out": 173
+      },
+      "WeftB": {
+        "in": 34,
+        "out": 173
+      }
+    },
+    "phases": {
+      "baseline": {
+        "in": 0,
+        "out": 2
+      },
+      "warmup": {
+        "in": 4,
+        "out": 68
+      },
+      "steady": {
+        "in": 42,
+        "out": 270
+      },
+      "save": {
+        "in": 2,
+        "out": 0
+      },
+      "reload": {
+        "in": 18,
+        "out": 6
+      },
+      "cooldown": {
+        "in": 1,
+        "out": 0
+      }
+    },
+    "custom": {
+      "out architectury:network": 24,
+      "out create:network": 48,
+      "out fml:play": 2
+    },
+    "ticks_by_polls": {
+      "0": 20,
+      "6": 480
+    },
+    "output": [
+      1,
+      4
+    ]
+  },
+  "overlap-2": {
+    "players": {
+      "WeftA": {
+        "in": 28,
+        "out": 253
+      },
+      "WeftB": {
+        "in": 30,
+        "out": 436
+      }
+    },
+    "phases": {
+      "baseline": {
+        "in": 1,
+        "out": 2
+      },
+      "warmup": {
+        "in": 4,
+        "out": 69
+      },
+      "steady": {
+        "in": 43,
+        "out": 603
+      },
+      "save": {
+        "in": 2,
+        "out": 0
+      },
+      "reload": {
+        "in": 7,
+        "out": 8
+      },
+      "cooldown": {
+        "in": 1,
+        "out": 7
+      }
+    },
+    "custom": {
+      "out architectury:network": 24,
+      "out create:network": 50,
+      "out fml:play": 2
+    },
+    "ticks_by_polls": {
+      "0": 20,
+      "6": 480
+    },
+    "output": [
+      1,
+      4
+    ]
+  },
+  "one-2": {
+    "players": {
+      "WeftA": {
+        "in": 39,
+        "out": 150
+      },
+      "WeftB": {
+        "in": 34,
+        "out": 151
+      }
+    },
+    "phases": {
+      "baseline": {
+        "in": 6,
+        "out": 5
+      },
+      "warmup": {
+        "in": 4,
+        "out": 64
+      },
+      "steady": {
+        "in": 46,
+        "out": 222
+      },
+      "save": {
+        "in": 1,
+        "out": 0
+      },
+      "reload": {
+        "in": 12,
+        "out": 6
+      },
+      "cooldown": {
+        "in": 4,
+        "out": 4
+      }
+    },
+    "custom": {
+      "in architectury:network": 1,
+      "out create:network": 50,
+      "out architectury:network": 22,
+      "out fml:play": 2
+    },
+    "ticks_by_polls": {
+      "0": 20,
+      "4": 480
+    },
+    "output": [
+      1,
+      4
+    ]
+  },
+  "off-2": {
+    "players": {
+      "WeftA": {
+        "in": 30,
+        "out": 717
+      },
+      "WeftB": {
+        "in": 29,
+        "out": 717
+      }
+    },
+    "phases": {
+      "baseline": {
+        "in": 1,
+        "out": 2
+      },
+      "warmup": {
+        "in": 4,
+        "out": 66
+      },
+      "steady": {
+        "in": 40,
+        "out": 1350
+      },
+      "save": {
+        "in": 2,
+        "out": 0
+      },
+      "reload": {
+        "in": 9,
+        "out": 6
+      },
+      "cooldown": {
+        "in": 3,
+        "out": 10
+      }
+    },
+    "custom": {
+      "out create:network": 52,
+      "out fml:play": 2
+    },
+    "ticks_by_polls": {
+      "0": 500
+    },
+    "output": [
+      1,
+      4
+    ]
+  }
+}

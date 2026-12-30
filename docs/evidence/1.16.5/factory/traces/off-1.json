@@ -1,0 +1,47 @@
+[
+  {
+    "phase": "steady",
+    "sample": 51,
+    "elapsed_ns": 49118633,
+    "io_ns": 0,
+    "gc_overlap_ns": [
+      29919793
+    ],
+    "server_samples": 0,
+    "top_frames": []
+  },
+  {
+    "phase": "save",
+    "sample": 271,
+    "elapsed_ns": 436039666,
+    "io_ns": 434192720,
+    "gc_overlap_ns": [
+      9053938
+    ],
+    "server_samples": 0,
+    "top_frames": []
+  },
+  {
+    "phase": "reload",
+    "sample": 381,
+    "elapsed_ns": 2570216964,
+    "io_ns": 2568702537,
+    "gc_overlap_ns": [
+      8947036,
+      19500447,
+      26801931,
+      40062547,
+      17461655,
+      23404233,
+      20341276,
+      29429130
+    ],
+    "server_samples": 1,
+    "top_frames": [
+      [
+        "java.util.HashMap$HashIterator.nextNode",
+        1
+      ]
+    ]
+  }
+]

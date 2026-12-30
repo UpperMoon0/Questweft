@@ -1,0 +1,152 @@
+EDIT_READY restart=false quests=0
+EDIT_POSITION -3.5,-2.0 questweft:items
+EDIT_POSITION -0.5,-2.0 questweft:infrastructure
+EDIT_POSITION 3.0,-2.0 questweft_ae2:online
+EDIT_POSITION 6.0,-2.0 questweft_refined_storage:online
+EDIT_POSITION -3.5,2.5 questweft_create:rpm
+EDIT_POSITION -0.5,2.5 questweft_mekanism:machine_active
+EDIT_POSITION 2.5,2.5 questweft_refined_storage:disk_percent
+EDIT_PASS saved=7
+EDIT_MENU questweft:items 0
+EDIT_MENU questweft:items 1
+EDIT_MENU questweft:items 2
+EDIT_MENU questweft:items 3
+EDIT_POINTER questweft:items 550x360 rows=7 at=176,135 Questweft
+EDIT_MENU questweft:items 4
+EDIT_CAPTURE Saved screenshot as menu-0-1.png
+EDIT_MENU questweft:items 3
+EDIT_POINTER questweft:items 550x360 rows=14 at=230,271 Items in stock
+EDIT_MENU questweft:items 4
+EDIT_CAPTURE Saved screenshot as menu-0-2.png
+EDIT_MENU questweft:items 5
+EDIT_RETAINED absent_provider:bread and retained filter, target and duration
+EDIT_SEND questweft:items Items in stock ≥ 33 items bread for 1200 ticks
+EDIT_MENU questweft:infrastructure 0
+EDIT_MENU questweft:infrastructure 1
+EDIT_MENU questweft:infrastructure 2
+EDIT_MENU questweft:infrastructure 3
+EDIT_POINTER questweft:infrastructure 550x360 rows=7 at=264,135 Questweft
+EDIT_MENU questweft:infrastructure 4
+EDIT_MENU questweft:infrastructure 3
+EDIT_POINTER questweft:infrastructure 550x360 rows=14 at=230,297 Next page
+EDIT_MENU questweft:infrastructure 4
+EDIT_MENU questweft:infrastructure 3
+EDIT_POINTER questweft:infrastructure 550x360 rows=4 at=387,316 Loaded infrastructure
+EDIT_MENU questweft:infrastructure 4
+EDIT_MENU questweft:infrastructure 5
+EDIT_SEND questweft:infrastructure Loaded infrastructure ≥ 1 barrel for 1200 ticks
+EDIT_MENU questweft_ae2:online 0
+EDIT_MENU questweft_ae2:online 1
+EDIT_MENU questweft_ae2:online 2
+EDIT_MENU questweft_ae2:online 3
+EDIT_POINTER questweft_ae2:online 550x360 rows=7 at=352,148 Applied Energistics 2
+EDIT_MENU questweft_ae2:online 4
+EDIT_MENU questweft_ae2:online 3
+EDIT_POINTER questweft_ae2:online 550x360 rows=14 at=322,193 AE2 · ME network online
+EDIT_MENU questweft_ae2:online 4
+EDIT_MENU questweft_ae2:online 5
+EDIT_SEND questweft_ae2:online AE2 · ME network online ≥ 1 network for 1200 ticks
+EDIT_MENU questweft_refined_storage:online 0
+EDIT_MENU questweft_refined_storage:online 1
+EDIT_MENU questweft_refined_storage:online 2
+EDIT_MENU questweft_refined_storage:online 3
+EDIT_POINTER questweft_refined_storage:online 550x360 rows=7 at=425,187 Refined Storage
+EDIT_MENU questweft_refined_storage:online 4
+EDIT_MENU questweft_refined_storage:online 3
+EDIT_POINTER questweft_refined_storage:online 550x360 rows=14 at=284,225 Refined Storage · Storage network online
+EDIT_MENU questweft_refined_storage:online 4
+EDIT_MENU questweft_refined_storage:online 5
+EDIT_SEND questweft_refined_storage:online Refined Storage · Storage network online ≥ 1 network for 1200 ticks
+EDIT_MENU questweft_create:rpm 0
+EDIT_MENU questweft_create:rpm 1
+EDIT_MENU questweft_create:rpm 2
+EDIT_MENU questweft_create:rpm 3
+EDIT_POINTER questweft_create:rpm 550x360 rows=7 at=176,296 Create
+EDIT_MENU questweft_create:rpm 4
+EDIT_CAPTURE Saved screenshot as menu-4-1.png
+EDIT_MENU questweft_create:rpm 3
+EDIT_POINTER questweft_create:rpm 550x360 rows=14 at=235,329 Next page
+EDIT_MENU questweft_create:rpm 4
+EDIT_CAPTURE Saved screenshot as menu-4-2.png
+EDIT_MENU questweft_create:rpm 3
+EDIT_POINTER questweft_create:rpm 550x360 rows=15 at=273,277 Create • Rotation speed (RPM)
+EDIT_MENU questweft_create:rpm 4
+EDIT_CAPTURE Saved screenshot as menu-4-3.png
+EDIT_MENU questweft_create:rpm 5
+EDIT_SEND questweft_create:rpm Create • Rotation speed (RPM) ≥ 33 RPM create:millstone for 1200 ticks
+EDIT_MENU questweft_mekanism:machine_active 0
+EDIT_MENU questweft_mekanism:machine_active 1
+EDIT_MENU questweft_mekanism:machine_active 2
+EDIT_MENU questweft_mekanism:machine_active 3
+EDIT_POINTER questweft_mekanism:machine_active 550x360 rows=7 at=264,283 Mekanism
+EDIT_MENU questweft_mekanism:machine_active 4
+EDIT_MENU questweft_mekanism:machine_active 3
+EDIT_POINTER questweft_mekanism:machine_active 550x360 rows=14 at=323,329 Next page
+EDIT_MENU questweft_mekanism:machine_active 4
+EDIT_MENU questweft_mekanism:machine_active 3
+EDIT_POINTER questweft_mekanism:machine_active 550x360 rows=15 at=333,251 Mekanism machine active
+EDIT_MENU questweft_mekanism:machine_active 4
+EDIT_MENU questweft_mekanism:machine_active 5
+EDIT_SEND questweft_mekanism:machine_active Mekanism machine active ≥ 1 mekanism:basic_smelting_factory for 1200 ticks
+EDIT_MENU questweft_refined_storage:disk_percent 0
+EDIT_MENU questweft_refined_storage:disk_percent 1
+EDIT_MENU questweft_refined_storage:disk_percent 2
+EDIT_MENU questweft_refined_storage:disk_percent 3
+EDIT_POINTER questweft_refined_storage:disk_percent 550x360 rows=7 at=352,309 Refined Storage
+EDIT_MENU questweft_refined_storage:disk_percent 4
+EDIT_CAPTURE Saved screenshot as menu-6-1.png
+EDIT_MENU questweft_refined_storage:disk_percent 3
+EDIT_POINTER questweft_refined_storage:disk_percent 550x360 rows=14 at=284,329 Next page
+EDIT_MENU questweft_refined_storage:disk_percent 4
+EDIT_CAPTURE Saved screenshot as menu-6-2.png
+EDIT_MENU questweft_refined_storage:disk_percent 3
+EDIT_POINTER questweft_refined_storage:disk_percent 550x360 rows=13 at=309,316 Refined Storage · Disk utilization by type (%)
+EDIT_MENU questweft_refined_storage:disk_percent 4
+EDIT_CAPTURE Saved screenshot as menu-6-3.png
+EDIT_MENU questweft_refined_storage:disk_percent 5
+EDIT_SEND questweft_refined_storage:disk_percent Refined Storage · Disk utilization by type (%) ≥ 33% refinedstorage:1k_storage_disk for 1200 ticks
+EDIT_RECEIVED WeftAuthor questweft:items Items in stock ≥ 33 items bread for 1200 ticks
+EDIT_RECEIVED WeftAuthor questweft:infrastructure Loaded infrastructure ≥ 1 barrel for 1200 ticks
+EDIT_RECEIVED WeftAuthor questweft_ae2:online AE2 · ME network online ≥ 1 network for 1200 ticks
+EDIT_RECEIVED WeftAuthor questweft_refined_storage:online Refined Storage · Storage network online ≥ 1 network for 1200 ticks
+EDIT_RECEIVED WeftAuthor questweft_create:rpm Create • Rotation speed (RPM) ≥ 33 RPM create:millstone for 1200 ticks
+EDIT_RECEIVED WeftAuthor questweft_mekanism:machine_active Mekanism machine active ≥ 1 mekanism:basic_smelting_factory for 1200 ticks
+EDIT_RECEIVED WeftAuthor questweft_refined_storage:disk_percent Refined Storage · Disk utilization by type (%) ≥ 33% refinedstorage:1k_storage_disk for 1200 ticks
+EDIT_READY restart=true quests=7
+EDIT_LINK 0 questweft:items
+EDIT_LINK 1 questweft:items
+EDIT_LINK 2 questweft:infrastructure
+EDIT_LINK 3 questweft:infrastructure
+EDIT_LINK 4 questweft_ae2:online
+EDIT_LINK 5 questweft_ae2:online
+EDIT_LINK 6 questweft_refined_storage:online
+EDIT_LINK 7 questweft_refined_storage:online
+EDIT_LINK 8 questweft_create:rpm
+EDIT_LINK 9 questweft_create:rpm
+EDIT_LINK 10 questweft_mekanism:machine_active
+EDIT_LINK 11 questweft_mekanism:machine_active
+EDIT_LINK 12 questweft_refined_storage:disk_percent
+EDIT_LINK 13 questweft_refined_storage:disk_percent
+EDIT_PASS all thresholds
+EDIT_RECEIVED WeftReader questweft:items Items in stock ≥ 33 items bread for 1200 ticks
+EDIT_RECEIVED WeftReader questweft:infrastructure Loaded infrastructure ≥ 1 barrel for 1200 ticks
+EDIT_RECEIVED WeftReader questweft_ae2:online AE2 · ME network online ≥ 1 network for 1200 ticks
+EDIT_RECEIVED WeftReader questweft_refined_storage:online Refined Storage · Storage network online ≥ 1 network for 1200 ticks
+EDIT_RECEIVED WeftReader questweft_create:rpm Create • Rotation speed (RPM) ≥ 33 RPM create:millstone for 1200 ticks
+EDIT_RECEIVED WeftReader questweft_mekanism:machine_active Mekanism machine active ≥ 1 mekanism:basic_smelting_factory for 1200 ticks
+EDIT_RECEIVED WeftReader questweft_refined_storage:disk_percent Refined Storage · Disk utilization by type (%) ≥ 33% refinedstorage:1k_storage_disk for 1200 ticks
+EDIT_READING questweft:items phase=0 progress=0 [1200 of 1200 ticks left · Grace remaining 0 ticks, Current 32 items · Target 33 items, Check the selected item and the input side.]
+EDIT_READING questweft:items phase=1 progress=20 [1168 of 1200 ticks left · Grace remaining 0 ticks, Current 34 items · Target 33 items]
+EDIT_READING questweft:infrastructure phase=2 progress=0 [1200 of 1200 ticks left · Grace remaining 0 ticks, No reading. Check the target, filter and input side.]
+EDIT_READING questweft:infrastructure phase=3 progress=20 [1167 of 1200 ticks left · Grace remaining 0 ticks, Current 1 · Target 1]
+EDIT_READING questweft_ae2:online phase=4 progress=0 [1200 of 1200 ticks left · Grace remaining 0 ticks, Network unavailable. Check power and reconnect the device.]
+EDIT_READING questweft_ae2:online phase=5 progress=20 [1178 of 1200 ticks left · Grace remaining 0 ticks, Current 1 network · Target 1 network]
+EDIT_READING questweft_refined_storage:online phase=6 progress=0 [1200 of 1200 ticks left · Grace remaining 0 ticks, Network unavailable. Check power and reconnect the device.]
+EDIT_READING questweft_refined_storage:online phase=7 progress=20 [1169 of 1200 ticks left · Grace remaining 0 ticks, Current 1 network · Target 1 network]
+EDIT_READING questweft_create:rpm phase=8 progress=0 [1200 of 1200 ticks left · Grace remaining 0 ticks, Current 16 RPM · Target 33 RPM, Check shaft connections, speed and stress capacity.]
+EDIT_READING questweft_create:rpm phase=9 progress=20 [1168 of 1200 ticks left · Grace remaining 0 ticks, Current 64 RPM · Target 33 RPM]
+EDIT_READING questweft_mekanism:machine_active phase=10 progress=0 [1200 of 1200 ticks left · Grace remaining 0 ticks, Current 0 · Target 1]
+EDIT_WAIT 11 [Waiting for a reading…]
+EDIT_READING questweft_mekanism:machine_active phase=11 progress=60 [1134 of 1200 ticks left · Grace remaining 0 ticks, Current 1 · Target 1]
+EDIT_READING questweft_refined_storage:disk_percent phase=12 progress=0 [1200 of 1200 ticks left · Grace remaining 0 ticks, Current 0% · Target 33%, Check the disk type and route more resources into the drive.]
+EDIT_READING questweft_refined_storage:disk_percent phase=13 progress=20 [1168 of 1200 ticks left · Grace remaining 0 ticks, Current 50% · Target 33%]

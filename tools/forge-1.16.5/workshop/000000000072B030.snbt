@@ -1,0 +1,16 @@
+{
+    id: "000000000072B030"
+    filename: "000000000072B030"
+    title: "Two linked workstations"
+    quests: [{
+        id: "000000000072B031"
+        tasks: [{
+            id: "000000000072B131"
+            type: "questweft:chain_production"
+            scope: "LINKED"
+            input: "minecraft:oak_log"
+            output: "minecraft:stick"
+            count: 8L
+        }]
+    }]
+}

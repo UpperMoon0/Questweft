@@ -1,0 +1,38 @@
+EDIT_LINK_COMMANDS bind=1 add=1 list=1 highlight=1 unauthorized=denied released=0 primary=1
+EDIT_PASS all thresholds
+EDIT_RECEIVED WeftReader questweft:items Items in stock ≥ 33 items bread for 1200 ticks
+EDIT_RECEIVED WeftReader questweft:infrastructure Loaded infrastructure ≥ 1 barrel for 1200 ticks
+EDIT_RECEIVED WeftReader questweft_ae2:online AE2 · ME network online ≥ 1 network for 1200 ticks
+EDIT_RECEIVED WeftReader questweft_refined_storage:online Refined Storage · Storage network online ≥ 1 network for 1200 ticks
+EDIT_RECEIVED WeftReader questweft_create:rpm Create • Rotation speed (RPM) ≥ 33 RPM create:millstone for 1200 ticks
+EDIT_RECEIVED WeftReader questweft_mekanism:machine_active Mekanism machine active ≥ 1 mekanism:basic_smelting_factory for 1200 ticks
+EDIT_RECEIVED WeftReader questweft_refined_storage:disk_percent Refined Storage · Disk utilization by type (%) ≥ 33% refinedstorage:1k_storage_disk for 1200 ticks
+EDIT_WORKSHOP slot=27 blank=rejected cancel=10 save=7 reload=7
+EDIT_READING questweft:items phase=0 progress=0 [1200 of 1200 ticks left · Grace remaining 0 ticks, Current 32 items · Target 33 items, Check the selected item and the input side.]
+EDIT_READING questweft:items phase=1 progress=20 [1167 of 1200 ticks left · Grace remaining 0 ticks, Current 34 items · Target 33 items, Recent readings: 32 → 34]
+EDIT_READING questweft:infrastructure phase=2 progress=0 [1200 of 1200 ticks left · Grace remaining 0 ticks, No reading. Check the target, filter and input side.]
+EDIT_READING questweft:infrastructure phase=3 progress=20 [1166 of 1200 ticks left · Grace remaining 0 ticks, Current 1 · Target 1]
+EDIT_READING questweft_ae2:online phase=4 progress=0 [1200 of 1200 ticks left · Grace remaining 0 ticks, Network unavailable. Check power and reconnect the device.]
+EDIT_READING questweft_ae2:online phase=5 progress=20 [1178 of 1200 ticks left · Grace remaining 0 ticks, Current 1 network · Target 1 network]
+EDIT_READING questweft_refined_storage:online phase=6 progress=0 [1200 of 1200 ticks left · Grace remaining 0 ticks, Network unavailable. Check power and reconnect the device.]
+EDIT_READING questweft_refined_storage:online phase=7 progress=20 [1168 of 1200 ticks left · Grace remaining 0 ticks, Current 1 network · Target 1 network]
+EDIT_READING questweft_create:rpm phase=8 progress=0 [1200 of 1200 ticks left · Grace remaining 0 ticks, Current 16 RPM · Target 33 RPM, Check shaft connections, speed and stress capacity.]
+EDIT_READING questweft_create:rpm phase=9 progress=20 [1167 of 1200 ticks left · Grace remaining 0 ticks, Current 64 RPM · Target 33 RPM, Recent readings: 16 → 64]
+EDIT_READING questweft_mekanism:machine_active phase=10 progress=0 [1200 of 1200 ticks left · Grace remaining 0 ticks, Current 0 · Target 1]
+EDIT_READING questweft_mekanism:machine_active phase=11 progress=20 [1167 of 1200 ticks left · Grace remaining 0 ticks, Current 1 · Target 1, Recent readings: 0 → 1]
+EDIT_READING questweft_refined_storage:disk_percent phase=12 progress=0 [1200 of 1200 ticks left · Grace remaining 0 ticks, Current 0% · Target 33%, Check the disk type and route more resources into the drive.]
+EDIT_READING questweft_refined_storage:disk_percent phase=13 progress=20 [1168 of 1200 ticks left · Grace remaining 0 ticks, Current 50% · Target 33%, Recent readings: 0 → 50]
+
+b0d02064d44af822a25df3c95a9bef976ce31594f1cbc030e8e923dbaf544af0  Mekanism-1.21.1-10.7.20.86.jar
+510f4041c41739f1d8ea8850ab8364d3e3a5fada8529beed5d9f479e2523db52  Registrate-MC1.21-1.3.0+67.jar
+219cbf2b3e677567d843ddeea568eda75db35dea545b04b7b904c8587c264077  ae2-7Ac6mXbf.jar
+f0652bee27460f2d26a748f537cb5d687981441378d3a526d17ffaab5a1072bb  create-1.21.1-6.0.10-280-slim.jar
+31dda15c205eb596d3b3449ef03f6af7363a6cd35b3da4bfe916b304f9e5337e  flywheel-neoforge-1.21.1-1.0.6.jar
+8803bcfb02241e34217e189841c305e43cb38ccf229af803801fbe8df72e7711  guideme-21.1.1.jar
+0cf4611ad853042b689ac386184c5bbe02950efcffddb49e5f604e82baddb0dc  ponder-neoforge-1.0.82+mc1.21.1.jar
+a5c6cd385713c7dec601739cbfeb390c9b45cbaa7f3c9337d3039b7ef652c7d0  questweft_ae2-neoforge-1.21.1-0.0.1.jar
+73e8d635852f312cefc2e0cf17f74a7e8998d0b4fd56d3ec4f0f28992f1c3232  questweft_create-neoforge-1.21.1-0.0.1.jar
+5a7b483cbc9dd28c64091d6def2606a280d4e585b54cea159bdbbeb30430e82c  questweft_mekanism-neoforge-1.21.1-0.0.1.jar
+944ed82aed1a2b17f0388b44e78d3abc2fb6fa17e5f6486649a230d89753acd7  questweft_refined_storage-neoforge-1.21.1-0.0.1.jar
+08ae6fc387eb58b76e71b2d3da98968ff95cb2ee044e4e972c3febea50734fc0  refined-storage-sHHQkypn.jar
+895c25f0a61defedadec31dbcd831f4b2a9ac475e23f398c4da45592546c4753  workshop.jar

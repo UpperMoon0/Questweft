@@ -1,0 +1,3 @@
+crash 71
+resume 0
+verify 0

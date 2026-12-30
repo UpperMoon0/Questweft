@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.nstut.questweft.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": ["FurnaceCommit", "HopperPush", "SharedClaim", "ItemGrant", "PreserveProviderTask", "SidedInventory"],
+  "client": ["ValidateEditor", "TaskMenu"],
+  "injectors": { "defaultRequire": 1 }
+}

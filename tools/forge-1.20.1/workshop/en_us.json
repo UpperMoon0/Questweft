@@ -1,0 +1,10 @@
+{
+  "ftbquests.task.weftworkshop.occupied": "Nonempty barrels",
+  "ftbquests.task.weftworkshop.occupied.threshold": "Barrels",
+  "ftbquests.task.weftworkshop.occupied.duration": "Consecutive ticks",
+  "ftbquests.task.weftworkshop.occupied.comparison": "Comparison",
+  "ftbquests.task.weftworkshop.occupied.filter": "Leave blank",
+  "questweft.menu.weftworkshop": "Workshop",
+  "weftworkshop.filled": "%s nonempty",
+  "questweft.metric.weftworkshop.occupied.low": "Put an item in a linked barrel."
+}

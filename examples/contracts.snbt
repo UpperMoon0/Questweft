@@ -1,0 +1,13 @@
+{
+    tasks: [
+        {
+            id: "6A04000000000001"
+            type: "questweft_create:milling"
+            input: "minecraft:wheat"
+            scope: "LINKED"
+            count: 25L
+            batches: 4
+            window: 1200
+        }
+    ]
+}

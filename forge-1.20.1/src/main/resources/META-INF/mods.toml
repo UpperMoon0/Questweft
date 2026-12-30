@@ -1,0 +1,22 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+[[mods]]
+logoFile="questweft.png"
+modId="questweft"
+version="${file.jarVersion}"
+displayName="Questweft"
+description="Connect FTB Quests to live measurements from your world."
+[[dependencies.questweft]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1]"
+[[dependencies.questweft]]
+modId="forge"
+mandatory=true
+versionRange="[47.4.21,)"
+[[dependencies.questweft]]
+modId="ftbquests"
+mandatory=true
+versionRange="[2001.4.22,)"
+ordering="AFTER"

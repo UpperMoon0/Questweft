@@ -1,0 +1,25 @@
+Accounting n=72000 wallNs p50=399772 p95=1703968 p99=4529649 totalAllocated=10392230408 over50ms=7
+Sample[tick=422, wall=45465965, cpu=45471550, waitNs=0, bytes=150752, gcMs=0]
+Sample[tick=52646, wall=48419884, cpu=47989592, waitNs=435746, bytes=150752, gcMs=0]
+Sample[tick=17446, wall=48555014, cpu=49730692, waitNs=0, bytes=150752, gcMs=0]
+Sample[tick=66038, wall=58351443, cpu=610877, waitNs=24582296, bytes=134096, gcMs=58]
+Sample[tick=28454, wall=67604414, cpu=39859865, waitNs=27806517, bytes=150672, gcMs=0]
+Sample[tick=21288, wall=79033544, cpu=968527, waitNs=0, bytes=133856, gcMs=10]
+Sample[tick=20792, wall=103563642, cpu=93305572, waitNs=15031480, bytes=150832, gcMs=0]
+Sample[tick=14765, wall=180543650, cpu=180997501, waitNs=8343, bytes=133248, gcMs=0]
+Sample[tick=0, wall=200219687, cpu=193023305, waitNs=7362047, bytes=212856, gcMs=0]
+Sample[tick=14764, wall=250052505, cpu=246886670, waitNs=4462324, bytes=150512, gcMs=0]
+Save+reload n=240 wallNs p50=16240495 p95=51502797 p99=70271263 totalAllocated=2644830960 over50ms=13
+Sample[tick=55199, wall=58003409, cpu=57725938, waitNs=285324, bytes=11082816, gcMs=0]
+Sample[tick=599, wall=59471884, cpu=59033554, waitNs=446944, bytes=5708480, gcMs=0]
+Sample[tick=64199, wall=60485370, cpu=22452615, waitNs=38039239, bytes=11082816, gcMs=0]
+Sample[tick=11699, wall=62856245, cpu=62831487, waitNs=32338, bytes=11082816, gcMs=0]
+Sample[tick=55499, wall=63013045, cpu=46337967, waitNs=16682214, bytes=11082816, gcMs=0]
+Sample[tick=899, wall=65463944, cpu=64304724, waitNs=36283, bytes=9608616, gcMs=0]
+Sample[tick=1199, wall=69891139, cpu=69898396, waitNs=0, bytes=11089216, gcMs=0]
+Sample[tick=64499, wall=70271263, cpu=44560268, waitNs=25718592, bytes=11082816, gcMs=0]
+Sample[tick=47099, wall=79436240, cpu=67329643, waitNs=12112848, bytes=11082816, gcMs=0]
+Sample[tick=69299, wall=137653240, cpu=135981738, waitNs=1896244, bytes=11082816, gcMs=0]
+Slowest tick 14764, 7 ticks above 50 ms.
+Accounting thread CPU p99 4021138 ns, max 246886670 ns excluding save and reload.
+127367322 operations with rolling and peak checks, 100 teams, 10000 machines, 72000 simulated ticks, 240 save/reloads, largest snapshot 1672016 bytes. Accounting p99 4529649 ns, max 250052505 ns excluding save and reload.

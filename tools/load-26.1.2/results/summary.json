@@ -1,0 +1,134 @@
+{
+  "one-1": {
+    "rows": 275,
+    "steady": 219,
+    "subscriptions": 16,
+    "produced": 2,
+    "credited": 1,
+    "tick_ms": {
+      "p50": 0.4671,
+      "p95": 1.2176,
+      "p99": 2.626,
+      "p100": 6.7353
+    },
+    "worst_index": 200,
+    "over50": 0,
+    "submit_p50_ms": 0.2714,
+    "save_ms": 923.368,
+    "heap_mib": [
+      156.18,
+      212.45,
+      145.36
+    ]
+  },
+  "overlap-1": {
+    "rows": 275,
+    "steady": 219,
+    "subscriptions": 32,
+    "produced": 2,
+    "credited": 2,
+    "tick_ms": {
+      "p50": 0.7218,
+      "p95": 2.211,
+      "p99": 3.1313,
+      "p100": 10.1958
+    },
+    "worst_index": 200,
+    "over50": 0,
+    "submit_p50_ms": 0.4819,
+    "save_ms": 1207.945,
+    "heap_mib": [
+      156.86,
+      223.14,
+      146.69
+    ]
+  },
+  "off-1": {
+    "rows": 275,
+    "steady": 219,
+    "subscriptions": 0,
+    "produced": 2,
+    "credited": 0,
+    "tick_ms": {
+      "p50": 0.1825,
+      "p95": 0.645,
+      "p99": 2.2445,
+      "p100": 4.7909
+    },
+    "worst_index": 200,
+    "over50": 0,
+    "submit_p50_ms": 0.0001,
+    "save_ms": 1719.194,
+    "heap_mib": [
+      156.5,
+      199.84,
+      145.01
+    ]
+  },
+  "overlap-2": {
+    "rows": 275,
+    "steady": 219,
+    "subscriptions": 32,
+    "produced": 2,
+    "credited": 2,
+    "tick_ms": {
+      "p50": 0.7554,
+      "p95": 1.964,
+      "p99": 3.6824,
+      "p100": 8.6972
+    },
+    "worst_index": 200,
+    "over50": 0,
+    "submit_p50_ms": 0.4488,
+    "save_ms": 1695.213,
+    "heap_mib": [
+      155.69,
+      220.83,
+      143.76
+    ]
+  },
+  "off-2": {
+    "rows": 275,
+    "steady": 219,
+    "subscriptions": 0,
+    "produced": 2,
+    "credited": 0,
+    "tick_ms": {
+      "p50": 0.4608,
+      "p95": 1.9254,
+      "p99": 5.0043,
+      "p100": 56.8897
+    },
+    "worst_index": 158,
+    "over50": 1,
+    "submit_p50_ms": 0.0002,
+    "save_ms": 1924.517,
+    "heap_mib": [
+      167.92,
+      443.92,
+      143.77
+    ]
+  },
+  "one-2": {
+    "rows": 275,
+    "steady": 219,
+    "subscriptions": 16,
+    "produced": 2,
+    "credited": 1,
+    "tick_ms": {
+      "p50": 0.5175,
+      "p95": 2.3427,
+      "p99": 27.3192,
+      "p100": 50.2152
+    },
+    "worst_index": 45,
+    "over50": 1,
+    "submit_p50_ms": 0.2779,
+    "save_ms": 1030.325,
+    "heap_mib": [
+      156.69,
+      212.69,
+      145.97
+    ]
+  }
+}

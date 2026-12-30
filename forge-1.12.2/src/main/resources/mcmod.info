@@ -1,0 +1,9 @@
+[{
+  "modid": "questweft",
+  "name": "Questweft",
+  "description": "Team-bound industrial monitoring for FTB Quests",
+  "version": "${version}",
+  "mcversion": "1.12.2",
+  "logoFile": "questweft.png",
+  "authorList": ["NsTut"]
+}]

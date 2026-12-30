@@ -1,0 +1,8 @@
+{
+  title:"Smelt an iron ingot for the bakery",
+  x:2.0d, y:-1.0d,
+  tasks:[{
+    uid:"00771203",type:"questweft:item_production",
+    scope:"LINKED",output:"minecraft:iron_ingot",count:1L
+  }]
+}

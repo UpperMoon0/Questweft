@@ -1,0 +1,18 @@
+{
+	x: 2.0d,
+	y: 0.0d,
+	tasks: [{
+		uid: "3b19223e",
+		type: "questweft_ae2:item_stock",
+		scope: "SINGLE",
+		aggregation: "SUM",
+		dimension: "",
+		corners: "",
+		radius: 16,
+		filter: "minecraft:iron_ingot",
+		comparison: "MINIMUM",
+		threshold: 128L,
+		duration: 100,
+		grace: 0
+	}]
+}

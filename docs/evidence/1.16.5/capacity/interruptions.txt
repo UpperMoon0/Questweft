@@ -1,0 +1,24 @@
+[04:15:36] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:407]: WEFT_HEAP t=2449 bytes=372398664 retained=90 gravel=9 iron=24 offered=48 traceChars=403847
+[04:17:47] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:407]: WEFT_HEAP t=4849 bytes=373936424 retained=90 gravel=19 iron=48 offered=96 traceChars=814347
+[04:20:02] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:407]: WEFT_HEAP t=7249 bytes=376933024 retained=90 gravel=28 iron=72 offered=144 traceChars=1232421
+[04:22:13] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:407]: WEFT_HEAP t=9649 bytes=376279288 retained=90 gravel=38 iron=96 offered=192 traceChars=1650717
+[04:24:43] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:407]: WEFT_HEAP t=12049 bytes=377620032 retained=90 gravel=47 iron=120 offered=240 traceChars=2088584
+[04:27:10] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:407]: WEFT_HEAP t=14449 bytes=379190872 retained=90 gravel=57 iron=144 offered=288 traceChars=2529893
+[04:29:39] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:407]: WEFT_HEAP t=16849 bytes=379533056 retained=90 gravel=66 iron=168 offered=336 traceChars=2971115
+[04:32:18] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:407]: WEFT_HEAP t=19249 bytes=382155696 retained=90 gravel=76 iron=192 offered=384 traceChars=3412610
+Description: Ticking entity
+java.util.ConcurrentModificationException: null
+	at net.minecraft.entity.Entity.updateFluidOnEyes(Entity.java:1015) ~[forge-1.16.5-36.2.42_mapped_official_1.16.5.jar:?] {
+	at net.minecraft.entity.Entity.updateFluidOnEyes(Entity.java:1015) ~[forge:?] {re:mixin,pl:accesstransformer:B,re:classlo
+[04:52:04] [Server thread/INFO] [minecraft/SimpleReloadableResourceManager]: Reloading ResourceManager: Default, architect
+[04:52:52] [Server thread/INFO] [minecraft/ServerPlayNetHandler]: WeftB lost connection: Disconnected
+[04:52:52] [Server thread/INFO] [minecraft/ServerPlayNetHandler]: WeftA lost connection: Disconnected
+java.lang.AssertionError: Unexpected client
+java.lang.AssertionError: Unexpected client
+[05:03:22] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:402]: WEFT_CHURN t=620 i=12 ticks=0 rival=0
+[05:03:22] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:402]: WEFT_CHURN t=620 i=13 ticks=0 rival=0
+[05:03:22] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:402]: WEFT_CHURN t=620 i=14 ticks=0 rival=0
+[05:03:22] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:402]: WEFT_CHURN t=620 i=15 ticks=0 rival=0
+[05:03:52] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:402]: WEFT_CHURN t=1200 i=12 ticks=560 rival=0
+[05:03:52] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:402]: WEFT_CHURN t=1200 i=13 ticks=0 rival=0
+java.lang.AssertionError: Churn 13 0

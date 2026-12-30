@@ -1,0 +1,26 @@
+METER_READY
+METER_START 0 one
+METER_ROW 0 one WeftA 1 4 1 4 Snapshot[inbound=Count[packets=25, bytes=616], outbound=Count[packets=151, bytes=3995], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=10, bytes=582], questweftInbound=Count[packets=0, bytes=0], questweftOutbound=Count[packets=0, bytes=0]]
+METER_ROW 0 one WeftB 1 4 0 0 Snapshot[inbound=Count[packets=27, bytes=668], outbound=Count[packets=141, bytes=3413], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=0, bytes=0], questweftInbound=Count[packets=0, bytes=0], questweftOutbound=Count[packets=0, bytes=0]]
+METER_START 1 overlap
+METER_ROW 1 overlap WeftA 1 4 1 4 Snapshot[inbound=Count[packets=26, bytes=642], outbound=Count[packets=149, bytes=3890], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=7, bytes=420], questweftInbound=Count[packets=0, bytes=0], questweftOutbound=Count[packets=0, bytes=0]]
+METER_ROW 1 overlap WeftB 1 4 0 0 Snapshot[inbound=Count[packets=25, bytes=616], outbound=Count[packets=142, bytes=3470], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=0, bytes=0], questweftInbound=Count[packets=0, bytes=0], questweftOutbound=Count[packets=0, bytes=0]]
+METER_START 2 off
+METER_ROW 2 off WeftA 1 4 0 0 Snapshot[inbound=Count[packets=23, bytes=564], outbound=Count[packets=141, bytes=3441], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=0, bytes=0], questweftInbound=Count[packets=0, bytes=0], questweftOutbound=Count[packets=0, bytes=0]]
+METER_ROW 2 off WeftB 1 4 0 0 Snapshot[inbound=Count[packets=24, bytes=590], outbound=Count[packets=142, bytes=3470], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=0, bytes=0], questweftInbound=Count[packets=0, bytes=0], questweftOutbound=Count[packets=0, bytes=0]]
+METER_START 3 overlap
+METER_ROW 3 overlap WeftA 1 4 1 4 Snapshot[inbound=Count[packets=26, bytes=642], outbound=Count[packets=149, bytes=3870], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=7, bytes=420], questweftInbound=Count[packets=0, bytes=0], questweftOutbound=Count[packets=0, bytes=0]]
+METER_ROW 3 overlap WeftB 1 4 0 0 Snapshot[inbound=Count[packets=26, bytes=659], outbound=Count[packets=141, bytes=3441], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=0, bytes=0], questweftInbound=Count[packets=0, bytes=0], questweftOutbound=Count[packets=0, bytes=0]]
+METER_START 4 off
+METER_ROW 4 off WeftA 1 4 0 0 Snapshot[inbound=Count[packets=24, bytes=607], outbound=Count[packets=141, bytes=3461], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=0, bytes=0], questweftInbound=Count[packets=0, bytes=0], questweftOutbound=Count[packets=0, bytes=0]]
+METER_ROW 4 off WeftB 1 4 0 0 Snapshot[inbound=Count[packets=23, bytes=581], outbound=Count[packets=141, bytes=3461], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=0, bytes=0], questweftInbound=Count[packets=0, bytes=0], questweftOutbound=Count[packets=0, bytes=0]]
+METER_START 5 one
+METER_ROW 5 one WeftA 1 4 1 4 Snapshot[inbound=Count[packets=23, bytes=581], outbound=Count[packets=147, bytes=3870], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=7, bytes=420], questweftInbound=Count[packets=0, bytes=0], questweftOutbound=Count[packets=0, bytes=0]]
+METER_ROW 5 one WeftB 1 4 0 0 Snapshot[inbound=Count[packets=24, bytes=590], outbound=Count[packets=141, bytes=3479], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=0, bytes=0], questweftInbound=Count[packets=0, bytes=0], questweftOutbound=Count[packets=0, bytes=0]]
+METER_START 6 hover
+METER_ROW 6 hover WeftA 1 4 1 4 Snapshot[inbound=Count[packets=45, bytes=1325], outbound=Count[packets=171, bytes=5370], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=7, bytes=420], questweftInbound=Count[packets=21, bytes=735], questweftOutbound=Count[packets=21, bytes=1449]]
+METER_ROW 6 hover WeftB 1 4 0 0 Snapshot[inbound=Count[packets=35, bytes=1046], outbound=Count[packets=159, bytes=4645], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=0, bytes=0], questweftInbound=Count[packets=17, bytes=595], questweftOutbound=Count[packets=17, bytes=1173]]
+METER_START 7 hover
+METER_ROW 7 hover WeftA 1 4 1 4 Snapshot[inbound=Count[packets=42, bytes=1255], outbound=Count[packets=167, bytes=5246], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=7, bytes=420], questweftInbound=Count[packets=20, bytes=700], questweftOutbound=Count[packets=20, bytes=1380]]
+METER_ROW 7 hover WeftB 1 4 0 0 Snapshot[inbound=Count[packets=42, bytes=1255], outbound=Count[packets=160, bytes=4826], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=0, bytes=0], questweftInbound=Count[packets=20, bytes=700], questweftOutbound=Count[packets=20, bytes=1380]]
+METER_PASS

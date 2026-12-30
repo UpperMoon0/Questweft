@@ -1,0 +1,33 @@
+[14:43:53] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.EditorChecks:verifyPreviousProcess:160]: FULL_EDITOR_REOPEN questweft:items MINIMUM 64 items for 1200 ticks minecraft:bread
+[14:43:54] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.EditorChecks:number:124]: FULL_EDITOR_INVALID_NUMBER questweft:items duration=-1
+[14:43:54] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.EditorChecks:number:124]: FULL_EDITOR_INVALID_NUMBER questweft:items threshold=7mB
+[14:43:54] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.EditorChecks:tick:244]: FULL_EDITOR_REJECT questweft:items Choose a registered item
+[14:43:55] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.EditorChecks:select:206]: FULL_EDITOR_PICK questweft:items query=bread selected=minecraft:bread
+[14:43:56] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.EditorChecks:tick:277]: FULL_EDITOR_OK questweft:items {filter:"minecraft:bread",duration:1200,corners:"",comparison:"MINIMUM",scope:"SINGLE",grace:0,aggregation:"SUM",threshold:64L,radius:16,dimension:""}
+[14:43:56] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.EditorChecks:verifyPreviousProcess:160]: FULL_EDITOR_REOPEN questweft_create:rpm MINIMUM 16 RPM for 1200 ticks create:millstone
+[14:43:56] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.EditorChecks:number:124]: FULL_EDITOR_INVALID_NUMBER questweft_create:rpm duration=-1
+[14:43:56] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.EditorChecks:number:124]: FULL_EDITOR_INVALID_NUMBER questweft_create:rpm threshold=7mB
+[14:43:56] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.EditorChecks:tick:244]: FULL_EDITOR_REJECT questweft_create:rpm Choose a registered block
+[14:43:57] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.EditorChecks:select:206]: FULL_EDITOR_PICK questweft_create:rpm query=millstone selected=create:millstone
+[14:43:57] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.EditorChecks:tick:277]: FULL_EDITOR_OK questweft_create:rpm {filter:"create:millstone",duration:1200,corners:"",comparison:"MINIMUM",scope:"SINGLE",grace:0,aggregation:"SUM",threshold:16L,radius:16,dimension:""}
+[14:43:57] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.EditorChecks:verifyPreviousProcess:160]: FULL_EDITOR_REOPEN questweft_mekanism:machine_active MINIMUM 1 active for 1200 ticks mekanism:machineblock
+[14:43:57] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.EditorChecks:tick:229]: FULL_EDITOR_FLAG rejected single machine target 33
+[14:43:57] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.EditorChecks:number:124]: FULL_EDITOR_INVALID_NUMBER questweft_mekanism:machine_active duration=-1
+[14:43:57] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.EditorChecks:number:124]: FULL_EDITOR_INVALID_NUMBER questweft_mekanism:machine_active threshold=7mB
+[14:43:57] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.EditorChecks:tick:244]: FULL_EDITOR_REJECT questweft_mekanism:machine_active Choose a registered block
+[14:43:58] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.EditorChecks:select:206]: FULL_EDITOR_PICK questweft_mekanism:machine_active query=crusher selected=mekanism:machineblock
+[14:43:59] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.EditorChecks:tick:277]: FULL_EDITOR_OK questweft_mekanism:machine_active {filter:"mekanism:machineblock",duration:1200,corners:"",comparison:"MINIMUM",scope:"SINGLE",grace:0,aggregation:"SUM",threshold:1L,radius:16,dimension:""}
+[14:43:59] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.EditorChecks:verifyPreviousProcess:160]: FULL_EDITOR_REOPEN questweft_ae2:item_stock MINIMUM 128 items for 1200 ticks minecraft:iron_ingot
+[14:43:59] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.EditorChecks:number:124]: FULL_EDITOR_INVALID_NUMBER questweft_ae2:item_stock duration=-1
+[14:43:59] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.EditorChecks:number:124]: FULL_EDITOR_INVALID_NUMBER questweft_ae2:item_stock threshold=7mB
+[14:43:59] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.EditorChecks:tick:244]: FULL_EDITOR_REJECT questweft_ae2:item_stock Choose a registered item
+[14:44:00] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.EditorChecks:select:206]: FULL_EDITOR_PICK questweft_ae2:item_stock query=iron ingot selected=minecraft:iron_ingot
+[14:44:00] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.EditorChecks:tick:277]: FULL_EDITOR_OK questweft_ae2:item_stock {filter:"minecraft:iron_ingot",duration:1200,corners:"",comparison:"MINIMUM",scope:"SINGLE",grace:0,aggregation:"SUM",threshold:128L,radius:16,dimension:""}
+[14:44:00] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.EditorChecks:verifyPreviousProcess:160]: FULL_EDITOR_REOPEN questweft_refined_storage:disks MINIMUM 2 disks for 1200 ticks refinedstorage:storage_disk@1
+[14:44:00] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.EditorChecks:number:124]: FULL_EDITOR_INVALID_NUMBER questweft_refined_storage:disks duration=-1
+[14:44:00] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.EditorChecks:number:124]: FULL_EDITOR_INVALID_NUMBER questweft_refined_storage:disks threshold=7mB
+[14:44:00] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.EditorChecks:tick:244]: FULL_EDITOR_REJECT questweft_refined_storage:disks Choose a storage disk and tier
+[14:44:01] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.EditorChecks:select:206]: FULL_EDITOR_PICK questweft_refined_storage:disks query=4k storage disk selected=refinedstorage:storage_disk@1
+[14:44:02] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.EditorChecks:tick:277]: FULL_EDITOR_OK questweft_refined_storage:disks {filter:"refinedstorage:storage_disk@1",duration:1200,corners:"",comparison:"MINIMUM",scope:"SINGLE",grace:0,aggregation:"SUM",threshold:2L,radius:16,dimension:""}
+[14:44:02] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.EditorChecks:tick:281]: FULL_EDITOR_COMPLETE
+BUILD SUCCESSFUL in 51s

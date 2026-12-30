@@ -1,0 +1,1022 @@
+{
+  "runs": [
+    {
+      "file": "off-1.csv",
+      "mode": "off",
+      "repeat": 1,
+      "controls": {
+        "commits": {
+          "core": "62194d640dc0d648fa0f8700dc38923279e13ee5",
+          "ae2": "7935932fdb3cd85ae624ef85c5515e8bb9937423",
+          "create": "da2ceb3e012fab7191f789be49428be5148ce796",
+          "refined_storage": "0e11dcf898c07c7c80c4d84286d87e255c3fa31a",
+          "mekanism": "44fa81a47fb25a540495cd01b63a9f51fdcee8be"
+        },
+        "hardware": "Cloud Linux amd64, AMD EPYC 9V74, cgroup 4 CPUs and 16 GiB",
+        "offline_players": {
+          "WeftA": "7bbdb0b1-1967-335b-be5d-3c1a10fe3328",
+          "WeftB": "825aeb94-1e3d-361c-9365-6e51a5ac3ebb"
+        },
+        "minecraft": "1.20.1",
+        "loader": "Forge 47.4.21",
+        "java": "openjdk version \"17.0.21.1\" 2026-11-17 LTS",
+        "dependencies": "5ef62d33bd8c53001b6472579b217277f7c787d9e94c2575c2efb5be5c1c821e",
+        "world_sha256": "ba3cf71f6cc1f67a492517ab75a0ded3d08ac9bee63c46df0d0569a65a795a82",
+        "activity": "Two deterministic ServerPlayers alternate held items every 20 ticks. Embedded Netty PLAY channels capture serialized clientbound packets. No external clients.",
+        "chunk_plan": "Force [100,100], await entity ticking, warm up 40 ticks, produce for 440, release for 160, sample 10 idle ticks.",
+        "jvm": "java -XX:ActiveProcessorCount=2 -XX:TieredStopAtLevel=1 -Xmx3G -Xms1024m -XX:StartFlightRecording=filename=profile.jfr,settings=profile,dumponexit=true -Dweft.teams={teams} @libraries/net/minecraftforge/forge/1.20.1-47.4.21/unix_args.txt nogui"
+      },
+      "counts": {
+        "players": 2,
+        "machines": 2,
+        "loaded_chunks": 1,
+        "forced_chunks": 1,
+        "teams": 0,
+        "subscriptions": 0
+      },
+      "output": 5,
+      "credited": {},
+      "baseline": [
+        0,
+        0
+      ],
+      "schedule": [
+        [
+          "baseline",
+          10
+        ],
+        [
+          "warmup",
+          40
+        ],
+        [
+          "steady",
+          220
+        ],
+        [
+          "save",
+          1
+        ],
+        [
+          "steady",
+          109
+        ],
+        [
+          "reload",
+          1
+        ],
+        [
+          "steady",
+          109
+        ],
+        [
+          "cooldown",
+          10
+        ]
+      ],
+      "overlapping_targets": 0,
+      "phases": {
+        "baseline": {
+          "samples": 10,
+          "median_ms": 7.650835,
+          "p95_ms": 177.240049,
+          "p99_ms": 177.240049,
+          "worst_ms": 177.240049,
+          "worst_tick": 1,
+          "over_50_ms": 1,
+          "packets": 0,
+          "heap_after_gc_bytes": []
+        },
+        "warmup": {
+          "samples": 40,
+          "median_ms": 29.347289,
+          "p95_ms": 59.226439,
+          "p99_ms": 602.686208,
+          "worst_ms": 602.686208,
+          "worst_tick": 11,
+          "over_50_ms": 7,
+          "packets": 38,
+          "heap_after_gc_bytes": []
+        },
+        "steady": {
+          "samples": 438,
+          "median_ms": 4.1851395,
+          "p95_ms": 18.523836,
+          "p99_ms": 48.338524,
+          "worst_ms": 245.768729,
+          "worst_tick": 256,
+          "over_50_ms": 4,
+          "packets": 42,
+          "heap_after_gc_bytes": [
+            429864584
+          ]
+        },
+        "save": {
+          "samples": 1,
+          "median_ms": 627.365246,
+          "p95_ms": 627.365246,
+          "p99_ms": 627.365246,
+          "worst_ms": 627.365246,
+          "worst_tick": 271,
+          "over_50_ms": 1,
+          "packets": 0,
+          "heap_after_gc_bytes": []
+        },
+        "reload": {
+          "samples": 1,
+          "median_ms": 7877.248791,
+          "p95_ms": 7877.248791,
+          "p99_ms": 7877.248791,
+          "worst_ms": 7877.248791,
+          "worst_tick": 381,
+          "over_50_ms": 1,
+          "packets": 2,
+          "heap_after_gc_bytes": []
+        },
+        "cooldown": {
+          "samples": 10,
+          "median_ms": 8.1400175,
+          "p95_ms": 33.2638,
+          "p99_ms": 33.2638,
+          "worst_ms": 33.2638,
+          "worst_tick": 491,
+          "over_50_ms": 0,
+          "packets": 0,
+          "heap_after_gc_bytes": [
+            417888984
+          ]
+        }
+      }
+    },
+    {
+      "file": "off-2.csv",
+      "mode": "off",
+      "repeat": 2,
+      "controls": {
+        "commits": {
+          "core": "62194d640dc0d648fa0f8700dc38923279e13ee5",
+          "ae2": "7935932fdb3cd85ae624ef85c5515e8bb9937423",
+          "create": "da2ceb3e012fab7191f789be49428be5148ce796",
+          "refined_storage": "0e11dcf898c07c7c80c4d84286d87e255c3fa31a",
+          "mekanism": "44fa81a47fb25a540495cd01b63a9f51fdcee8be"
+        },
+        "hardware": "Cloud Linux amd64, AMD EPYC 9V74, cgroup 4 CPUs and 16 GiB",
+        "offline_players": {
+          "WeftA": "7bbdb0b1-1967-335b-be5d-3c1a10fe3328",
+          "WeftB": "825aeb94-1e3d-361c-9365-6e51a5ac3ebb"
+        },
+        "minecraft": "1.20.1",
+        "loader": "Forge 47.4.21",
+        "java": "openjdk version \"17.0.21.1\" 2026-11-17 LTS",
+        "dependencies": "5ef62d33bd8c53001b6472579b217277f7c787d9e94c2575c2efb5be5c1c821e",
+        "world_sha256": "ba3cf71f6cc1f67a492517ab75a0ded3d08ac9bee63c46df0d0569a65a795a82",
+        "activity": "Two deterministic ServerPlayers alternate held items every 20 ticks. Embedded Netty PLAY channels capture serialized clientbound packets. No external clients.",
+        "chunk_plan": "Force [100,100], await entity ticking, warm up 40 ticks, produce for 440, release for 160, sample 10 idle ticks.",
+        "jvm": "java -XX:ActiveProcessorCount=2 -XX:TieredStopAtLevel=1 -Xmx3G -Xms1024m -XX:StartFlightRecording=filename=profile.jfr,settings=profile,dumponexit=true -Dweft.teams={teams} @libraries/net/minecraftforge/forge/1.20.1-47.4.21/unix_args.txt nogui"
+      },
+      "counts": {
+        "players": 2,
+        "machines": 2,
+        "loaded_chunks": 1,
+        "forced_chunks": 1,
+        "teams": 0,
+        "subscriptions": 0
+      },
+      "output": 5,
+      "credited": {},
+      "baseline": [
+        0,
+        0
+      ],
+      "schedule": [
+        [
+          "baseline",
+          10
+        ],
+        [
+          "warmup",
+          40
+        ],
+        [
+          "steady",
+          220
+        ],
+        [
+          "save",
+          1
+        ],
+        [
+          "steady",
+          109
+        ],
+        [
+          "reload",
+          1
+        ],
+        [
+          "steady",
+          109
+        ],
+        [
+          "cooldown",
+          10
+        ]
+      ],
+      "overlapping_targets": 0,
+      "phases": {
+        "baseline": {
+          "samples": 10,
+          "median_ms": 4.2853425,
+          "p95_ms": 380.545983,
+          "p99_ms": 380.545983,
+          "worst_ms": 380.545983,
+          "worst_tick": 1,
+          "over_50_ms": 1,
+          "packets": 0,
+          "heap_after_gc_bytes": []
+        },
+        "warmup": {
+          "samples": 40,
+          "median_ms": 19.4434415,
+          "p95_ms": 51.451861,
+          "p99_ms": 146.036263,
+          "worst_ms": 146.036263,
+          "worst_tick": 11,
+          "over_50_ms": 5,
+          "packets": 38,
+          "heap_after_gc_bytes": []
+        },
+        "steady": {
+          "samples": 438,
+          "median_ms": 6.340583,
+          "p95_ms": 23.197622,
+          "p99_ms": 49.290015,
+          "worst_ms": 191.589577,
+          "worst_tick": 100,
+          "over_50_ms": 3,
+          "packets": 42,
+          "heap_after_gc_bytes": [
+            430231120
+          ]
+        },
+        "save": {
+          "samples": 1,
+          "median_ms": 192.168826,
+          "p95_ms": 192.168826,
+          "p99_ms": 192.168826,
+          "worst_ms": 192.168826,
+          "worst_tick": 271,
+          "over_50_ms": 1,
+          "packets": 0,
+          "heap_after_gc_bytes": []
+        },
+        "reload": {
+          "samples": 1,
+          "median_ms": 7080.863678,
+          "p95_ms": 7080.863678,
+          "p99_ms": 7080.863678,
+          "worst_ms": 7080.863678,
+          "worst_tick": 381,
+          "over_50_ms": 1,
+          "packets": 2,
+          "heap_after_gc_bytes": []
+        },
+        "cooldown": {
+          "samples": 10,
+          "median_ms": 2.956903,
+          "p95_ms": 308.753878,
+          "p99_ms": 308.753878,
+          "worst_ms": 308.753878,
+          "worst_tick": 499,
+          "over_50_ms": 2,
+          "packets": 0,
+          "heap_after_gc_bytes": [
+            418218784
+          ]
+        }
+      }
+    },
+    {
+      "file": "one-1.csv",
+      "mode": "one",
+      "repeat": 1,
+      "controls": {
+        "commits": {
+          "core": "62194d640dc0d648fa0f8700dc38923279e13ee5",
+          "ae2": "7935932fdb3cd85ae624ef85c5515e8bb9937423",
+          "create": "da2ceb3e012fab7191f789be49428be5148ce796",
+          "refined_storage": "0e11dcf898c07c7c80c4d84286d87e255c3fa31a",
+          "mekanism": "44fa81a47fb25a540495cd01b63a9f51fdcee8be"
+        },
+        "hardware": "Cloud Linux amd64, AMD EPYC 9V74, cgroup 4 CPUs and 16 GiB",
+        "offline_players": {
+          "WeftA": "7bbdb0b1-1967-335b-be5d-3c1a10fe3328",
+          "WeftB": "825aeb94-1e3d-361c-9365-6e51a5ac3ebb"
+        },
+        "minecraft": "1.20.1",
+        "loader": "Forge 47.4.21",
+        "java": "openjdk version \"17.0.21.1\" 2026-11-17 LTS",
+        "dependencies": "5ef62d33bd8c53001b6472579b217277f7c787d9e94c2575c2efb5be5c1c821e",
+        "world_sha256": "ba3cf71f6cc1f67a492517ab75a0ded3d08ac9bee63c46df0d0569a65a795a82",
+        "activity": "Two deterministic ServerPlayers alternate held items every 20 ticks. Embedded Netty PLAY channels capture serialized clientbound packets. No external clients.",
+        "chunk_plan": "Force [100,100], await entity ticking, warm up 40 ticks, produce for 440, release for 160, sample 10 idle ticks.",
+        "jvm": "java -XX:ActiveProcessorCount=2 -XX:TieredStopAtLevel=1 -Xmx3G -Xms1024m -XX:StartFlightRecording=filename=profile.jfr,settings=profile,dumponexit=true -Dweft.teams={teams} @libraries/net/minecraftforge/forge/1.20.1-47.4.21/unix_args.txt nogui"
+      },
+      "counts": {
+        "players": 2,
+        "machines": 2,
+        "loaded_chunks": 1,
+        "forced_chunks": 1,
+        "teams": 1,
+        "subscriptions": 16
+      },
+      "output": 5,
+      "credited": {
+        "WeftA": 5
+      },
+      "baseline": [
+        0,
+        0
+      ],
+      "schedule": [
+        [
+          "baseline",
+          10
+        ],
+        [
+          "warmup",
+          40
+        ],
+        [
+          "steady",
+          220
+        ],
+        [
+          "save",
+          1
+        ],
+        [
+          "steady",
+          109
+        ],
+        [
+          "reload",
+          1
+        ],
+        [
+          "steady",
+          109
+        ],
+        [
+          "cooldown",
+          10
+        ]
+      ],
+      "overlapping_targets": 0,
+      "phases": {
+        "baseline": {
+          "samples": 10,
+          "median_ms": 3.876412,
+          "p95_ms": 117.924937,
+          "p99_ms": 117.924937,
+          "worst_ms": 117.924937,
+          "worst_tick": 1,
+          "over_50_ms": 1,
+          "packets": 0,
+          "heap_after_gc_bytes": []
+        },
+        "warmup": {
+          "samples": 40,
+          "median_ms": 25.628365,
+          "p95_ms": 60.660033,
+          "p99_ms": 307.961771,
+          "worst_ms": 307.961771,
+          "worst_tick": 11,
+          "over_50_ms": 8,
+          "packets": 38,
+          "heap_after_gc_bytes": []
+        },
+        "steady": {
+          "samples": 438,
+          "median_ms": 5.572991,
+          "p95_ms": 27.007667,
+          "p99_ms": 56.845572,
+          "worst_ms": 510.927376,
+          "worst_tick": 201,
+          "over_50_ms": 6,
+          "packets": 52,
+          "heap_after_gc_bytes": [
+            430480664
+          ]
+        },
+        "save": {
+          "samples": 1,
+          "median_ms": 171.332286,
+          "p95_ms": 171.332286,
+          "p99_ms": 171.332286,
+          "worst_ms": 171.332286,
+          "worst_tick": 271,
+          "over_50_ms": 1,
+          "packets": 0,
+          "heap_after_gc_bytes": []
+        },
+        "reload": {
+          "samples": 1,
+          "median_ms": 6790.535798,
+          "p95_ms": 6790.535798,
+          "p99_ms": 6790.535798,
+          "worst_ms": 6790.535798,
+          "worst_tick": 381,
+          "over_50_ms": 1,
+          "packets": 2,
+          "heap_after_gc_bytes": []
+        },
+        "cooldown": {
+          "samples": 10,
+          "median_ms": 2.1984495,
+          "p95_ms": 5.433251,
+          "p99_ms": 5.433251,
+          "worst_ms": 5.433251,
+          "worst_tick": 499,
+          "over_50_ms": 0,
+          "packets": 0,
+          "heap_after_gc_bytes": [
+            418210936
+          ]
+        }
+      }
+    },
+    {
+      "file": "one-2.csv",
+      "mode": "one",
+      "repeat": 2,
+      "controls": {
+        "commits": {
+          "core": "62194d640dc0d648fa0f8700dc38923279e13ee5",
+          "ae2": "7935932fdb3cd85ae624ef85c5515e8bb9937423",
+          "create": "da2ceb3e012fab7191f789be49428be5148ce796",
+          "refined_storage": "0e11dcf898c07c7c80c4d84286d87e255c3fa31a",
+          "mekanism": "44fa81a47fb25a540495cd01b63a9f51fdcee8be"
+        },
+        "hardware": "Cloud Linux amd64, AMD EPYC 9V74, cgroup 4 CPUs and 16 GiB",
+        "offline_players": {
+          "WeftA": "7bbdb0b1-1967-335b-be5d-3c1a10fe3328",
+          "WeftB": "825aeb94-1e3d-361c-9365-6e51a5ac3ebb"
+        },
+        "minecraft": "1.20.1",
+        "loader": "Forge 47.4.21",
+        "java": "openjdk version \"17.0.21.1\" 2026-11-17 LTS",
+        "dependencies": "5ef62d33bd8c53001b6472579b217277f7c787d9e94c2575c2efb5be5c1c821e",
+        "world_sha256": "ba3cf71f6cc1f67a492517ab75a0ded3d08ac9bee63c46df0d0569a65a795a82",
+        "activity": "Two deterministic ServerPlayers alternate held items every 20 ticks. Embedded Netty PLAY channels capture serialized clientbound packets. No external clients.",
+        "chunk_plan": "Force [100,100], await entity ticking, warm up 40 ticks, produce for 440, release for 160, sample 10 idle ticks.",
+        "jvm": "java -XX:ActiveProcessorCount=2 -XX:TieredStopAtLevel=1 -Xmx3G -Xms1024m -XX:StartFlightRecording=filename=profile.jfr,settings=profile,dumponexit=true -Dweft.teams={teams} @libraries/net/minecraftforge/forge/1.20.1-47.4.21/unix_args.txt nogui"
+      },
+      "counts": {
+        "players": 2,
+        "machines": 2,
+        "loaded_chunks": 1,
+        "forced_chunks": 1,
+        "teams": 1,
+        "subscriptions": 16
+      },
+      "output": 5,
+      "credited": {
+        "WeftA": 5
+      },
+      "baseline": [
+        0,
+        0
+      ],
+      "schedule": [
+        [
+          "baseline",
+          10
+        ],
+        [
+          "warmup",
+          40
+        ],
+        [
+          "steady",
+          220
+        ],
+        [
+          "save",
+          1
+        ],
+        [
+          "steady",
+          109
+        ],
+        [
+          "reload",
+          1
+        ],
+        [
+          "steady",
+          109
+        ],
+        [
+          "cooldown",
+          10
+        ]
+      ],
+      "overlapping_targets": 0,
+      "phases": {
+        "baseline": {
+          "samples": 10,
+          "median_ms": 5.351373,
+          "p95_ms": 147.057268,
+          "p99_ms": 147.057268,
+          "worst_ms": 147.057268,
+          "worst_tick": 1,
+          "over_50_ms": 1,
+          "packets": 0,
+          "heap_after_gc_bytes": []
+        },
+        "warmup": {
+          "samples": 40,
+          "median_ms": 20.6628045,
+          "p95_ms": 49.28435,
+          "p99_ms": 334.499006,
+          "worst_ms": 334.499006,
+          "worst_tick": 11,
+          "over_50_ms": 2,
+          "packets": 38,
+          "heap_after_gc_bytes": []
+        },
+        "steady": {
+          "samples": 438,
+          "median_ms": 5.9183085,
+          "p95_ms": 48.667448,
+          "p99_ms": 204.512333,
+          "worst_ms": 390.561511,
+          "worst_tick": 203,
+          "over_50_ms": 20,
+          "packets": 52,
+          "heap_after_gc_bytes": [
+            430225000
+          ]
+        },
+        "save": {
+          "samples": 1,
+          "median_ms": 157.001084,
+          "p95_ms": 157.001084,
+          "p99_ms": 157.001084,
+          "worst_ms": 157.001084,
+          "worst_tick": 271,
+          "over_50_ms": 1,
+          "packets": 0,
+          "heap_after_gc_bytes": []
+        },
+        "reload": {
+          "samples": 1,
+          "median_ms": 8497.596436,
+          "p95_ms": 8497.596436,
+          "p99_ms": 8497.596436,
+          "worst_ms": 8497.596436,
+          "worst_tick": 381,
+          "over_50_ms": 1,
+          "packets": 2,
+          "heap_after_gc_bytes": []
+        },
+        "cooldown": {
+          "samples": 10,
+          "median_ms": 2.135535,
+          "p95_ms": 17.375507,
+          "p99_ms": 17.375507,
+          "worst_ms": 17.375507,
+          "worst_tick": 496,
+          "over_50_ms": 0,
+          "packets": 0,
+          "heap_after_gc_bytes": [
+            418132032
+          ]
+        }
+      }
+    },
+    {
+      "file": "overlap-1.csv",
+      "mode": "overlap",
+      "repeat": 1,
+      "controls": {
+        "commits": {
+          "core": "62194d640dc0d648fa0f8700dc38923279e13ee5",
+          "ae2": "7935932fdb3cd85ae624ef85c5515e8bb9937423",
+          "create": "da2ceb3e012fab7191f789be49428be5148ce796",
+          "refined_storage": "0e11dcf898c07c7c80c4d84286d87e255c3fa31a",
+          "mekanism": "44fa81a47fb25a540495cd01b63a9f51fdcee8be"
+        },
+        "hardware": "Cloud Linux amd64, AMD EPYC 9V74, cgroup 4 CPUs and 16 GiB",
+        "offline_players": {
+          "WeftA": "7bbdb0b1-1967-335b-be5d-3c1a10fe3328",
+          "WeftB": "825aeb94-1e3d-361c-9365-6e51a5ac3ebb"
+        },
+        "minecraft": "1.20.1",
+        "loader": "Forge 47.4.21",
+        "java": "openjdk version \"17.0.21.1\" 2026-11-17 LTS",
+        "dependencies": "5ef62d33bd8c53001b6472579b217277f7c787d9e94c2575c2efb5be5c1c821e",
+        "world_sha256": "ba3cf71f6cc1f67a492517ab75a0ded3d08ac9bee63c46df0d0569a65a795a82",
+        "activity": "Two deterministic ServerPlayers alternate held items every 20 ticks. Embedded Netty PLAY channels capture serialized clientbound packets. No external clients.",
+        "chunk_plan": "Force [100,100], await entity ticking, warm up 40 ticks, produce for 440, release for 160, sample 10 idle ticks.",
+        "jvm": "java -XX:ActiveProcessorCount=2 -XX:TieredStopAtLevel=1 -Xmx3G -Xms1024m -XX:StartFlightRecording=filename=profile.jfr,settings=profile,dumponexit=true -Dweft.teams={teams} @libraries/net/minecraftforge/forge/1.20.1-47.4.21/unix_args.txt nogui"
+      },
+      "counts": {
+        "players": 2,
+        "machines": 2,
+        "loaded_chunks": 1,
+        "forced_chunks": 1,
+        "teams": 2,
+        "subscriptions": 32
+      },
+      "output": 5,
+      "credited": {
+        "WeftA": 5,
+        "WeftB": 0
+      },
+      "baseline": [
+        0,
+        0
+      ],
+      "schedule": [
+        [
+          "baseline",
+          10
+        ],
+        [
+          "warmup",
+          40
+        ],
+        [
+          "steady",
+          220
+        ],
+        [
+          "save",
+          1
+        ],
+        [
+          "steady",
+          109
+        ],
+        [
+          "reload",
+          1
+        ],
+        [
+          "steady",
+          109
+        ],
+        [
+          "cooldown",
+          10
+        ]
+      ],
+      "overlapping_targets": 2,
+      "phases": {
+        "baseline": {
+          "samples": 10,
+          "median_ms": 6.0369065,
+          "p95_ms": 202.112829,
+          "p99_ms": 202.112829,
+          "worst_ms": 202.112829,
+          "worst_tick": 1,
+          "over_50_ms": 1,
+          "packets": 0,
+          "heap_after_gc_bytes": []
+        },
+        "warmup": {
+          "samples": 40,
+          "median_ms": 28.479937,
+          "p95_ms": 70.70406,
+          "p99_ms": 289.296204,
+          "worst_ms": 289.296204,
+          "worst_tick": 11,
+          "over_50_ms": 8,
+          "packets": 38,
+          "heap_after_gc_bytes": []
+        },
+        "steady": {
+          "samples": 438,
+          "median_ms": 5.228302,
+          "p95_ms": 22.467603,
+          "p99_ms": 54.499665,
+          "worst_ms": 132.858384,
+          "worst_tick": 147,
+          "over_50_ms": 5,
+          "packets": 52,
+          "heap_after_gc_bytes": [
+            430222408
+          ]
+        },
+        "save": {
+          "samples": 1,
+          "median_ms": 138.220863,
+          "p95_ms": 138.220863,
+          "p99_ms": 138.220863,
+          "worst_ms": 138.220863,
+          "worst_tick": 271,
+          "over_50_ms": 1,
+          "packets": 0,
+          "heap_after_gc_bytes": []
+        },
+        "reload": {
+          "samples": 1,
+          "median_ms": 7758.360872,
+          "p95_ms": 7758.360872,
+          "p99_ms": 7758.360872,
+          "worst_ms": 7758.360872,
+          "worst_tick": 381,
+          "over_50_ms": 1,
+          "packets": 2,
+          "heap_after_gc_bytes": []
+        },
+        "cooldown": {
+          "samples": 10,
+          "median_ms": 6.1753455,
+          "p95_ms": 637.555727,
+          "p99_ms": 637.555727,
+          "worst_ms": 637.555727,
+          "worst_tick": 494,
+          "over_50_ms": 2,
+          "packets": 0,
+          "heap_after_gc_bytes": [
+            418040504
+          ]
+        }
+      }
+    },
+    {
+      "file": "overlap-2.csv",
+      "mode": "overlap",
+      "repeat": 2,
+      "controls": {
+        "commits": {
+          "core": "62194d640dc0d648fa0f8700dc38923279e13ee5",
+          "ae2": "7935932fdb3cd85ae624ef85c5515e8bb9937423",
+          "create": "da2ceb3e012fab7191f789be49428be5148ce796",
+          "refined_storage": "0e11dcf898c07c7c80c4d84286d87e255c3fa31a",
+          "mekanism": "44fa81a47fb25a540495cd01b63a9f51fdcee8be"
+        },
+        "hardware": "Cloud Linux amd64, AMD EPYC 9V74, cgroup 4 CPUs and 16 GiB",
+        "offline_players": {
+          "WeftA": "7bbdb0b1-1967-335b-be5d-3c1a10fe3328",
+          "WeftB": "825aeb94-1e3d-361c-9365-6e51a5ac3ebb"
+        },
+        "minecraft": "1.20.1",
+        "loader": "Forge 47.4.21",
+        "java": "openjdk version \"17.0.21.1\" 2026-11-17 LTS",
+        "dependencies": "5ef62d33bd8c53001b6472579b217277f7c787d9e94c2575c2efb5be5c1c821e",
+        "world_sha256": "ba3cf71f6cc1f67a492517ab75a0ded3d08ac9bee63c46df0d0569a65a795a82",
+        "activity": "Two deterministic ServerPlayers alternate held items every 20 ticks. Embedded Netty PLAY channels capture serialized clientbound packets. No external clients.",
+        "chunk_plan": "Force [100,100], await entity ticking, warm up 40 ticks, produce for 440, release for 160, sample 10 idle ticks.",
+        "jvm": "java -XX:ActiveProcessorCount=2 -XX:TieredStopAtLevel=1 -Xmx3G -Xms1024m -XX:StartFlightRecording=filename=profile.jfr,settings=profile,dumponexit=true -Dweft.teams={teams} @libraries/net/minecraftforge/forge/1.20.1-47.4.21/unix_args.txt nogui"
+      },
+      "counts": {
+        "players": 2,
+        "machines": 2,
+        "loaded_chunks": 1,
+        "forced_chunks": 1,
+        "teams": 2,
+        "subscriptions": 32
+      },
+      "output": 5,
+      "credited": {
+        "WeftA": 5,
+        "WeftB": 0
+      },
+      "baseline": [
+        0,
+        0
+      ],
+      "schedule": [
+        [
+          "baseline",
+          10
+        ],
+        [
+          "warmup",
+          40
+        ],
+        [
+          "steady",
+          220
+        ],
+        [
+          "save",
+          1
+        ],
+        [
+          "steady",
+          109
+        ],
+        [
+          "reload",
+          1
+        ],
+        [
+          "steady",
+          109
+        ],
+        [
+          "cooldown",
+          10
+        ]
+      ],
+      "overlapping_targets": 2,
+      "phases": {
+        "baseline": {
+          "samples": 10,
+          "median_ms": 5.5759595,
+          "p95_ms": 141.6925,
+          "p99_ms": 141.6925,
+          "worst_ms": 141.6925,
+          "worst_tick": 1,
+          "over_50_ms": 1,
+          "packets": 0,
+          "heap_after_gc_bytes": []
+        },
+        "warmup": {
+          "samples": 40,
+          "median_ms": 18.6162795,
+          "p95_ms": 52.419661,
+          "p99_ms": 199.91666,
+          "worst_ms": 199.91666,
+          "worst_tick": 11,
+          "over_50_ms": 5,
+          "packets": 38,
+          "heap_after_gc_bytes": []
+        },
+        "steady": {
+          "samples": 438,
+          "median_ms": 5.2704525,
+          "p95_ms": 17.667541,
+          "p99_ms": 46.670567,
+          "worst_ms": 116.70451,
+          "worst_tick": 106,
+          "over_50_ms": 4,
+          "packets": 52,
+          "heap_after_gc_bytes": [
+            430919712
+          ]
+        },
+        "save": {
+          "samples": 1,
+          "median_ms": 184.441508,
+          "p95_ms": 184.441508,
+          "p99_ms": 184.441508,
+          "worst_ms": 184.441508,
+          "worst_tick": 271,
+          "over_50_ms": 1,
+          "packets": 0,
+          "heap_after_gc_bytes": []
+        },
+        "reload": {
+          "samples": 1,
+          "median_ms": 7302.111873,
+          "p95_ms": 7302.111873,
+          "p99_ms": 7302.111873,
+          "worst_ms": 7302.111873,
+          "worst_tick": 381,
+          "over_50_ms": 1,
+          "packets": 2,
+          "heap_after_gc_bytes": []
+        },
+        "cooldown": {
+          "samples": 10,
+          "median_ms": 2.201261,
+          "p95_ms": 751.282204,
+          "p99_ms": 751.282204,
+          "worst_ms": 751.282204,
+          "worst_tick": 497,
+          "over_50_ms": 2,
+          "packets": 0,
+          "heap_after_gc_bytes": [
+            418661664
+          ]
+        }
+      }
+    }
+  ],
+  "steady_difference_from_off": {
+    "1": {
+      "one": {
+        "median_ms": 1.3878515,
+        "p95_ms": 8.483831000000002,
+        "p99_ms": 8.507047999999998,
+        "worst_ms": 265.158647,
+        "over_50_ms": 2,
+        "packets": 10
+      },
+      "overlap": {
+        "median_ms": 1.0431625000000002,
+        "p95_ms": 3.943767000000001,
+        "p99_ms": 6.161141000000001,
+        "worst_ms": -112.910345,
+        "over_50_ms": 1,
+        "packets": 10
+      }
+    },
+    "2": {
+      "one": {
+        "median_ms": -0.42227449999999944,
+        "p95_ms": 25.469826,
+        "p99_ms": 155.22231800000003,
+        "worst_ms": 198.971934,
+        "over_50_ms": 17,
+        "packets": 10
+      },
+      "overlap": {
+        "median_ms": -1.0701304999999994,
+        "p95_ms": -5.530080999999999,
+        "p99_ms": -2.6194479999999984,
+        "worst_ms": -74.88506699999999,
+        "over_50_ms": 1,
+        "packets": 10
+      }
+    }
+  },
+  "traffic": {
+    "off-1": {
+      "channels": {
+        "play/61": 34,
+        "play/20": 48
+      },
+      "recipients": {
+        "WeftA": 41,
+        "WeftB": 41
+      },
+      "packets": 82,
+      "bytes": 1886
+    },
+    "off-2": {
+      "channels": {
+        "play/61": 34,
+        "play/20": 48
+      },
+      "recipients": {
+        "WeftA": 41,
+        "WeftB": 41
+      },
+      "packets": 82,
+      "bytes": 1886
+    },
+    "one-1": {
+      "channels": {
+        "play/61": 34,
+        "play/20": 48,
+        "ftbquests:update_task_progress": 5,
+        "ftbquests:object_started": 5
+      },
+      "recipients": {
+        "WeftA": 51,
+        "WeftB": 41
+      },
+      "packets": 92,
+      "bytes": 2631
+    },
+    "one-2": {
+      "channels": {
+        "play/61": 34,
+        "play/20": 48,
+        "ftbquests:update_task_progress": 5,
+        "ftbquests:object_started": 5
+      },
+      "recipients": {
+        "WeftA": 51,
+        "WeftB": 41
+      },
+      "packets": 92,
+      "bytes": 2631
+    },
+    "overlap-1": {
+      "channels": {
+        "play/61": 34,
+        "play/20": 48,
+        "ftbquests:update_task_progress": 5,
+        "ftbquests:object_started": 5
+      },
+      "recipients": {
+        "WeftA": 51,
+        "WeftB": 41
+      },
+      "packets": 92,
+      "bytes": 2631
+    },
+    "overlap-2": {
+      "channels": {
+        "play/61": 34,
+        "play/20": 48,
+        "ftbquests:update_task_progress": 5,
+        "ftbquests:object_started": 5
+      },
+      "recipients": {
+        "WeftA": 51,
+        "WeftB": 41
+      },
+      "packets": 92,
+      "bytes": 2631
+    }
+  }
+}

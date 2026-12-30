@@ -1,0 +1,89 @@
+{
+	id: "0000000000763200"
+	group: ""
+	order_index: 2
+	filename: "0000000000763200"
+	title: "Mekanism freight"
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			title: "A QIO round trip"
+			x: 0.0d
+			y: 0.0d
+			description: ["Install a drive and link both a QIO importer and exporter. Move twelve bread into the drive, then export them. Both directions contribute to gross throughput."]
+			id: "0000000000763201"
+			tasks: [{
+				id: "0000000000763210"
+				type: "questweft:item_throughput"
+				scope: "LINKED"
+				aggregation: "SUM"
+				dimension: ""
+				radius: 16
+				corners: ""
+				renew: false
+				window: 0
+				sustain: 0
+				batches: 1
+				consecutive: false
+				best: false
+				recipe: ""
+				input: ""
+				output: "minecraft:bread"
+				count: 24L
+			}]
+		}
+		{
+			title: "Last hop"
+			x: 2.0d
+			y: 0.0d
+			description: ["Link the last logistical transporter before the receiver. Send six iron ingots through the line."]
+			id: "0000000000763202"
+			tasks: [{
+				id: "0000000000763211"
+				type: "questweft:item_throughput"
+				scope: "LINKED"
+				aggregation: "SUM"
+				dimension: ""
+				radius: 16
+				corners: ""
+				renew: false
+				window: 0
+				sustain: 0
+				batches: 1
+				consecutive: false
+				best: false
+				recipe: ""
+				input: ""
+				output: "minecraft:iron_ingot"
+				count: 6L
+			}]
+		}
+		{
+			title: "A mined diamond"
+			x: 4.0d
+			y: 0.0d
+			description: ["Link a Digital Miner and extract one diamond ore without Silk Touch. Check its power, filter and output space."]
+			id: "0000000000763203"
+			tasks: [{
+				id: "0000000000763212"
+				type: "questweft:item_production"
+				scope: "LINKED"
+				aggregation: "SUM"
+				dimension: ""
+				radius: 16
+				corners: ""
+				renew: false
+				window: 0
+				sustain: 0
+				batches: 1
+				consecutive: false
+				best: false
+				recipe: ""
+				input: ""
+				output: "minecraft:diamond"
+				count: 1L
+			}]
+		}
+	]
+}

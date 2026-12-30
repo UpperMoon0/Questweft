@@ -1,0 +1,37 @@
+core console-sha256 86bb15e491221731c7779d98b6fd85da1777c54a9be545a23a4cce52e54c65ff
+player-sha256 93f3e193e051eb9285ca8e27ebdb925fdf4bf4d677ccec44d8e78354f87d2c77 7bbdb0b1-1967-335b-be5d-3c1a10fe3328.dat
+screenshot-sha256 5c93a1275b8c184abb59e77498c3d2c6e2e08d9899ec1455d689f544486f0e67 core.png
+mods-manifest-sha256 797db266ce0de3ad3d6fc25301e3b295d6723db92c0b613241abe2da345af29b
+[19:28:14] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.21, for MC 1.20.1 with MCP 20230612.114412
+[19:28:56] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 1.20.1
+[19:29:25] [Server thread/INFO] [minecraft/PlayerList]: WeftA[local:E:2b2dfed1] logged in with entity id 1 at (7.5, -60.0, -0.5)
+[19:29:25] [Server thread/INFO] [minecraft/MinecraftServer]: WeftA joined the game
+[19:29:26] [Netty Local Client IO #0/INFO] [FTB Quests/]: Read 886 bytes, 1 objects
+[19:30:03] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+
+upgrade console-sha256 24c8e80b0b896cfcf35c92b5baf01a37a2b269c690b3693a35cf945b15161571
+player-sha256 df22d32a38b62d9f10c7ce29cf4aa00136381323e4a5d4f4142b465f3d9e69af 7bbdb0b1-1967-335b-be5d-3c1a10fe3328.dat
+screenshot-sha256 fe0f7035fffde5f65a412694c519291161a93b5972075072fdd3a8d3c7bf1d03 upgrade.png
+mods-manifest-sha256 1ec90a76688f93348dc16f24f46d3d8a05f8f458e8065b313b4c8911eb04c126
+[03:54:56] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.21, for MC 1.20.1 with MCP 20230612.114412
+[03:56:34] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 1.20.1
+[03:57:27] [Server thread/INFO] [minecraft/PlayerList]: WeftA[local:E:2ea67b18] logged in with entity id 1 at (2.5, -60.0, -6.5)
+[03:57:27] [Server thread/INFO] [minecraft/MinecraftServer]: WeftA joined the game
+[03:57:28] [Netty Local Client IO #0/INFO] [FTB Quests/]: Read 6435 bytes, 16 objects
+[03:58:55] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+
+kube console-sha256 fa23cf91d39826ca3c7faa7c0bba2a1cf5437735be9941da40a01bfc7302d6c1
+player-sha256 74b39f5f5f89ce921a7e583224db431ae2e6e98d2d6119345413ac0bb63c71ae 7bbdb0b1-1967-335b-be5d-3c1a10fe3328.dat
+screenshot-sha256 49f3f2ad192bbe0ce11a81287908a10364b604abf2a4b62cde1af82906229b8a kube.png
+mods-manifest-sha256 fbf1528a2920fb4789fbb8a9c6db4195744827dec69578e090ca63fb9256f927
+[03:51:53] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.21, for MC 1.20.1 with MCP 20230612.114412
+[03:52:26] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 1.20.1
+[03:53:07] [Server thread/INFO] [minecraft/PlayerList]: WeftA[local:E:addbc06a] logged in with entity id 1 at (-1.5, -60.0, 4.5)
+[03:53:07] [Server thread/INFO] [minecraft/MinecraftServer]: WeftA joined the game
+[03:53:08] [Netty Local Client IO #0/INFO] [FTB Quests/]: Read 1156 bytes, 6 objects
+[03:53:56] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[03:51:56] [modloading-worker-0/INFO] [KubeJS Startup/]: startup.js#5: WEFT_REGISTERED fixture types
+[03:53:05] [Server thread/INFO] [KubeJS Server/]: server.js#19: WEFT_SCRIPT_PASS unbound barrel, distinct tokens and exact units
+[03:53:08] [Server thread/INFO] [KubeJS Server/]: server.js#39: WEFT_SCRIPT_BOUND repeated a single token with 3 items and 250 mB
+team-sha256 26cec20114c20169180ac455e1dc549a360a00961944e7fa8d49aba72d05f96b
+task_progress 0000000000201502: 3L 0000000000201504: 250L

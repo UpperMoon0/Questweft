@@ -1,0 +1,30 @@
+Questweft secondary input batch total=3 apple=1 stick=2 duplicate=0
+Questweft saw secondary operations=2 edited=1 reset=1
+Questweft cadence saved=7 synced=7 timed=1 legacy=20
+Questweft physical mounts owner=32 rival=0 stale=0 unscoped=denied
+Questweft alias deduplication and rival ownership passed, authorized proxy with denied backing
+[04:57:23] [Server thread/INFO] [minecraft/GameTestServer]: All 3 required tests passed :)
+BUILD SUCCESSFUL in 1m 10s
+Questweft storage internal_craft stale filter correction passed
+Questweft storage completed_job stale filter correction passed
+Questweft storage completed_fluid_job stale filter correction passed
+Questweft cadence preview every 7 ticks, sparse timed draft rejected
+Questweft editor cancel, save and reload passed with 40 ticks of grace
+BUILD SUCCESSFUL in 7m 14s
+build tests=57 skipped=0 errors=0 failures=0
+3e9d45ab9d2e3cada1436bd8e23c027c218be70292fdb3ba728cde62f39ea37d questweft-neoforge-26.1.2-0.0.1.jar
+
+Effective filters and conversions, 26.1.2
+83dc2991e86f9cd3a0ecaccfc871d352c1d3bff88f59ac5eee9bdc197302494b  questweft-neoforge-26.1.2-0.0.1.jar
+BUILD SUCCESSFUL in 28s
+[05:09:56] [Server thread/INFO] [minecraft/GameTestServer]: All 3 required tests passed :)
+BUILD SUCCESSFUL in 1m 14s
+Questweft questweft:hand_in validated effective payment item
+Questweft questweft:personal_hand_in validated effective payment item
+Questweft storage internal_craft stale filter correction passed
+Questweft storage completed_job stale filter correction passed
+Questweft storage completed_fluid_job stale filter correction passed
+Questweft converted preview 1 items per rolling 60 s for 300 s unknown input rejected
+Questweft cadence preview every 7 ticks, sparse timed draft rejected
+Questweft editor cancel, save and reload passed with 40 ticks of grace
+BUILD SUCCESSFUL in 3m 10s

@@ -1,0 +1,31 @@
+Control (exit 73, first denied sample)
+623fc574f0227fec6cc9e26c3879a605f9b4499c0078ff085291901a5495a6ac  mods/ftb-library-237167.jar
+3f6a674ac0d8678fd0b127e6930199f32848fe47d1689e44c72976bfb24c7385  mods/ftb-quests-289412.jar
+cdffbb810f75db50afce9681374f0604e4c1ed2dcfe768cff5b4e17d5384166b  mods/item-filters-309674.jar
+b0d932b6ff1dc91b616e89cfc91d731ad50d2ab73b5386896debd75d314e0762  mods/ownership.jar
+dbf8d6523a75d67d6261bdcdaa10a384102bddd36273aaa4fac6702046ec5a99  mods/questweft-forge-1.12.2-0.0.1.jar
+[04:05:53] [Server thread/INFO] [FTB Quests]: Loaded 1 chapters, 1 quests, 9 tasks and 0 rewards. In total, 11 objects
+[04:05:54] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Relay:sample:120]: RELAY shared linked=6 single=6 provider=6 slotReads=81 north=2 south=1
+[04:05:54] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Relay:sample:120]: RELAY rival linked=0 single=0 provider=6 slotReads=54 north=1 south=1
+[04:05:54] [Server thread/INFO] [STDERR]: [dev.nstut.questweft.Relay:run:230]: java.lang.AssertionError: ownership rival
+
+Updated core (exit 0 for each boot)
+623fc574f0227fec6cc9e26c3879a605f9b4499c0078ff085291901a5495a6ac  mods/ftb-library-237167.jar
+3f6a674ac0d8678fd0b127e6930199f32848fe47d1689e44c72976bfb24c7385  mods/ftb-quests-289412.jar
+cdffbb810f75db50afce9681374f0604e4c1ed2dcfe768cff5b4e17d5384166b  mods/item-filters-309674.jar
+b0d932b6ff1dc91b616e89cfc91d731ad50d2ab73b5386896debd75d314e0762  mods/ownership.jar
+4e1ec81ee6307f11e32211e2a208229b5041ab6db4badc857c76ec91421953ce  mods/questweft-forge-1.12.2-0.0.1.jar
+play.log:[04:04:35] [Server thread/INFO] [FTB Quests]: Loaded 1 chapters, 1 quests, 9 tasks and 0 rewards. In total, 11 objects
+play.log:[04:04:36] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Relay:sample:120]: RELAY shared linked=6 single=6 provider=6 slotReads=81 north=2 south=1
+play.log:[04:04:36] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Relay:sample:120]: RELAY rival linked=0 single=0 provider=0 slotReads=0 north=1 south=1
+play.log:[04:04:36] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Relay:sample:120]: RELAY unowned linked=0 single=0 provider=0 slotReads=0 north=1 south=1
+play.log:[04:04:36] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Relay:sample:120]: RELAY relinked linked=6 single=6 provider=6 slotReads=81 north=2 south=1
+play.log:[04:04:36] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Relay:sample:120]: RELAY changed-block linked=0 single=0 provider=0 slotReads=0 north=1 south=1
+play.log:[04:04:36] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Relay:sample:120]: RELAY replacement linked=6 single=6 provider=6 slotReads=81 north=2 south=1
+play.log:[04:04:36] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Relay:sample:120]: RELAY detached linked=0 single=0 provider=0 slotReads=0 north=1 south=1
+play.log:[04:04:36] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Relay:sample:120]: RELAY reloaded linked=6 single=6 provider=6 slotReads=81 north=2 south=1
+play.log:[04:04:36] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Relay:audit:153]: RELAY generated=240 consumed=120 basisPoints=7500 delivered=2 produced=0 moved=0 rival=0
+play.log:[04:04:36] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Relay:run:226]: RELAY PASS play
+reload.log:[04:05:08] [Server thread/INFO] [FTB Quests]: Loaded 1 chapters, 1 quests, 9 tasks and 0 rewards. In total, 11 objects
+reload.log:[04:05:09] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Relay:audit:153]: RELAY generated=240 consumed=120 basisPoints=7500 delivered=2 produced=0 moved=0 rival=0
+reload.log:[04:05:09] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Relay:run:226]: RELAY PASS reload

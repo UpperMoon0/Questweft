@@ -1,0 +1,42 @@
+Initial receipts 10000
+b59b62420f3659f354a490c4d256d42d267111d42af86ca20fafc09980708e8a diagnostics.jar
+623fc574f0227fec6cc9e26c3879a605f9b4499c0078ff085291901a5495a6ac ftb-library-237167.jar
+3f6a674ac0d8678fd0b127e6930199f32848fe47d1689e44c72976bfb24c7385 ftb-quests-289412.jar
+cdffbb810f75db50afce9681374f0604e4c1ed2dcfe768cff5b4e17d5384166b item-filters-309674.jar
+dbf8d6523a75d67d6261bdcdaa10a384102bddd36273aaa4fac6702046ec5a99 questweft-forge-1.12.2-0.0.1.jar
+d177830c64f4f7513a2990c3ed5c14dac1dfc95003986279eddd2a940ab01455 repeat.jar
+[03:55:42] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.ReceiptBench:test:68]: BENCH_READY uptime_ms=15111
+[03:55:42] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.ReceiptBench:report:38]: BENCH_TIME action=blocked_during_prepare elapsed_ns=602763 cpu_ns=611376
+[03:55:42] [Questweft receipt verification/INFO] [Questweft]: Prepared hand-in index in 1825451393 ns, 0 blocking receipts
+[03:55:43] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.ReceiptBench:test:86]: BENCH_QUERY tick=20 uptime_ms=15909 refusedBeforeReady=true
+[03:55:43] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.ReceiptBench:report:38]: BENCH_TIME action=first_lookup elapsed_ns=14401 cpu_ns=17476
+[03:55:43] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.ReceiptBench:report:38]: BENCH_TIME action=10000_lookups elapsed_ns=2691166 cpu_ns=2639675
+[03:55:43] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.ReceiptBench:lookups:59]: BENCH_LOOKUP pending=0 p50_ns=80 p99_ns=891 max_ns=68624
+[03:55:43] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.ReceiptBench:report:38]: BENCH_TIME action=first_native_xp elapsed_ns=177219941 cpu_ns=136868327
+[03:55:43] [Server thread/INFO] [minecraft/DedicatedServer]: 0 open hand-in receipts
+[03:55:43] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.ReceiptBench:report:38]: BENCH_TIME action=first_operator_listing elapsed_ns=6384700 cpu_ns=6394254
+[03:55:43] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.ReceiptBench:report:38]: BENCH_TIME action=first_hand_in elapsed_ns=65925325 cpu_ns=29879013
+[03:55:43] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.ReceiptBench:report:38]: BENCH_TIME action=second_native_xp elapsed_ns=44109509 cpu_ns=6298391
+[03:55:43] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.ReceiptBench:test:120]: BENCH_PASS bread=2 xp=14 progress=0
+DISK_PASS bread XP progress claims (2, 14, 0, []) total pairs 10003 verified CRC pairs {'shared_xp': 2, 'minecraft:bread': 5}
+Initial receipts 100000
+b59b62420f3659f354a490c4d256d42d267111d42af86ca20fafc09980708e8a diagnostics.jar
+623fc574f0227fec6cc9e26c3879a605f9b4499c0078ff085291901a5495a6ac ftb-library-237167.jar
+3f6a674ac0d8678fd0b127e6930199f32848fe47d1689e44c72976bfb24c7385 ftb-quests-289412.jar
+cdffbb810f75db50afce9681374f0604e4c1ed2dcfe768cff5b4e17d5384166b item-filters-309674.jar
+dbf8d6523a75d67d6261bdcdaa10a384102bddd36273aaa4fac6702046ec5a99 questweft-forge-1.12.2-0.0.1.jar
+d177830c64f4f7513a2990c3ed5c14dac1dfc95003986279eddd2a940ab01455 repeat.jar
+[03:55:59] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.ReceiptBench:test:68]: BENCH_READY uptime_ms=15196
+[03:55:59] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.ReceiptBench:report:38]: BENCH_TIME action=blocked_during_prepare elapsed_ns=506355 cpu_ns=513402
+[03:56:12] [Questweft receipt verification/INFO] [Questweft]: Prepared hand-in index in 14795439037 ns, 0 blocking receipts
+[03:56:12] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.ReceiptBench:test:86]: BENCH_QUERY tick=264 uptime_ms=28257 refusedBeforeReady=true
+[03:56:12] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.ReceiptBench:report:38]: BENCH_TIME action=first_lookup elapsed_ns=18398 cpu_ns=21182
+[03:56:12] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.ReceiptBench:report:38]: BENCH_TIME action=10000_lookups elapsed_ns=4801590 cpu_ns=4815752
+[03:56:12] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.ReceiptBench:lookups:59]: BENCH_LOOKUP pending=0 p50_ns=110 p99_ns=1082 max_ns=1239462
+[03:56:12] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.ReceiptBench:report:38]: BENCH_TIME action=first_native_xp elapsed_ns=151609646 cpu_ns=106106887
+[03:56:12] [Server thread/INFO] [minecraft/DedicatedServer]: 0 open hand-in receipts
+[03:56:12] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.ReceiptBench:report:38]: BENCH_TIME action=first_operator_listing elapsed_ns=10116845 cpu_ns=10130264
+[03:56:13] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.ReceiptBench:report:38]: BENCH_TIME action=first_hand_in elapsed_ns=61960663 cpu_ns=36404224
+[03:56:13] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.ReceiptBench:report:38]: BENCH_TIME action=second_native_xp elapsed_ns=43881867 cpu_ns=6464457
+[03:56:13] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.ReceiptBench:test:120]: BENCH_PASS bread=2 xp=14 progress=0
+DISK_PASS bread XP progress claims (2, 14, 0, []) total pairs 100003 verified CRC pairs {'minecraft:bread': 5, 'shared_xp': 2}

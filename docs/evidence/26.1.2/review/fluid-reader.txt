@@ -1,0 +1,14 @@
+EDIT_RECEIVED WeftB questweft:items Items in stock ≥ 33 items bread for 1200 ticks
+EDIT_RECEIVED WeftB questweft:infrastructure Loaded infrastructure ≥ 1 barrel for 1200 ticks
+EDIT_RECEIVED WeftB questweft_refined_storage:online Refined Storage · Storage network online ≥ 1 network for 1200 ticks
+EDIT_RECEIVED WeftB questweft_refined_storage:disk_percent Refined Storage · Disk utilization by type (%) ≥ 33% refinedstorage:1k_storage_disk for 1200 ticks
+EDIT_FLUID completed_fluid_job cancel=empty save=minecraft:water unsupported=0
+EDIT_READING questweft:items phase=0 progress=0 [1200 of 1200 ticks left · Grace remaining 0 ticks, Current 32 items · Target 33 items, Check the selected item and the input side.]
+EDIT_READING questweft:items phase=1 progress=20 [1165 of 1200 ticks left · Grace remaining 0 ticks, Current 34 items · Target 33 items, Recent readings: 32 → 34]
+EDIT_READING questweft:infrastructure phase=2 progress=0 [1200 of 1200 ticks left · Grace remaining 0 ticks, No reading. Check the target, filter and input side.]
+EDIT_READING questweft:infrastructure phase=3 progress=40 [1164 of 1200 ticks left · Grace remaining 0 ticks, Current 1 · Target 1]
+EDIT_READING questweft_refined_storage:online phase=4 progress=0 [1200 of 1200 ticks left · Grace remaining 0 ticks, Network unavailable. Check power and reconnect the device.]
+EDIT_READING questweft_refined_storage:online phase=5 progress=20 [1168 of 1200 ticks left · Grace remaining 0 ticks, Current 1 network · Target 1 network]
+EDIT_READING questweft_refined_storage:disk_percent phase=6 progress=0 [1200 of 1200 ticks left · Grace remaining 0 ticks, Current 0% · Target 33%, Check the disk type and route more resources into the drive.]
+EDIT_READING questweft_refined_storage:disk_percent phase=7 progress=20 [1167 of 1200 ticks left · Grace remaining 0 ticks, Current 50% · Target 33%]
+server CLIENT26_PASS non-op=825aeb94-1e3d-361c-9365-6e51a5ac3ebb

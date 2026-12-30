@@ -1,0 +1,12 @@
+DIAG_INERT paste=false progressNumbers=false
+DIAG_HOVER absent [Missing Questweft integration (read only), [0%], Restore the missing Questweft adapter and its mod, then restart.]
+DIAG_CAPTURE Saved screenshot as absent.png
+DIAG_HOVER slow [Items manufactured minecraft:raw_iron → minecraft:iron_ingot 2 / 600t × 200t, 0:00 / 0:10 [0%], Last 600 ticks: 0 / 2 items credited., 200 sustained ticks remaining, No current credit. Check /questweft links, scope, machine activity and recipe filters.]
+DIAG_CAPTURE Saved screenshot as slow.png
+DIAG_HOVER smelt [Items manufactured minecraft:raw_iron → minecraft:iron_ingot 2 / 600t × 200t, 0:00 / 0:10 [1%], Last 600 ticks: 1 / 2 items credited., 200 sustained ticks remaining]
+DIAG_CAPTURE Saved screenshot as smelt.png
+CLIENT26_PASS
+[16:01:29] [Server thread/INFO] [minecraft/GameTestServer]: All 2 required tests passed :)
+7359ee4fdd3e0266653da7ad2dc77885387d8d4cdd3abdf6692c536a3e1c307b  absent.png
+02deb9739168c3137a1c758b0a8cbe06d64bd2e873c5be1e360f6b04e861d2e9  slow.png
+6cf7f6506925ec26d3d2249239d70e5e422d62bfc1dd540a529c9acf6889e352  smelt.png

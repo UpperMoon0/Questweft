@@ -1,0 +1,81 @@
+DIAG_READY
+DIAG_REPAIR -1 player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31
+DIAG_REPAIR 0 player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31
+PAIR_TICKS 100 subscriptions=14
+DIAG_REPAIR 1 player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31
+PAIR_TICKS 200 subscriptions=14
+DIAG_REPAIR 2 player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31
+PAIR_TICKS 300 subscriptions=14
+DIAG_REPAIR 3 player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31
+PAIR_TICKS 400 subscriptions=14
+DIAG_REPAIR 4 player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31
+PAIR_TICKS 500 subscriptions=14
+DIAG_WIRE command=1 player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 operation=11330000-0000-4000-8000-000000000001
+DIAG_WIRE command=2 player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 operation=11330000-0000-4000-8000-000000000001
+DIAG_PAYMENT xp=7 bread=5 progress=3 open=0
+DIAG_REPAIR 5 player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31
+PAIR_RIVAL_COMMAND 825aeb94-1e3d-361c-9365-6e51a5ac3ebb
+PAIR_TICKS 600 subscriptions=14
+DIAG_REPAIR 6 player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31
+PAIR_TICKS 700 subscriptions=14
+DIAG_REPAIR 7 player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31
+PAIR_TICKS 800 subscriptions=14
+DIAG_REPAIR 8 player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31
+PAIR_TICKS 900 subscriptions=14
+DIAG_REPAIR 9 player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31
+PAIR_TICKS 1000 subscriptions=14
+DIAG_REPAIR 10 player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31
+PAIR_TICKS 1100 subscriptions=14
+DIAG_REPAIR 11 player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31
+PAIR_TICKS 1200 subscriptions=14
+DIAG_REPAIR 12 player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31
+PAIR_TICKS 1300 subscriptions=14
+PAIR_OK ticks=1332 p50_ns=3037216 p95_ns=9671518 p99_ns=47870703 max_ns=276881445
+DIAG_REPAIR 13 player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31
+DIAG_IDLE_OK
+DIAG_OK repair-0 progress=0 Item stock minecraft:bread MINIMUM 64 items for 1200 ticks | 0 / 1200 [0%] | Current: 63 items | MINIMUM 64 items | 1200 / 1200 ticks left
+DIAG_OK repair-1 progress=80 Item stock minecraft:bread MINIMUM 64 items for 1200 ticks | 80 / 1200 [6%] | Current: 65 items | MINIMUM 64 items | 1115 / 1200 ticks left
+DIAG_OK repair-2 progress=0 Refined Storage · Storage network online MINIMUM 1 online for 1200 ticks | 0 / 1200 [0%] | Grid offline. Check power and cables.
+DIAG_OK repair-3 progress=80 Refined Storage · Storage network online MINIMUM 1 online for 1200 ticks | 80 / 1200 [6%] | Current: 1 online | MINIMUM 1 online | 1115 / 1200 ticks left
+DIAG_OK repair-4 progress=0 Formed Induction Matrix MINIMUM 1 for 1200 ticks | 0 / 1200 [0%] | Check the frame and reform it.
+DIAG_OK repair-5 progress=80 Formed Induction Matrix MINIMUM 1 for 1200 ticks | 80 / 1200 [6%] | Current: 1 | MINIMUM 1 | 1123 / 1200 ticks left
+DIAG_SEND 1 /questweft deliver 3 11330000-0000-4000-8000-000000000001
+DIAG_SEND 2 /questweft deliver 3 11330000-0000-4000-8000-000000000001
+DIAG_DUPLICATE_ACK 1
+DIAG_OK repair-6 progress=0 Rotation speed (RPM) create:millstone MINIMUM 16 RPM for 1200 ticks | 0 / 1200 [0%] | Current: 0 RPM | MINIMUM 16 RPM | 1200 / 1200 ticks left | Check rotational power and shaft connections.
+DIAG_OK repair-7 progress=80 Rotation speed (RPM) create:millstone MINIMUM 16 RPM for 1200 ticks | 80 / 1200 [6%] | Current: 16 RPM | MINIMUM 16 RPM | 1114 / 1200 ticks left
+DIAG_OK repair-8 progress=0 Active Mekanism machine mekanism:machineblock MINIMUM 1 active for 1200 ticks | 0 / 1200 [0%] | Current: 0 active | MINIMUM 1 active | 1200 / 1200 ticks left | Check machine power, recipe inputs and output space.
+DIAG_OK repair-9 progress=80 Active Mekanism machine mekanism:machineblock MINIMUM 1 active for 1200 ticks | 80 / 1200 [6%] | Current: 1 active | MINIMUM 1 active | 1123 / 1200 ticks left
+DIAG_OK repair-10 progress=0 AE2 · Stored items minecraft:iron_ingot MINIMUM 128 items for 1200 ticks | 0 / 1200 [0%] | Current: 0 items | MINIMUM 128 items | 1200 / 1200 ticks left | Add matching items to ME storage.
+DIAG_OK repair-11 progress=80 AE2 · Stored items minecraft:iron_ingot MINIMUM 128 items for 1200 ticks | 80 / 1200 [6%] | Current: 192 items | MINIMUM 128 items | 1117 / 1200 ticks left
+DIAG_OK repair-12 progress=0 Refined Storage · Installed disks by type refinedstorage:storage_disk@1 MINIMUM 2 disks for 1200 ticks | 0 / 1200 [0%] | Current: 0 disks | MINIMUM 2 disks | 1200 / 1200 ticks left | Install matching disks in a connected drive.
+DIAG_OK repair-13 progress=80 Refined Storage · Installed disks by type refinedstorage:storage_disk@1 MINIMUM 2 disks for 1200 ticks | 80 / 1200 [6%] | Current: 3 disks | MINIMUM 2 disks | 1107 / 1200 ticks left
+DIAG_SEND 1 /questweft deliver 3 11330000-0000-4000-8000-000000000001
+DIAG_DUPLICATE_ACK 1
+PAIR_RIVAL_OK bread=8 xp=0
+Rival 6635524 Rotation speed (RPM) create:millstone MINIMUM 16 RPM for 1200 ticks | 0 / 1200 [0%] | Use your linker on a target.
+Rival 6635525 Active Mekanism machine mekanism:machineblock MINIMUM 1 active for 1200 ticks | 0 / 1200 [0%] | Use your linker on a target.
+Rival 6635526 AE2 · Stored items minecraft:iron_ingot MINIMUM 128 items for 1200 ticks | 0 / 1200 [0%] | Use your linker on a target.
+Rival 6635527 Refined Storage · Installed disks by type refinedstorage:storage_disk@1 MINIMUM 2 disks for 1200 ticks | 0 / 1200 [0%] | Use your linker on a target.
+Rival 6635528 Refined Storage · Storage network online MINIMUM 1 online for 1200 ticks | 0 / 1200 [0%] | Use your linker on a target.
+Rival 6635529 Formed Induction Matrix MINIMUM 1 for 1200 ticks | 0 / 1200 [0%] | Use your linker on a target.
+Rival 6635523 Item stock minecraft:bread MINIMUM 64 items for 1200 ticks | 0 / 1200 [0%] | Use your linker on a target.
+Saved 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 alpha bread XP progress claims (5, 7, 3, [6635532])
+Saved 825aeb94-1e3d-361c-9365-6e51a5ac3ebb rival bread XP progress claims (8, 0, 0, [])
+17573e0c3b2ff9d071a719a06a84c8cd89ca26d1ea3bd7f6e9f3842c4df88ea1 Ce6I4WUE.jar
+ebdf868db673b2a22233e5e08e7c14ad937b10e2997c4c28a4511ffdd2544f8d KDvYkUg3.jar
+315fb3b2109ab44371766de5f37aeaa1d940e2e560cdfece1741387b34afe288 KPid9MeX.jar
+2bc1f1b8601abd40180eab9666e34a947d1be9e9b878ffd788d4b44e7713313c OFVYKsAk.jar
+e7f7fbf6caaf6206dbd958fb8f9185f874a405289e62ae3e97209b455a89fb1a applied-energistics-2-223794.jar
+b59b62420f3659f354a490c4d256d42d267111d42af86ca20fafc09980708e8a diagnostics.jar
+623fc574f0227fec6cc9e26c3879a605f9b4499c0078ff085291901a5495a6ac ftb-library-237167.jar
+3f6a674ac0d8678fd0b127e6930199f32848fe47d1689e44c72976bfb24c7385 ftb-quests-289412.jar
+cdffbb810f75db50afce9681374f0604e4c1ed2dcfe768cff5b4e17d5384166b item-filters-309674.jar
+1539b9c706519c5bd6e1dcc84fdb6fd7169888296de279187cc86c5a29ed03e7 melonlib-1027035.jar
+9293907825d431db479afd87fcc70b5d09b672231c2f66db2f41e74de02e4891 mysticallib-277064.jar
+823da533a36495974ee6b15fc6df64fc5c85d19e6ab58f9e24e3cdcfcbc2b021 questweft-create-forge-1.12.2-0.0.1.jar
+8dabebad6b8b55dc238365504da91cb1f3f11b6f565f65ba46f634f986cafd8d questweft-forge-1.12.2-0.0.1.jar
+a77d9569f97d72bfdfa95e9e23019a01b25f12e132102fa6dde4813dfe375506 questweft-mekanism-forge-1.12.2-0.0.1.jar
+8f2f9e8a0da3c226b747d7ad287003deb65129f53f03e258c40644d279c6da73 questweft_ae2-forge-1.12.2-0.0.1.jar
+d6d228676eade25f6acc2f4244b70a0d7dda97eb36a7bd1eb85a60a7ed321b0f questweft_refined_storage-forge-1.12.2-0.0.1.jar
+9d981b198310033ca4d4e2c3b1810353299b4158178222a2e775625cc5f7e257 repairs.jar

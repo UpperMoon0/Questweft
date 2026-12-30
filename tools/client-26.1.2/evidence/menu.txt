@@ -1,0 +1,58 @@
+CLIENT26_PASS saved=4
+CLIENT26_PASS non-op=825aeb94-1e3d-361c-9365-6e51a5ac3ebb
+EDIT_PERMISSION permission level: GAMEMASTERS editing=true
+EDIT_RETAINED absent_provider:bread 33 1200
+EDIT_CATALOG @minecraft Bread minecraft:bread
+EDIT_CATALOG @minecraft Barrel minecraft:barrel
+EDIT_CATALOG @refinedstorage 1k Storage Disk refinedstorage:1k_storage_disk
+EDIT_MENU Questweft cursor 328.5,143.0 choices [FTB Quests, Questweft, Refined Storage, Image]
+EDIT_MENU Items in stock cursor 477.0,279.0 choices [Compound objective, Items manufactured, Fluid produced (mB), Energy generated (FE), Energy consumed (FE), Items transferred (gross), Items surrendered to an order, Hand in items (/questweft deliver), Personal hand-in (/questweft personal <task-id> <amount>), Best conversion efficiency (basis points), Items in stock, Fluid stored (mB), Next Page, Back]
+EDIT_MENU FTB Quests cursor 524.5,285.0 choices [FTB Quests, Questweft, Refined Storage]
+EDIT_MENU Next Page cursor 568.0,375.0 choices [Item, Custom, XP Levels, Visit Dimension, Stat, Kill Entity, Location, Checkmark, Advancement, Observation, Visit Biome, Find Structure, Next Page, Back]
+EDIT_MENU Previous Page cursor 591.0,375.0 choices [Stage, Fluid, Interaction, Forge Energy, Previous Page, Back]
+EDIT_MENU Back cursor 590.0,388.0 choices [Item, Custom, XP Levels, Visit Dimension, Stat, Kill Entity, Location, Checkmark, Advancement, Observation, Visit Biome, Find Structure, Next Page, Back]
+EDIT_MENU Questweft cursor 495.5,143.0 choices [FTB Quests, Questweft, Refined Storage, Image]
+EDIT_MENU Next Page cursor 477.0,305.0 choices [Compound objective, Items manufactured, Fluid produced (mB), Energy generated (FE), Energy consumed (FE), Items transferred (gross), Items surrendered to an order, Hand in items (/questweft deliver), Personal hand-in (/questweft personal <task-id> <amount>), Best conversion efficiency (basis points), Items in stock, Fluid stored (mB), Next Page, Back]
+EDIT_MENU Loaded infrastructure cursor 541.5,324.0 choices [Stored energy (FE), Loaded infrastructure, Previous Page, Back]
+EDIT_MENU Refined Storage cursor 328.5,308.0 choices [FTB Quests, Questweft, Refined Storage, Image]
+EDIT_MENU Refined Storage · Storage network online cursor 458.0,271.0 choices [Refined Storage · Internal autocrafts, Refined Storage · Completed internal orders, Refined Storage · Items imported (last 20 ticks), Refined Storage · Items exported (last 20 ticks), Refined Storage · Storage network online, Refined Storage · Stored energy (FE), Refined Storage · Energy capacity (FE), Refined Storage · Listed crafting tasks, Refined Storage · Active wireless transmitters, Refined Storage · Active network nodes, Refined Storage · Active controllers, Refined Storage · Active external storage nodes, Next Page, Back]
+EDIT_MENU Refined Storage cursor 495.5,308.0 choices [FTB Quests, Questweft, Refined Storage, Image]
+EDIT_MENU Next Page cursor 504.0,375.0 choices [Refined Storage · Internal autocrafts, Refined Storage · Completed internal orders, Refined Storage · Items imported (last 20 ticks), Refined Storage · Items exported (last 20 ticks), Refined Storage · Storage network online, Refined Storage · Stored energy (FE), Refined Storage · Energy capacity (FE), Refined Storage · Listed crafting tasks, Refined Storage · Active wireless transmitters, Refined Storage · Active network nodes, Refined Storage · Active controllers, Refined Storage · Active external storage nodes, Next Page, Back]
+EDIT_MENU Refined Storage · Disk utilization by type (%) cursor 516.5,362.0 choices [Refined Storage · Active pattern providers, Refined Storage · Active importers, Refined Storage · Active exporters, Refined Storage · Active idle demand (FE/t), Refined Storage · Stored items, Refined Storage · Stored fluid (mB), Refined Storage · Patterns for item, Refined Storage · Installed disks by type, Refined Storage · Used disk space by type, Refined Storage · Disk capacity by type, Refined Storage · Disk utilization by type (%), Previous Page, Back]
+chapter-menu.png 19670ddaac2e5526dd2301bd91e7ca43f97506a94fe14cf097acea3a117da82a
+stock-page.png 5337208a9f425a65a5bda49571b9399015ec971715f2b7602be7091e7407b953
+infrastructure-page.png 30efb7105ef446932116fa332334e720d72e9b70a0a3eadb7420148d94b3e96d
+missing-provider.png c3baf89663579c8d796f3b18786e232d03f40d6e99c1860396b2ee125afd6a09
+Saved chapter 325d4aca344f70b687602d2e62014bec08ab304ad3a95b204ad09e5dda85d31d
+EDIT_REJECTED questweft:items minecraft:bread@invalid
+EDIT_PREVIEW questweft:items ≥ 33 items bread for 1200 ticks
+EDIT_RECEIVED WeftA questweft:items Items in stock ≥ 33 items bread for 1200 ticks
+EDIT_RECEIVED WeftB questweft:items Items in stock ≥ 33 items bread for 1200 ticks
+EDIT_SAVED 0 -1.5,-2.5 task=4813849684081491739
+objective-0.png 905506f706e85579fb6adcaccbafadf34390e23824a5f8dd5688034efa361d1b
+EDIT_READING questweft:items phase=0 progress=0 [1200 of 1200 ticks left · Grace remaining 0 ticks, Current 32 items · Target 33 items, Check the selected item and the input side.]
+EDIT_READING questweft:items phase=1 progress=20 [1168 of 1200 ticks left · Grace remaining 0 ticks, Current 34 items · Target 33 items]
+EDIT_REJECTED questweft:infrastructure minecraft:stone
+EDIT_PREVIEW questweft:infrastructure ≥ 1 barrel for 1200 ticks
+EDIT_RECEIVED WeftA questweft:infrastructure Loaded infrastructure ≥ 1 barrel for 1200 ticks
+EDIT_RECEIVED WeftB questweft:infrastructure Loaded infrastructure ≥ 1 barrel for 1200 ticks
+EDIT_SAVED 1 4.5,-2.5 task=2327680011901289027
+objective-1.png 2448af9fcd7ed9156a6d959cf6d2759d263c4d354e800d43f81abee354693643
+EDIT_READING questweft:infrastructure phase=2 progress=0 [1200 of 1200 ticks left · Grace remaining 0 ticks, No reading. Check the target, filter and input side.]
+EDIT_READING questweft:infrastructure phase=3 progress=20 [1167 of 1200 ticks left · Grace remaining 0 ticks, Current 1 · Target 1]
+EDIT_REJECTED questweft_refined_storage:online minecraft:bread
+EDIT_PREVIEW questweft_refined_storage:online ≥ 1 network for 1200 ticks
+EDIT_RECEIVED WeftA questweft_refined_storage:online Refined Storage · Storage network online ≥ 1 network for 1200 ticks
+EDIT_RECEIVED WeftB questweft_refined_storage:online Refined Storage · Storage network online ≥ 1 network for 1200 ticks
+EDIT_SAVED 2 -1.5,2.5 task=2109541324858632295
+objective-2.png 65fe56809e6a64cc5ac038ef71daae4f1c1f2101078134b812e106478fe3ef12
+EDIT_READING questweft_refined_storage:online phase=4 progress=0 [1200 of 1200 ticks left · Grace remaining 0 ticks, Network unavailable. Check power and reconnect the device.]
+EDIT_READING questweft_refined_storage:online phase=5 progress=20 [1169 of 1200 ticks left · Grace remaining 0 ticks, Current 1 network · Target 1 network]
+EDIT_REJECTED questweft_refined_storage:disk_percent minecraft:bread
+EDIT_PREVIEW questweft_refined_storage:disk_percent ≥ 33% refinedstorage:1k_storage_disk for 1200 ticks
+EDIT_RECEIVED WeftA questweft_refined_storage:disk_percent Refined Storage · Disk utilization by type (%) ≥ 33% refinedstorage:1k_storage_disk for 1200 ticks
+EDIT_RECEIVED WeftB questweft_refined_storage:disk_percent Refined Storage · Disk utilization by type (%) ≥ 33% refinedstorage:1k_storage_disk for 1200 ticks
+EDIT_SAVED 3 4.5,2.5 task=7367662512542992876
+objective-3.png 0a499b2434a2afd6692a4d854ce58cef6d7cfdf06cbf314d39274b99b7e3c034
+EDIT_READING questweft_refined_storage:disk_percent phase=6 progress=0 [1200 of 1200 ticks left · Grace remaining 0 ticks, Current 0% · Target 33%, Check the disk type and route more resources into the drive.]
+EDIT_READING questweft_refined_storage:disk_percent phase=7 progress=20 [1167 of 1200 ticks left · Grace remaining 0 ticks, Current 50% · Target 33%]

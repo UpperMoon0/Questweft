@@ -1,0 +1,42 @@
+CLIENT26_PASS saved=4
+CLIENT26_PASS non-op=825aeb94-1e3d-361c-9365-6e51a5ac3ebb
+EDIT_PERMISSION permission level: GAMEMASTERS editing=true
+EDIT_RETAINED absent_provider:bread 33 1200
+EDIT_CATALOG @minecraft Bread minecraft:bread
+EDIT_CATALOG @minecraft Barrel minecraft:barrel
+EDIT_CATALOG @refinedstorage 1k Storage Disk refinedstorage:1k_storage_disk
+chapter-menu.png 05eff1db01653f047abefedcbe3f06c62acfed83153bfbc06f117ad5af3abb56
+missing-provider.png 5fec09ce38f73fc467ec0bc6c8945f6dbd7b982f2c53019a8d9a42e98a9d4a57
+Saved chapter 1d139fd88e4bead17c7c50cbe0b5020135f640f6e02af05d7303d6bde65178f2
+EDIT_REJECTED questweft:items minecraft:bread@invalid
+EDIT_PREVIEW questweft:items ≥ 33 items bread for 1200 ticks
+EDIT_RECEIVED WeftA questweft:items Items in stock ≥ 33 items bread for 1200 ticks
+EDIT_RECEIVED WeftB questweft:items Items in stock ≥ 33 items bread for 1200 ticks
+EDIT_SAVED 0 -1.5,-2.5 task=6013883822513764908
+objective-0.png 23da16b54b723b2e2a92f918f6aa87ccf61b4da8c7a74f92c4529ff5d6cb9cdf
+EDIT_READING questweft:items phase=0 progress=0 [1200 of 1200 ticks left · Grace remaining 0 ticks, Current 32 items · Target 33 items, Check the selected item and the input side.]
+EDIT_READING questweft:items phase=1 progress=20 [1165 of 1200 ticks left · Grace remaining 0 ticks, Current 34 items · Target 33 items]
+EDIT_REJECTED questweft:infrastructure minecraft:stone
+EDIT_PREVIEW questweft:infrastructure ≥ 1 barrel for 1200 ticks
+EDIT_RECEIVED WeftA questweft:infrastructure Loaded infrastructure ≥ 1 barrel for 1200 ticks
+EDIT_RECEIVED WeftB questweft:infrastructure Loaded infrastructure ≥ 1 barrel for 1200 ticks
+EDIT_SAVED 1 4.5,-2.5 task=5460660789780695007
+objective-1.png 0c24c281de9238ea4dc102d1c1560a70f99ec02c1df4c55b1c0cac526f09d195
+EDIT_READING questweft:infrastructure phase=2 progress=0 [1200 of 1200 ticks left · Grace remaining 0 ticks, No reading. Check the target, filter and input side.]
+EDIT_READING questweft:infrastructure phase=3 progress=20 [1167 of 1200 ticks left · Grace remaining 0 ticks, Current 1 · Target 1]
+EDIT_REJECTED questweft_refined_storage:online minecraft:bread
+EDIT_PREVIEW questweft_refined_storage:online ≥ 1 network for 1200 ticks
+EDIT_RECEIVED WeftA questweft_refined_storage:online Refined Storage · Storage network online ≥ 1 network for 1200 ticks
+EDIT_RECEIVED WeftB questweft_refined_storage:online Refined Storage · Storage network online ≥ 1 network for 1200 ticks
+EDIT_SAVED 2 -1.5,2.5 task=3117123437894806190
+objective-2.png 0b2ab552d8d276f104e3b45691f6f1bd1c8f84e0b6a4ac190a9736bce6bce70f
+EDIT_READING questweft_refined_storage:online phase=4 progress=0 [1200 of 1200 ticks left · Grace remaining 0 ticks, Network unavailable. Check power and reconnect the device.]
+EDIT_READING questweft_refined_storage:online phase=5 progress=20 [1169 of 1200 ticks left · Grace remaining 0 ticks, Current 1 network · Target 1 network]
+EDIT_REJECTED questweft_refined_storage:disk_percent minecraft:bread
+EDIT_PREVIEW questweft_refined_storage:disk_percent ≥ 33% refinedstorage:1k_storage_disk for 1200 ticks
+EDIT_RECEIVED WeftA questweft_refined_storage:disk_percent Refined Storage · Disk utilization by type (%) ≥ 33% refinedstorage:1k_storage_disk for 1200 ticks
+EDIT_RECEIVED WeftB questweft_refined_storage:disk_percent Refined Storage · Disk utilization by type (%) ≥ 33% refinedstorage:1k_storage_disk for 1200 ticks
+EDIT_SAVED 3 4.5,2.5 task=6839204228581426035
+objective-3.png 08a23b80a048dd3f73cdb342a4a376c8c2ef0e7d57fdf3fbbc857f5f284b1bbe
+EDIT_READING questweft_refined_storage:disk_percent phase=6 progress=0 [1200 of 1200 ticks left · Grace remaining 0 ticks, Current 0% · Target 33%, Check the disk type and route more resources into the drive.]
+EDIT_READING questweft_refined_storage:disk_percent phase=7 progress=20 [1166 of 1200 ticks left · Grace remaining 0 ticks, Current 50% · Target 33%]

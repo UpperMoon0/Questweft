@@ -1,0 +1,6 @@
+WEFT_CHUNK_READY 36
+QUESTWEFT_STORAGE before {"mode":"both","aeBusy":true,"rsBusy":true,"sticks":0,"nuggets":0,"aeCredit":0,"rsCredit":0,"rival":0,"aeUptime":3,"rsUptime":3,"aeDelivered":0,"rsDelivered":0,"rsOrder":"a7d997d1-eb73-4440-b95d-327607a1ba52"}
+QUESTWEFT_STORAGE finish {"mode":"both","aeBusy":false,"rsBusy":false,"sticks":64,"nuggets":81,"aeCredit":1,"rsCredit":1,"rival":0,"aeUptime":304,"rsUptime":304,"aeDelivered":64,"rsDelivered":81,"rsOrder":""}
+WEFT_TOTAL 23 60 23 60 0
+QUESTWEFT_STORAGE finish {"mode":"both","aeBusy":false,"rsBusy":false,"sticks":64,"nuggets":81,"aeCredit":1,"rsCredit":1,"rival":0,"aeUptime":6039,"rsUptime":6039,"aeDelivered":64,"rsDelivered":81,"rsOrder":""}
+WEFT_LOAD_COMPLETE 2

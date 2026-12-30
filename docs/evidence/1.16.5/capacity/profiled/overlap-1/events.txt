@@ -1,0 +1,9 @@
+[19:39:40] [Server thread/INFO] [minecraft/DedicatedServer]: WeftA joined the game
+[19:39:42] [Server thread/INFO] [minecraft/DedicatedServer]: WeftB joined the game
+[19:39:55] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:pre:235]: WEFT_CHUNK_READY 30
+[19:43:10] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:348]: WEFT_GRID questweft_ae2:online ticks=3620 rival=0
+[19:43:10] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:348]: WEFT_GRID questweft_refined_storage:online ticks=3620 rival=0
+[19:43:10] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:348]: WEFT_GRID questweft_ae2:online ticks=3620 rival=0
+[19:43:10] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:348]: WEFT_GRID questweft_refined_storage:online ticks=3620 rival=0
+WEFT_TOTAL 14 36 14 36 0
+[19:43:19] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:376]: WEFT_LOAD_COMPLETE 2

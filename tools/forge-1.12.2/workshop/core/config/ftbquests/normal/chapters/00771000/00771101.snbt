@@ -1,0 +1,8 @@
+{
+  title:"Stock six loaves across linked chests",
+  x:-2.0d, y:-1.0d,
+  tasks:[{
+    uid:"00771201",type:"questweft:items",
+    scope:"LINKED",aggregation:"SUM",filter:"minecraft:bread",threshold:6L,interval:5
+  }]
+}

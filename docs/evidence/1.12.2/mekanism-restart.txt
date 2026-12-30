@@ -1,0 +1,18 @@
+[14:07:31] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.FactoryFixture:snapshot:111]: FACTORY force loaded t=0 pending=6 ingots=0 team=0 rival=0 lanes=[0, 0, 0] slot8=64xtile.dirt@0
+[14:07:44] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.FactoryFixture:snapshot:111]: FACTORY force blocked t=250 pending=4 ingots=2 team=2 rival=0 lanes=[0, 50, 50] slot8=64xtile.dirt@0
+[14:07:44] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.FactoryFixture:save:123]: FACTORY force saveNs=44201907
+[14:07:57] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.FactoryFixture:snapshot:111]: FACTORY resume loaded t=0 pending=4 ingots=2 team=2 rival=0 lanes=[0, 50, 50] slot8=64xtile.dirt@0
+[14:07:57] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.FactoryFixture:snapshot:111]: FACTORY resume blocked t=250 pending=4 ingots=2 team=2 rival=0 lanes=[0, 50, 50] slot8=64xtile.dirt@0
+[14:08:17] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.FactoryFixture:snapshot:111]: FACTORY resume drained t=660 pending=0 ingots=6 team=6 rival=0 lanes=[0, 0, 0] slot8=2xitem.ingotIron@0
+[14:08:17] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.FactoryFixture:tick:266]: FACTORY PASS resume
+[14:08:33] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.FactoryFixture:snapshot:111]: FACTORY clean loaded t=0 pending=6 ingots=0 team=0 rival=0 lanes=[0, 0, 0] slot8=64xtile.dirt@0
+[14:08:45] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.FactoryFixture:snapshot:111]: FACTORY clean blocked t=250 pending=4 ingots=2 team=2 rival=0 lanes=[0, 50, 50] slot8=64xtile.dirt@0
+[14:08:46] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.FactoryFixture:save:123]: FACTORY clean saveNs=65556196
+[14:09:00] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.FactoryFixture:snapshot:111]: FACTORY resume loaded t=0 pending=4 ingots=2 team=2 rival=0 lanes=[0, 50, 50] slot8=64xtile.dirt@0
+[14:09:00] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.FactoryFixture:snapshot:111]: FACTORY resume blocked t=250 pending=4 ingots=2 team=2 rival=0 lanes=[0, 50, 50] slot8=64xtile.dirt@0
+[14:09:20] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.FactoryFixture:snapshot:111]: FACTORY resume drained t=660 pending=0 ingots=6 team=6 rival=0 lanes=[0, 0, 0] slot8=2xitem.ingotIron@0
+[14:09:20] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.FactoryFixture:tick:266]: FACTORY PASS resume
+[14:09:44] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.FactoryFixture:snapshot:111]: FACTORY baseline loaded t=0 pending=6 ingots=0 team=0 rival=0 lanes=[0, 0, 0] slot8=64xtile.dirt@0
+[14:09:56] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.FactoryFixture:snapshot:111]: FACTORY baseline blocked t=250 pending=4 ingots=2 team=2 rival=0 lanes=[0, 50, 50] slot8=64xtile.dirt@0
+[14:10:16] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.FactoryFixture:snapshot:111]: FACTORY baseline drained t=660 pending=0 ingots=6 team=6 rival=0 lanes=[0, 0, 0] slot8=2xitem.ingotIron@0
+[14:10:16] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.FactoryFixture:tick:266]: FACTORY PASS baseline

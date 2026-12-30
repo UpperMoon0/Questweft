@@ -1,0 +1,16 @@
+{
+    id: "000000000072B020"
+    filename: "000000000072B020"
+    title: "Compact iron"
+    quests: [{
+        id: "000000000072B021"
+        tasks: [{
+            id: "000000000072B121"
+            type: "policy_example:batch"
+            scope: "LINKED"
+            input: "minecraft:iron_ingot"
+            output: "minecraft:iron_block"
+            count: 2L
+        }]
+    }]
+}

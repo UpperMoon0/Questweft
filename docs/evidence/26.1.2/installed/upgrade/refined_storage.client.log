@@ -1,0 +1,12 @@
+7bbdb0b1-1967-335b-be5d-3c1a10fe3328 payment f3e2ff9f-4bab-3679-b4db-bbeb828ad3ea ('7bbdb0b1-1967-335b-be5d-3c1a10fe3328', '7bbdb0b1-1967-335b-be5d-3c1a10fe3328', 7671810, 7671811, 'minecraft:bread', 3, 0, 'SETTLED')
+Host save: 5 bread, 3 personal, 7 XP. Team: "7671811": 3,
+Identical audited balances and operation before and after reopening.
+[04:16:15] [Server thread/INFO] [minecraft/MinecraftServer]: WeftA joined the game
+[04:16:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your hand-in: 3 / 3. XP on completion: 7.
+[04:17:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Existing operation. No new payment attempted.
+[04:17:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your hand-in: 3 / 3. XP on completion: 7.
+[04:17:11] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[04:19:47] [Server thread/INFO] [minecraft/MinecraftServer]: WeftA joined the game
+[04:20:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Existing operation. No new payment attempted.
+[04:20:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your hand-in: 3 / 3. XP on completion: 7.
+[04:20:20] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server

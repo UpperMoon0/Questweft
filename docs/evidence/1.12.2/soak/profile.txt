@@ -1,0 +1,49 @@
+17573e0c3b2ff9d071a719a06a84c8cd89ca26d1ea3bd7f6e9f3842c4df88ea1 Ce6I4WUE.jar
+ebdf868db673b2a22233e5e08e7c14ad937b10e2997c4c28a4511ffdd2544f8d KDvYkUg3.jar
+315fb3b2109ab44371766de5f37aeaa1d940e2e560cdfece1741387b34afe288 KPid9MeX.jar
+2bc1f1b8601abd40180eab9666e34a947d1be9e9b878ffd788d4b44e7713313c OFVYKsAk.jar
+e7f7fbf6caaf6206dbd958fb8f9185f874a405289e62ae3e97209b455a89fb1a applied-energistics-2-223794.jar
+623fc574f0227fec6cc9e26c3879a605f9b4499c0078ff085291901a5495a6ac ftb-library-237167.jar
+3f6a674ac0d8678fd0b127e6930199f32848fe47d1689e44c72976bfb24c7385 ftb-quests-289412.jar
+e458fe39aba9ba28122496e54f826e4f61df515ed1f8d0c70cc9e56f67a5404a ftb-utilities-237102.jar
+cdffbb810f75db50afce9681374f0604e4c1ed2dcfe768cff5b4e17d5384166b item-filters-309674.jar
+1539b9c706519c5bd6e1dcc84fdb6fd7169888296de279187cc86c5a29ed03e7 melonlib-1027035.jar
+9293907825d431db479afd87fcc70b5d09b672231c2f66db2f41e74de02e4891 mysticallib-277064.jar
+d5044412a0c400f6f2d9c3ffc955e75d910f46a393e6c905224bbfe0732346b7 packbench.jar
+fc4efdc8a78d424b1b46fb98560152c287f7d2b56e36b9e15990ef0be52dc2c9 questweft-create-forge-1.12.2-0.0.1.jar
+254003758bca026a85630cf63e1df9b13ce7ee3db76abaf3abf5f48509551ad6 questweft-forge-1.12.2-0.0.1.jar
+839196d2a8ee88190cdbf5e75c3e3d8bba53e1441b0859ca26ce86e79cb884f3 questweft-mekanism-forge-1.12.2-0.0.1.jar
+8100df08ab9c5473a233e45f1f9ed486a41a9b36e738aa71c472557be9217d37 questweft_ae2-forge-1.12.2-0.0.1.jar
+0db7e3cd794fd2f2c85867793f48ac55e54c3f165bfde6f95b677bc503fbd423 questweft_refined_storage-forge-1.12.2-0.0.1.jar
+0e95472fd838f95a6eb59ac19ca20ad008c737b120b96f19d40d10d37513e518 storage.jar
+WeftA client progress [0, 6, 15, 24, 33]
+WeftB client progress [9, 18, 27]
+ticks 2400 median_ms 10.192178 p95_ms 62.384137 p99_ms 316.744479 max_ms 1163.366976 over50 166
+slowest samples (index from one, ms) [(2028, 1163.366976), (956, 1020.643788), (1357, 921.876047), (1, 713.436294), (1410, 666.32851), (1208, 659.521474), (2282, 647.75417), (1259, 619.142131), (2329, 596.200113), (1064, 588.353965)]
+[04:45:49] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.PackBench:tick:411]: SOAK WeftA 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=51
+[04:45:49] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.PackBench:tick:411]: SOAK WeftB 825aeb94-1e3d-361c-9365-6e51a5ac3ebb team=52
+[04:46:05] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.PackBench:logistics:83]: SOAK transfer tick=250 received=4 source=0
+[04:46:15] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.PackBench:logistics:83]: SOAK transfer tick=450 received=4 source=0
+[04:46:27] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.PackBench:loadTick:259]: SOAK tick=600 heap=357449816 subs=16 ingots=12 string=24 team=6 rival=6 hold=580 packets=458
+[04:46:28] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.PackBench:logistics:83]: SOAK transfer tick=650 received=4 source=0
+[04:46:38] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.PackBench:logistics:83]: SOAK transfer tick=850 received=4 source=0
+[04:46:48] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.PackBench:logistics:83]: SOAK transfer tick=1050 received=4 source=0
+[04:46:58] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.PackBench:loadTick:259]: SOAK tick=1200 heap=350221328 subs=16 ingots=30 string=48 team=15 rival=15 hold=1180 packets=968
+[04:46:58] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.PackBench:logistics:83]: SOAK transfer tick=1250 received=4 source=0
+[04:47:08] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.PackBench:logistics:83]: SOAK transfer tick=1450 received=4 source=0
+[04:47:18] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.PackBench:logistics:83]: SOAK transfer tick=1650 received=4 source=0
+[04:47:27] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.PackBench:loadTick:259]: SOAK tick=1800 heap=350297576 subs=16 ingots=48 string=72 team=24 rival=24 hold=1780 packets=1478
+[04:47:28] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.PackBench:logistics:83]: SOAK transfer tick=1850 received=4 source=0
+[04:47:38] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.PackBench:logistics:83]: SOAK transfer tick=2050 received=4 source=0
+[04:47:48] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.PackBench:logistics:83]: SOAK transfer tick=2250 received=4 source=0
+[04:48:01] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.PackBench:loadTick:259]: SOAK tick=2400 heap=349847760 subs=16 ingots=66 string=96 team=33 rival=33 hold=2380 packets=1988
+[04:48:02] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.PackBench:save:121]: PACKBENCH 2 saveNs=438511657
+[04:48:02] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.PackBench:logistics:83]: SOAK transfer tick=2450 received=4 source=0
+[04:48:02] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.PackBench:loadTick:281]: SOAK transported=48 total=66 team=33 rival=33 primary=100
+[04:48:02] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.PackBench:ledger:377]: PACKBENCH 2 gold=36 iron=36 string=4 ftbWrites=2038 updates=2038 encoded=2038 payloadBytes=20016
+[04:48:05] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.PackBench:loadTick:284]: PACKBENCH 2 team=33 rival=33 polls=39184 active=16 heapBytes=350208056 connections=2
+[04:48:05] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.PackBench:save:121]: PACKBENCH 2 saveNs=191539519
+[04:48:06] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.PackBench:loadTick:300]: PACKBENCH 2 initialLoaded=true forced=0 idle=0
+[04:48:10] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.PackBench:loadTick:312]: PACKBENCH PASS teams=2 idle=0 forced=0 loaded=false heapBytes=349110024
+[04:48:10] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.PackBench:loadTick:313]: SOAK weakCleared=true
+post-GC bytes, last minus first -7602056 range 7602056

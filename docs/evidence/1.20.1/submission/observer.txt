@@ -1,0 +1,40 @@
+OBSERVER_READY seven saved tasks
+OBSERVER_LOGIN 825aeb94-1e3d-361c-9365-6e51a5ac3ebb
+OBSERVER_SERVER 0 questweft:items physical=5 status=VALUE progress=0
+OBSERVER_SERVER 1 questweft:items physical=48 status=VALUE progress=1
+OBSERVER_SERVER 2 questweft:infrastructure physical=-1 status=LINK progress=0
+OBSERVER_SERVER 3 questweft:infrastructure physical=1 status=VALUE progress=1
+OBSERVER_SERVER 4 questweft_ae2:online physical=-1 status=NETWORK progress=0
+OBSERVER_SERVER 5 questweft_ae2:online physical=1 status=VALUE progress=1
+OBSERVER_SERVER 6 questweft_refined_storage:online physical=-1 status=NETWORK progress=0
+OBSERVER_SERVER 7 questweft_refined_storage:online physical=1 status=VALUE progress=1
+OBSERVER_SERVER 8 questweft_refined_storage:disk_percent physical=0 status=VALUE progress=0
+AUTHOR_DISK bread=500 capacity=1000
+OBSERVER_SERVER 9 questweft_refined_storage:disk_percent physical=50 status=VALUE progress=1
+OBSERVER_SERVER 10 questweft_create:rpm physical=16 status=VALUE progress=0
+OBSERVER_SERVER 11 questweft_create:rpm physical=64 status=VALUE progress=1
+OBSERVER_SERVER 12 questweft_mekanism:machine_active physical=0 status=VALUE progress=0
+OBSERVER_SERVER 13 questweft_mekanism:machine_active physical=1 status=VALUE progress=1
+OBSERVER_PASS 7 titles and 14 readings
+[15:12:32] [Server thread/INFO] [minecraft/GameTestServer]: All 1 required tests passed :)
+OBSERVER_TITLE 19A2EE1584EF094F Items in stock ≥ 33 items bread for 1200 ticks
+OBSERVER_VIEW 0 Items in stock ≥ 33 items bread for 1200 ticks / 0:00 / 1:00 [0%] / 1200 of 1200 ticks left · Grace remaining 100 ticks / Current 5 items · Target 33 items / Check the selected item and the input side.
+OBSERVER_VIEW 1 Items in stock ≥ 33 items bread for 1200 ticks / 0:00 / 1:00 [1%] / 1199 of 1200 ticks left · Grace remaining 100 ticks / Current 48 items · Target 33 items
+OBSERVER_TITLE 435BD76B7D6451AA Loaded infrastructure ≥ 1 barrel for 1200 ticks
+OBSERVER_VIEW 2 Loaded infrastructure ≥ 1 barrel for 1200 ticks / 0:00 / 1:00 [0%] / 1200 of 1200 ticks left · Grace remaining 0 ticks / Missing target. Use the linker on the machine.
+OBSERVER_VIEW 3 Loaded infrastructure ≥ 1 barrel for 1200 ticks / 0:00 / 1:00 [1%] / 1196 of 1200 ticks left · Grace remaining 0 ticks / Current 1 · Target 1
+OBSERVER_TITLE 53B104318990F716 AE2 · ME network online ≥ 1 network for 1200 ticks
+OBSERVER_VIEW 4 AE2 · ME network online ≥ 1 network for 1200 ticks / 0:00 / 1:00 [0%] / 1200 of 1200 ticks left · Grace remaining 0 ticks / Network unavailable. Check power and reconnect the device.
+OBSERVER_VIEW 5 AE2 · ME network online ≥ 1 network for 1200 ticks / 0:00 / 1:00 [1%] / 1191 of 1200 ticks left · Grace remaining 0 ticks / Current 1 network · Target 1 network
+OBSERVER_TITLE 59E72AFA5C92125A Refined Storage · Storage network online ≥ 1 network for 1200 ticks
+OBSERVER_VIEW 6 Refined Storage · Storage network online ≥ 1 network for 1200 ticks / 0:00 / 1:00 [0%] / 1200 of 1200 ticks left · Grace remaining 0 ticks / Network unavailable. Check power and reconnect the device.
+OBSERVER_VIEW 7 Refined Storage · Storage network online ≥ 1 network for 1200 ticks / 0:00 / 1:00 [1%] / 1199 of 1200 ticks left · Grace remaining 0 ticks / Current 1 network · Target 1 network
+OBSERVER_TITLE 7BEE388F4621214D Refined Storage · Disk utilization by type (%) ≥ 33% refinedstorage:1k_storage_disk for 1200 ticks
+OBSERVER_VIEW 8 Refined Storage · Disk utilization by type (%) ≥ 33% refinedstorage:1k_storage_disk for 1200 ticks / 0:00 / 1:00 [0%] / 1200 of 1200 ticks left · Grace remaining 0 ticks / Current 0% · Target 33% / Check the disk type and route more resources into the drive.
+OBSERVER_VIEW 9 Refined Storage · Disk utilization by type (%) ≥ 33% refinedstorage:1k_storage_disk for 1200 ticks / 0:00 / 1:00 [1%] / 1197 of 1200 ticks left · Grace remaining 0 ticks / Current 50% · Target 33%
+OBSERVER_TITLE 1FAE7FF5E00499B7 Create • Rotation speed (RPM) ≥ 33 RPM create:millstone for 1200 ticks
+OBSERVER_VIEW 10 Create • Rotation speed (RPM) ≥ 33 RPM create:millstone for 1200 ticks / 0:00 / 1:00 [0%] / 1200 of 1200 ticks left · Grace remaining 0 ticks / Current 16 RPM · Target 33 RPM / Check shaft connections, speed and stress capacity.
+OBSERVER_VIEW 11 Create • Rotation speed (RPM) ≥ 33 RPM create:millstone for 1200 ticks / 0:00 / 1:00 [1%] / 1190 of 1200 ticks left · Grace remaining 0 ticks / Current 64 RPM · Target 33 RPM
+OBSERVER_TITLE 23E72E6200EFCB62 Mekanism machine active ≥ 1 mekanism:basic_smelting_factory for 1200 ticks
+OBSERVER_VIEW 12 Mekanism machine active ≥ 1 mekanism:basic_smelting_factory for 1200 ticks / 0:00 / 1:00 [0%] / 1200 of 1200 ticks left · Grace remaining 0 ticks / Current 0 · Target 1
+OBSERVER_VIEW 13 Mekanism machine active ≥ 1 mekanism:basic_smelting_factory for 1200 ticks / 0:00 / 1:00 [1%] / 1198 of 1200 ticks left · Grace remaining 0 ticks / Current 1 · Target 1

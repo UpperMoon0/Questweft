@@ -1,0 +1,9 @@
+Progress packets 83
+Final storage {'mode': 'both', 'aeBusy': False, 'rsBusy': False, 'sticks': 64, 'nuggets': 81, 'aeCredit': 1, 'rsCredit': 1, 'rival': 0, 'aeUptime': 6039, 'rsUptime': 6039, 'aeDelivered': 64, 'rsDelivered': 81, 'rsOrder': ''}
+Peak gravel and iron 23 60
+Packets 726 bytes 14349
+Heap after GC ['437232872', '425401840']
+steady 5990 p50 p95 p99 max ms 10.548 59.185 279.073 3336.928 over50ms 435
+save 5 p50 p95 p99 max ms 267.063 924.61 924.61 924.61 over50ms 5
+reload 5 p50 p95 p99 max ms 18602.751 26322.86 26322.86 26322.86 over50ms 5
+cooldown 10 p50 p95 p99 max ms 5.539 16.575 16.575 16.575 over50ms 0

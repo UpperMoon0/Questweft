@@ -1,0 +1,129 @@
+[client]
+MENU_STEP 0 viewport=480x270
+MENU_PAYMENT hand_in rejected five invalid IDs, saved picker bread
+MENU_PAYMENT personal_hand_in rejected five invalid IDs, saved picker bread
+MENU_STEP 1 viewport=480x270
+MENU_CLICK step=1 x=240 y=135 button=1
+MENU_STEP 2 viewport=480x270
+MENU_BOUNDS x=237 y=15 w=120 h=252 rows=19
+MENU_CLICK step=2 x=297 y=258 button=0
+MENU_STEP 2 viewport=480x270
+MENU_BOUNDS x=157 y=2 w=320 h=265 rows=20
+MENU_CLICK step=2 x=317 y=258 button=0
+MENU_CAPTURE Saved screenshot as menu.png
+MENU_STEP 2 viewport=480x270
+MENU_BOUNDS x=260 y=2 w=217 h=265 rows=20
+MENU_CLICK step=2 x=368 y=258 button=0
+MENU_STEP 2 viewport=480x270
+MENU_BOUNDS x=279 y=2 w=198 h=265 rows=20
+MENU_CLICK step=2 x=378 y=258 button=0
+MENU_STEP 2 viewport=480x270
+MENU_BOUNDS x=244 y=2 w=233 h=265 rows=20
+MENU_CLICK step=2 x=360 y=258 button=0
+MENU_STEP 2 viewport=480x270
+MENU_BOUNDS x=259 y=2 w=218 h=265 rows=20
+MENU_CLICK step=2 x=368 y=258 button=0
+MENU_STEP 2 viewport=480x270
+MENU_BOUNDS x=246 y=2 w=231 h=265 rows=20
+MENU_CLICK step=2 x=361 y=258 button=0
+MENU_STEP 2 viewport=480x270
+MENU_BOUNDS x=200 y=2 w=277 h=265 rows=20
+MENU_CLICK step=2 x=338 y=258 button=0
+MENU_STEP 2 viewport=480x270
+MENU_BOUNDS x=216 y=2 w=261 h=265 rows=20
+MENU_CLICK step=2 x=346 y=258 button=0
+MENU_STEP 2 viewport=480x270
+MENU_BOUNDS x=211 y=2 w=266 h=265 rows=20
+MENU_CLICK step=2 x=344 y=258 button=0
+MENU_STEP 2 viewport=480x270
+MENU_BOUNDS x=236 y=223 w=241 h=44 rows=3
+MENU_ALL tasks=181 plus Image
+MENU_CLICK step=2 x=356 y=232 button=0
+MENU_CAPTURE Saved screenshot as last.png
+MENU_STEP 2 viewport=480x270
+MENU_BOUNDS x=211 y=2 w=266 h=265 rows=20
+MENU_CLICK step=2 x=344 y=11 button=0
+MENU_STEP 2 viewport=480x270
+MENU_BOUNDS x=216 y=2 w=261 h=265 rows=20
+MENU_CLICK step=2 x=346 y=11 button=0
+MENU_STEP 2 viewport=480x270
+MENU_BOUNDS x=200 y=2 w=277 h=265 rows=20
+MENU_CLICK step=2 x=338 y=11 button=0
+MENU_STEP 2 viewport=480x270
+MENU_BOUNDS x=246 y=2 w=231 h=265 rows=20
+MENU_CLICK step=2 x=361 y=11 button=0
+MENU_STEP 2 viewport=480x270
+MENU_BOUNDS x=259 y=2 w=218 h=265 rows=20
+MENU_CLICK step=2 x=368 y=11 button=0
+MENU_STEP 2 viewport=480x270
+MENU_BOUNDS x=244 y=2 w=233 h=265 rows=20
+MENU_CLICK step=2 x=360 y=11 button=0
+MENU_STEP 2 viewport=480x270
+MENU_BOUNDS x=279 y=2 w=198 h=265 rows=20
+MENU_CLICK step=2 x=378 y=11 button=0
+MENU_STEP 2 viewport=480x270
+MENU_BOUNDS x=260 y=2 w=217 h=265 rows=20
+MENU_CLICK step=2 x=368 y=11 button=0
+MENU_STEP 2 viewport=480x270
+MENU_BOUNDS x=157 y=2 w=320 h=265 rows=20
+MENU_STOCK x=160 y=135 w=314
+MENU_STEP 3 viewport=480x270
+MENU_CLICK step=3 x=317 y=141 button=0
+MENU_CAPTURE Saved screenshot as placement.png
+MENU_STEP 4 viewport=480x270
+MENU_CLICK step=4 x=240 y=163 button=0
+MENU_STEP 5 viewport=480x270
+MENU_CLICK step=5 x=240 y=174 button=0
+MENU_STEP 6 viewport=480x270
+MENU_CLICK step=6 x=240 y=141 button=0
+MENU_STEP 7 viewport=480x270
+MENU_CLICK step=7 x=370 y=243 button=0
+MENU_CAPTURE Saved screenshot as cancel.png
+MENU_STEP 8 viewport=480x270
+MENU_CLICK step=8 x=160 y=151 button=0
+MENU_CAPTURE Saved screenshot as confirm.png
+MENU_STEP 9 viewport=480x270
+MENU_CAPTURE Saved screenshot as cancelled.png
+MENU_STEP 9 viewport=480x270
+MENU_RETAINED chapter=0000000000201378 quests=0
+MENU_STEP 1 viewport=480x270
+MENU_CLICK step=1 x=240 y=135 button=1
+MENU_STEP 2 viewport=480x270
+MENU_BOUNDS x=237 y=15 w=120 h=252 rows=19
+MENU_CLICK step=2 x=297 y=258 button=0
+MENU_STEP 2 viewport=480x270
+MENU_BOUNDS x=157 y=2 w=320 h=265 rows=20
+MENU_STOCK x=160 y=135 w=314
+MENU_STEP 3 viewport=480x270
+MENU_CLICK step=3 x=317 y=141 button=0
+MENU_CAPTURE Saved screenshot as placement.png
+MENU_STEP 4 viewport=480x270
+MENU_CLICK step=4 x=240 y=163 button=0
+MENU_STEP 5 viewport=480x270
+MENU_CLICK step=5 x=240 y=174 button=0
+MENU_STEP 6 viewport=480x270
+MENU_CLICK step=6 x=240 y=141 button=0
+MENU_STEP 16 viewport=480x270
+MENU_CLICK step=16 x=240 y=100 button=0
+MENU_SEARCH brea -> minecraft:bread
+MENU_CAPTURE Saved screenshot as search.png
+MENU_STEP 17 viewport=480x270
+MENU_CLICK step=17 x=240 y=100 button=0
+MENU_MEMBERS multiword selection and 64 IDs passed
+MENU_CAPTURE Saved screenshot as members.png
+MENU_STEP 7 viewport=480x270
+MENU_CLICK step=7 x=304 y=243 button=0
+MENU_CAPTURE Saved screenshot as save.png
+MENU_STEP 10 viewport=480x270
+MENU_SYNC 09630054CB033040 Items in stock ≥ 33 items bread for 1200 ticks
+MENU_STEP 11 viewport=480x270
+MENU_CAPTURE Saved screenshot as objective.png
+MENU_STEP 12 viewport=480x270
+[server]
+MENU_READY blank chapter
+MENU_ENABLED 5b6b2ad0-9cf2-35f8-9030-5e567ceeba53
+MENU_CANCELLED quests=0
+MENU_SAVED 09630054CB033040 x=0.0 y=0.0 {aggregation:"SUM",comparison:"MINIMUM",corners:"",dimension:"",duration:1200,filter:"minecraft:bread",grace:0,radius:16,scope:"SINGLE",threshold:33L}
+MENU_PASS
+[04:14:32] [Server thread/INFO] [minecraft/GameTestServer]: ========= 1 GAME TESTS COMPLETE ======================
+[04:14:32] [Server thread/INFO] [minecraft/GameTestServer]: All 1 required tests passed :)

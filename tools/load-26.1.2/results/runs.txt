@@ -1,0 +1,24 @@
+one-1
+LOAD26 area=1247909 -58 -9362917 1247912 -57 -9362916 teams=1 seed=0
+LOAD26 passed teams=1
+[15:02:07] [Server thread/INFO] [minecraft/GameTestServer]: All 2 required tests passed :)
+overlap-1
+LOAD26 area=14695554 -58 11508588 14695557 -57 11508589 teams=2 seed=0
+LOAD26 passed teams=2
+[15:02:45] [Server thread/INFO] [minecraft/GameTestServer]: All 2 required tests passed :)
+off-1
+LOAD26 area=-11703962 -58 12146185 -11703959 -57 12146186 teams=0 seed=0
+LOAD26 passed teams=0
+[15:03:20] [Server thread/INFO] [minecraft/GameTestServer]: All 2 required tests passed :)
+overlap-2
+LOAD26 area=-3320664 -58 9523902 -3320661 -57 9523903 teams=2 seed=0
+LOAD26 passed teams=2
+[15:04:01] [Server thread/INFO] [minecraft/GameTestServer]: All 2 required tests passed :)
+off-2
+LOAD26 area=10615773 -58 -9480977 10615776 -57 -9480976 teams=0 seed=0
+LOAD26 passed teams=0
+[15:04:41] [Server thread/INFO] [minecraft/GameTestServer]: All 2 required tests passed :)
+one-2
+LOAD26 area=4188949 -58 14231605 4188952 -57 14231606 teams=1 seed=0
+LOAD26 passed teams=1
+[15:05:13] [Server thread/INFO] [minecraft/GameTestServer]: All 2 required tests passed :)

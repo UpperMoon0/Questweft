@@ -1,0 +1,85 @@
+47d5eca3d83aae1ac1d4a70116727715bd7ef4c077d228fee873065cbca94687  architectury-forge-9.2.14.jar
+41810281b65336265cae2c88412022d02f2f0a3f28c66a06173d86f98acf14a7  ftb-library-forge-2001.2.13.jar
+9ea9d159a78a2724cfe0457b024680fdb52a2126eff9cfa5280a30578f647a68  ftb-quests-forge-2001.4.22.jar
+b1cb4d82ea9f137a87e12a7aaf3329619294b56f7d70337dfd557a76e10b6e07  ftb-teams-forge-2001.3.2.jar
+9d48cb0a40299d283248fdad8b02c6d175c45b27f9bec48ef63d7ee8a4ee3066  mixinextras-forge-0.4.1.jar
+fcc1b5928a4044ed81e1e438fe0e0491bb61c5a268bb31b24fce80da852e6f1b  questweft-forge-1.20.1-0.0.1.jar
+
+[04:54:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [WeftA] WEFT_CONNECTED
+[04:54:32] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] WEFT_TICK_400
+[04:54:53] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] WEFT_TICK_800
+[04:55:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] WEFT_TICK_1200
+[04:55:14] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[04:55:14] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[04:55:14] [Server thread/INFO] [minecraft/MinecraftServer]: Reloading!
+[04:55:43] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] WEFT_TICK_1600
+[04:56:03] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] WEFT_TICK_2000
+[04:56:24] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] WEFT_TICK_2400
+[04:56:43] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] WEFT_TICK_2800
+[04:56:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[04:56:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[04:56:44] [Server thread/INFO] [minecraft/MinecraftServer]: Reloading!
+[04:57:15] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] WEFT_TICK_3200
+[04:57:35] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] WEFT_TICK_3600
+[04:57:55] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] WEFT_TICK_4000
+[04:58:15] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] WEFT_TICK_4400
+[04:58:17] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[04:58:17] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[04:58:17] [Server thread/INFO] [minecraft/MinecraftServer]: Reloading!
+[04:58:46] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] WEFT_TICK_4800
+[04:59:06] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] WEFT_TICK_5200
+[04:59:26] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] WEFT_TICK_5600
+[04:59:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] WEFT_TICK_6000
+[04:59:50] [Server thread/INFO] [minecraft/MinecraftServer]: There are 1 of a max of 20 players online: WeftA
+[04:59:50] [Server thread/INFO] [minecraft/MinecraftServer]: No force loaded chunks were found in minecraft:overworld
+[05:00:08] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[05:00:08] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[05:00:23] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[04:54:40] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 1. minecraft:barrel · minecraft:overworld 0, -59, 0
+[04:54:40] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 2. minecraft:barrel · minecraft:overworld 1, -59, 0
+[04:54:49] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Marked 1, -59, 0 with particles.
+team b10b42e63bf9bd3353fad9129e05e671fd44a83d452117cfa12e586214da8df6 32 linked tasks at 2/8
+JFR 7ad9f11fa0cec039a5c44a3cb132a6bdb8c9ea8fdc7c6101133910326a443d5d
+{
+  "durationMs": 432954,
+  "serverTick": {
+    "minMs": 0.0,
+    "averageMs": 32.010481020997375,
+    "maxMs": 1668.431872,
+    "p99": 198.9075136,
+    "p90": 41.37098,
+    "p75": 27.487922,
+    "p50": 18.88051
+  },
+  "heap": {
+    "allocationRateBytesPerSecond": 8130121.823255814,
+    "gcCount": 15,
+    "gcOverHeadPercent": 0.009869409,
+    "gcTotalDurationMs": 4273
+  },
+  "sent": {
+    "count": 5352,
+    "totalBytes": 1633988
+  },
+  "received": {
+    "count": 350,
+    "totalBytes": 9824
+  },
+  "postGCBytes": [
+    219453048,
+    221550200,
+    220077208,
+    219769752,
+    219757944,
+    223954760,
+    229706552,
+    237034712,
+    243980920,
+    242937976,
+    244421240,
+    249664120,
+    251761272,
+    249664120,
+    221949192
+  ]
+}

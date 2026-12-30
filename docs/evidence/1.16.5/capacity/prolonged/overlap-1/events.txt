@@ -1,0 +1,95 @@
+[05:14:04] [Server thread/INFO] [minecraft/DedicatedServer]: WeftB joined the game
+[05:14:05] [Server thread/INFO] [minecraft/DedicatedServer]: WeftA joined the game
+[05:14:29] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:pre:253]: WEFT_CHUNK_READY 99
+[05:15:19] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=620 i=12 ticks=0 rival=0
+[05:15:19] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=620 i=13 ticks=0 rival=0
+[05:15:19] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=620 i=14 ticks=0 rival=0
+[05:15:19] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=620 i=15 ticks=0 rival=0
+[05:15:48] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=1200 i=12 ticks=560 rival=0
+[05:15:48] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=1200 i=13 ticks=560 rival=0
+[05:15:48] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=1200 i=14 ticks=560 rival=0
+[05:15:48] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=1200 i=15 ticks=560 rival=0
+[05:16:30] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=1820 i=12 ticks=0 rival=0
+[05:16:30] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=1820 i=13 ticks=0 rival=0
+[05:16:30] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=1820 i=14 ticks=0 rival=0
+[05:16:30] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=1820 i=15 ticks=0 rival=0
+[05:16:58] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=2400 i=12 ticks=560 rival=0
+[05:16:58] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=2400 i=13 ticks=560 rival=0
+[05:16:58] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=2400 i=14 ticks=560 rival=0
+[05:16:58] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=2400 i=15 ticks=560 rival=0
+[05:17:05] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:441]: WEFT_HEAP t=2449 bytes=372332320 retained=90 gravel=9 iron=24 offered=48 traceChars=404267
+[05:17:50] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=3020 i=12 ticks=0 rival=0
+[05:17:50] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=3020 i=13 ticks=0 rival=0
+[05:17:50] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=3020 i=14 ticks=0 rival=0
+[05:17:50] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=3020 i=15 ticks=0 rival=0
+[05:18:19] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=3600 i=12 ticks=560 rival=0
+[05:18:19] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=3600 i=13 ticks=560 rival=0
+[05:18:19] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=3600 i=14 ticks=560 rival=0
+[05:18:19] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=3600 i=15 ticks=560 rival=0
+[05:19:05] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=4220 i=12 ticks=0 rival=0
+[05:19:05] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=4220 i=13 ticks=0 rival=0
+[05:19:05] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=4220 i=14 ticks=0 rival=0
+[05:19:05] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=4220 i=15 ticks=0 rival=0
+[05:19:34] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=4800 i=12 ticks=560 rival=0
+[05:19:34] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=4800 i=13 ticks=560 rival=0
+[05:19:34] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=4800 i=14 ticks=560 rival=0
+[05:19:34] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=4800 i=15 ticks=560 rival=0
+[05:19:40] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:441]: WEFT_HEAP t=4849 bytes=373779448 retained=90 gravel=19 iron=48 offered=96 traceChars=817917
+[05:20:19] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=5420 i=12 ticks=0 rival=0
+[05:20:19] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=5420 i=13 ticks=0 rival=0
+[05:20:19] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=5420 i=14 ticks=0 rival=0
+[05:20:19] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=5420 i=15 ticks=0 rival=0
+[05:20:48] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=6000 i=12 ticks=560 rival=0
+[05:20:48] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=6000 i=13 ticks=560 rival=0
+[05:20:48] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=6000 i=14 ticks=560 rival=0
+[05:20:48] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=6000 i=15 ticks=560 rival=0
+[05:21:34] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=6620 i=12 ticks=0 rival=0
+[05:21:34] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=6620 i=13 ticks=0 rival=0
+[05:21:34] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=6620 i=14 ticks=0 rival=0
+[05:21:34] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=6620 i=15 ticks=0 rival=0
+[05:22:05] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=7200 i=12 ticks=560 rival=0
+[05:22:05] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=7200 i=13 ticks=560 rival=0
+[05:22:05] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=7200 i=14 ticks=560 rival=0
+[05:22:05] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=7200 i=15 ticks=560 rival=0
+[05:22:09] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:441]: WEFT_HEAP t=7249 bytes=375306200 retained=90 gravel=28 iron=72 offered=144 traceChars=1238414
+[05:22:45] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=7820 i=12 ticks=0 rival=0
+[05:22:45] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=7820 i=13 ticks=0 rival=0
+[05:22:45] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=7820 i=14 ticks=0 rival=0
+[05:22:45] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=7820 i=15 ticks=0 rival=0
+[05:23:14] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=8400 i=12 ticks=560 rival=0
+[05:23:14] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=8400 i=13 ticks=560 rival=0
+[05:23:14] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=8400 i=14 ticks=560 rival=0
+[05:23:14] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=8400 i=15 ticks=560 rival=0
+[05:23:53] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=9020 i=12 ticks=0 rival=0
+[05:23:53] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=9020 i=13 ticks=0 rival=0
+[05:23:53] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=9020 i=14 ticks=0 rival=0
+[05:23:53] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=9020 i=15 ticks=0 rival=0
+[05:24:22] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=9600 i=12 ticks=560 rival=0
+[05:24:22] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=9600 i=13 ticks=560 rival=0
+[05:24:22] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=9600 i=14 ticks=560 rival=0
+[05:24:22] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=9600 i=15 ticks=560 rival=0
+[05:24:27] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:441]: WEFT_HEAP t=9649 bytes=375861904 retained=90 gravel=38 iron=96 offered=192 traceChars=1659173
+[05:25:03] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=10220 i=12 ticks=0 rival=0
+[05:25:03] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=10220 i=13 ticks=0 rival=0
+[05:25:03] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=10220 i=14 ticks=0 rival=0
+[05:25:03] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=10220 i=15 ticks=0 rival=0
+[05:25:32] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=10800 i=12 ticks=560 rival=0
+[05:25:32] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=10800 i=13 ticks=560 rival=0
+[05:25:32] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=10800 i=14 ticks=560 rival=0
+[05:25:32] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=10800 i=15 ticks=560 rival=0
+[05:26:09] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=11420 i=12 ticks=0 rival=0
+[05:26:09] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=11420 i=13 ticks=0 rival=0
+[05:26:09] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=11420 i=14 ticks=0 rival=0
+[05:26:09] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=11420 i=15 ticks=0 rival=0
+[05:26:38] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=12000 i=12 ticks=560 rival=0
+[05:26:38] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=12000 i=13 ticks=560 rival=0
+[05:26:38] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=12000 i=14 ticks=560 rival=0
+[05:26:38] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:417]: WEFT_CHURN t=12000 i=15 ticks=560 rival=0
+[05:26:41] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:430]: WEFT_GRID questweft_ae2:online ticks=600 rival=0
+[05:26:41] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:430]: WEFT_GRID questweft_refined_storage:online ticks=620 rival=0
+[05:26:41] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:430]: WEFT_GRID questweft_ae2:online ticks=600 rival=0
+[05:26:41] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:430]: WEFT_GRID questweft_refined_storage:online ticks=620 rival=0
+WEFT_TOTAL 47 120 47 120 0
+[05:26:42] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:441]: WEFT_HEAP t=12049 bytes=377222176 retained=90 gravel=47 iron=120 offered=236 traceChars=2098126
+[05:26:50] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:441]: WEFT_HEAP t=12219 bytes=375144792 retained=0 gravel=0 iron=0 offered=236 traceChars=2099742
+[05:26:50] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.PacketLoad:post:462]: WEFT_LOAD_COMPLETE 2

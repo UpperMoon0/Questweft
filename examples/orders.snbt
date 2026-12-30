@@ -1,0 +1,31 @@
+{
+    tasks: [
+        {
+            id: "6A04000000000005"
+            type: "questweft:hand_in"
+            output: "minecraft:bread"
+            scope: "SINGLE"
+            count: 32L
+            batches: 1
+        }
+        {
+            id: "6A04000000000006"
+            type: "questweft:item_production"
+            output: "minecraft:iron_ingot"
+            scope: "LINKED"
+            count: 100L
+            batches: 1
+            window: 1200
+            best: true
+        }
+        {
+            id: "6A04000000000007"
+            type: "questweft:personal_hand_in"
+            output: "minecraft:bread"
+            scope: "SINGLE"
+            count: 3L
+            batches: 1
+            personal_xp: 7
+        }
+    ]
+}

@@ -1,0 +1,39 @@
+--- StorageOrders.java
++++ StorageOrders.java
+@@ -56 +56 @@
+-    private static boolean requested, submitted, checkpoint, opened, done, replaced;
++    private static boolean submitted, checkpoint, opened, done, replaced;
+@@ -132,2 +132 @@
+-            // Leave the assembler disconnected until the checkpoint has been read back.
+-            // This keeps all input in the CPU rather than in a partially saved craft.
++            block(world, AE.east(2), "appliedenergistics2:molecular_assembler");
+@@ -208,0 +208,3 @@
++                check(!plan.get().isSimulation() && cpu.getProxy().getCrafting().submitJob(plan.get(), null,
++                        cpu.getCluster(), true, cpu.getCluster().getActionSource()) != null, "AE2 order rejected");
++                cpu.setChanged();
+@@ -210,2 +212 @@
+-            if (rs && !requested) {
+-                requested = true;
++            if (rs) {
+@@ -216,8 +216,0 @@
+-            // Delay CPU submission until the asynchronous RS order actually exists.
+-            // The checkpoint now precedes dispatch to the molecular assembler.
+-            if (rs && net.getCraftingManager().getTasks().isEmpty()) return;
+-            if (ae) {
+-                check(!plan.get().isSimulation() && cpu.getProxy().getCrafting().submitJob(plan.get(), null,
+-                        cpu.getCluster(), true, cpu.getCluster().getActionSource()) != null, "AE2 order rejected");
+-                cpu.setChanged();
+-            }
+@@ -250,5 +242,0 @@
+-                if (ae) {
+-                    CompoundNBT pending = new CompoundNBT();
+-                    cpu.getCluster().writeToNBT(pending);
+-                    System.out.println("WEFT_CHECKPOINT " + pending);
+-                }
+@@ -266,6 +253,0 @@
+-        }
+-        if (ae && world.isEmptyBlock(AE.east(2))) {
+-            CompoundNBT pending = new CompoundNBT();
+-            cpu.getCluster().writeToNBT(pending);
+-            System.out.println("WEFT_RECONNECT " + pending);
+-            block(world, AE.east(2), "appliedenergistics2:molecular_assembler");

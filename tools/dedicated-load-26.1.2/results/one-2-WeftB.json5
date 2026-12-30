@@ -1,0 +1,25 @@
+{
+  version: 1,
+  uuid: "825aeb941e3d361c93656e51a5ac3ebb",
+  name: "WeftB#825aeb94",
+  lock: true,
+  rewards_blocked: false,
+  task_progress: {
+  },
+  started: {
+  },
+  completed: {
+  },
+  repeatable: {
+  },
+  completion_count: {
+  },
+  claimed_rewards: {
+  },
+  player_data: {
+    "825aeb94-1e3d-361c-9365-6e51a5ac3ebb": {
+      pinned_quests: [
+      ],
+    },
+  },
+}

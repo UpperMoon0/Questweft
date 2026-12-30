@@ -1,0 +1,41 @@
+Minecraft 1.21.1, NeoForge 21.1.240, Questweft 0.0.1
+Development runtime with packaged integration JARs
+Questweft interrupted debit refused credit and replay
+Questweft exclusive debit checks passed
+Questweft alias deduplication and rival ownership passed
+Questweft cross-type sequence guard passed
+Questweft linked removal and explicit unlink passed
+Questweft factory 256 barrels, 32 tasks twice per tick for 100 ticks, 25600 reads, mean ns 7608441, max ns 47772257
+Questweft recirculation passed
+Questweft blocked and successful hopper pushes passed
+[13:08:25] [Server thread/INFO] [minecraft/GameTestServer]: All 7 required tests passed :)
+
+Offline development multiplayer
+QUESTWEFT_LOCAL_READY
+QUESTWEFT_LOCAL_REJOIN
+QUESTWEFT_LOCAL_SAVE WeftA saved 1 personal unit(s)
+QUESTWEFT_PARTY_READY
+QUESTWEFT_LOCAL_SYNC_OK
+QUESTWEFT_LOCAL_UUID distinct synthetic UUIDs and persisted partial payment
+QUESTWEFT_LOCAL_RACE four offers, one debit, four claims, one payout
+QUESTWEFT_LOCAL_HAND_IN 3 paid, 2 left and 0 rival, rolling 8 best 13
+QUESTWEFT_LOCAL_REWARD two debits, two payouts, six XP
+QUESTWEFT_LOCAL_PERSONAL independent partial progress, seven XP each, no replay after split
+QUESTWEFT_LOCAL_SPLIT refused stale terminal, separate payments 2 and 1
+QUESTWEFT_LOCAL_SAVE WeftA saved 3 personal unit(s)
+QUESTWEFT_LOCAL_SAVE WeftB saved 3 personal unit(s)
+WeftA stock=37 output=13 rejoin=false
+WeftB stock=5 output=0 rejoin=false
+WeftA stock=19 output=21 rejoin=true
+WeftB stock=3 output=0 rejoin=false
+WeftA shared hopper transfers=3
+WeftB shared hopper transfers=3
+WeftA after leave transfers=5 stock=1
+WeftB after leave transfers=0 stock=11
+QUESTWEFT_EDITOR sent 96
+QUESTWEFT_EDITOR observer received 96
+QUESTWEFT_EDITOR reconnect received 96
+QUESTWEFT_TOOLTIP WeftA [Current 37 items · Target 64 items, Check the selected item and the input side.]
+QUESTWEFT_TOOLTIP WeftB [Current 5 items · Target 64 items, Check the selected item and the input side.]
+QUESTWEFT_TOOLTIP WeftB [Current 3 items · Target 96 items, Check the selected item and the input side.]
+QUESTWEFT_TOOLTIP WeftA [Current 19 items · Target 96 items, Check the selected item and the input side.]

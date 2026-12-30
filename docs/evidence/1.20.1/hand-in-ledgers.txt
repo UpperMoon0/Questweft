@@ -1,0 +1,230 @@
+Forge 1.20.1 core 62194d6
+
+events live exit=0 log-sha256=839567c8784dfea51e4700bee538288aa32b1b9442e3718a441cf0de56853ed1
+HAND_IN_NESTED attempted=1 reentered=0 teammateXP=7 sharedClaims=1
+HAND_IN_PERSONAL requested=7 actual=0 personal=3 team=0 stage=PENDING retries=2
+HAND_IN_PERSONAL requested=7 actual=3 personal=3 team=0 stage=PENDING retries=2
+HAND_IN_SHARED requested=7 actual=0 stage=PENDING retries=5 edit=individual
+HAND_IN_SHARED requested=7 actual=3 stage=PENDING retries=5 edit=removed-hand-in
+HAND_IN_PASS events live payer=6 teammate=7 bread=9 pending=4
+HAND_IN_DISK events bread=9 payerXP=6 mateXP=7 sharedClaims=1
+
+before crash exit=71 log-sha256=fc9d4cba265718e80f71c9d8c1ae2495e61f083ef077094388135c0a68ca4bf7
+HAND_IN_LEDGER before crash held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+HAND_IN_HALT before operation=6399c366-027d-3200-902a-2ed5f8b63a00
+HAND_IN_DISK world-before crash bread=8 personal=0 progress=0 xp=0 claims=0
+
+before recover exit=0 log-sha256=c64872b06485fd20e9fe57b60204ce6752d6ebf5417b550da451ba6d97006efa
+HAND_IN_RECEIPT Entry[request=Request[operation=6399c366-027d-3200-902a-2ed5f8b63a00, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=PENDING]
+HAND_IN_LEDGER before recover held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+HAND_IN_LEDGER before recover held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+HAND_IN_LEDGER before recover held/personal/team/xp expected=5/3/3/7 actual=5/3/3/7
+HAND_IN_PASS before recover
+HAND_IN_DISK world-before recover bread=5 personal=3 progress=3 xp=7 claims=0
+
+before verify exit=0 log-sha256=cfaef40b0c16b13728194128771b2a25b5f5b5698685b4ff6b07f2711005b860
+HAND_IN_RECEIPT Entry[request=Request[operation=6399c366-027d-3200-902a-2ed5f8b63a00, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=VOID]
+HAND_IN_LEDGER before verify held/personal/team/xp expected=5/3/3/7 actual=5/3/3/7
+HAND_IN_PASS before verify
+HAND_IN_DISK world-before verify bread=5 personal=3 progress=3 xp=7 claims=0
+
+removed crash exit=71 log-sha256=266ab89a2e0fa50607a923526c7c54335008b721d7410c1dee1b7101e7424824
+HAND_IN_LEDGER removed crash held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+HAND_IN_HALT removed operation=22d6a01c-b07a-32e9-a301-9d4631bf2608
+HAND_IN_DISK world-removed crash bread=5 personal=3 progress=0 xp=7 claims=0
+
+removed recover exit=0 log-sha256=3dc370208e05651c7fdc2e5274942aa3745f6d6f079fa824ab2ce83cdb324fb3
+HAND_IN_RECEIPT Entry[request=Request[operation=22d6a01c-b07a-32e9-a301-9d4631bf2608, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=PENDING]
+HAND_IN_LEDGER removed recover held/personal/team/xp expected=5/3/0/7 actual=5/3/0/7
+HAND_IN_LEDGER removed recover held/personal/team/xp expected=5/3/3/7 actual=5/3/3/7
+HAND_IN_PASS removed recover
+HAND_IN_DISK world-removed recover bread=5 personal=3 progress=3 xp=7 claims=0
+
+removed verify exit=0 log-sha256=99156af671add7e63c61b9043cf6545c5ac832fd0a99f8d487867d2f68dbf7bb
+HAND_IN_RECEIPT Entry[request=Request[operation=22d6a01c-b07a-32e9-a301-9d4631bf2608, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=SETTLED]
+HAND_IN_LEDGER removed verify held/personal/team/xp expected=5/3/3/7 actual=5/3/3/7
+HAND_IN_PASS removed verify
+HAND_IN_DISK world-removed verify bread=5 personal=3 progress=3 xp=7 claims=0
+
+credited crash exit=71 log-sha256=4811e6589052755b3015d576b92a52975681a3e008552fc0f1ba157be774d843
+HAND_IN_LEDGER credited crash held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+HAND_IN_HALT credited operation=4601e593-311f-3389-9c10-62896d30bc73
+HAND_IN_DISK world-credited crash bread=5 personal=3 progress=3 xp=7 claims=0
+
+credited recover exit=0 log-sha256=c31957e127948ad92a069b24c30a97d5aeb62add40d6f27d01baa70c51c417cf
+HAND_IN_RECEIPT Entry[request=Request[operation=4601e593-311f-3389-9c10-62896d30bc73, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=SETTLED]
+HAND_IN_LEDGER credited recover held/personal/team/xp expected=5/3/3/7 actual=5/3/3/7
+HAND_IN_LEDGER credited recover held/personal/team/xp expected=5/3/3/7 actual=5/3/3/7
+HAND_IN_PASS credited recover
+HAND_IN_DISK world-credited recover bread=5 personal=3 progress=3 xp=7 claims=0
+
+credited verify exit=0 log-sha256=da5816fd86c705d6a5b12fdf4e6abc026de41136b4cf947dec84a434cea6758c
+HAND_IN_RECEIPT Entry[request=Request[operation=4601e593-311f-3389-9c10-62896d30bc73, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=SETTLED]
+HAND_IN_LEDGER credited verify held/personal/team/xp expected=5/3/3/7 actual=5/3/3/7
+HAND_IN_PASS credited verify
+HAND_IN_DISK world-credited verify bread=5 personal=3 progress=3 xp=7 claims=0
+
+xp crash exit=71 log-sha256=491d1218c677100f7461f16317fcc6252c1dcaa7b706c182914dcb2a2f914c65
+HAND_IN_LEDGER xp crash held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+HAND_IN_HALT xp operation=177aa71b-b99e-3f86-ac02-be833db2996a
+HAND_IN_DISK world-xp crash bread=8 personal=0 progress=0 xp=0 claims=0
+
+xp recover exit=0 log-sha256=ef2c99ab50b16f387bba15d1ae85a9f855de273482ad1694f011e912de20421f
+HAND_IN_RECEIPT Entry[request=Request[operation=177aa71b-b99e-3f86-ac02-be833db2996a, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=PENDING]
+HAND_IN_LEDGER xp recover held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+HAND_IN_LEDGER xp recover held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+HAND_IN_LEDGER xp recover held/personal/team/xp expected=5/3/3/7 actual=5/3/3/7
+HAND_IN_PASS xp recover
+HAND_IN_DISK world-xp recover bread=5 personal=3 progress=3 xp=7 claims=0
+
+xp verify exit=0 log-sha256=f9ff0b08cc9c0d8668eb0d8cffd5a00d0f15583c4f7350c928378f9f65eefbe5
+HAND_IN_RECEIPT Entry[request=Request[operation=177aa71b-b99e-3f86-ac02-be833db2996a, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=VOID]
+HAND_IN_LEDGER xp verify held/personal/team/xp expected=5/3/3/7 actual=5/3/3/7
+HAND_IN_PASS xp verify
+HAND_IN_DISK world-xp verify bread=5 personal=3 progress=3 xp=7 claims=0
+
+split crash exit=71 log-sha256=c51dcc0dac84462c8e1cca70874a816e1edbf587f6e40b49d195e3a01365d3db
+HAND_IN_LEDGER split crash held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+HAND_IN_LEDGER split crash held/personal/team/xp expected=5/0/3/0 actual=5/0/3/0
+HAND_IN_NATIVE XP granted in memory, player checkpoint=true
+HAND_IN_HALT split operation=2b94d16f-fd1a-3b84-a03f-718b501db36f
+HAND_IN_DISK world-split crash bread=5 personal=0 progress=3 xp=7 claims=0
+
+split recover exit=0 log-sha256=6fabb51992518688437f1c5d6ef4b8986326860c0883721fe12bab3eae6c8949
+HAND_IN_RECEIPT Entry[request=Request[operation=2b94d16f-fd1a-3b84-a03f-718b501db36f, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=SETTLED]
+HAND_IN_LEDGER split recover held/personal/team/xp expected=5/0/3/7 actual=5/0/3/7
+HAND_IN_NATIVE paid=7 ready=true settledPayment=true
+HAND_IN_REWARD Entry[request=Request[operation=7283b09e-b885-4dd9-ba18-304ccfe94a80, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, quest=7671810, task=7671812, item=shared_xp, amount=7, before=1], stage=PENDING]
+HAND_IN_OPERATOR marked existing payout claimed without another grant
+HAND_IN_LEDGER split recover held/personal/team/xp expected=5/0/3/7 actual=5/0/3/7
+HAND_IN_PASS split recover
+HAND_IN_DISK world-split recover bread=5 personal=0 progress=3 xp=7 claims=1
+
+split verify exit=0 log-sha256=5b6bcc689b8473df91d263daabe033a30354d8b0371f9e0814d7fbf8f10dbeda
+HAND_IN_RECEIPT Entry[request=Request[operation=2b94d16f-fd1a-3b84-a03f-718b501db36f, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=SETTLED]
+HAND_IN_LEDGER split verify held/personal/team/xp expected=5/0/3/7 actual=5/0/3/7
+HAND_IN_LEDGER split verify held/personal/team/xp expected=5/0/3/7 actual=5/0/3/7
+HAND_IN_PASS split verify
+HAND_IN_DISK world-split verify bread=5 personal=0 progress=3 xp=7 claims=1
+
+claim crash exit=71 log-sha256=efe1c689071e97434605ee93132660415b67a66568e070af627e75ca84bef6a8
+HAND_IN_LEDGER claim crash held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+HAND_IN_LEDGER claim crash held/personal/team/xp expected=5/0/3/0 actual=5/0/3/0
+HAND_IN_NATIVE XP granted in memory, player checkpoint=false
+HAND_IN_HALT claim operation=dade4719-929a-31d1-b46e-87e2f0d2db73
+HAND_IN_DISK world-claim crash bread=5 personal=0 progress=3 xp=0 claims=0
+
+claim recover exit=0 log-sha256=60adcb69428b994c17bc61a0b852fab87cc50a478c11f219f9adf598104343ee
+HAND_IN_RECEIPT Entry[request=Request[operation=dade4719-929a-31d1-b46e-87e2f0d2db73, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=SETTLED]
+HAND_IN_LEDGER claim recover held/personal/team/xp expected=5/0/3/0 actual=5/0/3/0
+HAND_IN_NATIVE paid=0 ready=true settledPayment=true
+HAND_IN_REWARD Entry[request=Request[operation=4819b869-dab9-456e-8b0e-28f2e94528ab, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, quest=7671810, task=7671812, item=shared_xp, amount=7, before=1], stage=PENDING]
+HAND_IN_LEDGER claim recover held/personal/team/xp expected=5/0/3/7 actual=5/0/3/7
+HAND_IN_PASS claim recover
+HAND_IN_DISK world-claim recover bread=5 personal=0 progress=3 xp=7 claims=1
+
+claim verify exit=0 log-sha256=eb87c3f730ecdb240a8a779fab8d2868d8b2cfdea4f39cb0ce1dcfc834c335a0
+HAND_IN_RECEIPT Entry[request=Request[operation=dade4719-929a-31d1-b46e-87e2f0d2db73, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=SETTLED]
+HAND_IN_LEDGER claim verify held/personal/team/xp expected=5/0/3/7 actual=5/0/3/7
+HAND_IN_LEDGER claim verify held/personal/team/xp expected=5/0/3/7 actual=5/0/3/7
+HAND_IN_PASS claim verify
+HAND_IN_DISK world-claim verify bread=5 personal=0 progress=3 xp=7 claims=1
+
+party crash exit=71 log-sha256=0535fccd8371c001b3a7f7be90117eae2ad8883d31aada14dc5825d80ea822a7
+HAND_IN_PARTIAL Entry[request=Request[operation=c7fda359-e964-36ec-875e-27398ce03e6f, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=e2a19efa-0745-4067-95e8-842d9f2371d3, quest=7680002, task=7680003, item=minecraft:bread, amount=1, before=0], stage=SETTLED]
+HAND_IN_PARTIAL Entry[request=Request[operation=ba655a66-4314-315e-9b98-6946c0c06b15, player=825aeb94-1e3d-361c-9365-6e51a5ac3ebb, team=e2a19efa-0745-4067-95e8-842d9f2371d3, quest=7680002, task=7680003, item=minecraft:bread, amount=1, before=1], stage=SETTLED]
+HAND_IN_PARTIAL Entry[request=Request[operation=e39d44e1-3ac0-359d-97f7-83ba606634c6, player=35965539-d250-36c3-8eaf-78c752a5e3f3, team=e2a19efa-0745-4067-95e8-842d9f2371d3, quest=7680002, task=7680003, item=minecraft:bread, amount=1, before=1], stage=SETTLED]
+HAND_IN_PARTIAL Entry[request=Request[operation=74f8aa57-b6a5-3dc8-9071-5aac66b388cb, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=e2a19efa-0745-4067-95e8-842d9f2371d3, quest=7680002, task=7680003, item=minecraft:bread, amount=2, before=1], stage=CREDITED]
+HAND_IN_OPERATOR acknowledged first auto-claim payment
+HAND_IN_PARTIAL Entry[request=Request[operation=2847c8a9-2ffc-354e-9fa9-92b8a873e0de, player=825aeb94-1e3d-361c-9365-6e51a5ac3ebb, team=e2a19efa-0745-4067-95e8-842d9f2371d3, quest=7680002, task=7680003, item=minecraft:bread, amount=2, before=3], stage=SETTLED]
+HAND_IN_PARTIAL Entry[request=Request[operation=8fbb15e7-651a-3d78-8f46-1d3ff52b553e, player=35965539-d250-36c3-8eaf-78c752a5e3f3, team=e2a19efa-0745-4067-95e8-842d9f2371d3, quest=7680002, task=7680003, item=minecraft:bread, amount=2, before=3], stage=SETTLED]
+HAND_IN_LEDGER party crash held/personal/team/xp expected=9/3/3/7 actual=9/3/3/7
+HAND_IN_LEDGER party crash held/personal/team/xp expected=9/3/3/0 actual=9/3/3/0
+HAND_IN_LEDGER party crash held/personal/team/xp expected=9/3/3/0 actual=9/3/3/0
+HAND_IN_HALT party operation=76195471-9f10-32a1-a9bb-1636f829d08f
+
+party move exit=71 log-sha256=67965134449e1300510a2ede99920fd8381052050a9c2a28c559114522633eba
+HAND_IN_LEDGER party move held/personal/team/xp expected=9/3/3/7 actual=9/3/3/7
+HAND_IN_LEDGER party move held/personal/team/xp expected=9/3/3/0 actual=9/3/3/0
+HAND_IN_LEDGER party move held/personal/team/xp expected=6/3/3/0 actual=6/3/3/0
+HAND_IN_MOVE old=e2a19efa-0745-4067-95e8-842d9f2371d3 new=35965539-d250-36c3-8eaf-78c752a5e3f3 pending=true
+HAND_IN_LEDGER party move held/personal/team/xp expected=6/3/3/0 actual=6/3/3/0
+HAND_IN_CREDIT persisted FTB task before journal advance d90b2981-b80c-313d-a9e5-78dbbd6df30d
+HAND_IN_HALT party operation=d90b2981-b80c-313d-a9e5-78dbbd6df30d
+
+party recover exit=0 log-sha256=d91e8965eda5d1764e9af48411bab8b88e7afb4f0c64d457b29c1cc465988b2b
+HAND_IN_LEDGER party recover held/personal/team/xp expected=9/3/3/7 actual=9/3/3/7
+HAND_IN_LEDGER party recover held/personal/team/xp expected=9/3/3/0 actual=9/3/3/0
+HAND_IN_LEDGER party recover held/personal/team/xp expected=3/3/3/0 actual=3/3/3/0
+HAND_IN_CREDIT Entry[request=Request[operation=d90b2981-b80c-313d-a9e5-78dbbd6df30d, player=35965539-d250-36c3-8eaf-78c752a5e3f3, team=e2a19efa-0745-4067-95e8-842d9f2371d3, quest=7680007, task=7680008, item=minecraft:bread, amount=3, before=0], stage=DEBITED]
+HAND_IN_LEDGER party recover held/personal/team/xp expected=3/3/3/0 actual=3/3/3/0
+HAND_IN_LEDGER party recover held/personal/team/xp expected=3/3/3/0 actual=3/3/3/0
+HAND_IN_LEDGER party recover held/personal/team/xp expected=3/3/3/0 actual=3/3/3/0
+HAND_IN_PASS party recover
+
+party verify exit=0 log-sha256=5a5d2d3014068e976dfb76250cac7b3f4eb1e5500959c65fa8c2dd80a58c2c0e
+HAND_IN_LEDGER party verify held/personal/team/xp expected=9/3/3/7 actual=9/3/3/7
+HAND_IN_LEDGER party verify held/personal/team/xp expected=9/3/3/0 actual=9/3/3/0
+HAND_IN_LEDGER party verify held/personal/team/xp expected=3/3/3/0 actual=3/3/3/0
+HAND_IN_CREDIT Entry[request=Request[operation=d90b2981-b80c-313d-a9e5-78dbbd6df30d, player=35965539-d250-36c3-8eaf-78c752a5e3f3, team=e2a19efa-0745-4067-95e8-842d9f2371d3, quest=7680007, task=7680008, item=minecraft:bread, amount=3, before=0], stage=SETTLED]
+HAND_IN_LEDGER party verify held/personal/team/xp expected=3/3/3/0 actual=3/3/3/0
+HAND_IN_LEDGER party verify held/personal/team/xp expected=3/3/3/0 actual=3/3/3/0
+HAND_IN_LEDGER party verify held/personal/team/xp expected=3/3/3/0 actual=3/3/3/0
+HAND_IN_PASS party verify
+
+Forge 1.20.1 core aa24dd3
+
+party crash exit=71 log-sha256=a0ccf0f1767a619b2567994b56ec99e7f810b8931fba7463318bad8606cb2b8b
+HAND_IN_PARTIAL Entry[request=Request[operation=c7fda359-e964-36ec-875e-27398ce03e6f, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=c98b89b4-3a83-4bb9-93a8-b5fccf3e7d93, quest=7680002, task=7680003, item=minecraft:bread, amount=1, before=0], stage=SETTLED]
+HAND_IN_PARTIAL Entry[request=Request[operation=ba655a66-4314-315e-9b98-6946c0c06b15, player=825aeb94-1e3d-361c-9365-6e51a5ac3ebb, team=c98b89b4-3a83-4bb9-93a8-b5fccf3e7d93, quest=7680002, task=7680003, item=minecraft:bread, amount=1, before=1], stage=SETTLED]
+HAND_IN_PARTIAL Entry[request=Request[operation=e39d44e1-3ac0-359d-97f7-83ba606634c6, player=35965539-d250-36c3-8eaf-78c752a5e3f3, team=c98b89b4-3a83-4bb9-93a8-b5fccf3e7d93, quest=7680002, task=7680003, item=minecraft:bread, amount=1, before=1], stage=SETTLED]
+HAND_IN_PARTIAL Entry[request=Request[operation=74f8aa57-b6a5-3dc8-9071-5aac66b388cb, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=c98b89b4-3a83-4bb9-93a8-b5fccf3e7d93, quest=7680002, task=7680003, item=minecraft:bread, amount=2, before=1], stage=SETTLED]
+HAND_IN_AUTO verified seven XP and one flag, zero operator actions
+HAND_IN_PARTIAL Entry[request=Request[operation=2847c8a9-2ffc-354e-9fa9-92b8a873e0de, player=825aeb94-1e3d-361c-9365-6e51a5ac3ebb, team=c98b89b4-3a83-4bb9-93a8-b5fccf3e7d93, quest=7680002, task=7680003, item=minecraft:bread, amount=2, before=3], stage=SETTLED]
+HAND_IN_PARTIAL Entry[request=Request[operation=8fbb15e7-651a-3d78-8f46-1d3ff52b553e, player=35965539-d250-36c3-8eaf-78c752a5e3f3, team=c98b89b4-3a83-4bb9-93a8-b5fccf3e7d93, quest=7680002, task=7680003, item=minecraft:bread, amount=2, before=3], stage=SETTLED]
+HAND_IN_LEDGER party crash held/personal/team/xp expected=9/3/3/7 actual=9/3/3/7
+HAND_IN_LEDGER party crash held/personal/team/xp expected=9/3/3/0 actual=9/3/3/0
+HAND_IN_LEDGER party crash held/personal/team/xp expected=9/3/3/0 actual=9/3/3/0
+HAND_IN_HALT party operation=76195471-9f10-32a1-a9bb-1636f829d08f
+HAND_IN_DISK party crash bread=9/9/6 xp=7/0/0 teamTasks=1 sharedClaims=1
+
+party move exit=71 log-sha256=6d33737ba1131c18dd912bef9355f3ba1fc36aab70bb5a2c48cef208560ce4ea
+HAND_IN_LEDGER party move held/personal/team/xp expected=9/3/3/7 actual=9/3/3/7
+HAND_IN_LEDGER party move held/personal/team/xp expected=9/3/3/0 actual=9/3/3/0
+HAND_IN_LEDGER party move held/personal/team/xp expected=6/3/3/0 actual=6/3/3/0
+HAND_IN_MOVE old=c98b89b4-3a83-4bb9-93a8-b5fccf3e7d93 new=35965539-d250-36c3-8eaf-78c752a5e3f3 pending=true
+HAND_IN_LEDGER party move held/personal/team/xp expected=6/3/3/0 actual=6/3/3/0
+HAND_IN_CREDIT persisted FTB task before journal advance d90b2981-b80c-313d-a9e5-78dbbd6df30d
+HAND_IN_HALT party operation=d90b2981-b80c-313d-a9e5-78dbbd6df30d
+HAND_IN_DISK party move bread=9/9/3 xp=7/0/0 teamTasks=3 sharedClaims=1
+
+party recover exit=0 log-sha256=7caefc3955711316fc78b390e110da9c37fd30a79f5633ac71ab931a93503ba3
+HAND_IN_LEDGER party recover held/personal/team/xp expected=9/3/3/7 actual=9/3/3/7
+HAND_IN_LEDGER party recover held/personal/team/xp expected=9/3/3/0 actual=9/3/3/0
+HAND_IN_LEDGER party recover held/personal/team/xp expected=3/3/3/0 actual=3/3/3/0
+HAND_IN_CREDIT Entry[request=Request[operation=d90b2981-b80c-313d-a9e5-78dbbd6df30d, player=35965539-d250-36c3-8eaf-78c752a5e3f3, team=c98b89b4-3a83-4bb9-93a8-b5fccf3e7d93, quest=7680007, task=7680008, item=minecraft:bread, amount=3, before=0], stage=DEBITED]
+HAND_IN_LEDGER party recover held/personal/team/xp expected=3/3/3/0 actual=3/3/3/0
+HAND_IN_LEDGER party recover held/personal/team/xp expected=3/3/3/0 actual=3/3/3/0
+HAND_IN_LEDGER party recover held/personal/team/xp expected=3/3/3/0 actual=3/3/3/0
+HAND_IN_PASS party recover
+HAND_IN_DISK party recover bread=9/9/3 xp=7/0/0 teamTasks=3 sharedClaims=1
+
+party verify exit=0 log-sha256=6b2cb1a5476837442aecf9be71839da60019e6f79cf873456d02bf83df3913a8
+HAND_IN_LEDGER party verify held/personal/team/xp expected=9/3/3/7 actual=9/3/3/7
+HAND_IN_LEDGER party verify held/personal/team/xp expected=9/3/3/0 actual=9/3/3/0
+HAND_IN_LEDGER party verify held/personal/team/xp expected=3/3/3/0 actual=3/3/3/0
+HAND_IN_CREDIT Entry[request=Request[operation=d90b2981-b80c-313d-a9e5-78dbbd6df30d, player=35965539-d250-36c3-8eaf-78c752a5e3f3, team=c98b89b4-3a83-4bb9-93a8-b5fccf3e7d93, quest=7680007, task=7680008, item=minecraft:bread, amount=3, before=0], stage=SETTLED]
+HAND_IN_LEDGER party verify held/personal/team/xp expected=3/3/3/0 actual=3/3/3/0
+HAND_IN_LEDGER party verify held/personal/team/xp expected=3/3/3/0 actual=3/3/3/0
+HAND_IN_LEDGER party verify held/personal/team/xp expected=3/3/3/0 actual=3/3/3/0
+HAND_IN_PASS party verify
+HAND_IN_DISK party verify bread=9/9/3 xp=7/0/0 teamTasks=3 sharedClaims=1
+
+events live exit=0 log-sha256=a70c2b0c3174069fe9769a3e91bb3ca38b39e2088b70a868564f69ea0bb65f83
+HAND_IN_NESTED attempted=1 reentered=0 teammateXP=7 sharedClaims=1
+HAND_IN_PERSONAL requested=7 actual=0 personal=3 team=0 stage=PENDING retries=2
+HAND_IN_PERSONAL requested=7 actual=3 personal=3 team=0 stage=PENDING retries=2
+HAND_IN_SHARED requested=7 actual=0 stage=PENDING retries=5 edit=individual
+HAND_IN_SHARED requested=7 actual=3 stage=PENDING retries=5 edit=removed-hand-in
+HAND_IN_PASS events live payer=6 teammate=7 bread=9 pending=4
+HAND_IN_DISK events bread=9 payerXP=6 mateXP=7 sharedClaims=1

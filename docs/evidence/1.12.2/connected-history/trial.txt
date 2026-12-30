@@ -1,0 +1,42 @@
+623fc574f0227fec6cc9e26c3879a605f9b4499c0078ff085291901a5495a6ac ftb-library-237167.jar
+3f6a674ac0d8678fd0b127e6930199f32848fe47d1689e44c72976bfb24c7385 ftb-quests-289412.jar
+cdffbb810f75db50afce9681374f0604e4c1ed2dcfe768cff5b4e17d5384166b item-filters-309674.jar
+ddb40dc5cdf70c7f0c40da2086f6d0c048ab1a65ee03724867150f410a788ab6 questweft-forge-1.12.2-0.0.1.jar
+[04:27:17] [Server thread/INFO] [minecraft/DedicatedServer]: Done (8.433s)! For help, type "help" or "?"
+[04:27:31] [Server thread/INFO] [minecraft/DedicatedServer]: WeftB joined the game
+[04:27:31] [Server thread/INFO] [minecraft/DedicatedServer]: WeftA joined the game
+[04:29:52] [Questweft receipt verification/INFO] [Questweft]: Prepared hand-in index in 157386437270 ns, 45 blocking receipts
+[04:30:00] [Server thread/INFO] [minecraft/DedicatedServer]: WeftB left the game
+[04:30:02] [Server thread/INFO] [minecraft/DedicatedServer]: WeftA left the game
+[04:30:06] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[04:30:06] [Server Shutdown Thread/INFO] [minecraft/MinecraftServer]: Stopping server
+HISTORY_JOIN WeftA uuid=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 progress=3
+HISTORY_PAGE 1 count=20
+HISTORY_SEND /questweft receipts 71120000-0000-4000-8000-000000000014
+HISTORY_PAGE 2 count=20
+HISTORY_SEND /questweft receipts 71120000-0000-4000-8000-000000000028
+HISTORY_PAGE 3 count=5
+HISTORY_READY total=45 refusedBeforeReady=true
+HISTORY_SEND /questweft receipts 71120000-0000-4000-8000-000000000014 void
+HISTORY_SEND /questweft receipts 71120000-0000-4000-8000-000000000014 void
+HISTORY_SEND /tp WeftA 0 101 0
+HISTORY_SEND /questweft deliver 3 8b04d5e3-775d-398e-b845-5efc5ca404d5
+HISTORY_CLAIM reward=7671812
+HISTORY_SEND /questweft deliver 3 12340000-0000-4000-8000-000000000009
+HISTORY_SEND /questweft deliver 3 12340000-0000-4000-8000-000000000009
+HISTORY_CLAIM reward=7671812
+HISTORY_CLAIM reward=7671812
+HISTORY_PASS owner progress=0 xp=14 bread=2 duplicate=2
+WeftA NBT XP and bread (14, 2)
+HISTORY_JOIN WeftB uuid=825aeb94-1e3d-361c-9365-6e51a5ac3ebb progress=0
+HISTORY_PASS rival denied progress=0 xp=0
+WeftB NBT XP and bread (0, 0)
+Owner verification warnings 124
+HISTORY_CHAT Recorded 71120000-0000-4000-8000-000000000014 as VOID. Inventory, progress and payouts unchanged.
+HISTORY_CHAT No open receipt for this operation.
+HISTORY_CHAT Existing operation. No new payment attempted.
+HISTORY_CHAT Existing operation. No new payment attempted.
+HISTORY_CHAT You do not have permission to use this command
+PASS 100003 pairs including 44 outstanding after one operator void, two payments replay-safe, both teams reset
+[04:28:06] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Did the system time change, or is the server overloaded? Running 2078ms behind, skipping 41 tick(s)
+[04:30:02] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Did the system time change, or is the server overloaded? Running 2488ms behind, skipping 49 tick(s)

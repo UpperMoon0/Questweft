@@ -1,0 +1,20 @@
+b59b62420f3659f354a490c4d256d42d267111d42af86ca20fafc09980708e8a diagnostics.jar
+623fc574f0227fec6cc9e26c3879a605f9b4499c0078ff085291901a5495a6ac ftb-library-237167.jar
+3f6a674ac0d8678fd0b127e6930199f32848fe47d1689e44c72976bfb24c7385 ftb-quests-289412.jar
+cdffbb810f75db50afce9681374f0604e4c1ed2dcfe768cff5b4e17d5384166b item-filters-309674.jar
+c0240c569cb1e4609cbb686408da5e4c77e3bcee513ce85a59492eee4087573f questweft-forge-1.12.2-0.0.1.jar
+b55ff4d4c5b0e5f6fb49aa0d3dfea305f57e27b5e02f8d78d7747374d5d673d4 repeat.jar
+REPEAT_STATE tick=1 bread=5 progress=3 xp=0 open=0
+REPEAT_PASS phase=1
+REPEAT_STATE tick=81 bread=5 progress=3 xp=0 open=0
+REPEAT_STATE tick=81 bread=5 progress=0 xp=7 open=0
+REPEAT_STATE tick=81 bread=2 progress=3 xp=7 open=0
+REPEAT_STATE tick=81 bread=2 progress=0 xp=14 open=0
+REPEAT_PASS phase=2
+REPEAT_STATE tick=81 bread=2 progress=0 xp=14 open=0
+REPEAT_PASS phase=3
+Saved bread XP progress claims (2, 14, 0, [])
+2b102509-e7bd-41a2-8d12-b230fa49f2c2 shared_xp SETTLED
+3a3106cc-4b40-4fff-bdd7-f6f467ec56ed shared_xp SETTLED
+8b04d5e3-775d-398e-b845-5efc5ca404d5 minecraft:bread SETTLED
+a9f0e61a-137d-36aa-9db5-3465e0801612 minecraft:bread SETTLED

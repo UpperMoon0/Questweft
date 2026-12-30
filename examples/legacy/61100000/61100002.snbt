@@ -1,0 +1,15 @@
+{
+  x: 2.0d,
+  y: 0.0d,
+  tasks: [
+    {
+      uid: "61100012",
+      type: "questweft:item_production",
+      scope: "LINKED",
+      output: "minecraft:iron_ingot",
+      count: 2L,
+      batches: 2,
+      window: 1200
+    }
+  ]
+}

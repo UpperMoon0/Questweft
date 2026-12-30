@@ -1,0 +1,5 @@
+data merge block 4 4 2 {Items:[{Slot:0b,id:"minecraft:iron_ore",Count:2b},{Slot:1b,id:"minecraft:coal",Count:1b}]}
+data merge block 6 4 2 {Items:[{Slot:0b,id:"minecraft:iron_ore",Count:2b},{Slot:1b,id:"minecraft:coal",Count:1b}]}
+data get block 4 4 2 Items
+data get block 6 4 2 Items
+save-all flush

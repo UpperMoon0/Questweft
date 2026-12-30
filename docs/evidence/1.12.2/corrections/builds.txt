@@ -1,0 +1,42 @@
+Questweft a58a10b9b610ac41bec967f5ec55277e2f0632c5 {'tests': 65, 'failures': 0, 'errors': 0, 'skipped': 0}
+dev.nstut.questweft.BestWindowTest 3
+dev.nstut.questweft.BindingsTest 4
+dev.nstut.questweft.ConditionTest 3
+dev.nstut.questweft.EditorDraftTest 2
+dev.nstut.questweft.FurnaceTransformerTest 1
+dev.nstut.questweft.HandInJournalTest 6
+dev.nstut.questweft.HopperDeltaTest 4
+dev.nstut.questweft.HopperTransformerTest 1
+dev.nstut.questweft.IdleSubscriptionsTest 2
+dev.nstut.questweft.KubeEventsTest 1
+dev.nstut.questweft.OperationLedgerTest 3
+dev.nstut.questweft.PersonalOrderTest 2
+dev.nstut.questweft.PickerTest 1
+dev.nstut.questweft.SelectionTest 7
+dev.nstut.questweft.SharedClaimTransformerTest 1
+dev.nstut.questweft.StockViewsTest 2
+dev.nstut.questweft.WindowTest 20
+dev.nstut.questweft.ZeroHintTest 2
+Questweft-Create 85dc89c4e8775b43b16507e44f4be2953eeaf9cd {'tests': 13, 'failures': 0, 'errors': 0, 'skipped': 0}
+dev.nstut.questweft.create.BlockFiltersTest 2
+dev.nstut.questweft.create.NetworksTest 3
+dev.nstut.questweft.create.RotationTest 2
+dev.nstut.questweft.create.coremod.PressTransformerTest 6
+Questweft-Mekanism 4ca1f594362aabbc3409ea19b099397626a07613 {'tests': 10, 'failures': 0, 'errors': 0, 'skipped': 0}
+dev.nstut.questweft.mekanism.BlockFiltersTest 2
+dev.nstut.questweft.mekanism.QuantitiesTest 7
+dev.nstut.questweft.mekanism.launch.RecipeTransformerTest 1
+Questweft-AE2 78516996a249aaf2f2b84b6cf4ba2c3c570fb230 {'tests': 18, 'failures': 0, 'errors': 0, 'skipped': 0}
+dev.nstut.questweft.ae2.CpuContractTest 2
+dev.nstut.questweft.ae2.LanguageResourcesTest 1
+dev.nstut.questweft.ae2.PushedPlanTest 1
+dev.nstut.questweft.ae2.StockFilterTest 2
+dev.nstut.questweft.ae2.TickSamplesTest 7
+dev.nstut.questweft.ae2.TransferWindowTest 3
+dev.nstut.questweft.ae2.launch.CraftTransformerTest 2
+Questweft-Refined-Storage 2351279d5e168735caa393eb5162b3e3be61387e {'tests': 15, 'failures': 0, 'errors': 0, 'skipped': 0}
+dev.nstut.questweft.refined_storage.LanguageResourcesTest 1
+dev.nstut.questweft.refined_storage.StockFilterTest 3
+dev.nstut.questweft.refined_storage.TickSamplesTest 6
+dev.nstut.questweft.refined_storage.TransferWindowTest 3
+dev.nstut.questweft.refined_storage.launch.CraftTransformerTest 2

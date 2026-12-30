@@ -1,0 +1,27 @@
+{
+	id: "6130000000000000"
+	group: ""
+	order_index: 2
+	filename: "6130000000000000"
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [{
+		x: 0.0d
+		y: 0.0d
+		id: "6130000000000001"
+		tasks: [{
+			id: "6130000000000011"
+			type: "questweft_mekanism:machine_active"
+			scope: "LINKED"
+			aggregation: "HIGHEST"
+			dimension: ""
+			radius: 16
+			corners: ""
+			filter: ""
+			threshold: 1L
+			duration: 100
+			grace: 0
+			comparison: "MINIMUM"
+		}]
+	}]
+}

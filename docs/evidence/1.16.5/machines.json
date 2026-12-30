@@ -1,0 +1,120 @@
+{
+  "control": {
+    "before": {
+      "gravel": 1,
+      "iron": 2,
+      "stone": 3,
+      "ore": 2,
+      "millCredit": 1,
+      "factoryCredit": 2,
+      "committed": 3,
+      "pending": 5,
+      "team": 3,
+      "rival": 0,
+      "uptime": 252,
+      "tick": 290
+    },
+    "finish": {
+      "gravel": 4,
+      "iron": 4,
+      "stone": 0,
+      "ore": 0,
+      "millCredit": 4,
+      "factoryCredit": 4,
+      "committed": 8,
+      "pending": 0,
+      "team": 8,
+      "rival": 0,
+      "uptime": 1044,
+      "tick": 1082
+    }
+  },
+  "clean": {
+    "before": {
+      "gravel": 1,
+      "iron": 2,
+      "stone": 3,
+      "ore": 2,
+      "millCredit": 1,
+      "factoryCredit": 2,
+      "committed": 3,
+      "pending": 5,
+      "team": 3,
+      "rival": 0,
+      "uptime": 252,
+      "tick": 283
+    },
+    "resume": {
+      "gravel": 1,
+      "iron": 2,
+      "stone": 3,
+      "ore": 2,
+      "millCredit": 1,
+      "factoryCredit": 2,
+      "committed": 3,
+      "pending": 5,
+      "team": 3,
+      "rival": 0,
+      "uptime": 1,
+      "tick": 37
+    },
+    "finish": {
+      "gravel": 4,
+      "iron": 4,
+      "stone": 0,
+      "ore": 0,
+      "millCredit": 4,
+      "factoryCredit": 4,
+      "committed": 8,
+      "pending": 0,
+      "team": 8,
+      "rival": 0,
+      "uptime": 780,
+      "tick": 816
+    }
+  },
+  "crash": {
+    "before": {
+      "gravel": 1,
+      "iron": 2,
+      "stone": 3,
+      "ore": 2,
+      "millCredit": 1,
+      "factoryCredit": 2,
+      "committed": 3,
+      "pending": 5,
+      "team": 3,
+      "rival": 0,
+      "uptime": 252,
+      "tick": 301
+    },
+    "resume": {
+      "gravel": 1,
+      "iron": 2,
+      "stone": 3,
+      "ore": 2,
+      "millCredit": 1,
+      "factoryCredit": 2,
+      "committed": 3,
+      "pending": 5,
+      "team": 3,
+      "rival": 0,
+      "uptime": 1,
+      "tick": 43
+    },
+    "finish": {
+      "gravel": 4,
+      "iron": 4,
+      "stone": 0,
+      "ore": 0,
+      "millCredit": 4,
+      "factoryCredit": 4,
+      "committed": 8,
+      "pending": 0,
+      "team": 8,
+      "rival": 0,
+      "uptime": 779,
+      "tick": 821
+    }
+  }
+}

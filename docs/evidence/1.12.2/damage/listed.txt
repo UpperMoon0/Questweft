@@ -1,0 +1,17 @@
+a47ef06a63e04bb371b9898f5aca1299195071d029cafd91625550d4f4eff4aa  mods/damage.jar
+b59b62420f3659f354a490c4d256d42d267111d42af86ca20fafc09980708e8a  mods/diagnostics.jar
+623fc574f0227fec6cc9e26c3879a605f9b4499c0078ff085291901a5495a6ac  mods/ftb-library-237167.jar
+3f6a674ac0d8678fd0b127e6930199f32848fe47d1689e44c72976bfb24c7385  mods/ftb-quests-289412.jar
+cdffbb810f75db50afce9681374f0604e4c1ed2dcfe768cff5b4e17d5384166b  mods/item-filters-309674.jar
+dbf8d6523a75d67d6261bdcdaa10a384102bddd36273aaa4fac6702046ec5a99  mods/questweft-forge-1.12.2-0.0.1.jar
+[03:56:12] [Questweft receipt verification/INFO] [Questweft]: Prepared hand-in index in 4387224 ns, 0 blocking receipts
+[03:56:15] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.DamageServer:run:91]: DAMAGE_PASS seed receipt=4912166a-226a-3882-9f6d-c34504db3eb8 xp=0 claimed=false feedback=
+[03:56:34] [Questweft receipt verification/ERROR] [Questweft]: Receipt index unavailable. Payments and reward claims blocked. Restore verified receipts and restart the server.
+java.io.IOException: Cannot verify hand-in 4912166a-226a-3882-9f6d-c34504db3eb8: Truncated receipt 4912166a-226a-3882-9f6d-c34504db3eb8
+Caused by: java.io.EOFException: Truncated receipt 4912166a-226a-3882-9f6d-c34504db3eb8
+[03:56:37] [Server thread/ERROR] [Questweft]: Could not verify reward claim 7745796
+java.io.IOException: Cannot verify hand-in 4912166a-226a-3882-9f6d-c34504db3eb8: Truncated receipt 4912166a-226a-3882-9f6d-c34504db3eb8
+Caused by: java.io.EOFException: Truncated receipt 4912166a-226a-3882-9f6d-c34504db3eb8
+[03:56:37] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.DamageServer:run:91]: DAMAGE_PASS broken receipt=4912166a-226a-3882-9f6d-c34504db3eb8 xp=0 claimed=false feedback=Reward claim blocked. Ask an operator to check receipt 4912166a-226a-3882-9f6d-c34504db3eb8 |
+[03:56:55] [Questweft receipt verification/INFO] [Questweft]: Prepared hand-in index in 67031295 ns, 0 blocking receipts
+[03:56:57] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.DamageServer:run:91]: DAMAGE_PASS restored receipt=4912166a-226a-3882-9f6d-c34504db3eb8 xp=7 claimed=true feedback=

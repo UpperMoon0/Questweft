@@ -1,0 +1,38 @@
+Minecraft 26.1.2, NeoForge 26.1.2.76, JDK 25, software rendering, 1280 x 800
+FTB Library 26.1.2.13, Teams 26.1.2.5, Quests 26.1.2.10, Refined Storage 3.5.0
+QUESTWEFT_EDITOR_PACK=1 QUESTWEFT_CAPTURE_EDITOR=1 ./gradlew --offline --max-workers=1 -PeditorTest runClient
+
+The client loaded core from its development classes. The production JAR below identifies
+the parallel build of those sources. The adapter and storage mod loaded from run/mods.
+The title-screen callback precedes network dispatch. See the module README for fixture limits.
+This run preceded the separate missing-resource translation and absent_provider:bread assertion.
+
+SHA-256
+e424a947c0044725fa360fe1b8b38fa9e2c8510b8d5ff8cd1cdefbff0b901f59  build/libs/questweft-neoforge-26.1.2-0.0.1.jar
+4f05124e90827e14263bb469569c4c338992472ea556e5f892d8a37c05c14401  run/mods/questweft_refined_storage-neoforge-26.1.2-0.0.1.jar
+a2684c9fea4c900bed7db243ac6a10ada7ea1197d6ca0d8f47ce03e10fc75dfb  run/mods/refined-storage-l1fy4PmE.jar
+1b84d6717c2377a8707e88f5e0348fe3a9517084337f77165c23bb0c7189be78  src/editorTest/java/dev/nstut/questweft/EditorFixture.java
+f006ddc4fa3d34ad6fb9e94529c2f59b25aea64756d8307d800b226f7318f539  src/editorTest/java/dev/nstut/questweft/EditorInteraction.java
+aa78ecb404b27307dcd431a7ab6d6db2658b60f870d8ca1c573526b0aabba1b1  src/main/java/dev/nstut/questweft/Picker.java
+7cee5af6a0e8418cbc6f5b9b952ea324abf2139852f9220a4a699bf64e432af7  src/main/java/dev/nstut/questweft/MeasurementTask.java
+cd5781b12301fed10774f91eeda563b3ef0d08a20419d120b7f21019903914df  src/main/java/dev/nstut/questweft/api/EditorRules.java
+a547ec0cd84631c50b6a6a6a466d1fbf7cbd9d8d59d8feb7f34c862137dcc3c9  run/screenshots/invalid-number-3.png
+124956da8b2293deabb770e49d31ce7f5b663fa2ef3eecec7717ae285a8c67fe  run/screenshots/objective-2.png
+62f8fc56d047426b1a77e5ffe9a558705032c607e30336ba14c8009db0520e4e  run/screenshots/objective-3.png
+
+Questweft editor opaque text and shorthand stock checks passed
+Questweft editor low advice only for MINIMUM
+Questweft editor blocked incompatible best modes and overflowing batch total
+Questweft editor checked PLAYER/TEAM faces, DIMENSION ID and AREA coordinates
+Questweft creation questweft:items rejected minecraft:bread@invalid, callback=1, reopened Items in stock ≥ 33 items bread for 1200 ticks
+Questweft editor questweft:infrastructure rejected single threshold 33 and accepted linked sum
+Questweft creation questweft:infrastructure rejected minecraft:stone, callback=1, reopened Loaded infrastructure ≥ 1 barrel for 1200 ticks
+Questweft editor questweft_refined_storage:online rejected single threshold 33 and accepted linked sum
+Questweft creation questweft_refined_storage:online rejected minecraft:bread, callback=1, reopened Refined Storage · Storage network online ≥ 1 network for 1200 ticks
+Questweft creation questweft_refined_storage:disk_percent rejected minecraft:bread, callback=1, reopened Refined Storage · Disk utilization by type (%) ≥ 33% refinedstorage:1k_storage_disk for 1200 ticks
+Questweft sustained editor cancel, save and reload passed
+Questweft editor cancel, save and reload passed with 40 ticks of grace
+Questweft layout Saved screenshot as objective-2.png
+Questweft layout Saved screenshot as objective-3.png
+Questweft numeric error Saved screenshot as invalid-number-3.png
+BUILD SUCCESSFUL in 3m 57s

@@ -1,0 +1,67 @@
+[
+  {
+    "phase": "steady",
+    "sample": 51,
+    "elapsed_ns": 32897810,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 1,
+    "top_frames": [
+      [
+        "java.lang.String.equals",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "save",
+    "sample": 271,
+    "elapsed_ns": 544102788,
+    "io_ns": 542843844,
+    "gc_overlap_ns": [
+      14623614
+    ],
+    "server_samples": 0,
+    "top_frames": []
+  },
+  {
+    "phase": "reload",
+    "sample": 381,
+    "elapsed_ns": 3052375633,
+    "io_ns": 3050171763,
+    "gc_overlap_ns": [
+      9813318,
+      17077898,
+      24428445,
+      35511083,
+      18970905,
+      17915226,
+      22513714,
+      35481162,
+      30247394
+    ],
+    "server_samples": 6,
+    "top_frames": [
+      [
+        "com.mojang.brigadier.CommandDispatcher.getPath",
+        1
+      ],
+      [
+        "java.util.HashMap$HashIterator.nextNode",
+        1
+      ],
+      [
+        "net.minecraftforge.registries.NamespacedDefaultedWrapper.func_241873_b",
+        1
+      ],
+      [
+        "java.lang.String.compareTo",
+        1
+      ],
+      [
+        "com.google.common.base.Objects.equal",
+        1
+      ]
+    ]
+  }
+]

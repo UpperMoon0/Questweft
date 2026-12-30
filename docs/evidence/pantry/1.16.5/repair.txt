@@ -1,0 +1,2 @@
+data merge block 4 4 2 {CookTime:0s,CookTimeTotal:200s,BurnTime:1600s}
+data merge block 6 4 2 {CookTime:0s,CookTimeTotal:200s,BurnTime:1600s}

@@ -1,0 +1,31 @@
+{
+  "mode": "off",
+  "repeat": 2,
+  "overlapping_targets": 0,
+  "expected": {},
+  "credited": {},
+  "controls": {
+    "minecraft": "1.21.1",
+    "loader": "NeoForge 21.1.240",
+    "hardware": "Shared Cloud Linux amd64, Intel Xeon Platinum 8573C, cgroup 4 CPUs and 16 GiB, concurrent validation jobs",
+    "jvm": "Eclipse Adoptium 21.0.13.1+2-LTS -Xms1024m -Xmx2600m -XX:ActiveProcessorCount=2 -XX:TieredStopAtLevel=1 -XX:StartFlightRecording=filename=profile.jfr,settings=profile,dumponexit=true -Dweft.teams={0,1,2} @libraries/net/neoforged/neoforge/21.1.240/unix_args.txt --port 25682 nogui",
+    "activity": "OfflinePlayer:WeftA, OfflinePlayer:WeftB NeoForge FakePlayers swap cobblestone and raw iron every 20 ticks. No connected clients. At production start insert 4 cobblestone and 8 raw iron in two lanes. Refill furnace energy each tick.",
+    "chunk_plan": "Force Overworld [100,100], await entity ticking, 40 warmup and 440 production ticks with synchronous save then resource reload, release for 160 unrecorded cleanup ticks before 10 cooldown samples",
+    "commits": {
+      "core": "7bd6c9071f7b555299b0decae8fa683fe4849bc2",
+      "create": "a7023af87c6eed4606245cfc96421301a6f954bd",
+      "mekanism": "89bad3243e8206b5d2e3b7f0622301001458abdb",
+      "ae2": "4a522f35deb8a16013c1f5a3227ffd21bc4f5439",
+      "refined_storage": "b8610de23e3cf69c5890f2f17d7dd45e7fe89f1b"
+    },
+    "script_sha256": "b9bcb33d4ee8e8664448e5a74809b800749d3528127897134cf6d44394a456bc",
+    "offline_players": {
+      "WeftA": "7bbdb0b1-1967-335b-be5d-3c1a10fe3328",
+      "WeftB": "825aeb94-1e3d-361c-9365-6e51a5ac3ebb"
+    },
+    "dependencies": "d172a8f43928f64ee2b0f4dda7458677954d3bdc6651592f6551c0d3f22fdb14",
+    "world_sha256": "78e905231ea63f5348e3f3ee4a42b0eecb5cb7ca002c096548fb518c2e62c57b"
+  },
+  "loading_ticks": 22,
+  "jfr_sha256": "79fde2cc907755c605a0259aee7862970ee60b448e5fe27a5103858af21dfab8"
+}

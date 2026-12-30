@@ -1,0 +1,68 @@
+--- StorageOrders.java
++++ StorageOrders.java
+@@ -54 +53,0 @@
+-    private static final boolean KEEP_TICKET = Boolean.getBoolean("weft.keepTicket");
+@@ -56 +55 @@
+-    private static boolean requested, submitted, checkpoint, opened, done, replaced;
++    private static boolean submitted, checkpoint, opened, done, replaced;
+@@ -132,2 +131 @@
+-            // Leave the assembler disconnected until the checkpoint has been read back.
+-            // This keeps all input in the CPU rather than in a partially saved craft.
++            block(world, AE.east(2), "appliedenergistics2:molecular_assembler");
+@@ -178,7 +176,2 @@
+-            if (!resume || !KEEP_TICKET) {
+-                check(world.getChunkSource().getChunkNow(100, 100) == null, "Expected unloaded target");
+-                System.out.println("WEFT_UNLOADED " + PHASE);
+-            } else {
+-                check(world.getForcedChunks().contains(new ChunkPos(AE).toLong()), "Missing saved ticket");
+-                System.out.println("WEFT_TICKET " + PHASE);
+-            }
++            check(world.getChunkSource().getChunkNow(100, 100) == null, "Expected unloaded target");
++            System.out.println("WEFT_UNLOADED " + PHASE);
+@@ -208,0 +202,3 @@
++                check(!plan.get().isSimulation() && cpu.getProxy().getCrafting().submitJob(plan.get(), null,
++                        cpu.getCluster(), true, cpu.getCluster().getActionSource()) != null, "AE2 order rejected");
++                cpu.setChanged();
+@@ -210,2 +206 @@
+-            if (rs && !requested) {
+-                requested = true;
++            if (rs) {
+@@ -216,8 +210,0 @@
+-            // Delay CPU submission until the asynchronous RS order actually exists.
+-            // The checkpoint now precedes dispatch to the molecular assembler.
+-            if (rs && net.getCraftingManager().getTasks().isEmpty()) return;
+-            if (ae) {
+-                check(!plan.get().isSimulation() && cpu.getProxy().getCrafting().submitJob(plan.get(), null,
+-                        cpu.getCluster(), true, cpu.getCluster().getActionSource()) != null, "AE2 order rejected");
+-                cpu.setChanged();
+-            }
+@@ -224,0 +212 @@
++            return;
+@@ -249,6 +237 @@
+-                if (!KEEP_TICKET && !PHASE.equals("control")) world.setChunkForced(100, 100, false);
+-                if (ae) {
+-                    CompoundNBT pending = new CompoundNBT();
+-                    cpu.getCluster().writeToNBT(pending);
+-                    System.out.println("WEFT_CHECKPOINT " + pending);
+-                }
++                if (!PHASE.equals("control")) world.setChunkForced(100, 100, false);
+@@ -267,6 +249,0 @@
+-        if (ae && world.isEmptyBlock(AE.east(2))) {
+-            CompoundNBT pending = new CompoundNBT();
+-            cpu.getCluster().writeToNBT(pending);
+-            System.out.println("WEFT_RECONNECT " + pending);
+-            block(world, AE.east(2), "appliedenergistics2:molecular_assembler");
+-        }
+@@ -274,10 +250,0 @@
+-        // Simulate an operator cancelling a stalled CPU on the isolated test network.
+-        // No production path retries or cancels orders.
+-        if (resume && ae && !replaced && aeUptime == 600 && aeBusy && totalAE == 0 && x == 0) {
+-            System.out.println("WEFT_STORAGE stalled " + ledger);
+-            CompoundNBT snapshot = new CompoundNBT();
+-            cpu.getCluster().writeToNBT(snapshot);
+-            System.out.println("WEFT_CPU " + snapshot);
+-            cpu.getCluster().cancel();
+-            return;
+-        }
+@@ -290 +256,0 @@
+-            if (aeUptime == 200 || aeUptime == 601) System.out.println("WEFT_IDLE availableLogs=" + (returned == null ? 0 : returned.getStackSize()));

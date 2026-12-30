@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[47,48)"
+license="MIT"
+[[mods]]
+modId="weftworkshop"
+version="0.0.1"
+displayName="Workshop"
+[[dependencies.weftworkshop]]
+modId="questweft"
+mandatory=true
+side="BOTH"
+versionRange="[0.0.1]"
+ordering="AFTER"

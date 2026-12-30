@@ -1,0 +1,18 @@
+{
+	x: -4.0d,
+	y: 0.0d,
+	tasks: [{
+		uid: "f09881e7",
+		type: "questweft:items",
+		scope: "SINGLE",
+		aggregation: "SUM",
+		dimension: "",
+		corners: "",
+		radius: 16,
+		filter: "minecraft:bread",
+		comparison: "MINIMUM",
+		threshold: 64L,
+		duration: 100,
+		grace: 0
+	}]
+}

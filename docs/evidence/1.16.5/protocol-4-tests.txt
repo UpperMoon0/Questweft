@@ -1,0 +1,51 @@
+Questweft
+dev.nstut.questweft.BestWindowTest 3 0 0 0
+dev.nstut.questweft.ConditionTest 5 0 0 0
+dev.nstut.questweft.HandInJournalTest 7 0 0 0
+dev.nstut.questweft.HopperDeltaTest 4 0 0 0
+dev.nstut.questweft.KubeEventsTest 1 0 0 0
+dev.nstut.questweft.MetricFailureTest 2 0 0 0
+dev.nstut.questweft.ObservationTest 6 0 0 0
+dev.nstut.questweft.OperationLedgerTest 3 0 0 0
+dev.nstut.questweft.PersonalOrderTest 2 0 0 0
+dev.nstut.questweft.PickerTest 3 0 0 0
+dev.nstut.questweft.RenewalTest 2 0 0 0
+dev.nstut.questweft.SelectionTest 4 0 0 0
+dev.nstut.questweft.StockViewsTest 2 0 0 0
+dev.nstut.questweft.WindowTest 20 0 0 0
+Tests, failures, errors, skipped 64 0 0 0
+5cfa81a63b998803b1125074f2a36ba0c571df7de4affe961d39d5cdfbaa7d1f questweft-forge-1.16.5-0.0.1.jar
+
+Questweft-AE2
+dev.nstut.questweft.ae2.CpuContractTest 1 0 0 0
+dev.nstut.questweft.ae2.CraftingContractTest 1 0 0 0
+dev.nstut.questweft.ae2.PushedPlanTest 1 0 0 0
+dev.nstut.questweft.ae2.StockFilterTest 2 0 0 0
+dev.nstut.questweft.ae2.TickSamplesTest 6 0 0 0
+dev.nstut.questweft.ae2.TrafficContractTest 1 0 0 0
+dev.nstut.questweft.ae2.TransferWindowTest 3 0 0 0
+Tests, failures, errors, skipped 15 0 0 0
+491d54709209700861700969384c3ab00c1e8cf1e6e19894824cb56d3546c671 questweft-ae2-forge-1.16.5-0.0.1.jar
+
+Questweft-Create
+dev.nstut.questweft.create.CommitPointsTest 13 0 0 0
+dev.nstut.questweft.create.RollsTest 2 0 0 0
+dev.nstut.questweft.create.UnitsTest 3 0 0 0
+Tests, failures, errors, skipped 18 0 0 0
+cea587727e7d71f3cb82ae752adf0c8d228c304676ea6d6bd6422a2553332b84 questweft-create-forge-1.16.5-0.0.1.jar
+
+Questweft-Mekanism
+dev.nstut.questweft.mekanism.HookCompatibilityTest 11 0 0 0
+dev.nstut.questweft.mekanism.MeasurementsTest 6 0 0 0
+Tests, failures, errors, skipped 17 0 0 0
+440722fd142e3654941ff4623c3004a1099d3b774e6a5bfb1eaaacd5bb40c639 questweft-mekanism-forge-1.16.5-0.0.1.jar
+
+Questweft-Refined-Storage
+dev.nstut.questweft.refined_storage.CraftingContractTest 1 0 0 0
+dev.nstut.questweft.refined_storage.OrderContractTest 1 0 0 0
+dev.nstut.questweft.refined_storage.StockFilterTest 2 0 0 0
+dev.nstut.questweft.refined_storage.TickSamplesTest 4 0 0 0
+dev.nstut.questweft.refined_storage.TrafficContractTest 1 0 0 0
+dev.nstut.questweft.refined_storage.TransferWindowTest 3 0 0 0
+Tests, failures, errors, skipped 12 0 0 0
+584a5b402ed4fd232fa6f5850755890b0b63cceed5e294295a10f684d7492274 questweft-refined-storage-forge-1.16.5-0.0.1.jar

@@ -1,0 +1,20 @@
+WeftB EDIT_RECEIVED WeftB questweft:items Items in stock ≥ 33 items bread for 1200 ticks
+WeftB EDIT_RECEIVED WeftB questweft:infrastructure Loaded infrastructure ≥ 1 barrel for 1200 ticks
+WeftB EDIT_RECEIVED WeftB questweft_refined_storage:online Refined Storage · Storage network online ≥ 1 network for 1200 ticks
+WeftB EDIT_RECEIVED WeftB questweft_refined_storage:disk_percent Refined Storage · Disk utilization by type (%) ≥ 33% refinedstorage:1k_storage_disk for 1200 ticks
+WeftB EDIT_FLUID completed_fluid_job cancel=empty save=minecraft:water unsupported=0
+WeftB EDIT_WORKSHOP slot=27 blank=rejected cancel=10 save=7 reload=7
+WeftB EDIT_READING questweft:items phase=0 progress=0 [1200 of 1200 ticks left · Grace remaining 0 ticks, Current 32 items · Target 33 items, Check the selected item and the input side.]
+WeftB EDIT_READING questweft:items phase=1 progress=40 [1167 of 1200 ticks left · Grace remaining 0 ticks, Current 34 items · Target 33 items]
+WeftB EDIT_READING questweft:infrastructure phase=2 progress=0 [1200 of 1200 ticks left · Grace remaining 0 ticks, No reading. Check the target, filter and input side.]
+WeftB EDIT_READING questweft:infrastructure phase=3 progress=20 [1164 of 1200 ticks left · Grace remaining 0 ticks, Current 1 · Target 1]
+WeftB EDIT_READING questweft_refined_storage:online phase=4 progress=0 [1200 of 1200 ticks left · Grace remaining 0 ticks, Network unavailable. Check power and reconnect the device.]
+WeftB EDIT_READING questweft_refined_storage:online phase=5 progress=20 [1169 of 1200 ticks left · Grace remaining 0 ticks, Current 1 network · Target 1 network]
+WeftB EDIT_READING questweft_refined_storage:disk_percent phase=6 progress=0 [1200 of 1200 ticks left · Grace remaining 0 ticks, Current 0% · Target 33%, Check the disk type and route more resources into the drive.]
+WeftB EDIT_READING questweft_refined_storage:disk_percent phase=7 progress=20 [1167 of 1200 ticks left · Grace remaining 0 ticks, Current 50% · Target 33%]
+server EDIT_LINK_COMMANDS bind=1 add=1 list=1 highlight=1 unauthorized=denied released=0 primary=1
+server CLIENT26_PASS non-op=825aeb94-1e3d-361c-9365-6e51a5ac3ebb
+
+2e5700eba92fc4cfee8930b4695a952c4bae6bd6541829e0e20198c7d2e7c3a9  questweft_refined_storage-neoforge-26.1.2-0.0.1.jar
+a2684c9fea4c900bed7db243ac6a10ada7ea1197d6ca0d8f47ce03e10fc75dfb  refined-storage-l1fy4PmE.jar
+489720e007c2f0ffe8038ee683109bf04a5973e882d64b2a81c541980b8f8ff6  workshop.jar

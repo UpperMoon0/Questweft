@@ -1,0 +1,199 @@
+Minecraft 26.1.2 / NeoForge 26.1.2.76 / loopback port 25701
+Server input SHA-256 before adding the test subscriber
+e21a598432714a4964d71669d7e883c2f654828c272ef89cec3b3b94d646519e ftb-library-neoforge-26.1.2.13.jar
+bc4901beef6d016e00beb9c1ca4915098866c8cab035901534c36439360d9da4 ftb-quests-neoforge-26.1.2.10.jar
+7df9f8c3f38a7e307d8706514c1780bc7bee274097805c7e6de199d48db102eb ftb-teams-neoforge-26.1.2.5.jar
+da2b3082b8c8bb892bf21fdcb295c065a0fc9fa2f57bc0b11218a49cd7191dde questweft-neoforge-26.1.2-0.0.1.jar
+4f05124e90827e14263bb469569c4c338992472ea556e5f892d8a37c05c14401 questweft_refined_storage-neoforge-26.1.2-0.0.1.jar
+a2684c9fea4c900bed7db243ac6a10ada7ea1197d6ca0d8f47ce03e10fc75dfb refined-storage-l1fy4PmE.jar
+57830f86f7d29dcac5deb1a399df4ab055c768208701cdab5c715ca2525309a9 HandInServer.java
+597e7453c8d807aaf67ccd3cfe950e536854da581e10c9e2fec8534922a01dbb run.sh
+
+HAND_IN_EXIT claim crash 71
+HAND_IN_LEDGER claim crash held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+HAND_IN_LEDGER claim crash held/personal/team/xp expected=5/0/3/0 actual=5/0/3/0
+HAND_IN_HALT claim operation=dade4719-929a-31d1-b46e-87e2f0d2db73
+HAND_IN_EXIT claim recover 0
+HAND_IN_RECEIPT Entry[request=Request[operation=dade4719-929a-31d1-b46e-87e2f0d2db73, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=SETTLED]
+HAND_IN_LEDGER claim recover held/personal/team/xp expected=5/0/3/0 actual=5/0/3/0
+HAND_IN_REWARD Entry[request=Request[operation=acbfd7b5-2959-4340-9628-0b9542b4d0c9, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, quest=7671810, task=7671812, item=shared_xp, amount=7, before=1], stage=PENDING]
+HAND_IN_DENIED 825aeb94-1e3d-361c-9365-6e51a5ac3ebb void and settled blocked for acbfd7b5-2959-4340-9628-0b9542b4d0c9
+HAND_IN_OPERATOR Entry[request=Request[operation=acbfd7b5-2959-4340-9628-0b9542b4d0c9, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, quest=7671810, task=7671812, item=shared_xp, amount=7, before=1], stage=VOID]
+HAND_IN_LEDGER claim recover held/personal/team/xp expected=5/0/3/7 actual=5/0/3/7
+HAND_IN_PASS claim recover
+HAND_IN_CONNECTED 0 7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+RECOVERY_REPLAY 0 questweft deliver 3 dade4719-929a-31d1-b46e-87e2f0d2db73
+RECOVERY_VERIFIED 0 5 bread, 3 progress, 7 XP
+HAND_IN_EXIT claim verify 0
+HAND_IN_LEDGER claim verify held/personal/team/xp expected=5/0/3/7 actual=5/0/3/7
+HAND_IN_LEDGER claim verify held/personal/team/xp expected=5/0/3/7 actual=5/0/3/7
+HAND_IN_PASS claim verify
+HAND_IN_CONNECTED 1 7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+RECOVERY_REPLAY 1 questweft deliver 3 dade4719-929a-31d1-b46e-87e2f0d2db73
+RECOVERY_VERIFIED 1 5 bread, 3 progress, 7 XP
+AUDIT claim crash op=dade4719-929a-31d1-b46e-87e2f0d2db73 SETTLED team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 bread/units/XP=[(5, {}, 0)] progress={7671811: 3} receipts=2 grants=[('acbfd7b5-2959-4340-9628-0b9542b4d0c9', 'PENDING')]
+AUDIT claim recover op=dade4719-929a-31d1-b46e-87e2f0d2db73 SETTLED team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 bread/units/XP=[(5, {}, 7)] progress={7671811: 3} receipts=3 grants=[('acbfd7b5-2959-4340-9628-0b9542b4d0c9', 'VOID'), ('ed0292be-4c0b-415c-ab57-e64ec5a9d31f', 'SETTLED')]
+AUDIT claim verify op=dade4719-929a-31d1-b46e-87e2f0d2db73 SETTLED team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 bread/units/XP=[(5, {}, 7)] progress={7671811: 3} receipts=3 grants=[('acbfd7b5-2959-4340-9628-0b9542b4d0c9', 'VOID'), ('ed0292be-4c0b-415c-ab57-e64ec5a9d31f', 'SETTLED')]
+
+HAND_IN_EXIT split crash 71
+HAND_IN_LEDGER split crash held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+HAND_IN_LEDGER split crash held/personal/team/xp expected=5/0/3/0 actual=5/0/3/0
+HAND_IN_HALT split operation=2b94d16f-fd1a-3b84-a03f-718b501db36f
+HAND_IN_EXIT split recover 0
+HAND_IN_RECEIPT Entry[request=Request[operation=2b94d16f-fd1a-3b84-a03f-718b501db36f, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=SETTLED]
+HAND_IN_LEDGER split recover held/personal/team/xp expected=5/0/3/7 actual=5/0/3/7
+HAND_IN_REWARD Entry[request=Request[operation=91632b2c-384a-4d15-9a90-be25bed3e972, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, quest=7671810, task=7671812, item=shared_xp, amount=7, before=1], stage=PENDING]
+HAND_IN_DENIED 825aeb94-1e3d-361c-9365-6e51a5ac3ebb void and settled blocked for 91632b2c-384a-4d15-9a90-be25bed3e972
+HAND_IN_OPERATOR Entry[request=Request[operation=91632b2c-384a-4d15-9a90-be25bed3e972, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, quest=7671810, task=7671812, item=shared_xp, amount=7, before=1], stage=SETTLED]
+HAND_IN_OPERATOR marked existing payout claimed without another grant
+HAND_IN_LEDGER split recover held/personal/team/xp expected=5/0/3/7 actual=5/0/3/7
+HAND_IN_PASS split recover
+HAND_IN_CONNECTED 2 7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+RECOVERY_REPLAY 2 questweft deliver 3 2b94d16f-fd1a-3b84-a03f-718b501db36f
+RECOVERY_VERIFIED 2 5 bread, 3 progress, 7 XP
+HAND_IN_EXIT split verify 0
+HAND_IN_LEDGER split verify held/personal/team/xp expected=5/0/3/7 actual=5/0/3/7
+HAND_IN_LEDGER split verify held/personal/team/xp expected=5/0/3/7 actual=5/0/3/7
+HAND_IN_PASS split verify
+HAND_IN_CONNECTED 3 7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+RECOVERY_REPLAY 3 questweft deliver 3 2b94d16f-fd1a-3b84-a03f-718b501db36f
+RECOVERY_VERIFIED 3 5 bread, 3 progress, 7 XP
+AUDIT split crash op=2b94d16f-fd1a-3b84-a03f-718b501db36f SETTLED team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 bread/units/XP=[(5, {}, 7)] progress={7671811: 3} receipts=2 grants=[('91632b2c-384a-4d15-9a90-be25bed3e972', 'PENDING')]
+AUDIT split recover op=2b94d16f-fd1a-3b84-a03f-718b501db36f SETTLED team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 bread/units/XP=[(5, {}, 7)] progress={7671811: 3} receipts=2 grants=[('91632b2c-384a-4d15-9a90-be25bed3e972', 'SETTLED')]
+AUDIT split verify op=2b94d16f-fd1a-3b84-a03f-718b501db36f SETTLED team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 bread/units/XP=[(5, {}, 7)] progress={7671811: 3} receipts=2 grants=[('91632b2c-384a-4d15-9a90-be25bed3e972', 'SETTLED')]
+
+HAND_IN_EXIT before crash 71
+HAND_IN_LEDGER before crash held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+HAND_IN_HALT before operation=6399c366-027d-3200-902a-2ed5f8b63a00
+HAND_IN_EXIT before recover 0
+HAND_IN_RECEIPT Entry[request=Request[operation=6399c366-027d-3200-902a-2ed5f8b63a00, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=PENDING]
+HAND_IN_LEDGER before recover held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+HAND_IN_DENIED 825aeb94-1e3d-361c-9365-6e51a5ac3ebb void and settled blocked for 6399c366-027d-3200-902a-2ed5f8b63a00
+HAND_IN_LEDGER before recover held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+HAND_IN_OPERATOR Entry[request=Request[operation=6399c366-027d-3200-902a-2ed5f8b63a00, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=VOID]
+HAND_IN_LEDGER before recover held/personal/team/xp expected=5/3/3/7 actual=5/3/3/7
+HAND_IN_PASS before recover
+HAND_IN_CONNECTED 4 7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+RECOVERY_REPLAY 4 questweft personal 751003 3 6399c366-027d-3200-902a-2ed5f8b63a00
+RECOVERY_VERIFIED 4 5 bread, 3 progress, 7 XP
+HAND_IN_EXIT before verify 0
+HAND_IN_LEDGER before verify held/personal/team/xp expected=5/3/3/7 actual=5/3/3/7
+HAND_IN_PASS before verify
+HAND_IN_CONNECTED 5 7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+RECOVERY_REPLAY 5 questweft personal 751003 3 6399c366-027d-3200-902a-2ed5f8b63a00
+RECOVERY_VERIFIED 5 5 bread, 3 progress, 7 XP
+AUDIT before crash op=6399c366-027d-3200-902a-2ed5f8b63a00 PENDING team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 bread/units/XP=[(8, {}, 0)] progress={} receipts=1 grants=[]
+AUDIT before recover op=6399c366-027d-3200-902a-2ed5f8b63a00 VOID team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 bread/units/XP=[(5, {7671811: 3}, 7)] progress={7671811: 3} receipts=2 grants=[]
+AUDIT before verify op=6399c366-027d-3200-902a-2ed5f8b63a00 VOID team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 bread/units/XP=[(5, {7671811: 3}, 7)] progress={7671811: 3} receipts=2 grants=[]
+
+HAND_IN_EXIT removed crash 71
+HAND_IN_LEDGER removed crash held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+HAND_IN_HALT removed operation=22d6a01c-b07a-32e9-a301-9d4631bf2608
+HAND_IN_EXIT removed recover 0
+HAND_IN_RECEIPT Entry[request=Request[operation=22d6a01c-b07a-32e9-a301-9d4631bf2608, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=PENDING]
+HAND_IN_LEDGER removed recover held/personal/team/xp expected=5/3/0/7 actual=5/3/0/7
+HAND_IN_DENIED 825aeb94-1e3d-361c-9365-6e51a5ac3ebb void and settled blocked for 22d6a01c-b07a-32e9-a301-9d4631bf2608
+HAND_IN_LEDGER removed recover held/personal/team/xp expected=5/3/3/7 actual=5/3/3/7
+HAND_IN_PASS removed recover
+HAND_IN_CONNECTED 6 7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+RECOVERY_REPLAY 6 questweft personal 751003 3 22d6a01c-b07a-32e9-a301-9d4631bf2608
+RECOVERY_VERIFIED 6 5 bread, 3 progress, 7 XP
+HAND_IN_EXIT removed verify 0
+HAND_IN_LEDGER removed verify held/personal/team/xp expected=5/3/3/7 actual=5/3/3/7
+HAND_IN_PASS removed verify
+HAND_IN_CONNECTED 7 7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+RECOVERY_REPLAY 7 questweft personal 751003 3 22d6a01c-b07a-32e9-a301-9d4631bf2608
+RECOVERY_VERIFIED 7 5 bread, 3 progress, 7 XP
+AUDIT removed crash op=22d6a01c-b07a-32e9-a301-9d4631bf2608 PENDING team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 bread/units/XP=[(5, {7671811: 3}, 7)] progress={} receipts=1 grants=[]
+AUDIT removed recover op=22d6a01c-b07a-32e9-a301-9d4631bf2608 SETTLED team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 bread/units/XP=[(5, {7671811: 3}, 7)] progress={7671811: 3} receipts=1 grants=[]
+AUDIT removed verify op=22d6a01c-b07a-32e9-a301-9d4631bf2608 SETTLED team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 bread/units/XP=[(5, {7671811: 3}, 7)] progress={7671811: 3} receipts=1 grants=[]
+
+HAND_IN_EXIT credited crash 71
+HAND_IN_LEDGER credited crash held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+HAND_IN_HALT credited operation=4601e593-311f-3389-9c10-62896d30bc73
+HAND_IN_EXIT credited recover 0
+HAND_IN_RECEIPT Entry[request=Request[operation=4601e593-311f-3389-9c10-62896d30bc73, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=SETTLED]
+HAND_IN_LEDGER credited recover held/personal/team/xp expected=5/3/3/7 actual=5/3/3/7
+HAND_IN_LEDGER credited recover held/personal/team/xp expected=5/3/3/7 actual=5/3/3/7
+HAND_IN_PASS credited recover
+HAND_IN_CONNECTED 8 7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+RECOVERY_REPLAY 8 questweft personal 751003 3 4601e593-311f-3389-9c10-62896d30bc73
+RECOVERY_VERIFIED 8 5 bread, 3 progress, 7 XP
+HAND_IN_EXIT credited verify 0
+HAND_IN_LEDGER credited verify held/personal/team/xp expected=5/3/3/7 actual=5/3/3/7
+HAND_IN_PASS credited verify
+HAND_IN_CONNECTED 9 7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+RECOVERY_REPLAY 9 questweft personal 751003 3 4601e593-311f-3389-9c10-62896d30bc73
+RECOVERY_VERIFIED 9 5 bread, 3 progress, 7 XP
+AUDIT credited crash op=4601e593-311f-3389-9c10-62896d30bc73 SETTLED team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 bread/units/XP=[(5, {7671811: 3}, 7)] progress={7671811: 3} receipts=1 grants=[]
+AUDIT credited recover op=4601e593-311f-3389-9c10-62896d30bc73 SETTLED team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 bread/units/XP=[(5, {7671811: 3}, 7)] progress={7671811: 3} receipts=1 grants=[]
+AUDIT credited verify op=4601e593-311f-3389-9c10-62896d30bc73 SETTLED team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 bread/units/XP=[(5, {7671811: 3}, 7)] progress={7671811: 3} receipts=1 grants=[]
+
+HAND_IN_EXIT xp crash 71
+HAND_IN_LEDGER xp crash held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+HAND_IN_HALT xp operation=177aa71b-b99e-3f86-ac02-be833db2996a
+HAND_IN_EXIT xp recover 0
+HAND_IN_RECEIPT Entry[request=Request[operation=177aa71b-b99e-3f86-ac02-be833db2996a, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=PENDING]
+HAND_IN_LEDGER xp recover held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+HAND_IN_DENIED 825aeb94-1e3d-361c-9365-6e51a5ac3ebb void and settled blocked for 177aa71b-b99e-3f86-ac02-be833db2996a
+HAND_IN_LEDGER xp recover held/personal/team/xp expected=8/0/0/0 actual=8/0/0/0
+HAND_IN_OPERATOR Entry[request=Request[operation=177aa71b-b99e-3f86-ac02-be833db2996a, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, quest=7671810, task=7671811, item=minecraft:bread, amount=3, before=0], stage=VOID]
+HAND_IN_LEDGER xp recover held/personal/team/xp expected=5/3/3/7 actual=5/3/3/7
+HAND_IN_PASS xp recover
+HAND_IN_CONNECTED 10 7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+RECOVERY_REPLAY 10 questweft personal 751003 3 177aa71b-b99e-3f86-ac02-be833db2996a
+RECOVERY_VERIFIED 10 5 bread, 3 progress, 7 XP
+HAND_IN_EXIT xp verify 0
+HAND_IN_LEDGER xp verify held/personal/team/xp expected=5/3/3/7 actual=5/3/3/7
+HAND_IN_PASS xp verify
+HAND_IN_CONNECTED 11 7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+RECOVERY_REPLAY 11 questweft personal 751003 3 177aa71b-b99e-3f86-ac02-be833db2996a
+RECOVERY_VERIFIED 11 5 bread, 3 progress, 7 XP
+AUDIT xp crash op=177aa71b-b99e-3f86-ac02-be833db2996a PENDING team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 bread/units/XP=[(8, {}, 0)] progress={} receipts=1 grants=[]
+AUDIT xp recover op=177aa71b-b99e-3f86-ac02-be833db2996a VOID team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 bread/units/XP=[(5, {7671811: 3}, 7)] progress={7671811: 3} receipts=2 grants=[]
+AUDIT xp verify op=177aa71b-b99e-3f86-ac02-be833db2996a VOID team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 bread/units/XP=[(5, {7671811: 3}, 7)] progress={7671811: 3} receipts=2 grants=[]
+
+HAND_IN_EXIT party crash 71
+HAND_IN_PARTIAL Entry[request=Request[operation=c7fda359-e964-36ec-875e-27398ce03e6f, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=ac38ecee-7d40-4b6f-a467-b89e0496778a, quest=7680002, task=7680003, item=minecraft:bread, amount=1, before=0], stage=SETTLED]
+HAND_IN_PARTIAL Entry[request=Request[operation=ba655a66-4314-315e-9b98-6946c0c06b15, player=825aeb94-1e3d-361c-9365-6e51a5ac3ebb, team=ac38ecee-7d40-4b6f-a467-b89e0496778a, quest=7680002, task=7680003, item=minecraft:bread, amount=1, before=1], stage=SETTLED]
+HAND_IN_PARTIAL Entry[request=Request[operation=e39d44e1-3ac0-359d-97f7-83ba606634c6, player=35965539-d250-36c3-8eaf-78c752a5e3f3, team=ac38ecee-7d40-4b6f-a467-b89e0496778a, quest=7680002, task=7680003, item=minecraft:bread, amount=1, before=1], stage=SETTLED]
+HAND_IN_PARTIAL Entry[request=Request[operation=74f8aa57-b6a5-3dc8-9071-5aac66b388cb, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=ac38ecee-7d40-4b6f-a467-b89e0496778a, quest=7680002, task=7680003, item=minecraft:bread, amount=2, before=1], stage=SETTLED]
+HAND_IN_AUTO verified seven XP and one flag, zero operator actions
+HAND_IN_PARTIAL Entry[request=Request[operation=2847c8a9-2ffc-354e-9fa9-92b8a873e0de, player=825aeb94-1e3d-361c-9365-6e51a5ac3ebb, team=ac38ecee-7d40-4b6f-a467-b89e0496778a, quest=7680002, task=7680003, item=minecraft:bread, amount=2, before=3], stage=SETTLED]
+HAND_IN_PARTIAL Entry[request=Request[operation=8fbb15e7-651a-3d78-8f46-1d3ff52b553e, player=35965539-d250-36c3-8eaf-78c752a5e3f3, team=ac38ecee-7d40-4b6f-a467-b89e0496778a, quest=7680002, task=7680003, item=minecraft:bread, amount=2, before=3], stage=SETTLED]
+HAND_IN_LEDGER party crash held/personal/team/xp expected=9/3/3/7 actual=9/3/3/7
+HAND_IN_LEDGER party crash held/personal/team/xp expected=9/3/3/0 actual=9/3/3/0
+HAND_IN_LEDGER party crash held/personal/team/xp expected=9/3/3/0 actual=9/3/3/0
+HAND_IN_HALT party operation=76195471-9f10-32a1-a9bb-1636f829d08f
+HAND_IN_EXIT party move 71
+HAND_IN_LEDGER party move held/personal/team/xp expected=9/3/3/7 actual=9/3/3/7
+HAND_IN_LEDGER party move held/personal/team/xp expected=9/3/3/0 actual=9/3/3/0
+HAND_IN_LEDGER party move held/personal/team/xp expected=6/3/3/0 actual=6/3/3/0
+HAND_IN_MOVE old=ac38ecee-7d40-4b6f-a467-b89e0496778a new=35965539-d250-36c3-8eaf-78c752a5e3f3 pending=true
+HAND_IN_LEDGER party move held/personal/team/xp expected=6/3/3/0 actual=6/3/3/0
+HAND_IN_CREDIT persisted FTB task before journal advance d90b2981-b80c-313d-a9e5-78dbbd6df30d
+HAND_IN_HALT party operation=d90b2981-b80c-313d-a9e5-78dbbd6df30d
+HAND_IN_EXIT party recover 0
+HAND_IN_LEDGER party recover held/personal/team/xp expected=9/3/3/7 actual=9/3/3/7
+HAND_IN_LEDGER party recover held/personal/team/xp expected=9/3/3/0 actual=9/3/3/0
+HAND_IN_LEDGER party recover held/personal/team/xp expected=3/3/3/0 actual=3/3/3/0
+HAND_IN_CREDIT Entry[request=Request[operation=d90b2981-b80c-313d-a9e5-78dbbd6df30d, player=35965539-d250-36c3-8eaf-78c752a5e3f3, team=ac38ecee-7d40-4b6f-a467-b89e0496778a, quest=7680007, task=7680008, item=minecraft:bread, amount=3, before=0], stage=DEBITED]
+HAND_IN_LEDGER party recover held/personal/team/xp expected=3/3/3/0 actual=3/3/3/0
+HAND_IN_DENIED 825aeb94-1e3d-361c-9365-6e51a5ac3ebb void and settled blocked for d90b2981-b80c-313d-a9e5-78dbbd6df30d
+HAND_IN_OPERATOR Entry[request=Request[operation=d90b2981-b80c-313d-a9e5-78dbbd6df30d, player=35965539-d250-36c3-8eaf-78c752a5e3f3, team=ac38ecee-7d40-4b6f-a467-b89e0496778a, quest=7680007, task=7680008, item=minecraft:bread, amount=3, before=0], stage=SETTLED]
+HAND_IN_LEDGER party recover held/personal/team/xp expected=3/3/3/0 actual=3/3/3/0
+HAND_IN_LEDGER party recover held/personal/team/xp expected=3/3/3/0 actual=3/3/3/0
+HAND_IN_PASS party recover
+HAND_IN_EXIT party verify 0
+HAND_IN_LEDGER party verify held/personal/team/xp expected=9/3/3/7 actual=9/3/3/7
+HAND_IN_LEDGER party verify held/personal/team/xp expected=9/3/3/0 actual=9/3/3/0
+HAND_IN_LEDGER party verify held/personal/team/xp expected=3/3/3/0 actual=3/3/3/0
+HAND_IN_CREDIT Entry[request=Request[operation=d90b2981-b80c-313d-a9e5-78dbbd6df30d, player=35965539-d250-36c3-8eaf-78c752a5e3f3, team=ac38ecee-7d40-4b6f-a467-b89e0496778a, quest=7680007, task=7680008, item=minecraft:bread, amount=3, before=0], stage=SETTLED]
+HAND_IN_LEDGER party verify held/personal/team/xp expected=3/3/3/0 actual=3/3/3/0
+HAND_IN_LEDGER party verify held/personal/team/xp expected=3/3/3/0 actual=3/3/3/0
+HAND_IN_LEDGER party verify held/personal/team/xp expected=3/3/3/0 actual=3/3/3/0
+HAND_IN_PASS party verify
+AUDIT party crash op=76195471-9f10-32a1-a9bb-1636f829d08f PENDING team=ac38ecee-7d40-4b6f-a467-b89e0496778a bread/units/XP=[(9, {7680003: 3}, 7), (9, {7680003: 3}, 0), (6, {7680003: 3, 7680006: 3}, 0)] progress={7680003: 3} receipts=8 grants=[('3f3af24f-8ec9-4ab9-98c4-83e336eb7b09', 'SETTLED')]
+AUDIT party move op=76195471-9f10-32a1-a9bb-1636f829d08f SETTLED team=ac38ecee-7d40-4b6f-a467-b89e0496778a bread/units/XP=[(9, {7680003: 3}, 7), (9, {7680003: 3}, 0), (3, {7680003: 3, 7680008: 3, 7680006: 3}, 0)] progress={7680003: 3, 7680006: 3, 7680008: 3} receipts=9 grants=[('3f3af24f-8ec9-4ab9-98c4-83e336eb7b09', 'SETTLED')]
+AUDIT party recover op=76195471-9f10-32a1-a9bb-1636f829d08f SETTLED team=ac38ecee-7d40-4b6f-a467-b89e0496778a bread/units/XP=[(9, {7680003: 3}, 7), (9, {7680003: 3}, 0), (3, {7680003: 3, 7680008: 3, 7680006: 3}, 0)] progress={7680003: 3, 7680006: 3, 7680008: 3} receipts=9 grants=[('3f3af24f-8ec9-4ab9-98c4-83e336eb7b09', 'SETTLED')]
+AUDIT party verify op=76195471-9f10-32a1-a9bb-1636f829d08f SETTLED team=ac38ecee-7d40-4b6f-a467-b89e0496778a bread/units/XP=[(9, {7680003: 3}, 7), (9, {7680003: 3}, 0), (3, {7680003: 3, 7680008: 3, 7680006: 3}, 0)] progress={7680003: 3, 7680006: 3, 7680008: 3} receipts=9 grants=[('3f3af24f-8ec9-4ab9-98c4-83e336eb7b09', 'SETTLED')]

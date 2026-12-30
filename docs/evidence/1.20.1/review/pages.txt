@@ -1,0 +1,10 @@
+restart receipts=10000 prepare_ns=3190893758
+first shared_xp conflict_ns=33390 total_journal_ns=188968412
+first minecraft:bread conflict_ns=7491 total_journal_ns=33035707
+listing open=500 returned=20 first_page_ns=13168323
+terminal replay, active payer and team fences, unrelated scope passed
+restart receipts=100000 prepare_ns=138922655575
+first shared_xp conflict_ns=29264 total_journal_ns=29089809
+first minecraft:bread conflict_ns=5909 total_journal_ns=26438912
+listing open=5000 returned=20 first_page_ns=3998819
+terminal replay, active payer and team fences, unrelated scope passed

@@ -1,0 +1,7 @@
+61100011 questweft:items 7 configured fields matched on both connections
+61100012 questweft:item_production 5 configured fields matched on both connections
+61100013 questweft:compound 2 configured fields matched on both connections
+61200011 questweft_create:rpm 7 configured fields matched on both connections
+61300011 questweft_mekanism:machine_active 7 configured fields matched on both connections
+61400011 questweft_ae2:item_stock 7 configured fields matched on both connections
+61500011 questweft_refined_storage:item_stock 7 configured fields matched on both connections

@@ -1,0 +1,8 @@
+{
+  title:"Complete the stock and smelting goals",
+  x:0.0d, y:1.0d,
+  tasks:[{
+    uid:"00771205",type:"questweft:compound",
+    members:"00771201 00771203",required:2
+  }]
+}

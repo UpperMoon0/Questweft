@@ -1,0 +1,87 @@
+reader AUTHOR_READY quests=5
+reader AUTHOR_ROLE WeftB edit=false uuid=825aeb94-1e3d-361c-9365-6e51a5ac3ebb
+reader DIAG_REPAIR -1 player=825aeb94-1e3d-361c-9365-6e51a5ac3ebb team=32
+reader DIAG_REPAIR 0 player=825aeb94-1e3d-361c-9365-6e51a5ac3ebb team=32
+reader DIAG_REPAIR 5 player=825aeb94-1e3d-361c-9365-6e51a5ac3ebb team=32
+reader DIAG_REPAIR 6 player=825aeb94-1e3d-361c-9365-6e51a5ac3ebb team=32
+reader DIAG_REPAIR 7 player=825aeb94-1e3d-361c-9365-6e51a5ac3ebb team=32
+reader DIAG_REPAIR 8 player=825aeb94-1e3d-361c-9365-6e51a5ac3ebb team=32
+reader DIAG_REPAIR 9 player=825aeb94-1e3d-361c-9365-6e51a5ac3ebb team=32
+reader DIAG_REPAIR 10 player=825aeb94-1e3d-361c-9365-6e51a5ac3ebb team=32
+reader DIAG_REPAIR 11 player=825aeb94-1e3d-361c-9365-6e51a5ac3ebb team=32
+reader DIAG_REPAIR 12 player=825aeb94-1e3d-361c-9365-6e51a5ac3ebb team=32
+reader DIAG_REPAIR 13 player=825aeb94-1e3d-361c-9365-6e51a5ac3ebb team=32
+reader DIAG_IDLE_OK
+reader DIAG_IDLE_OK
+reader AUTHOR_PROGRESS fdbbcc5e questweft:items phase=0 progress=0 Item stock minecraft:bread MINIMUM 64 items for 100 ticks | 0 / 100 [0%] | Current: 63 items | MINIMUM 64 items | 100 / 100 ticks left
+reader AUTHOR_PROGRESS fdbbcc5e questweft:items phase=1 progress=20 Item stock minecraft:bread MINIMUM 64 items for 100 ticks | 20 / 100 [20%] | Current: 65 items | MINIMUM 64 items | 77 / 100 ticks left | Recent changes: 63 → 65
+reader AUTHOR_HELD fdbbcc5e questweft:items progress=100
+reader AUTHOR_PROGRESS edfbe48d questweft_create:rpm phase=0 progress=0 Rotation speed (RPM) create:millstone MINIMUM 16 RPM for 100 ticks | 0 / 100 [0%] | Current: 0 RPM | MINIMUM 16 RPM | 100 / 100 ticks left | Check rotational power and shaft connections.
+reader AUTHOR_PROGRESS edfbe48d questweft_create:rpm phase=1 progress=1 Rotation speed (RPM) create:millstone MINIMUM 16 RPM for 100 ticks | 1 / 100 [1%] | Current: 16 RPM | MINIMUM 16 RPM | 86 / 100 ticks left | Recent changes: 0 → 16
+reader AUTHOR_HELD edfbe48d questweft_create:rpm progress=100
+reader AUTHOR_PROGRESS f0fe38a1 questweft_mekanism:machine_active phase=0 progress=0 Active Mekanism machine mekanism:machineblock MINIMUM 1 active for 100 ticks | 0 / 100 [0%] | Current: 0 active | MINIMUM 1 active | 100 / 100 ticks left | Check machine power, recipe inputs and output space.
+reader AUTHOR_PROGRESS f0fe38a1 questweft_mekanism:machine_active phase=1 progress=1 Active Mekanism machine mekanism:machineblock MINIMUM 1 active for 100 ticks | 1 / 100 [1%] | Current: 1 active | MINIMUM 1 active | 87 / 100 ticks left | Recent changes: 0 → 1
+reader AUTHOR_HELD f0fe38a1 questweft_mekanism:machine_active progress=100
+reader AUTHOR_PROGRESS ce8868c9 questweft_ae2:item_stock phase=0 progress=0 AE2 · Stored items minecraft:iron_ingot MINIMUM 128 items for 100 ticks | 0 / 100 [0%] | Current: 0 items | MINIMUM 128 items | 100 / 100 ticks left | Add matching items to ME storage.
+reader AUTHOR_PROGRESS ce8868c9 questweft_ae2:item_stock phase=1 progress=1 AE2 · Stored items minecraft:iron_ingot MINIMUM 128 items for 100 ticks | 1 / 100 [1%] | Current: 192 items | MINIMUM 128 items | 85 / 100 ticks left | Recent changes: 0 → 192
+reader AUTHOR_HELD ce8868c9 questweft_ae2:item_stock progress=100
+reader AUTHOR_PROGRESS 34d9efb4 questweft_refined_storage:disks phase=0 progress=0 Refined Storage · Installed disks by type refinedstorage:storage_disk@1 MINIMUM 2 disks for 100 ticks | 0 / 100 [0%] | Current: 0 disks | MINIMUM 2 disks | 100 / 100 ticks left | Install matching disks in a connected drive.
+reader AUTHOR_PROGRESS 34d9efb4 questweft_refined_storage:disks phase=1 progress=20 Refined Storage · Installed disks by type refinedstorage:storage_disk@1 MINIMUM 2 disks for 100 ticks | 20 / 100 [20%] | Current: 3 disks | MINIMUM 2 disks | 89 / 100 ticks left | Recent changes: 0 → 3
+reader AUTHOR_HELD 34d9efb4 questweft_refined_storage:disks progress=100
+reader AUTHOR_SUCCESS reader
+reader 17573e0c3b2ff9d071a719a06a84c8cd89ca26d1ea3bd7f6e9f3842c4df88ea1 Ce6I4WUE.jar
+reader ebdf868db673b2a22233e5e08e7c14ad937b10e2997c4c28a4511ffdd2544f8d KDvYkUg3.jar
+reader 315fb3b2109ab44371766de5f37aeaa1d940e2e560cdfece1741387b34afe288 KPid9MeX.jar
+reader 2bc1f1b8601abd40180eab9666e34a947d1be9e9b878ffd788d4b44e7713313c OFVYKsAk.jar
+reader e7f7fbf6caaf6206dbd958fb8f9185f874a405289e62ae3e97209b455a89fb1a applied-energistics-2-223794.jar
+reader b59b62420f3659f354a490c4d256d42d267111d42af86ca20fafc09980708e8a diagnostics.jar
+reader 623fc574f0227fec6cc9e26c3879a605f9b4499c0078ff085291901a5495a6ac ftb-library-237167.jar
+reader 3f6a674ac0d8678fd0b127e6930199f32848fe47d1689e44c72976bfb24c7385 ftb-quests-289412.jar
+reader cdffbb810f75db50afce9681374f0604e4c1ed2dcfe768cff5b4e17d5384166b item-filters-309674.jar
+reader 1539b9c706519c5bd6e1dcc84fdb6fd7169888296de279187cc86c5a29ed03e7 melonlib-1027035.jar
+reader 9293907825d431db479afd87fcc70b5d09b672231c2f66db2f41e74de02e4891 mysticallib-277064.jar
+reader 709601f397b2380083f5b75af579687d7c2d3688068593d985cf976ed88eb169 questweft-create-forge-1.12.2-0.0.1.jar
+reader dbf8d6523a75d67d6261bdcdaa10a384102bddd36273aaa4fac6702046ec5a99 questweft-forge-1.12.2-0.0.1.jar
+reader 2105466bc2c69d2baa2c693287665666423560dcb3185b640ade8c5a890094ff questweft-mekanism-forge-1.12.2-0.0.1.jar
+reader 648e5b95f15512a3b4af5478a213a94e3c0039fd1ac462b55c071864c4399fe8 questweft_ae2-forge-1.12.2-0.0.1.jar
+reader 883c0617ab5eec1fc367d963c65e1a85aab8f0a0e72ac0bd92ae3f7c9ffb26b0 questweft_refined_storage-forge-1.12.2-0.0.1.jar
+reader f1349dc5c1468dfae2e15dbd729f058f9a622d1fa3ab855f10aefa0c0ef69b1f repairs.jar
+FTB_DISK ce8868c9 questweft_ae2:item_stock rival=100 alpha=0
+FTB_DISK 34d9efb4 questweft_refined_storage:disks rival=100 alpha=0
+FTB_DISK fdbbcc5e questweft:items rival=100 alpha=0
+FTB_DISK edfbe48d questweft_create:rpm rival=100 alpha=0
+FTB_DISK f0fe38a1 questweft_mekanism:machine_active rival=100 alpha=0
+missing AUTHOR_MISSING unknown=1
+missing AUTHOR_READY quests=5
+missing AUTHOR_ROLE WeftA edit=true uuid=7bbdb0b1-1967-335b-be5d-3c1a10fe3328
+missing AUTHOR_CANCEL packets=0 quests=5
+missing AUTHOR_EXIT packets=0 quests=5
+missing AUTHOR_WHEEL steps=0 height=472
+missing AUTHOR_MENU questweft:items grid=6,0 row=26 click=585,351
+missing AUTHOR_ONCE MINIMUM 64 items (once)
+missing AUTHOR_HINT duration-time 5 seconds at 20 TPS
+missing AUTHOR_HINT interval 0.2 seconds at 20 TPS
+missing AUTHOR_HINT duration Use whole ticks (0 to 2147483647)
+missing FULL_EDITOR_INVALID_NUMBER questweft:items duration=-1
+missing AUTHOR_HINT threshold Use a whole number, 0 or more, without units
+missing FULL_EDITOR_INVALID_NUMBER questweft:items threshold=7mB
+missing AUTHOR_PRESERVED MINIMUM 64 items for 100 ticks
+missing AUTHOR_HINT filter Choose a registered item
+missing AUTHOR_REJECT Choose a registered item
+missing AUTHOR_SUCCESS missing
+missing 17573e0c3b2ff9d071a719a06a84c8cd89ca26d1ea3bd7f6e9f3842c4df88ea1 Ce6I4WUE.jar
+missing 315fb3b2109ab44371766de5f37aeaa1d940e2e560cdfece1741387b34afe288 KPid9MeX.jar
+missing 2bc1f1b8601abd40180eab9666e34a947d1be9e9b878ffd788d4b44e7713313c OFVYKsAk.jar
+missing e7f7fbf6caaf6206dbd958fb8f9185f874a405289e62ae3e97209b455a89fb1a applied-energistics-2-223794.jar
+missing b59b62420f3659f354a490c4d256d42d267111d42af86ca20fafc09980708e8a diagnostics.jar
+missing 623fc574f0227fec6cc9e26c3879a605f9b4499c0078ff085291901a5495a6ac ftb-library-237167.jar
+missing 3f6a674ac0d8678fd0b127e6930199f32848fe47d1689e44c72976bfb24c7385 ftb-quests-289412.jar
+missing cdffbb810f75db50afce9681374f0604e4c1ed2dcfe768cff5b4e17d5384166b item-filters-309674.jar
+missing 1539b9c706519c5bd6e1dcc84fdb6fd7169888296de279187cc86c5a29ed03e7 melonlib-1027035.jar
+missing 9293907825d431db479afd87fcc70b5d09b672231c2f66db2f41e74de02e4891 mysticallib-277064.jar
+missing 709601f397b2380083f5b75af579687d7c2d3688068593d985cf976ed88eb169 questweft-create-forge-1.12.2-0.0.1.jar
+missing dbf8d6523a75d67d6261bdcdaa10a384102bddd36273aaa4fac6702046ec5a99 questweft-forge-1.12.2-0.0.1.jar
+missing 2105466bc2c69d2baa2c693287665666423560dcb3185b640ade8c5a890094ff questweft-mekanism-forge-1.12.2-0.0.1.jar
+missing 648e5b95f15512a3b4af5478a213a94e3c0039fd1ac462b55c071864c4399fe8 questweft_ae2-forge-1.12.2-0.0.1.jar
+MISSING_COPY byte-identical after shutdown
+AUTHOR_AUDIT_OK

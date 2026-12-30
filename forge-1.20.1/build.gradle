@@ -1,0 +1,232 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+    id 'net.minecraftforge.gradle' version '6.0.54'
+}
+
+group = 'dev.nstut.questweft'
+version = '0.0.1'
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(17)
+    withSourcesJar()
+}
+// Forge persists registry identifiers in the world. Never open the pack world without its mods.
+def testProfile = project.hasProperty('allIntegrations') ? 'all' : (project.hasProperty('storagePack') ? 'storage' : 'core')
+def gameTestDir = file("build/run-gameTestServer-${testProfile}")
+minecraft {
+    accessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg')
+    mappings channel: 'official', version: '1.20.1'
+    runs {
+        configureEach {
+            args '--mixin.config', 'questweft.mixins.json'
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', project.file('build/createSrgToMcp/output.srg').absolutePath
+            workingDirectory(name == "gameTestServer" ? gameTestDir : project.file("build/run-${name}"))
+            mods { questweft { source sourceSets.main } }
+        }
+        server { arg '--nogui' }
+        client {}
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.ftb.dev/releases' }
+    maven { url = 'https://maven.architectury.dev' }
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.21'
+    implementation fg.deobf('dev.architectury:architectury-forge:9.2.14') { transitive = false }
+    implementation fg.deobf('dev.ftb.mods:ftb-library-forge:2001.2.13') { transitive = false }
+    implementation fg.deobf('dev.ftb.mods:ftb-teams-forge:2001.3.2') { transitive = false }
+    implementation fg.deobf('dev.ftb.mods:ftb-quests-forge:2001.4.22') { transitive = false }
+    compileOnly fg.deobf('dev.ftb.mods:ftb-chunks-forge:2001.3.9') { transitive = false }
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
+}
+
+test { useJUnitPlatform() }
+jar {
+    manifest.attributes('Implementation-Version': project.version)
+    finalizedBy 'reobfJar'
+}
+// Gradle module metadata would reintroduce development-only artifact coordinates.
+tasks.withType(GenerateModuleMetadata).configureEach { enabled = false }
+publishing {
+    publications {
+        mod(MavenPublication) {
+            from components.java
+            // ForgeGradle's transformed coordinates exist only in its private development cache.
+            pom.withXml {
+                def dependencies = asNode().dependencies
+                dependencies.dependency.toList().each { dep ->
+                    if (dep.groupId.text() == 'net.minecraftforge' && dep.artifactId.text() == 'forge') {
+                        dep.parent().remove(dep)
+                    } else {
+                        dep.version[0].value = dep.version.text().replaceFirst(/_mapped_official_.+$/, '')
+                    }
+                }
+            }
+        }
+    }
+}
+
+if (providers.gradleProperty('acceptance').isPresent()) {
+    tasks.matching { it.name == 'downloadAssets' }.configureEach { enabled = false }
+    sourceSets.main.java.srcDir 'src/acceptance/java'
+    sourceSets.main.resources.srcDir 'src/acceptance/resources'
+    minecraft.runs.create('gameTestServer') {
+        property 'forge.enabledGameTestNamespaces', 'questweft'
+    }
+    tasks.withType(Jar).configureEach { enabled = false }
+}
+
+if (providers.gradleProperty('storagePack').isPresent()) {
+    if (!project.hasProperty('multiplayerTest') && !providers.gradleProperty('acceptance').isPresent()) throw new GradleException('Use -Pacceptance with -PstoragePack')
+    repositories {
+        maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
+        maven { url = providers.gradleProperty('questweftMaven').orElse('https://nstut.cloud/maven').get(); content { includeGroup 'dev.nstut.questweft' } }
+    }
+    dependencies {
+        runtimeOnly fg.deobf('maven.modrinth:ae2:QRpVsqDI') { transitive = false }
+        runtimeOnly fg.deobf('maven.modrinth:guideme:UD2nQxJx') { transitive = false }
+        runtimeOnly fg.deobf('maven.modrinth:refined-storage:ZITLFjjf') { transitive = false }
+        runtimeOnly fg.deobf('dev.nstut.questweft:questweft-ae2-forge-1.20.1:0.0.1') { transitive = false }
+        runtimeOnly fg.deobf('dev.nstut.questweft:questweft-refined-storage-forge-1.20.1:0.0.1') { transitive = false }
+    }
+    if (!project.hasProperty('multiplayerTest')) minecraft.runs.gameTestServer.property 'questweft.packTest', 'true'
+}
+
+if (providers.gradleProperty('allIntegrations').isPresent()) {
+    if (!providers.gradleProperty('storagePack').isPresent()) throw new GradleException('Use -PstoragePack with -PallIntegrations')
+    repositories {
+        maven { url = 'https://modmaven.dev' }
+        maven { url = 'https://maven.createmod.net' }
+        maven { url = 'https://maven.tterrag.com/' }
+    }
+    dependencies {
+        runtimeOnly fg.deobf('com.simibubi.create:create-1.20.1:6.0.8-289:slim') { transitive = false }
+        runtimeOnly fg.deobf('net.createmod.ponder:Ponder-Forge-1.20.1:1.0.91') { transitive = false }
+        runtimeOnly fg.deobf('dev.engine-room.flywheel:flywheel-forge-1.20.1:1.0.5') { transitive = false }
+        runtimeOnly fg.deobf('com.tterrag.registrate:Registrate:MC1.20-1.3.3') { transitive = false }
+        runtimeOnly fg.deobf('mekanism:Mekanism:1.20.1-10.4.16.80') { transitive = false }
+        runtimeOnly fg.deobf('io.github.llamalad7:mixinextras-forge:0.4.1') { transitive = false }
+        runtimeOnly fg.deobf('dev.nstut.questweft:questweft-create-forge-1.20.1:0.0.1') { transitive = false }
+        runtimeOnly fg.deobf('dev.nstut.questweft:questweft-mekanism-forge-1.20.1:0.0.1') { transitive = false }
+    }
+    if (!project.hasProperty('multiplayerTest')) minecraft.runs.gameTestServer.property 'questweft.allIntegrations', 'true'
+}
+
+if (providers.gradleProperty('acceptance').isPresent()) {
+    int expected = providers.gradleProperty('allIntegrations').isPresent() ? 8 :
+            (providers.gradleProperty('storagePack').isPresent() ? 6 : 4)
+    tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+        def log = new File(gameTestDir, 'logs/latest.log')
+        long started
+        doFirst {
+            gameTestDir.mkdirs()
+            def settings = new File(gameTestDir, 'server.properties')
+            if (!settings.exists()) {
+                settings.text = '''level-type=minecraft:flat
+generate-structures=false
+level-seed=1048576
+server-ip=127.0.0.1
+'''
+            }
+            started = System.currentTimeMillis()
+        }
+        doLast {
+            if (!log.isFile() || log.lastModified() < started ||
+                    !log.getText('UTF-8').contains("All ${expected} required tests passed")) {
+                throw new GradleException("Missing successful GameTest result for ${expected} tests in ${log}")
+            }
+        }
+    }
+}
+
+if (project.hasProperty('editorTest')) {
+    sourceSets.main.java.srcDir 'src/editorTest/java'
+    tasks.withType(Jar).configureEach { enabled = false }
+}
+
+jar.manifest.attributes('MixinConfigs': 'questweft.mixins.json')
+
+// KubeJS discovers this bridge only when installed. Never bundle its runtime.
+repositories {
+    maven {
+        url = findProperty('questweftKubeMaven') ?: 'https://maven.latvian.dev/releases'
+        content { includeModule 'dev.latvian.mods', 'kubejs-forge' }
+    }
+}
+dependencies {
+    compileOnly('dev.latvian.mods:kubejs-forge:2001.6.5-build.26@jar') { transitive = false }
+}
+
+if (project.hasProperty('handInTest')) {
+    sourceSets.main.java.srcDir '../tools/forge-1.20.1/hand-in/java'
+    tasks.withType(Jar).configureEach { enabled = false }
+}
+
+if (project.hasProperty('multiplayerTest')) {
+    if (project.hasProperty('acceptance') || project.hasProperty('editorTest')) {
+        throw new GradleException('Run multiplayer in its own disposable profile')
+    }
+    sourceSets.main.java.srcDir 'src/multiplayer/java'
+    if (project.hasProperty('diagnosticTest')) {
+        sourceSets.main.java.exclude '**/Loopback*.java'
+        sourceSets.main.java.srcDir '../tools/forge-1.20.1/diagnostics/java'
+    }
+    if (project.hasProperty('providerTest')) {
+        sourceSets.main.java.exclude '**/Loopback*.java'
+        sourceSets.main.java.srcDir '../tools/forge-1.20.1/provider/java'
+    }
+    if (project.hasProperty('authorTest')) {
+        sourceSets.main.java.exclude '**/Loopback*.java', '**/EditorFixture.java'
+        sourceSets.main.java.srcDir 'src/editorTest/java'
+        sourceSets.main.java.srcDir '../tools/forge-1.20.1/author/java'
+        if (project.hasProperty('observerTest')) {
+            sourceSets.main.java.exclude '**/AuthorGameTest.java'
+            sourceSets.main.compileClasspath += configurations.runtimeClasspath
+        } else {
+            sourceSets.main.java.exclude '**/AuthorMachines.java', '**/Observer*.java'
+        }
+    }
+    sourceSets.main.resources.srcDir 'src/multiplayer/resources'
+    processResources {
+        from('src/acceptance/resources') { include 'data/questweft/structures/empty.nbt' }
+    }
+    tasks.withType(Jar).configureEach { enabled = false }
+    minecraft.runs.create('gameTestServer') {
+        property 'forge.enabledGameTestNamespaces', 'questweft'
+        args '--mixin.config', 'questweft.loopback.json'
+    }
+    // Resolve arguments through ForgeGradle. The launcher starts each copy in its own directory.
+    tasks.matching { it.name in ['runGameTestServer', 'runClient'] }.configureEach { run ->
+        def launchMain
+        run.doFirst {
+            launchMain = run.mainClass.get()
+            run.mainClass.set('dev.nstut.questweft.fixture.LaunchArguments')
+        }
+        run.doLast {
+            def out = file("build/loopback/${run.name}.json")
+            out.parentFile.mkdirs()
+            def env = run.environment.findAll { key, value -> key in ['MOD_CLASSES', 'MCP_MAPPINGS', 'FORGE_SPEC'] }
+            def command = run.allJvmArgs +
+                    ['-cp', run.classpath.asPath, launchMain] + run.args
+            out.text = groovy.json.JsonOutput.toJson([args:command, env:env])
+        }
+    }
+}
+
+if (project.hasProperty('menuTest')) apply from: '../tools/forge-1.20.1/menu/menu.gradle'
+
+processResources {
+    from('../LICENSE')
+    inputs.property('mod_version', project.version)
+    filesMatching('META-INF/mods.toml') {
+        filter { line -> line.replace('${file.jarVersion}', project.version.toString()) }
+    }
+}
+
+apply from: '../gradle/release.gradle'

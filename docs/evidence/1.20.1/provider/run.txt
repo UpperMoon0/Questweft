@@ -1,0 +1,44 @@
+PROVIDER_MOD seed refinedstorage loaded=true
+PROVIDER_MOD seed questweft_refined_storage loaded=true
+PROVIDER_TASK seed 19A2EE1584EF094F questweft:items MeasurementTask progress=23
+PROVIDER_TASK seed 435BD76B7D6451AA questweft:infrastructure MeasurementTask progress=23
+PROVIDER_TASK seed 53B104318990F716 questweft_ae2:online MeasurementTask progress=23
+PROVIDER_TASK seed 59E72AFA5C92125A questweft_refined_storage:online MeasurementTask progress=17
+PROVIDER_TASK seed 7BEE388F4621214D questweft_refined_storage:disk_percent MeasurementTask progress=17
+PROVIDER_TASK seed 1FAE7FF5E00499B7 questweft_create:rpm MeasurementTask progress=23
+PROVIDER_TASK seed 23E72E6200EFCB62 questweft_mekanism:machine_active MeasurementTask progress=23
+PROVIDER_UNRELATED 5 dormant=0
+PROVIDER_SAVED seed
+[15:47:58] [Server thread/INFO] [minecraft/GameTestServer]: All 1 required tests passed :)
+d461e7523d9e4eaebf005d83042e1225d6a7a00bf90508b872712183bd365920 seed-factory_goals.snbt
+9ee62df2650446c4bcaf5a9b29e3e71f8ed4c754cd87932190a19e57cee72486 seed-825aeb94-1e3d-361c-9365-6e51a5ac3ebb.snbt
+Excluded refined-storage-ZITLFjjf_mapped_official_1.20.1.jar questweft-refined-storage-forge-1.20.1-0.0.1_mapped_official_1.20.1.jar
+PROVIDER_MOD absent refinedstorage loaded=false
+PROVIDER_MOD absent questweft_refined_storage loaded=false
+PROVIDER_TASK absent 19A2EE1584EF094F questweft:items MeasurementTask progress=23
+PROVIDER_TASK absent 435BD76B7D6451AA questweft:infrastructure MeasurementTask progress=23
+PROVIDER_TASK absent 53B104318990F716 questweft_ae2:online MeasurementTask progress=23
+PROVIDER_TASK absent 59E72AFA5C92125A ftbquests:custom MissingProviderTask progress=17
+PROVIDER_TASK absent 7BEE388F4621214D ftbquests:custom MissingProviderTask progress=17
+PROVIDER_TASK absent 1FAE7FF5E00499B7 questweft_create:rpm MeasurementTask progress=23
+PROVIDER_TASK absent 23E72E6200EFCB62 questweft_mekanism:machine_active MeasurementTask progress=23
+PROVIDER_UNRELATED 5 dormant=2
+PROVIDER_SAVED absent
+[15:50:23] [Server thread/INFO] [minecraft/GameTestServer]: All 1 required tests passed :)
+d461e7523d9e4eaebf005d83042e1225d6a7a00bf90508b872712183bd365920 absent-factory_goals.snbt
+9ee62df2650446c4bcaf5a9b29e3e71f8ed4c754cd87932190a19e57cee72486 absent-825aeb94-1e3d-361c-9365-6e51a5ac3ebb.snbt
+PROVIDER_MOD restore refinedstorage loaded=true
+PROVIDER_MOD restore questweft_refined_storage loaded=true
+PROVIDER_TASK restore 19A2EE1584EF094F questweft:items MeasurementTask progress=23
+PROVIDER_TASK restore 435BD76B7D6451AA questweft:infrastructure MeasurementTask progress=23
+PROVIDER_TASK restore 53B104318990F716 questweft_ae2:online MeasurementTask progress=23
+PROVIDER_TASK restore 59E72AFA5C92125A questweft_refined_storage:online MeasurementTask progress=17
+PROVIDER_TASK restore 7BEE388F4621214D questweft_refined_storage:disk_percent MeasurementTask progress=17
+PROVIDER_TASK restore 1FAE7FF5E00499B7 questweft_create:rpm MeasurementTask progress=23
+PROVIDER_TASK restore 23E72E6200EFCB62 questweft_mekanism:machine_active MeasurementTask progress=23
+PROVIDER_UNRELATED 5 dormant=0
+PROVIDER_SAVED restore
+[15:52:22] [Server thread/INFO] [minecraft/GameTestServer]: All 1 required tests passed :)
+d461e7523d9e4eaebf005d83042e1225d6a7a00bf90508b872712183bd365920 restore-factory_goals.snbt
+9ee62df2650446c4bcaf5a9b29e3e71f8ed4c754cd87932190a19e57cee72486 restore-825aeb94-1e3d-361c-9365-6e51a5ac3ebb.snbt
+PROVIDER_PASS seven task definitions and team progress byte-identical after all three rewrites

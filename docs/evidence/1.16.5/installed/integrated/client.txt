@@ -1,0 +1,22 @@
+Installed Forge libraries checked 56
+[05:23:30] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'fmlclient'
+[05:23:44] [Render thread/ERROR] [minecraft/Minecraft]: Failed to verify authentication
+[05:23:45] [Render thread/ERROR] [minecraft/Minecraft]: Couldn't set icon
+[05:25:20] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 1.16.5
+[05:25:29] [Server thread/INFO] [FTB Quests/]: Loaded 1 chapter groups, 6 chapters, 26 quests, 0 reward tables
+[05:25:31] [Server thread/INFO] [minecraft/PlayerList]: WeftA[local:E:2ebe989f] logged in with entity id 1 at (-8.5, 4.0, -62.5)
+[05:25:31] [Server thread/INFO] [minecraft/MinecraftServer]: WeftA joined the game
+[05:25:33] [Render thread/INFO] [FTB Quests/]: Read 11975 bytes, 61 objects
+[05:26:56] [Server thread/INFO] [minecraft/MinecraftServer]: WeftA was slain by Slime
+[05:26:56] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] WeftA was slain by Slime
+[05:27:29] [Server thread/INFO] [minecraft/ServerPlayNetHandler]: Stopping singleplayer server as player logged out
+[05:27:29] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[05:27:29] [Server thread/INFO] [minecraft/ChunkManager]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[05:27:29] [Server thread/INFO] [minecraft/ChunkManager]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[05:27:29] [Server thread/INFO] [minecraft/ChunkManager]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[05:27:29] [Server thread/INFO] [minecraft/ChunkManager]: ThreadedAnvilChunkStorage (spatial_storage): All chunks are saved
+[05:27:29] [Server thread/INFO] [minecraft/ChunkManager]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[05:27:29] [Server thread/INFO] [minecraft/ChunkManager]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[05:27:29] [Server thread/INFO] [minecraft/ChunkManager]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[05:27:29] [Server thread/INFO] [minecraft/ChunkManager]: ThreadedAnvilChunkStorage (spatial_storage): All chunks are saved
+[05:27:49] [Render thread/INFO] [minecraft/Minecraft]: Stopping!

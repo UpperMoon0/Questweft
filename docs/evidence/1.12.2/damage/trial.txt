@@ -1,0 +1,21 @@
+1da53d93b8e5bbaf69f271b7529382d4d08c61ba198dcf53eded4e64ce3f07e7  original.guard
+a9b0ab9cf62db1f57034ddfb0935afe1918cedbe7d4ee77e2b970516a799a326  original.receipt
+1da53d93b8e5bbaf69f271b7529382d4d08c61ba198dcf53eded4e64ce3f07e7  world/questweft/hand-ins/4912166a-226a-3882-9f6d-c34504db3eb8.guard
+a9b0ab9cf62db1f57034ddfb0935afe1918cedbe7d4ee77e2b970516a799a326  world/questweft/hand-ins/4912166a-226a-3882-9f6d-c34504db3eb8.receipt
+bf8fa1a5f5a3978dc92ebaab08758b228fe1fdf73dd80f403c84647c8a87f4c1  mods/damage.jar
+b59b62420f3659f354a490c4d256d42d267111d42af86ca20fafc09980708e8a  mods/diagnostics.jar
+623fc574f0227fec6cc9e26c3879a605f9b4499c0078ff085291901a5495a6ac  mods/ftb-library-237167.jar
+3f6a674ac0d8678fd0b127e6930199f32848fe47d1689e44c72976bfb24c7385  mods/ftb-quests-289412.jar
+cdffbb810f75db50afce9681374f0604e4c1ed2dcfe768cff5b4e17d5384166b  mods/item-filters-309674.jar
+213d79818ed5fe6b89790c124a0a74456f69e74bf2ed9a095bdddeebb6827971  mods/questweft-forge-1.12.2-0.0.1.jar
+[03:49:49] [Server thread/INFO] [Questweft]: Prepared hand-in index in 2196012 ns, 0 blocking receipts
+[03:49:50] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.DamageServer:run:91]: DAMAGE_PASS seed receipt=4912166a-226a-3882-9f6d-c34504db3eb8 xp=0 claimed=false feedback=
+[03:50:14] [Server thread/ERROR] [Questweft]: Receipt index unavailable. Payments and reward claims blocked. Restore verified receipts and restart the server.
+java.io.IOException: Cannot verify hand-in 4912166a-226a-3882-9f6d-c34504db3eb8: Truncated receipt 4912166a-226a-3882-9f6d-c34504db3eb8
+Caused by: java.io.EOFException: Truncated receipt 4912166a-226a-3882-9f6d-c34504db3eb8
+[03:50:15] [Server thread/ERROR] [Questweft]: Could not verify reward claim 7745796
+java.io.IOException: Cannot verify hand-in 4912166a-226a-3882-9f6d-c34504db3eb8: Truncated receipt 4912166a-226a-3882-9f6d-c34504db3eb8
+Caused by: java.io.EOFException: Truncated receipt 4912166a-226a-3882-9f6d-c34504db3eb8
+[03:50:15] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.DamageServer:run:91]: DAMAGE_PASS broken receipt=4912166a-226a-3882-9f6d-c34504db3eb8 xp=0 claimed=false feedback=Do not retry payment. Ask an operator to review hand-in 4912166a-226a-3882-9f6d-c34504db3eb8 |
+[03:50:36] [Server thread/INFO] [Questweft]: Prepared hand-in index in 33219356 ns, 0 blocking receipts
+[03:50:37] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.DamageServer:run:91]: DAMAGE_PASS restored receipt=4912166a-226a-3882-9f6d-c34504db3eb8 xp=7 claimed=true feedback=

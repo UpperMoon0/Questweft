@@ -1,0 +1,15 @@
+fc4efdc8a78d424b1b46fb98560152c287f7d2b56e36b9e15990ef0be52dc2c9  mods/questweft-create-forge-1.12.2-0.0.1.jar
+0515d43cc18c6ec1ebe86dcb496775ce97acc24cd10fc3c108dbf0cb7e315449  mods/questweft-forge-1.12.2-0.0.1.jar
+82071d2fe327932ea167c453cdf54947a72c2cd59f1bb0ba56ae0359903df7d5  mods/questweft-mekanism-forge-1.12.2-0.0.1.jar
+83f4a6dccf2fc84b28520d941dbc17e62822f047da48d1bafde36bf1ffb3bb62  mods/questweft_ae2-forge-1.12.2-0.0.1.jar
+7c2a2587daa676eaff3b6bebc5537aa7a7f7e4e0743818131793470ff1ee876d  mods/questweft_refined_storage-forge-1.12.2-0.0.1.jar
+[04:23:27] [Server thread/INFO] [minecraft/DedicatedServer]: WeftA joined the game
+[04:24:15] [Server thread/INFO] [minecraft/DedicatedServer]: WeftB joined the game
+[04:24:18] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.PackBench:tick:410]: SOAK WeftA 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=51
+[04:24:18] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.PackBench:tick:410]: SOAK WeftB 825aeb94-1e3d-361c-9365-6e51a5ac3ebb team=52
+[04:24:53] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.PackBench:loadTick:258]: SOAK tick=600 heap=355368464 subs=16 ingots=12 string=24 team=6 rival=6 hold=580 packets=458
+java.lang.AssertionError: transport tick=850 items=1xtile.air@0
+java.lang.AssertionError: transport tick=850 items=1xtile.air@0
+[04:24:15] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.DiagnosticClient:sample:60]: SOAK_CLIENT WeftA ticks=600 progress=0
+[04:24:51] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.DiagnosticClient:sample:60]: SOAK_CLIENT WeftA ticks=1200 progress=6
+[04:24:54] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.DiagnosticClient:sample:60]: SOAK_CLIENT WeftB ticks=600 progress=6

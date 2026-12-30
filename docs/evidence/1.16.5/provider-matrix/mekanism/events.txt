@@ -1,0 +1,37 @@
+mod=false adapter=false
+7bbdb0b1-1967-335b-be5d-3c1a10fe3328 19E9006EC8C655DF questweft:items MeasurementTask 0/1200 completed=false
+wire 250FEFECCAF54CCB inert editor-safe
+7bbdb0b1-1967-335b-be5d-3c1a10fe3328 250FEFECCAF54CCB ftbquests:custom StoredObjective 0/1200 completed=false
+7bbdb0b1-1967-335b-be5d-3c1a10fe3328 61966BD2D2858DC7 questweft_mekanism:machine_active MeasurementTask 0/1200 completed=false
+wire 63999A2FB3D84BA3 inert editor-safe
+7bbdb0b1-1967-335b-be5d-3c1a10fe3328 63999A2FB3D84BA3 ftbquests:custom StoredObjective 0/1200 completed=false
+wire 5184180527CE32E5 inert editor-safe
+7bbdb0b1-1967-335b-be5d-3c1a10fe3328 5184180527CE32E5 ftbquests:custom StoredObjective 0/1200 completed=false
+7bbdb0b1-1967-335b-be5d-3c1a10fe3328 00F9890199A5A6A8 questweft:infrastructure MeasurementTask 0/1200 completed=false
+wire 087E5A6260BCE671 inert editor-safe
+7bbdb0b1-1967-335b-be5d-3c1a10fe3328 087E5A6260BCE671 ftbquests:custom StoredObjective 0/1200 completed=false
+wire 62022C0AB8CA3DC5 inert editor-safe
+7bbdb0b1-1967-335b-be5d-3c1a10fe3328 62022C0AB8CA3DC5 ftbquests:custom StoredObjective 0/1200 completed=false
+wire 5871165FFD70838B inert editor-safe
+7bbdb0b1-1967-335b-be5d-3c1a10fe3328 5871165FFD70838B ftbquests:custom StoredObjective 0/1200 completed=false
+825aeb94-1e3d-361c-9365-6e51a5ac3ebb 19E9006EC8C655DF questweft:items MeasurementTask 1200/1200 completed=true
+wire 250FEFECCAF54CCB inert editor-safe
+825aeb94-1e3d-361c-9365-6e51a5ac3ebb 250FEFECCAF54CCB ftbquests:custom StoredObjective 1200/1200 completed=true
+825aeb94-1e3d-361c-9365-6e51a5ac3ebb 61966BD2D2858DC7 questweft_mekanism:machine_active MeasurementTask 1200/1200 completed=true
+wire 63999A2FB3D84BA3 inert editor-safe
+825aeb94-1e3d-361c-9365-6e51a5ac3ebb 63999A2FB3D84BA3 ftbquests:custom StoredObjective 1200/1200 completed=true
+wire 5184180527CE32E5 inert editor-safe
+825aeb94-1e3d-361c-9365-6e51a5ac3ebb 5184180527CE32E5 ftbquests:custom StoredObjective 1200/1200 completed=true
+825aeb94-1e3d-361c-9365-6e51a5ac3ebb 00F9890199A5A6A8 questweft:infrastructure MeasurementTask 1200/1200 completed=true
+wire 087E5A6260BCE671 inert editor-safe
+825aeb94-1e3d-361c-9365-6e51a5ac3ebb 087E5A6260BCE671 ftbquests:custom StoredObjective 1200/1200 completed=true
+wire 62022C0AB8CA3DC5 inert editor-safe
+825aeb94-1e3d-361c-9365-6e51a5ac3ebb 62022C0AB8CA3DC5 ftbquests:custom StoredObjective 1200/1200 completed=true
+wire 5871165FFD70838B inert editor-safe
+825aeb94-1e3d-361c-9365-6e51a5ac3ebb 5871165FFD70838B ftbquests:custom StoredObjective 1200/1200 completed=true
+saved
+[19:17:53] [Server thread/INFO] [minecraft/DedicatedServer]: Saved the game
+[19:17:53] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+rewritten 000000000071A001.snbt
+rewritten 7bbdb0b1-1967-335b-be5d-3c1a10fe3328.snbt
+rewritten 825aeb94-1e3d-361c-9365-6e51a5ac3ebb.snbt

@@ -1,0 +1,28 @@
+{
+  version: 1,
+  uuid: "000000000000659c0000000000000001",
+  name: "",
+  lock: false,
+  rewards_blocked: false,
+  task_progress: {
+    "62004": 1,
+    "62005": 9,
+  },
+  started: {
+    "62004": 1798557617235,
+    "62005": 1798557572103,
+    "62001": 1798557572103,
+    "1": 1798557572103,
+    "62002": 1798557617235,
+  },
+  completed: {
+  },
+  repeatable: {
+  },
+  completion_count: {
+  },
+  claimed_rewards: {
+  },
+  player_data: {
+  },
+}

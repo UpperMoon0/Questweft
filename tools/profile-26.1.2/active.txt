@@ -1,0 +1,26 @@
+METER_READY
+METER_START 0 off
+METER_JOB 0 off busy=181 ticks=800 output=162 credit=0 rival=0 p50ns=55983853 p99ns=487556525 heap=216194544
+METER_ROW 0 off WeftA 1 0 Snapshot[inbound=Count[packets=1287, bytes=2844], outbound=Count[packets=109, bytes=8529], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=0, bytes=0], questweftInbound=Count[packets=0, bytes=0], questweftOutbound=Count[packets=0, bytes=0]]
+METER_PROGRESS 0 off grid=0 furnace=0
+METER_START 1 tracked
+METER_JOB 1 tracked busy=181 ticks=800 output=162 credit=1 rival=0 p50ns=56974458 p99ns=484103501 heap=242922424
+METER_ROW 1 tracked WeftA 1 1 Snapshot[inbound=Count[packets=1074, bytes=2381], outbound=Count[packets=968, bytes=44138], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=680, bytes=41859], questweftInbound=Count[packets=0, bytes=0], questweftOutbound=Count[packets=0, bytes=0]]
+METER_PROGRESS 1 tracked grid=800 furnace=800
+METER_START 2 hover
+METER_JOB 2 hover busy=181 ticks=800 output=162 credit=1 rival=0 p50ns=60856986 p99ns=348946697 heap=207132760
+METER_ROW 2 hover WeftA 1 1 Snapshot[inbound=Count[packets=1368, bytes=4956], outbound=Count[packets=1214, bytes=49306], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=677, bytes=41700], questweftInbound=Count[packets=59, bytes=2065], questweftOutbound=Count[packets=59, bytes=4071]]
+METER_PROGRESS 2 hover grid=800 furnace=800
+METER_START 3 hover
+METER_JOB 3 hover busy=181 ticks=800 output=162 credit=1 rival=0 p50ns=53547985 p99ns=172528335 heap=273490192
+METER_ROW 3 hover WeftA 1 1 Snapshot[inbound=Count[packets=1091, bytes=3904], outbound=Count[packets=1319, bytes=49219], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=677, bytes=41700], questweftInbound=Count[packets=46, bytes=1610], questweftOutbound=Count[packets=46, bytes=3174]]
+METER_PROGRESS 3 hover grid=800 furnace=800
+METER_START 4 tracked
+METER_JOB 4 tracked busy=181 ticks=800 output=162 credit=1 rival=0 p50ns=88729110 p99ns=574728234 heap=228334408
+METER_ROW 4 tracked WeftA 1 1 Snapshot[inbound=Count[packets=1415, bytes=3130], outbound=Count[packets=1477, bytes=47289], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=676, bytes=41654], questweftInbound=Count[packets=0, bytes=0], questweftOutbound=Count[packets=0, bytes=0]]
+METER_PROGRESS 4 tracked grid=800 furnace=800
+METER_START 5 off
+METER_JOB 5 off busy=181 ticks=800 output=162 credit=0 rival=0 p50ns=60540310 p99ns=214282671 heap=241015776
+METER_ROW 5 off WeftA 1 0 Snapshot[inbound=Count[packets=1221, bytes=2703], outbound=Count[packets=995, bytes=6949], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=0, bytes=0], questweftInbound=Count[packets=0, bytes=0], questweftOutbound=Count[packets=0, bytes=0]]
+METER_PROGRESS 5 off grid=0 furnace=0
+METER_PASS

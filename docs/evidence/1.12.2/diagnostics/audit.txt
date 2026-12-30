@@ -1,0 +1,41 @@
+first DIAG_READY
+first DIAG_STAGE 0 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 progress=0
+first DIAG_STAGE 1 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 progress=0
+first DIAG_STAGE 2 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 progress=0
+first DIAG_STAGE 3 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 progress=0
+first DIAG_STAGE 4 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 progress=0
+first DIAG_STAGE 5 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 progress=0
+first DIAG_STAGE 6 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 progress=20
+first DIAG_STAGE 7 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31 progress=0
+first DIAG_IDLE_OK
+second DIAG_READY
+second DIAG_IDLE_OK
+WeftA-0 0 Item stock minecraft:bread MINIMUM 8 items for 1200 ticks | Finish prerequisite quests first.
+955de06cc66eab8df684a7468d45a45e3e771d5781c069e8f722c18376addea0 WeftA-0.png
+WeftA-1 0 Item stock minecraft:bread MINIMUM 8 items for 1200 ticks | 0 / 1200 [0%] | Use your linker on a target.
+323bec984481afa0f88cc6bab8f77e383c75a24ae0adfe6cc72a88c11bb6de20 WeftA-1.png
+WeftA-2 0 Item stock minecraft:bread MINIMUM 8 items for 1200 ticks | 0 / 1200 [0%] | Visit the target to load it.
+fdefb0db87efc07a234de3b2ef369e7038993466528befcdbda8d25b94486787 WeftA-2.png
+WeftA-3 0 Item stock minecraft:bread MINIMUM 8 items for 1200 ticks | 0 / 1200 [0%] | Current: 0 items | MINIMUM 8 items | 1200 / 1200 ticks left | Check the filter and input side.
+e56449894077ac209d35437b5af54ea9756e9fd5a1f563446542ae82ed44b4b5 WeftA-3.png
+WeftA-4 0 Item stock minecraft:bread MINIMUM 8 items for 1200 ticks | 0 / 1200 [0%] | Access denied. Check team claims.
+014d6c9596404475e5e015fbf8c7ae0898590aa5011f3b26b5fca72a29d19b35 WeftA-4.png
+WeftA-5 0 Item stock minecraft:bread MINIMUM 8 items for 1200 ticks | 0 / 1200 [0%] | Current: 3 items | MINIMUM 8 items | 1200 / 1200 ticks left
+9c3dc8d545a05f51038789dc37d9608416762843f3c9d89cd4e527e7ac3e51ad WeftA-5.png
+WeftA-6 1 Item stock minecraft:bread MINIMUM 8 items for 1200 ticks | 1 / 1200 [1%] | Current: 8 items | MINIMUM 8 items | 1188 / 1200 ticks left
+8a382547809946d51fd83c66702711feb20986f697aa69557faacd0edb757783 WeftA-6.png
+WeftA-7 0 Item stock minecraft:bread MINIMUM 8 items for 1200 ticks | 0 / 1200 [0%] | Current: 1 item | MINIMUM 8 items | 1200 / 1200 ticks left
+2649af39066ef2661333840e4e123700961552e12ab2ab66b13fb5271a907dce WeftA-7.png
+WeftA-8 1 Item stock minecraft:bread MINIMUM 8 items for 1200 ticks | 1 / 1200 [1%] | Current: 8 items | MINIMUM 8 items | 1188 / 1200 ticks left
+97a12e8ba716b93bf189bfebd5bf7a6f3b0a7552c1e618d9dc47b0c521d792e0 WeftA-8.png
+WeftA-9 40 Items manufactured × 50 / 20t | 0 / 50 | Last 20 ticks: 0 / 50 credited. | Check links, recipe and output.
+b26bc98334b711ca4c710649ca4d3d609174c5e6afa86632fab86423ce36f5c9 WeftA-9.png
+WeftB-0 0 Item stock minecraft:bread MINIMUM 8 items for 1200 ticks | 0 / 1200 [0%] | Use your linker on a target.
+ca3ce3c941a6bd7d9f4d9a8a41e23b410aae1dd1a870ccbaabc19a3b49abb34a WeftB-0.png
+WeftA-reconnect 40 Item stock minecraft:bread MINIMUM 8 items for 1200 ticks | 40 / 1200 [3%] | Current: 8 items | MINIMUM 8 items | 1152 / 1200 ticks left
+dd261057efe8ea6b48b00cc1d30ed6c57922a24470c2bdbea248b23d6b06a56e WeftA-reconnect.png
+6e54bbaa03f30a0d63e8d594e9a7ce16f2f112a5ef2b71367e9d3f9c17c0fbe4  diagnostics.jar
+623fc574f0227fec6cc9e26c3879a605f9b4499c0078ff085291901a5495a6ac  ftb-library-237167.jar
+3f6a674ac0d8678fd0b127e6930199f32848fe47d1689e44c72976bfb24c7385  ftb-quests-289412.jar
+cdffbb810f75db50afce9681374f0604e4c1ed2dcfe768cff5b4e17d5384166b  item-filters-309674.jar
+8a8007f0dbf3e1b14b6aa9b0530f8bf5c1248b6240437ffc78ccb250c2fab1c6  questweft-forge-1.12.2-0.0.1.jar

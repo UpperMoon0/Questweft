@@ -1,0 +1,12 @@
+1.21.1
+first_page_ns=6118961 open=2 resolved_remaining=1
+receipts=10000 prepare_ns=2934145497 first_reward_conflict_ns=56565 first_begin_ns=66424968 replay=denied payer=blocked team=blocked
+26.1.2
+first_page_ns=707254 open=2 resolved_remaining=1
+receipts=10000 prepare_ns=5663079682 first_reward_conflict_ns=11812 first_begin_ns=192084073 replay=denied payer=blocked team=blocked
+1.21.1
+first_page_ns=4215050 open=2 resolved_remaining=1
+receipts=100000 prepare_ns=27417854305 first_reward_conflict_ns=18383 first_begin_ns=221477475 replay=denied payer=blocked team=blocked
+26.1.2
+first_page_ns=783549 open=2 resolved_remaining=1
+receipts=100000 prepare_ns=21518997027 first_reward_conflict_ns=10324 first_begin_ns=125171347 replay=denied payer=blocked team=blocked

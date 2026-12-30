@@ -1,0 +1,657 @@
+[
+  {
+    "phase": "steady",
+    "sample": 51,
+    "elapsed_ns": 120425233,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 2,
+    "top_frames": [
+      [
+        "mekanism.client.recipe_viewer.RecipeViewerUtils.synthetic",
+        1
+      ],
+      [
+        "net.minecraft.server.level.ServerLevel.tickCustomSpawners",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 71,
+    "elapsed_ns": 97584863,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 1,
+    "top_frames": [
+      [
+        "com.simibubi.create.foundation.events.CommonEvents.onServerTick",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 73,
+    "elapsed_ns": 90566475,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 0,
+    "top_frames": []
+  },
+  {
+    "phase": "steady",
+    "sample": 74,
+    "elapsed_ns": 94155957,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 2,
+    "top_frames": [
+      [
+        "java.lang.invoke.LambdaForm$MH.<class>.invoke",
+        1
+      ],
+      [
+        "net.minecraft.world.level.entity.EntityLookup.getAllEntities",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 82,
+    "elapsed_ns": 63676525,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 0,
+    "top_frames": []
+  },
+  {
+    "phase": "steady",
+    "sample": 85,
+    "elapsed_ns": 62509757,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 1,
+    "top_frames": [
+      [
+        "net.minecraft.world.level.Level.tickBlockEntities",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 96,
+    "elapsed_ns": 376638613,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 2,
+    "top_frames": [
+      [
+        "java.util.concurrent.CompletableFuture.getNow",
+        1
+      ],
+      [
+        "net.minecraft.world.level.chunk.LevelChunk$BoundTickingBlockEntity.tick",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 97,
+    "elapsed_ns": 70861501,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 1,
+    "top_frames": [
+      [
+        "net.neoforged.neoforge.event.EventHooks.fireServerTickPre",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 99,
+    "elapsed_ns": 55554875,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 0,
+    "top_frames": []
+  },
+  {
+    "phase": "steady",
+    "sample": 101,
+    "elapsed_ns": 110363563,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 1,
+    "top_frames": [
+      [
+        "java.util.concurrent.CompletableFuture.getNow",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 119,
+    "elapsed_ns": 55627634,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 1,
+    "top_frames": [
+      [
+        "net.minecraft.server.MinecraftServer.tickServer",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 125,
+    "elapsed_ns": 55234255,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 1,
+    "top_frames": [
+      [
+        "it.unimi.dsi.fastutil.longs.Long2ObjectLinkedOpenHashMap$MapIterator.nextEntry",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 128,
+    "elapsed_ns": 91919695,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 1,
+    "top_frames": [
+      [
+        "net.minecraft.server.level.DistanceManager.removeRegionTicket",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 138,
+    "elapsed_ns": 82465886,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 0,
+    "top_frames": []
+  },
+  {
+    "phase": "steady",
+    "sample": 143,
+    "elapsed_ns": 245319968,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 2,
+    "top_frames": [
+      [
+        "mekanism.common.capabilities.energy.BasicEnergyContainer.clampEnergy",
+        1
+      ],
+      [
+        "java.lang.invoke.LambdaForm$MH.<class>.invoke",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 145,
+    "elapsed_ns": 75554814,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 0,
+    "top_frames": []
+  },
+  {
+    "phase": "steady",
+    "sample": 147,
+    "elapsed_ns": 73395019,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 2,
+    "top_frames": [
+      [
+        "net.minecraft.server.MinecraftServer.tickServer",
+        1
+      ],
+      [
+        "mekanism.common.lib.transmitter.TransmitterNetworkRegistry.onTick",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 154,
+    "elapsed_ns": 54318244,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 1,
+    "top_frames": [
+      [
+        "java.lang.invoke.LambdaForm$MH.<class>.invoke",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 163,
+    "elapsed_ns": 131938848,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 5,
+    "top_frames": [
+      [
+        "net.neoforged.bus.EventListenerFactory$onTickPre.<class>.invoke",
+        1
+      ],
+      [
+        "it.unimi.dsi.fastutil.longs.Long2LongOpenHashMap$FastEntryIterator.<init>",
+        1
+      ],
+      [
+        "net.minecraft.server.level.ServerLevel.tickCustomSpawners",
+        1
+      ],
+      [
+        "mekanism.api.recipes.cache.CachedRecipe.process",
+        1
+      ],
+      [
+        "com.simibubi.create.foundation.events.CommonEvents.onServerTick",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 174,
+    "elapsed_ns": 52943234,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 0,
+    "top_frames": []
+  },
+  {
+    "phase": "steady",
+    "sample": 175,
+    "elapsed_ns": 60194900,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 2,
+    "top_frames": [
+      [
+        "net.minecraft.server.level.ChunkMap.processUnloads",
+        1
+      ],
+      [
+        "com.simibubi.create.foundation.utility.ServerSpeedProvider.getSyncInterval",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 182,
+    "elapsed_ns": 70667740,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 1,
+    "top_frames": [
+      [
+        "net.minecraft.server.level.ServerChunkCache.getChunkFutureMainThread",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 184,
+    "elapsed_ns": 54668949,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 1,
+    "top_frames": [
+      [
+        "it.unimi.dsi.fastutil.longs.Long2LongMaps.fastIterator",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 185,
+    "elapsed_ns": 50936453,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 1,
+    "top_frames": [
+      [
+        "com.simibubi.create.foundation.events.CommonEvents.onServerTick",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 188,
+    "elapsed_ns": 58186858,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 1,
+    "top_frames": [
+      [
+        "java.util.concurrent.CompletableFuture.getNow",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 189,
+    "elapsed_ns": 151848708,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 2,
+    "top_frames": [
+      [
+        "java.util.HashMap.hash",
+        1
+      ],
+      [
+        "mekanism.api.recipes.cache.CachedRecipeHelper.oneInputCalculateOperationsThisTick",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 190,
+    "elapsed_ns": 152477871,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 1,
+    "top_frames": [
+      [
+        "java.lang.invoke.LambdaForm$MH.<class>.invoke",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 192,
+    "elapsed_ns": 63334081,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 0,
+    "top_frames": []
+  },
+  {
+    "phase": "steady",
+    "sample": 210,
+    "elapsed_ns": 188745559,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 2,
+    "top_frames": [
+      [
+        "java.lang.invoke.LambdaForm$MH.<class>.linkToTargetMethod",
+        1
+      ],
+      [
+        "com.mojang.serialization.codecs.RecordCodecBuilder$Instance.lambda$ap3$6",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 216,
+    "elapsed_ns": 53273925,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 1,
+    "top_frames": [
+      [
+        "dev.architectury.event.forge.EventHandlerImplCommon.event",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 217,
+    "elapsed_ns": 60775753,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 1,
+    "top_frames": [
+      [
+        "java.util.concurrent.CompletableFuture.getNow",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 235,
+    "elapsed_ns": 97614433,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 1,
+    "top_frames": [
+      [
+        "java.lang.Class.cast",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 243,
+    "elapsed_ns": 129322448,
+    "io_ns": 0,
+    "gc_overlap_ns": [
+      103642627
+    ],
+    "server_samples": 0,
+    "top_frames": []
+  },
+  {
+    "phase": "steady",
+    "sample": 250,
+    "elapsed_ns": 161978497,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 1,
+    "top_frames": [
+      [
+        "java.util.HashMap.getNode",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 364,
+    "elapsed_ns": 136444248,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 3,
+    "top_frames": [
+      [
+        "java.util.concurrent.CompletableFuture.getNow",
+        2
+      ],
+      [
+        "java.util.concurrent.CompletableFuture.join",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 375,
+    "elapsed_ns": 119625166,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 1,
+    "top_frames": [
+      [
+        "com.refinedmods.refinedstorage.neoforge.ModInitializer.onServerTick",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 376,
+    "elapsed_ns": 92128572,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 1,
+    "top_frames": [
+      [
+        "it.unimi.dsi.fastutil.longs.Long2BooleanOpenHashMap.get",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 384,
+    "elapsed_ns": 53817413,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 1,
+    "top_frames": [
+      [
+        "java.util.concurrent.CompletableFuture.getNow",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 475,
+    "elapsed_ns": 146297115,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 2,
+    "top_frames": [
+      [
+        "java.lang.Class.cast",
+        1
+      ],
+      [
+        "java.util.concurrent.CompletableFuture.getNow",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 479,
+    "elapsed_ns": 58448091,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 1,
+    "top_frames": [
+      [
+        "dev.architectury.event.EventFactory$1.handleInvocation",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "steady",
+    "sample": 480,
+    "elapsed_ns": 88134739,
+    "io_ns": 0,
+    "gc_overlap_ns": [],
+    "server_samples": 3,
+    "top_frames": [
+      [
+        "java.util.concurrent.CompletableFuture.getNow",
+        2
+      ],
+      [
+        "java.util.stream.Nodes$ArrayNode.<init>",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "save",
+    "sample": 271,
+    "elapsed_ns": 796665214,
+    "io_ns": 765751378,
+    "gc_overlap_ns": [],
+    "server_samples": 1,
+    "top_frames": [
+      [
+        "it.unimi.dsi.fastutil.longs.Long2ObjectLinkedOpenHashMap$ValueIterator.acceptOnIndex",
+        1
+      ]
+    ]
+  },
+  {
+    "phase": "reload",
+    "sample": 381,
+    "elapsed_ns": 43956054593,
+    "io_ns": 43946638314,
+    "gc_overlap_ns": [
+      93289484,
+      491129,
+      69661587,
+      83621710,
+      226382704,
+      92459182,
+      285792692,
+      144642262,
+      241276494,
+      91284053,
+      143885213,
+      124096150,
+      160149290,
+      59272742
+    ],
+    "server_samples": 288,
+    "top_frames": [
+      [
+        "net.minecraft.world.phys.shapes.IndirectMerger.<init>",
+        31
+      ],
+      [
+        "java.lang.StringBuilder.<init>",
+        16
+      ],
+      [
+        "net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase.initCache",
+        12
+      ],
+      [
+        "net.minecraft.world.phys.shapes.DiscreteVoxelShape.getSize",
+        10
+      ],
+      [
+        "com.google.common.cache.LocalCache$Segment.getEntry",
+        8
+      ]
+    ]
+  }
+]

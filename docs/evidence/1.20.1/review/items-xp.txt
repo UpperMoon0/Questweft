@@ -1,0 +1,16 @@
+HAND_IN_PASS repeat first
+HAND_IN_DISK repeat first bread=5/8 xp=7/0 completed=1 settled=2
+HAND_IN_PASS repeat second
+HAND_IN_DISK repeat second bread=2/8 xp=14/0 completed=2 settled=4
+HAND_IN_PASS repeat verify
+HAND_IN_DISK repeat verify bread=2/8 xp=14/0 completed=2 settled=4
+HAND_IN_PROVIDER first cleared=false callbacks=0
+HAND_IN_PASS reduced first
+HAND_IN_DISK reduced first bread=5/8 xp=3/0 completed=1 settled=1 pending=1 void=0
+HAND_IN_PROVIDER second cleared=false callbacks=0
+HAND_IN_PASS reduced second
+HAND_IN_DISK reduced second bread=5/8 xp=3/0 completed=1 settled=1 pending=1 void=0
+HAND_IN_PROVIDER verify cleared=false callbacks=0
+HAND_IN_PROVIDER verify cleared=true callbacks=1
+HAND_IN_PASS reduced verify
+HAND_IN_DISK reduced verify bread=2/8 xp=14/0 completed=2 settled=4 pending=0 void=1

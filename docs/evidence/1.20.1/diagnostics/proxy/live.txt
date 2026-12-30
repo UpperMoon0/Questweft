@@ -1,0 +1,11 @@
+DIAG_LOGIN uuid=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 rival=825aeb94-1e3d-361c-9365-6e51a5ac3ebb
+DIAG_PROXY allowed resolutions=26 inventoryCalls=1430
+DIAG_PROXY authorized endpoint, rival backing above threshold
+DIAG_PROXY denied resolutions=20 inventoryCalls=0
+DIAG_PROXY no credit, restored backing ownership
+DIAG_PROXY repaired resolutions=10 inventoryCalls=550
+DIAG_PASS
+[15:35:54] [Server thread/INFO] [minecraft/GameTestServer]: All 1 required tests passed :)
+DIAG_VIEW 3 Items in stock ≥ 33 items bread for 1200 ticks / 0:00 / 1:00 [0%] / 1200 of 1200 ticks left · Grace remaining 100 ticks / Current 5 items · Target 33 items / Check the selected item and the input side.
+DIAG_VIEW 4 Items in stock ≥ 33 items bread for 1200 ticks / 0:00 / 1:00 [0%] / 1200 of 1200 ticks left · Grace remaining 100 ticks / Access blocked. Ask the team owner to check permissions.
+DIAG_VIEW 5 Items in stock ≥ 33 items bread for 1200 ticks / 0:00 / 1:00 [0%] / 1200 of 1200 ticks left · Grace remaining 100 ticks / Current 5 items · Target 33 items / Check the selected item and the input side.

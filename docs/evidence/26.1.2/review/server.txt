@@ -1,0 +1,11 @@
+Questweft delivery + job first=1 open=1 gated=0 second gated=1
+Questweft interrupted debit refused credit and replay
+Questweft exclusive debit checks passed
+Questweft incomplete team JSON5 rejected
+Questweft personal and shared payment verified 5 bread, 3 units, 14 saved XP and one flag
+Questweft cross-process JSON5 team snapshot restored
+Questweft alias deduplication and rival ownership passed, authorized proxy with denied backing
+Questweft recirculation passed
+Questweft blocked and successful hopper pushes passed
+[03:51:34] [Server thread/INFO] [minecraft/GameTestServer]: All 3 required tests passed :)
+BUILD SUCCESSFUL in 1m 39s

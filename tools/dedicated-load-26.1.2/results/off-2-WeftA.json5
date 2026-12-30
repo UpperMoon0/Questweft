@@ -1,0 +1,25 @@
+{
+  version: 1,
+  uuid: "7bbdb0b11967335bbe5d3c1a10fe3328",
+  name: "WeftA#7bbdb0b1",
+  lock: true,
+  rewards_blocked: false,
+  task_progress: {
+  },
+  started: {
+  },
+  completed: {
+  },
+  repeatable: {
+  },
+  completion_count: {
+  },
+  claimed_rewards: {
+  },
+  player_data: {
+    "7bbdb0b1-1967-335b-be5d-3c1a10fe3328": {
+      pinned_quests: [
+      ],
+    },
+  },
+}

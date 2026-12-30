@@ -1,0 +1,47 @@
+{
+  "before": {
+    "mode": "rs",
+    "aeBusy": false,
+    "rsBusy": true,
+    "sticks": 0,
+    "nuggets": 0,
+    "aeCredit": 0,
+    "rsCredit": 0,
+    "rival": 0,
+    "aeUptime": 0,
+    "rsUptime": 100,
+    "deliveredAE": 0,
+    "deliveredRS": 0,
+    "tick": 147
+  },
+  "blocked": {
+    "mode": "rs",
+    "aeBusy": false,
+    "rsBusy": false,
+    "sticks": 0,
+    "nuggets": 81,
+    "aeCredit": 0,
+    "rsCredit": 1,
+    "rival": 0,
+    "aeUptime": 0,
+    "rsUptime": 239,
+    "deliveredAE": 0,
+    "deliveredRS": 0,
+    "tick": 286
+  },
+  "finish": {
+    "mode": "rs",
+    "aeBusy": false,
+    "rsBusy": false,
+    "sticks": 0,
+    "nuggets": 81,
+    "aeCredit": 0,
+    "rsCredit": 1,
+    "rival": 0,
+    "aeUptime": 0,
+    "rsUptime": 322,
+    "deliveredAE": 0,
+    "deliveredRS": 81,
+    "tick": 369
+  }
+}

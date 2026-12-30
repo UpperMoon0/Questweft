@@ -1,0 +1,10 @@
+// Export the selected port's resolved libraries without launching a client or server.
+gradle.afterProject { project ->
+    if (project.plugins.hasPlugin('java')) {
+        project.tasks.register('chapterReaderClasspath') {
+            doLast {
+                new File(project.property('chapterClasspathFile')).text = project.configurations.runtimeClasspath.asPath
+            }
+        }
+    }
+}

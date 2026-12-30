@@ -1,0 +1,29 @@
+DIAG_READY
+DIAG_REPLAY nonoperator=denied xp=7 bread=5 progress=3 open=0 receipt=SETTLED
+DIAG_REPAIR 13 player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328 team=31
+DIAG_IDLE_OK
+13 40 Refined Storage · Installed disks by type refinedstorage:storage_disk@1 MINIMUM 2 disks for 1200 ticks | 40 / 1200 [3%] | Current: 3 disks | MINIMUM 2 disks | 1152 / 1200 ticks left
+f13d81885ab9b64c967beafb0aa35cb43a7bb27d87d7af2bc8f6915aac58e9e4 reopened-13.png
+Disk bread, XP, units and team reward IDs (5, 7, 3, [6635532])
+f14655d6ecadb7db36c582d43f4903b036d12a62311d86785f2733c4aa52bf9e 0.nbt
+2b6b8ada67c973985901582b0afb103cffddecc5d3cdb0b3668ea9713abe0094 1.nbt
+53823fe6da49a11e4a7f689a84a3cff33bdfda05b6b9bc48c5c3d0cd2c21a497 2.nbt
+3d60e672eeb09f4256849fb6fc75d10315c3f90bdd582e592971aaa645263416 3.nbt
+253a65ea4b90ebe9f1fb27df5e0e9c00e929127223a500c9a5bc5483bcd0c13c 4.nbt
+17573e0c3b2ff9d071a719a06a84c8cd89ca26d1ea3bd7f6e9f3842c4df88ea1 Ce6I4WUE.jar
+ebdf868db673b2a22233e5e08e7c14ad937b10e2997c4c28a4511ffdd2544f8d KDvYkUg3.jar
+315fb3b2109ab44371766de5f37aeaa1d940e2e560cdfece1741387b34afe288 KPid9MeX.jar
+2bc1f1b8601abd40180eab9666e34a947d1be9e9b878ffd788d4b44e7713313c OFVYKsAk.jar
+e7f7fbf6caaf6206dbd958fb8f9185f874a405289e62ae3e97209b455a89fb1a applied-energistics-2-223794.jar
+27f84088acbea010f14ae6f1e6b617c93085d068a675891e7b222243fbdd6d78 diagnostics.jar
+623fc574f0227fec6cc9e26c3879a605f9b4499c0078ff085291901a5495a6ac ftb-library-237167.jar
+3f6a674ac0d8678fd0b127e6930199f32848fe47d1689e44c72976bfb24c7385 ftb-quests-289412.jar
+cdffbb810f75db50afce9681374f0604e4c1ed2dcfe768cff5b4e17d5384166b item-filters-309674.jar
+1539b9c706519c5bd6e1dcc84fdb6fd7169888296de279187cc86c5a29ed03e7 melonlib-1027035.jar
+9293907825d431db479afd87fcc70b5d09b672231c2f66db2f41e74de02e4891 mysticallib-277064.jar
+ef0e54be75cf81bd9b3641a9ec1272767b23ffb83dc69f9262289f6631b1359c questweft-create-forge-1.12.2-0.0.1.jar
+ea97ec8ae533e5d393952f49409b0d73025695af2d8b03f699d086827ae26523 questweft-forge-1.12.2-0.0.1.jar
+22152ac8cfc8c8a1783f8a74242b8b0eb178733a22685a3db44fbb8013c798c5 questweft-mekanism-forge-1.12.2-0.0.1.jar
+3511df121621d05b036ee8e27b928d4efc6908961743809f275d724e0bd1cf0f questweft_ae2-forge-1.12.2-0.0.1.jar
+5f774315459c8ba7393164cf15a3ea5d4f3a962d6ff509e6730c3ef778b67baa questweft_refined_storage-forge-1.12.2-0.0.1.jar
+4d7967c69a097a7c880681ba406b25564fb0e6ac716badf77c886280337e2860 repairs.jar

@@ -1,0 +1,16 @@
+kiln console-sha256 a7c208e53a435015e87dbc0cbcd04f202291dbd0a21b0256d13800e698fbfe33
+player-sha256 29e9c2c94bd59ca3ddabe88895be18f1c03676b4af8276b1226e463d9e21451a 7bbdb0b1-1967-335b-be5d-3c1a10fe3328.dat
+screenshot-sha256 48272133883d3758ec1e4d8361d6df8ecc7ed23f6f6e140319f6087ee54ef415 kiln.png
+mods-manifest-sha256 d8060b35afb7655ff55d3adedb8ef3bd487f90fe69d06d9050f5e0d1d87f10fa
+[05:07:57] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.21, for MC 1.20.1 with MCP 20230612.114412
+[05:08:55] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 1.20.1
+[05:09:57] [Server thread/INFO] [minecraft/PlayerList]: WeftA[local:E:7266e2dd] logged in with entity id 1 at (-0.5, -60.0, -2.5)
+[05:09:57] [Server thread/INFO] [minecraft/MinecraftServer]: WeftA joined the game
+[05:09:58] [Netty Local Client IO #0/INFO] [FTB Quests/]: Read 1374 bytes, 9 objects
+[05:10:54] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[05:08:02] [modloading-worker-0/INFO] [KubeJS Startup/]: startup.js#5: WEFT_REGISTERED fixture types
+[05:09:53] [Server thread/INFO] [KubeJS Server/]: server.js#19: WEFT_SCRIPT_PASS unbound barrel, distinct tokens and exact units
+[05:09:58] [Server thread/INFO] [KubeJS Server/]: server.js#39: WEFT_SCRIPT_BOUND repeated a single token with 3 items and 250 mB
+[05:10:11] [Server thread/INFO] [KubeJS Server/]: kiln.js#30: WEFT_KILN gravel consumed, one flint, same operation reported twice
+team-sha256 4eed4c35748a7bedd26c2ff6f36cc76f348d1e588492b6d6e8f83dbf0f61a168
+task_progress 0000000000201512: 1L 0000000000201502: 3L 0000000000201504: 250L

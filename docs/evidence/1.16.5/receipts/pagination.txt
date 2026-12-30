@@ -1,0 +1,49 @@
+e240c66919e3920d864de30138f0790072fdd72e3a27b69ba2865ab92153fba3  mods/architectury-forge-1.32.68.jar
+12ab3e04c09a8daa9383af6808c227724ad3fcc809f60525de7a5979ac4cfafb  mods/disposable.jar
+53e2fedb5709a9f0c4171409e980cf3a44597e6c65ae7de847a1fa666d7b5127  mods/ftb-library-forge-1605.3.5-build.724.jar
+4042e9b94cd5d00625396ab1e565f6cf094f41d68da2ce466f78918673e9a815  mods/ftb-quests-forge-1605.3.7-build.199.jar
+f229515a617f45366684bc630e5802a7afd80d462d2056eee04e07d601f854bd  mods/ftb-teams-forge-1605.3.0-build.157.jar
+5855abf2b4c42dfaac7590bcd22c2f6cab05ad33ee403e62eec2816f01663f05  mods/item-filters-309674-3376819.jar
+history 10000 boot through shutdown seconds 38.073
+[04:19:56] [Server thread/INFO] [de.ns.qu.HandIns/]: Questweft prepared hand-in history before gameplay in 708278 us
+[04:20:08] [Server thread/INFO] [minecraft/DedicatedServer]: Done (13.228s)! For help, type "help"
+[04:20:11] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Probe:tick:93]: RECEIPT_PAGE firstUs=6897 rows=10
+[04:20:11] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Probe:tick:94]: RECEIPT_PROBE corrected=100 replay=0 next=100 firstRewardUs=6820 firstHandInUs=42128 xp=5 paid=true warning=false
+history 100000 boot through shutdown seconds 39.322
+[04:20:42] [Server thread/INFO] [de.ns.qu.HandIns/]: Questweft prepared hand-in history before gameplay in 3953042 us
+[04:20:57] [Server thread/INFO] [minecraft/DedicatedServer]: Done (18.634s)! For help, type "help"
+[04:20:59] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Probe:tick:93]: RECEIPT_PAGE firstUs=3994 rows=10
+[04:20:59] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Probe:tick:94]: RECEIPT_PROBE corrected=100 replay=0 next=100 firstRewardUs=1615 firstHandInUs=41341 xp=5 paid=true warning=false
+history 0 boot through shutdown seconds 45.89
+[04:21:25] [Server thread/ERROR] [de.ns.qu.HandIns/]: Untrusted hand-in history in ./world/./questweft/hand-ins. Hand-ins and FTB reward claims suspended. Restore a consistent backup and restart.
+java.io.IOException: Untrusted hand-in history in ./world/./questweft/hand-ins. Hand-ins and FTB reward claims suspended. Restore a consistent backup and restart.
+Caused by: java.io.IOException: Truncated receipt ./world/./questweft/hand-ins/00000000-0000-0000-0000-000000000001.receipt
+[04:21:42] [Server thread/INFO] [minecraft/DedicatedServer]: Done (16.496s)! For help, type "help"
+java.io.IOException: Untrusted hand-in history in ./world/./questweft/hand-ins. Hand-ins and FTB reward claims suspended. Restore a consistent backup and restart.
+Caused by: java.io.IOException: Truncated receipt ./world/./questweft/hand-ins/00000000-0000-0000-0000-000000000001.receipt
+java.io.IOException: Untrusted hand-in history in ./world/./questweft/hand-ins. Hand-ins and FTB reward claims suspended. Restore a consistent backup and restart.
+Caused by: java.io.IOException: Truncated receipt ./world/./questweft/hand-ins/00000000-0000-0000-0000-000000000001.receipt
+[04:21:44] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Probe:tick:93]: RECEIPT_PAGE firstUs=26943 rows=0
+[04:21:44] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Probe:tick:94]: RECEIPT_PROBE corrected=100 replay=0 next=100 firstRewardUs=9389 firstHandInUs=42998 xp=0 paid=false warning=true
+[04:20:59] [Server thread/INFO] [minecraft/DedicatedServer]: DEBITED 00000000-0000-0000-0000-00000000000a player=00000000-0000-0000-0000-000000030d4a team=00000000-0000-0000-0000-000000061a8a quest=1 task=2 offer=1 minecraft:bread teamBefore=0
+[04:20:59] [Server thread/INFO] [minecraft/DedicatedServer]: DEBITED 00000000-0000-0000-0000-000000000014 player=00000000-0000-0000-0000-000000030d54 team=00000000-0000-0000-0000-000000061a94 quest=1 task=2 offer=1 minecraft:bread teamBefore=0
+[04:20:59] [Server thread/INFO] [minecraft/DedicatedServer]: DEBITED 00000000-0000-0000-0000-00000000001e player=00000000-0000-0000-0000-000000030d5e team=00000000-0000-0000-0000-000000061a9e quest=1 task=2 offer=1 minecraft:bread teamBefore=0
+[04:20:59] [Server thread/INFO] [minecraft/DedicatedServer]: DEBITED 00000000-0000-0000-0000-000000000028 player=00000000-0000-0000-0000-000000030d68 team=00000000-0000-0000-0000-000000061aa8 quest=1 task=2 offer=1 minecraft:bread teamBefore=0
+[04:20:59] [Server thread/INFO] [minecraft/DedicatedServer]: DEBITED 00000000-0000-0000-0000-000000000032 player=00000000-0000-0000-0000-000000030d72 team=00000000-0000-0000-0000-000000061ab2 quest=1 task=2 offer=1 minecraft:bread teamBefore=0
+[04:20:59] [Server thread/INFO] [minecraft/DedicatedServer]: DEBITED 00000000-0000-0000-0000-00000000003c player=00000000-0000-0000-0000-000000030d7c team=00000000-0000-0000-0000-000000061abc quest=1 task=2 offer=1 minecraft:bread teamBefore=0
+[04:20:59] [Server thread/INFO] [minecraft/DedicatedServer]: DEBITED 00000000-0000-0000-0000-000000000046 player=00000000-0000-0000-0000-000000030d86 team=00000000-0000-0000-0000-000000061ac6 quest=1 task=2 offer=1 minecraft:bread teamBefore=0
+[04:20:59] [Server thread/INFO] [minecraft/DedicatedServer]: DEBITED 00000000-0000-0000-0000-000000000050 player=00000000-0000-0000-0000-000000030d90 team=00000000-0000-0000-0000-000000061ad0 quest=1 task=2 offer=1 minecraft:bread teamBefore=0
+[04:20:59] [Server thread/INFO] [minecraft/DedicatedServer]: DEBITED 00000000-0000-0000-0000-00000000005a player=00000000-0000-0000-0000-000000030d9a team=00000000-0000-0000-0000-000000061ada quest=1 task=2 offer=1 minecraft:bread teamBefore=0
+[04:20:59] [Server thread/INFO] [minecraft/DedicatedServer]: DEBITED 00000000-0000-0000-0000-000000000064 player=00000000-0000-0000-0000-000000030da4 team=00000000-0000-0000-0000-000000061ae4 quest=1 task=2 offer=1 minecraft:bread teamBefore=0
+[04:20:59] [Server thread/INFO] [minecraft/DedicatedServer]: 10000 open hand-in receipts. Next page /questweft receipts after 00000000-0000-0000-0000-000000000064
+[04:20:59] [Server thread/INFO] [minecraft/DedicatedServer]: DEBITED 00000000-0000-0000-0000-00000000006e player=00000000-0000-0000-0000-000000030dae team=00000000-0000-0000-0000-000000061aee quest=1 task=2 offer=1 minecraft:bread teamBefore=0
+[04:20:59] [Server thread/INFO] [minecraft/DedicatedServer]: DEBITED 00000000-0000-0000-0000-000000000078 player=00000000-0000-0000-0000-000000030db8 team=00000000-0000-0000-0000-000000061af8 quest=1 task=2 offer=1 minecraft:bread teamBefore=0
+[04:20:59] [Server thread/INFO] [minecraft/DedicatedServer]: DEBITED 00000000-0000-0000-0000-000000000082 player=00000000-0000-0000-0000-000000030dc2 team=00000000-0000-0000-0000-000000061b02 quest=1 task=2 offer=1 minecraft:bread teamBefore=0
+[04:20:59] [Server thread/INFO] [minecraft/DedicatedServer]: DEBITED 00000000-0000-0000-0000-00000000008c player=00000000-0000-0000-0000-000000030dcc team=00000000-0000-0000-0000-000000061b0c quest=1 task=2 offer=1 minecraft:bread teamBefore=0
+[04:20:59] [Server thread/INFO] [minecraft/DedicatedServer]: DEBITED 00000000-0000-0000-0000-000000000096 player=00000000-0000-0000-0000-000000030dd6 team=00000000-0000-0000-0000-000000061b16 quest=1 task=2 offer=1 minecraft:bread teamBefore=0
+[04:20:59] [Server thread/INFO] [minecraft/DedicatedServer]: DEBITED 00000000-0000-0000-0000-0000000000a0 player=00000000-0000-0000-0000-000000030de0 team=00000000-0000-0000-0000-000000061b20 quest=1 task=2 offer=1 minecraft:bread teamBefore=0
+[04:20:59] [Server thread/INFO] [minecraft/DedicatedServer]: DEBITED 00000000-0000-0000-0000-0000000000aa player=00000000-0000-0000-0000-000000030dea team=00000000-0000-0000-0000-000000061b2a quest=1 task=2 offer=1 minecraft:bread teamBefore=0
+[04:20:59] [Server thread/INFO] [minecraft/DedicatedServer]: DEBITED 00000000-0000-0000-0000-0000000000b4 player=00000000-0000-0000-0000-000000030df4 team=00000000-0000-0000-0000-000000061b34 quest=1 task=2 offer=1 minecraft:bread teamBefore=0
+[04:20:59] [Server thread/INFO] [minecraft/DedicatedServer]: DEBITED 00000000-0000-0000-0000-0000000000be player=00000000-0000-0000-0000-000000030dfe team=00000000-0000-0000-0000-000000061b3e quest=1 task=2 offer=1 minecraft:bread teamBefore=0
+[04:20:59] [Server thread/INFO] [minecraft/DedicatedServer]: DEBITED 00000000-0000-0000-0000-0000000000c8 player=00000000-0000-0000-0000-000000030e08 team=00000000-0000-0000-0000-000000061b48 quest=1 task=2 offer=1 minecraft:bread teamBefore=0
+[04:20:59] [Server thread/INFO] [minecraft/DedicatedServer]: 10000 open hand-in receipts. Next page /questweft receipts after 00000000-0000-0000-0000-0000000000c8

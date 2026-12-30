@@ -1,0 +1,44 @@
+soak
+percentiles p50 p95 p99 max
+steady_wall_ms 6.566 34.942 115.457 345.941
+over_50_ms 113
+save sample:call_ms/tick_ms 271:900.697/907.138 1471:104.484/125.723 2671:35.106/39.928
+reload sample:call_ms/tick_ms 381:5017.948/5034.134 1581:3879.656/3897.039 2781:2351.443/2357.755
+heap_bytes active idle 371362904 369878728
+retained_steady [87]
+packets in out 403 4410
+custom [('out architectury:network', 1577), ('out create:network', 358), ('out fml:play', 6)]
+gravel iron 14 36
+profiled
+percentiles p50 p95 p99 max
+steady_wall_ms 6.368 26.871 48.196 205.513
+over_50_ms 30
+save sample:call_ms/tick_ms 271:1133.833/1152.029 1471:42.861/48.527 2671:80.945/88.356
+reload sample:call_ms/tick_ms 381:7500.389/7528.532 1581:3060.905/3066.675 2781:2659.433/2667.680
+heap_bytes active idle 371365688 368917024
+retained_steady [87]
+packets in out 411 3641
+custom [('out architectury:network', 1578), ('out create:network', 352), ('out fml:play', 6)]
+gravel iron 14 36
+steady_cpu_ms 5.127 8.623 18.533 72.421
+steady_allocated_bytes 1004208.000 1114552.000 1166864.000 9190960.000
+steady_gc_ticks gc_ms 18 629
+over_50_ms categories [(('gc', 'cpu_le_50'), 7), (('no_gc', 'cpu_gt_50'), 5), (('no_gc', 'cpu_le_50'), 18)]
+first_to_last_steady_start ms elapsed runnable_wait 192990 61527.760141
+sample phase wall_ms cpu_ms allocated_bytes gc_ms scheduler_nearby_ms
+833 steady 205.513 57.408 1086896 0 151.036
+666 steady 200.420 47.279 1023464 105 53.343
+151 steady 127.834 40.499 1144400 0 112.097
+175 steady 127.049 8.121 1737824 56 71.312
+918 steady 121.746 32.469 1039344 0 100.191
+883 steady 120.001 36.328 1129456 0 98.885
+168 steady 108.988 43.016 960200 0 72.018
+51 steady 98.366 33.614 3791400 0 91.671
+876 steady 97.624 54.270 1038896 0 76.860
+2824 steady 97.192 46.691 996976 0 53.504
+271 save 1152.029 181.266 26290672 22 558.986
+381 reload 7528.532 2028.703 981548128 760 4506.358
+1471 save 48.527 25.731 5259232 0 18.418
+1581 reload 3066.675 1719.247 977239520 212 444.658
+2671 save 88.356 74.650 5222560 0 16.598
+2781 reload 2667.680 1518.898 978072704 216 384.982

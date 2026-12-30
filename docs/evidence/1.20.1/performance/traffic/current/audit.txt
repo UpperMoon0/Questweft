@@ -1,0 +1,15 @@
+reload 330 queued 1 1 delivered before/at/after (0, 0) (2, 2) (7, 7)
+reload 1530 queued 1 1 delivered before/at/after (37, 37) (42, 42) (47, 47)
+reload 2730 queued 1 1 delivered before/at/after (77, 77) (82, 82) (87, 87)
+reload 3930 queued 1 1 delivered before/at/after (117, 117) (122, 122) (127, 127)
+reload 5130 queued 1 1 delivered before/at/after (157, 157) (162, 162) (167, 167)
+Conserved 5736 traffic samples and 185 actual exports per grid
+Progress packets 83
+Final storage {'mode': 'both', 'aeBusy': False, 'rsBusy': False, 'sticks': 64, 'nuggets': 81, 'aeCredit': 1, 'rsCredit': 1, 'rival': 0, 'aeUptime': 6039, 'rsUptime': 6039, 'aeDelivered': 64, 'rsDelivered': 81, 'rsOrder': ''}
+Peak gravel and iron 23 60
+Packets 726 bytes 14349
+Heap after GC ['442082656', '429770872']
+steady 5990 p50 p95 p99 max ms 5.477 38.935 307.151 2079.167 over50ms 220
+save 5 p50 p95 p99 max ms 118.906 167.242 167.242 167.242 over50ms 5
+reload 5 p50 p95 p99 max ms 6754.044 7751.968 7751.968 7751.968 over50ms 5
+cooldown 10 p50 p95 p99 max ms 2.467 156.652 156.652 156.652 over50ms 1

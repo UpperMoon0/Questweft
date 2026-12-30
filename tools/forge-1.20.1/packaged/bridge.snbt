@@ -1,0 +1,30 @@
+{
+  filename: "bridge"
+  group: ""
+  id: "0000000000201500"
+  order_index: 0
+  quests: [
+    {
+      id: "0000000000201501"
+      tasks: [{
+        id: "0000000000201502"
+        count: 10L
+        output: "minecraft:bread"
+        type: "weft_check:items"
+      }]
+      x: 0.0d
+      y: 0.0d
+    }
+    {
+      id: "0000000000201503"
+      tasks: [{
+        id: "0000000000201504"
+        count: 1000L
+        output: "minecraft:water"
+        type: "weft_check:fluid"
+      }]
+      x: 1.0d
+      y: 0.0d
+    }
+  ]
+}

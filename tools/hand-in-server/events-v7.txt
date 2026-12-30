@@ -1,0 +1,13 @@
+Minecraft 1.21.1, NeoForge 21.1.240, Java 21, payment sources at 1f2d123
+bash tools/hand-in-server/run.sh SERVER CORE_JAR NEW_PATH events
+abef5639e338235f212afcdbe9ebb71b964d4d01b7d3458ece22f343c3066117  ../scratch/payment-profile/neoforge-1.21.1/build/libs/questweft-neoforge-1.21.1-0.0.1.jar
+a5a864ab38b78e74270bf8db8d20fd72dfde3e99d1f0b9bef3c882bd8c16a9e5  tools/hand-in-server/run.sh
+796f8001f0c9ddb20c5344fe5c5186a1c289ead7f434d0be108668723d5adaa9  tools/hand-in-server/HandInServer.java
+9bf1eb4f0d33f9dc711e4761cd6bc1875c028625ff972ae1a93298e75eea5a3f  tools/hand-in-server/RewardEvents.java
+HAND_IN_NESTED attempted=1 reentered=0 earlyAwards=0
+HAND_IN_VETO receiptDelta=0 grantCount=0 retryXP=7 sharedClaims=1
+HAND_IN_PERSONAL requested=7 actual=0 personal=3 team=0 stage=PENDING retries=2
+HAND_IN_PERSONAL requested=7 actual=3 personal=3 team=0 stage=PENDING retries=2
+HAND_IN_SHARED requested=7 actual=0 stage=PENDING retries=5 edit=individual
+HAND_IN_SHARED requested=7 actual=3 stage=PENDING retries=5 edit=removed-hand-in
+HAND_IN_PASS events live payer=6 teammate=7 bread=9 pending=4

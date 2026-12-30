@@ -1,0 +1,13 @@
+{
+	version: 1
+	uuid: "825aeb941e3d361c93656e51a5ac3ebb"
+	name: ""
+	can_edit: false
+	lock: false
+	auto_pin: false
+	task_progress: { }
+	started: { }
+	completed: { }
+	claimed_rewards: { }
+	pinned_quests: [ ]
+}

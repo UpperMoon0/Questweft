@@ -1,0 +1,47 @@
+Minecraft 1.21.1, NeoForge 21.1.240. Java 21. Same server pins as README.
+Run bash tools/hand-in-server/run.sh SERVER CORE_JAR EMPTY_PATH party
+Run bash tools/replay-hand-ins.sh CORE_JAR
+abef5639e338235f212afcdbe9ebb71b964d4d01b7d3458ece22f343c3066117  ../scratch/payment-profile/neoforge-1.21.1/build/libs/questweft-neoforge-1.21.1-0.0.1.jar
+a5a864ab38b78e74270bf8db8d20fd72dfde3e99d1f0b9bef3c882bd8c16a9e5  tools/hand-in-server/run.sh
+796f8001f0c9ddb20c5344fe5c5186a1c289ead7f434d0be108668723d5adaa9  tools/hand-in-server/HandInServer.java
+9bf1eb4f0d33f9dc711e4761cd6bc1875c028625ff972ae1a93298e75eea5a3f  tools/hand-in-server/RewardEvents.java
+Hand-in journal interrupted with exit 71
+Hand-in journal reconcile passed
+SEVERE: Damaged hand-in 660cb6fe-7437-34b4-8e4a-04b706b93f70, preserving its payment fence
+SEVERE: Damaged hand-in 660cb6fe-7437-34b4-8e4a-04b706b93f70, preserving its payment fence
+SEVERE: Damaged hand-in 660cb6fe-7437-34b4-8e4a-04b706b93f70, preserving its payment fence
+Hand-in journal verify passed
+HAND_IN_PARTIAL Entry[request=Request[operation=c7fda359-e964-36ec-875e-27398ce03e6f, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=a2f7e9de-da0f-4c74-a214-14ace9ea3f7c, quest=7680002, task=7680003, item=minecraft:bread, amount=1, before=0], stage=SETTLED]
+HAND_IN_PARTIAL Entry[request=Request[operation=ba655a66-4314-315e-9b98-6946c0c06b15, player=825aeb94-1e3d-361c-9365-6e51a5ac3ebb, team=a2f7e9de-da0f-4c74-a214-14ace9ea3f7c, quest=7680002, task=7680003, item=minecraft:bread, amount=1, before=1], stage=SETTLED]
+HAND_IN_PARTIAL Entry[request=Request[operation=e39d44e1-3ac0-359d-97f7-83ba606634c6, player=35965539-d250-36c3-8eaf-78c752a5e3f3, team=a2f7e9de-da0f-4c74-a214-14ace9ea3f7c, quest=7680002, task=7680003, item=minecraft:bread, amount=1, before=1], stage=SETTLED]
+HAND_IN_PARTIAL Entry[request=Request[operation=74f8aa57-b6a5-3dc8-9071-5aac66b388cb, player=7bbdb0b1-1967-335b-be5d-3c1a10fe3328, team=a2f7e9de-da0f-4c74-a214-14ace9ea3f7c, quest=7680002, task=7680003, item=minecraft:bread, amount=2, before=1], stage=SETTLED]
+HAND_IN_AUTO verified seven XP and one flag, zero operator actions
+HAND_IN_PARTIAL Entry[request=Request[operation=2847c8a9-2ffc-354e-9fa9-92b8a873e0de, player=825aeb94-1e3d-361c-9365-6e51a5ac3ebb, team=a2f7e9de-da0f-4c74-a214-14ace9ea3f7c, quest=7680002, task=7680003, item=minecraft:bread, amount=2, before=3], stage=SETTLED]
+HAND_IN_PARTIAL Entry[request=Request[operation=8fbb15e7-651a-3d78-8f46-1d3ff52b553e, player=35965539-d250-36c3-8eaf-78c752a5e3f3, team=a2f7e9de-da0f-4c74-a214-14ace9ea3f7c, quest=7680002, task=7680003, item=minecraft:bread, amount=2, before=3], stage=SETTLED]
+HAND_IN_LEDGER party crash held/personal/team/xp expected=9/3/3/7 actual=9/3/3/7
+HAND_IN_LEDGER party crash held/personal/team/xp expected=9/3/3/0 actual=9/3/3/0
+HAND_IN_LEDGER party crash held/personal/team/xp expected=9/3/3/0 actual=9/3/3/0
+HAND_IN_HALT party operation=76195471-9f10-32a1-a9bb-1636f829d08f
+HAND_IN_LEDGER party move held/personal/team/xp expected=9/3/3/7 actual=9/3/3/7
+HAND_IN_LEDGER party move held/personal/team/xp expected=9/3/3/0 actual=9/3/3/0
+HAND_IN_LEDGER party move held/personal/team/xp expected=6/3/3/0 actual=6/3/3/0
+HAND_IN_MOVE old=a2f7e9de-da0f-4c74-a214-14ace9ea3f7c new=35965539-d250-36c3-8eaf-78c752a5e3f3 pending=true
+HAND_IN_LEDGER party move held/personal/team/xp expected=6/3/3/0 actual=6/3/3/0
+HAND_IN_CREDIT persisted FTB task before journal advance d90b2981-b80c-313d-a9e5-78dbbd6df30d
+HAND_IN_HALT party operation=d90b2981-b80c-313d-a9e5-78dbbd6df30d
+HAND_IN_LEDGER party recover held/personal/team/xp expected=9/3/3/7 actual=9/3/3/7
+HAND_IN_LEDGER party recover held/personal/team/xp expected=9/3/3/0 actual=9/3/3/0
+HAND_IN_LEDGER party recover held/personal/team/xp expected=3/3/3/0 actual=3/3/3/0
+HAND_IN_CREDIT Entry[request=Request[operation=d90b2981-b80c-313d-a9e5-78dbbd6df30d, player=35965539-d250-36c3-8eaf-78c752a5e3f3, team=a2f7e9de-da0f-4c74-a214-14ace9ea3f7c, quest=7680007, task=7680008, item=minecraft:bread, amount=3, before=0], stage=DEBITED]
+HAND_IN_LEDGER party recover held/personal/team/xp expected=3/3/3/0 actual=3/3/3/0
+HAND_IN_LEDGER party recover held/personal/team/xp expected=3/3/3/0 actual=3/3/3/0
+HAND_IN_LEDGER party recover held/personal/team/xp expected=3/3/3/0 actual=3/3/3/0
+HAND_IN_PASS party recover
+HAND_IN_LEDGER party verify held/personal/team/xp expected=9/3/3/7 actual=9/3/3/7
+HAND_IN_LEDGER party verify held/personal/team/xp expected=9/3/3/0 actual=9/3/3/0
+HAND_IN_LEDGER party verify held/personal/team/xp expected=3/3/3/0 actual=3/3/3/0
+HAND_IN_CREDIT Entry[request=Request[operation=d90b2981-b80c-313d-a9e5-78dbbd6df30d, player=35965539-d250-36c3-8eaf-78c752a5e3f3, team=a2f7e9de-da0f-4c74-a214-14ace9ea3f7c, quest=7680007, task=7680008, item=minecraft:bread, amount=3, before=0], stage=SETTLED]
+HAND_IN_LEDGER party verify held/personal/team/xp expected=3/3/3/0 actual=3/3/3/0
+HAND_IN_LEDGER party verify held/personal/team/xp expected=3/3/3/0 actual=3/3/3/0
+HAND_IN_LEDGER party verify held/personal/team/xp expected=3/3/3/0 actual=3/3/3/0
+HAND_IN_PASS party verify
