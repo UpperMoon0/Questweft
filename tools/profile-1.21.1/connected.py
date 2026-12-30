@@ -10,6 +10,8 @@ for name in ('gradle', 'gradlew', 'gradle.properties', 'settings.gradle', 'neofo
 work = root/'tools/packet-load-1.21.1'
 shutil.copytree(base/'tools/packet-load-1.21.1', work)
 subprocess.run(['patch', 'Loopback.java', str(Path(__file__).resolve().with_name('connected.patch'))], cwd=work, check=True)
+if '--transport' in sys.argv:
+    subprocess.run(['patch', 'Loopback.java', str(Path(__file__).resolve().with_name('transport.patch'))], cwd=work, check=True)
 with (root/'prepare.log').open('w') as log:
     subprocess.run(['bash','prepare.sh',pack,'--offline','-Dorg.gradle.jvmargs=-Xmx1300m'],cwd=work,stdout=log,stderr=subprocess.STDOUT,check=True)
 project=(root/'prepare.log').read_text().splitlines()[0]

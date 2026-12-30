@@ -1,0 +1,31 @@
+--- Loopback.java
++++ Loopback.java
+@@ -35 +35 @@
+-    static final int WARM = 40, LENGTH = 1600, CLEAR = 40;
++    static final int WARM = 40, LENGTH = 440, CLEAR = 40;
+@@ -41 +41 @@
+-    Task gravel, iron, ae, rs;
++    Task gravel, iron, ae, rs, shipment;
+@@ -72,0 +73 @@
++        run.shipment = run.task(0x752082, "questweft_mekanism:transporter_delivery", "");
+@@ -122,0 +124 @@
++        var pipe = mill.offset(2, 0, 2);
+@@ -125,0 +128,3 @@
++            level.setBlockAndUpdate(pipe.east(), Blocks.BARREL.defaultBlockState());
++            level.setBlockAndUpdate(pipe, MekanismBlocks.BASIC_LOGISTICAL_TRANSPORTER.defaultState());
++            level.setBlockAndUpdate(pipe.above(), Blocks.HOPPER.defaultBlockState());
+@@ -137,0 +143 @@
++                test.assertTrue(state.add(data[0].getTeamId(), level.getBlockEntity(pipe)), "Transporter");
+@@ -151,0 +158 @@
++                ((net.minecraft.world.Container) level.getBlockEntity(pipe.above())).setItem(0, new ItemStack(Items.BREAD, 32));
+@@ -180,0 +188,4 @@
++                int stock = ((net.minecraft.world.Container) level.getBlockEntity(pipe.east())).countItem(Items.BREAD);
++                long credited = data[0].getProgress(shipment), rival = data[1].getProgress(shipment);
++                System.out.printf("METER_ROUTE %d %s stock=%d credited=%d rival=%d%n", trial, mode, stock, credited, rival);
++                test.assertTrue(stock == 32 && credited == (teams > 0 ? stock : 0) && rival == 0, "Transport mismatch");
+@@ -185 +196 @@
+-                        trial, mode, me, storage, timings[799], timings[1519], timings[1583], timings[1599],
++                        trial, mode, me, storage, timings[219], timings[417], timings[435], timings[439],
+@@ -197 +208 @@
+-                for (var pos : List.of(mill, mill.below(), factory, barrel, drive, drive.east(), disk, disk.east())) level.setBlock(pos, Blocks.AIR.defaultBlockState(), 35);
++                for (var pos : List.of(mill, mill.below(), factory, barrel, drive, drive.east(), disk, disk.east(), pipe.above(), pipe, pipe.east())) level.setBlock(pos, Blocks.AIR.defaultBlockState(), 35);

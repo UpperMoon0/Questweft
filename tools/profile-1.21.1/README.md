@@ -49,3 +49,24 @@ The p99 range of 137–222 ms includes scheduling delays on a shared host. Even 
 145 ms p99. These samples fail a 50 ms tail budget. They cannot establish production capacity
 or isolate the source of slow ticks. The trial covers network status, excludes factory transport
 and does not replicate a large player population.
+
+## Transport supplement
+
+Pass `--transport` after the pack directory for a separate 440-tick comparison.
+Use [these input jars](../../docs/evidence/1.21.1/transport/pack.sha256). The core
+was the working tree with the chain and recipe changes before the recordBatch addition
+in a951ea7. The earlier 1,600-tick results remain separate. Each new trial adds a hopper
+above a basic logistical transporter feeding a fresh barrel and measures the last pipe.
+The hopper starts with 32 bread. The [raw records](../../docs/evidence/1.21.1/transport/results.txt)
+show 32 in the barrel every time, 32 credited to the owner in all six active windows,
+zero off and zero for the rival. Both hover trials retained the correct machine totals.
+The ME and RS uptime assertions and post-invalidation subscription checks passed.
+
+Run `python3 tools/packet_audit.py 1.21.1 docs/evidence/1.21.1/transport/results.txt`
+to reproduce [packet totals](../../docs/evidence/1.21.1/transport/totals.csv).
+Active FTB traffic was 84 packets and 5,222 bytes per window. Tracking off sent zero.
+Hover added 47 and 43 request/response pairs. Shared-host p99 ranged from 45.24 to
+186.10 ms, with a maximum interval of 601.34 ms. Used heap samples ranged from
+484,113,872 to 654,163,912 bytes. These samples include garbage awaiting collection
+and do not prove absence of leaks. Keep expensive area checks narrow and compare
+against an untracked run on the target hardware before increasing the number of teams.

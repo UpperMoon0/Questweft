@@ -1,0 +1,21 @@
+{
+  "id": "00000000051AF007",
+  "filename": "optional_transfer",
+  "group": "",
+  "order_index": 7,
+  "quests": [
+    {
+      "id": "00000000051AE007",
+      "x": 0.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "00000000051AD007",
+          "type": "questweft:item_throughput",
+          "count": 8,
+          "output": "minecraft:bread"
+        }
+      ]
+    }
+  ]
+}

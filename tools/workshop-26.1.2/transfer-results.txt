@@ -1,0 +1,23 @@
+WORKSHOP 1 owner=40 rival=0
+WORKSHOP 2 owner=40 rival=0
+WORKSHOP 3 owner=1 rival=0
+WORKSHOP 4 owner=2 rival=0
+WORKSHOP 5 owner=4 rival=0
+WORKSHOP 6 owner=1 rival=0
+WORKSHOP_PASS restart=false
+WORKSHOP_KUBE ticks=40 mB=250
+WORKSHOP 1 owner=40 rival=0
+WORKSHOP 2 owner=40 rival=0
+WORKSHOP 3 owner=1 rival=0
+WORKSHOP 4 owner=2 rival=0
+WORKSHOP 5 owner=4 rival=0
+WORKSHOP 6 owner=1 rival=0
+WORKSHOP_PASS restart=true
+WORKSHOP_TRANSFER source=2 target=2 owner=2 rival=0 callbacks=2
+e21a598432714a4964d71669d7e883c2f654828c272ef89cec3b3b94d646519e  ftb-library-neoforge-26.1.2.13.jar
+bc4901beef6d016e00beb9c1ca4915098866c8cab035901534c36439360d9da4  ftb-quests-neoforge-26.1.2.10.jar
+7df9f8c3f38a7e307d8706514c1780bc7bee274097805c7e6de199d48db102eb  ftb-teams-neoforge-26.1.2.5.jar
+9b367d3f0f7b7ff10e3cd79f4d8c505460ca61312be2962c92c5006e874d9d6a  questweft-neoforge-26.1.2-0.0.1.jar
+ccfe118a46ae445468284715abe354a07d4c738d4f1be9a0366fffd66c962276  test-workshop.jar
+cb04ca5df0e2a34a032fcf874b778a03a12f194fb617a4d7291e1711802b0c2e  kubejs-neoforge-26.1.2-8.0.3.jar
+26b388fc1fd89d3512215a2dac99397f34b9a37faa140812e571a94080fc04d0  rhino-2101.2.7-build.85.jar

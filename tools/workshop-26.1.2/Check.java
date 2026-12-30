@@ -19,6 +19,12 @@ import java.nio.file.*;
 public final class Check {
     private static final BlockPos POS = new BlockPos(5, 100, 5);
     private static int tick;
+    private static java.util.function.BiConsumer<BlockEntity, ItemStack> handler;
+
+    public static void whenTransferred(java.util.function.BiConsumer<BlockEntity, ItemStack> callback) {
+        handler = callback;
+    }
+
     private static TeamData owner, other;
     private static FakePlayer player;
     private static void require(boolean ok, String why) { if (!ok) throw new AssertionError(why); }
@@ -43,10 +49,24 @@ public final class Check {
             for (int i = 1; i <= 6; i++) require(file.getTask(0x51AD000L+i) != null, "Missing imported task " + i);
             if (Boolean.getBoolean("workshop.check")) {
                 verify(file);
+                var transfer = file.getTask(0x51AD007L);
+                require(handler != null && owner.getProgress(transfer) == 0, "Expected script with no prior transfer");
+                var source = (BarrelBlockEntity) level.getBlockEntity(POS);
+                level.setBlockAndUpdate(POS.west(), Blocks.BARREL.defaultBlockState());
+                var target = (BarrelBlockEntity) level.getBlockEntity(POS.west());
+                require(target.getItem(0).isEmpty() && source.getItem(0).is(Items.BREAD)
+                        && source.getItem(0).getCount() == 4, "Expected empty destination and four bread");
+                var moved = source.removeItem(0, 2);
+                target.setItem(0, moved.copy());
+                require(source.getItem(0).getCount() == 2 && ItemStack.matches(target.getItem(0), moved), "Transfer failed");
+                handler.accept(source, moved);
+                require(owner.getProgress(transfer) == 2 && other.getProgress(transfer) == 0, "Incorrect script credit");
+                System.out.println("WORKSHOP_TRANSFER source=2 target=2 owner=2 rival=0 callbacks=2");
                 server.halt(false);
                 tick = 281;
                 return;
             }
+            require(handler == null && owner.getProgress(file.getTask(0x51AD007L)) == 0, "Unexpected script");
             level.setBlockAndUpdate(POS, Blocks.BARREL.defaultBlockState());
             level.setBlockAndUpdate(POS.east(), Blocks.FURNACE.defaultBlockState());
             var barrel = (BarrelBlockEntity) level.getBlockEntity(POS);

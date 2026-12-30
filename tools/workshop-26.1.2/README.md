@@ -31,3 +31,20 @@ bash run.sh /path/server /path/core.jar /path/new-run /path/kubejs.jar /path/rhi
 ~~~
 
 [Recorded results](results.txt) cover native chapter import, the physical ingot, the surrender API with a two-item test stack, the custom detector and restart. The first boot had neither script dependency. The same world then reopened with both. Owner progress was 40, 40, 1, 2, 4, 1 on both boots. The rival always had zero. The script’s conversion and token methods ran. The post-commit JavaScript helper was not invoked. The recorded core is 57b8dff plus the KubeEvents additions in this example commit. The empty test configuration lets FTB create its defaults. On 26.1.2 FTB logs missing data.json5 on first creation and writes version 13. Both chapters loaded on both boots.
+
+## Optional transfer and script replay
+
+[Candidate replay](transfer-results.txt) used core a951ea7 and the two scripts in this
+directory. Import optional_transfer only for a pack with a trusted host for item transfers.
+It targets eight bread moved at the primary barrel. The disposable driver populates a new
+barrel west of the source after the six original tasks have survived a restart. It removes
+two of the four loaves and verifies the two stacks before invoking the script. The
+[test callback](test-transfer.js) deliberately reports that one transfer twice with
+the same token. The owner advanced by two, the rival by zero. No manufacturing was claimed.
+
+Keep test-transfer.js with the disposable driver. Its example.Check class belongs to
+that driver. For a pack script, register the callback with the mod that owns the transfer
+and pass only the actual accepted stack. Reuse the same operation token across sibling
+reports for the current tick. If a Java integration receives a set of drops at once,
+use Processing.recordBatch for a registered item quantity type. For two committed machines,
+see the [chain contract](../../docs/evidence/26.1.2/review/).

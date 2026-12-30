@@ -1,0 +1,9 @@
+trial,mode,inboundPackets,inboundBytes,outboundPackets,outboundBytes,ftbInboundPackets,ftbInboundBytes,ftbOutboundPackets,ftbOutboundBytes,questweftInboundPackets,questweftInboundBytes,questweftOutboundPackets,questweftOutboundBytes
+0,one,59,1466,365,12039,0,0,84,5222,0,0,0,0
+1,overlap,56,1422,363,12041,0,0,84,5222,0,0,0,0
+2,off,55,1379,283,6911,0,0,0,0,0,0,0,0
+3,overlap,53,1327,366,12104,0,0,84,5222,0,0,0,0
+4,off,46,1162,282,6922,0,0,0,0,0,0,0,0
+5,one,57,1431,367,12169,0,0,84,5222,0,0,0,0
+6,hover,100,2972,413,15411,0,0,84,5222,47,1645,47,3243
+7,hover,91,2702,408,15122,0,0,84,5222,43,1505,43,2967

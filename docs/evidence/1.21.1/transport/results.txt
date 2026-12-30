@@ -1,0 +1,42 @@
+METER_READY
+METER_START 0 one
+METER_ROW 0 one WeftA 1 4 1 4 Snapshot[inbound=Count[packets=29, bytes=720], outbound=Count[packets=224, bytes=8626], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=84, bytes=5222], questweftInbound=Count[packets=0, bytes=0], questweftOutbound=Count[packets=0, bytes=0]]
+METER_ROW 0 one WeftB 1 4 0 0 Snapshot[inbound=Count[packets=30, bytes=746], outbound=Count[packets=141, bytes=3413], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=0, bytes=0], questweftInbound=Count[packets=0, bytes=0], questweftOutbound=Count[packets=0, bytes=0]]
+METER_ROUTE 0 one stock=32 credited=32 rival=0
+METER_COST 0 one ae=460 rs=480 p50=11749804 p95=50454802 p99=125197288 max=210879723 used=653632680
+METER_START 1 overlap
+METER_ROW 1 overlap WeftA 1 4 1 4 Snapshot[inbound=Count[packets=28, bytes=711], outbound=Count[packets=223, bytes=8617], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=84, bytes=5222], questweftInbound=Count[packets=0, bytes=0], questweftOutbound=Count[packets=0, bytes=0]]
+METER_ROW 1 overlap WeftB 1 4 0 0 Snapshot[inbound=Count[packets=28, bytes=711], outbound=Count[packets=140, bytes=3424], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=0, bytes=0], questweftInbound=Count[packets=0, bytes=0], questweftOutbound=Count[packets=0, bytes=0]]
+METER_ROUTE 1 overlap stock=32 credited=32 rival=0
+METER_COST 1 overlap ae=460 rs=480 p50=11420440 p95=54118859 p99=106815703 max=309784081 used=545335408
+METER_START 2 off
+METER_ROW 2 off WeftA 1 4 0 0 Snapshot[inbound=Count[packets=28, bytes=694], outbound=Count[packets=143, bytes=3479], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=0, bytes=0], questweftInbound=Count[packets=0, bytes=0], questweftOutbound=Count[packets=0, bytes=0]]
+METER_ROW 2 off WeftB 1 4 0 0 Snapshot[inbound=Count[packets=27, bytes=685], outbound=Count[packets=140, bytes=3432], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=0, bytes=0], questweftInbound=Count[packets=0, bytes=0], questweftOutbound=Count[packets=0, bytes=0]]
+METER_ROUTE 2 off stock=32 credited=0 rival=0
+METER_COST 2 off ae=0 rs=0 p50=8831433 p95=52703663 p99=159005985 max=204469908 used=654163912
+METER_START 3 overlap
+METER_ROW 3 overlap WeftA 1 4 1 4 Snapshot[inbound=Count[packets=27, bytes=668], outbound=Count[packets=225, bytes=8663], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=84, bytes=5222], questweftInbound=Count[packets=0, bytes=0], questweftOutbound=Count[packets=0, bytes=0]]
+METER_ROW 3 overlap WeftB 1 4 0 0 Snapshot[inbound=Count[packets=26, bytes=659], outbound=Count[packets=141, bytes=3441], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=0, bytes=0], questweftInbound=Count[packets=0, bytes=0], questweftOutbound=Count[packets=0, bytes=0]]
+METER_ROUTE 3 overlap stock=32 credited=32 rival=0
+METER_COST 3 overlap ae=460 rs=480 p50=8459437 p95=40057256 p99=74702332 max=197223514 used=534066192
+METER_START 4 off
+METER_ROW 4 off WeftA 1 4 0 0 Snapshot[inbound=Count[packets=23, bytes=581], outbound=Count[packets=141, bytes=3461], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=0, bytes=0], questweftInbound=Count[packets=0, bytes=0], questweftOutbound=Count[packets=0, bytes=0]]
+METER_ROW 4 off WeftB 1 4 0 0 Snapshot[inbound=Count[packets=23, bytes=581], outbound=Count[packets=141, bytes=3461], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=0, bytes=0], questweftInbound=Count[packets=0, bytes=0], questweftOutbound=Count[packets=0, bytes=0]]
+METER_ROUTE 4 off stock=32 credited=0 rival=0
+METER_COST 4 off ae=0 rs=0 p50=4629143 p95=16812965 p99=45236178 max=98863821 used=628766736
+METER_START 5 one
+METER_ROW 5 one WeftA 1 4 1 4 Snapshot[inbound=Count[packets=28, bytes=711], outbound=Count[packets=226, bytes=8710], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=84, bytes=5222], questweftInbound=Count[packets=0, bytes=0], questweftOutbound=Count[packets=0, bytes=0]]
+METER_ROW 5 one WeftB 1 4 0 0 Snapshot[inbound=Count[packets=29, bytes=720], outbound=Count[packets=141, bytes=3459], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=0, bytes=0], questweftInbound=Count[packets=0, bytes=0], questweftOutbound=Count[packets=0, bytes=0]]
+METER_ROUTE 5 one stock=32 credited=32 rival=0
+METER_COST 5 one ae=460 rs=480 p50=9370445 p95=49209340 p99=128011404 max=601339911 used=493065080
+METER_START 6 hover
+METER_ROW 6 hover WeftA 1 4 1 4 Snapshot[inbound=Count[packets=49, bytes=1464], outbound=Count[packets=247, bytes=10263], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=84, bytes=5222], questweftInbound=Count[packets=23, bytes=805], questweftOutbound=Count[packets=23, bytes=1587]]
+METER_ROW 6 hover WeftB 1 4 0 0 Snapshot[inbound=Count[packets=51, bytes=1508], outbound=Count[packets=166, bytes=5148], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=0, bytes=0], questweftInbound=Count[packets=24, bytes=840], questweftOutbound=Count[packets=24, bytes=1656]]
+METER_ROUTE 6 hover stock=32 credited=32 rival=0
+METER_COST 6 hover ae=460 rs=480 p50=10163055 p95=43993977 p99=89988096 max=104328789 used=623238968
+METER_START 7 hover
+METER_ROW 7 hover WeftA 1 4 1 4 Snapshot[inbound=Count[packets=42, bytes=1255], outbound=Count[packets=244, bytes=10064], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=84, bytes=5222], questweftInbound=Count[packets=20, bytes=700], questweftOutbound=Count[packets=20, bytes=1380]]
+METER_ROW 7 hover WeftB 1 4 0 0 Snapshot[inbound=Count[packets=49, bytes=1447], outbound=Count[packets=164, bytes=5058], ftbInbound=Count[packets=0, bytes=0], ftbOutbound=Count[packets=0, bytes=0], questweftInbound=Count[packets=23, bytes=805], questweftOutbound=Count[packets=23, bytes=1587]]
+METER_ROUTE 7 hover stock=32 credited=32 rival=0
+METER_COST 7 hover ae=460 rs=480 p50=7299410 p95=39498786 p99=186103696 max=339330870 used=484113872
+METER_PASS

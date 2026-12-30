@@ -25,7 +25,7 @@ sha256sum mods/*.jar > inputs.sha256
 for check in false true; do
     if [[ $check == true ]]; then
         mkdir -p kubejs/server_scripts
-        cp "$here/workshop.js" kubejs/server_scripts/
+        cp "$here/workshop.js" "$here/test-transfer.js" kubejs/server_scripts/
         cp "$4" "$5" mods/
         sha256sum "$4" "$5" >> inputs.sha256
     fi
@@ -35,3 +35,4 @@ for check in false true; do
     grep -q "^WORKSHOP_PASS restart=$check" "$log"
 done
 grep -q 'WORKSHOP_KUBE ticks=40 mB=250' check-true.log
+grep -q '^WORKSHOP_TRANSFER source=2 target=2 owner=2 rival=0 callbacks=2' check-true.log
