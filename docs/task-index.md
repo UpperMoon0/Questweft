@@ -8,6 +8,7 @@ This index lists English task labels from the preview source trees. Optional dep
 |---|---|---|---|---|---|---|
 | `questweft:chain_production` | Linked two-stage production | Yes | — | — | — | — |
 | `questweft:compound` | Compound objective | Yes | Yes | Yes | Yes | Yes |
+| `questweft:cooking` | Furnaces cooking | — | Yes | — | — | — |
 | `questweft:efficiency` | Best conversion efficiency (basis points) | Yes | Yes | Yes | Yes | Yes |
 | `questweft:energy` | Stored energy (FE) | Yes | Yes | Yes | Yes | Yes |
 | `questweft:energy_consumption` | Energy consumed (FE) | Yes | Yes | Yes | Yes | Yes |
@@ -48,6 +49,7 @@ This index lists English task labels from the preview source trees. Optional dep
 | `questweft_create:draining` | Create • Successful item drain operations | — | Yes | Yes | Yes | N/A |
 | `questweft_create:filling` | Create • Successful spout fills | — | Yes | Yes | Yes | N/A |
 | `questweft_create:fluid_throughput` | Create • Fluid transferred (gross mB) | — | Yes | — | — | N/A |
+| `questweft_create:fluid_transfer` | Fluid transferred at network inlet (gross mB) | — | — | — | Yes | N/A |
 | `questweft_create:flywheel` | Create • Generating flywheel | Yes | Yes | — | — | N/A |
 | `questweft_create:generated_su` | Create • Generator capacity (SU) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_create:generator_rpm` | Create • Generator speed (RPM) | Yes | Yes | Yes | Yes | N/A |
@@ -137,6 +139,7 @@ This index lists English task labels from the preview source trees. Optional dep
 | `questweft_mekanism:matrix_storage` | Induction Matrix capacity (J) | Yes | — | — | — | N/A |
 | `questweft_mekanism:matrix_transfer` | Induction Matrix transfer limit (J/t) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:miner_active` | Digital Miner active | Yes | Yes | Yes | Yes | N/A |
+| `questweft_mekanism:miner_output` | Drops collected by Digital Miner | — | — | — | Yes | N/A |
 | `questweft_mekanism:pipe_capacity` | Pipe network capacity (mB) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:pipe_fluid` | Pipe network buffer (mB) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_mekanism:pipe_nodes` | Mechanical Pipe count | Yes | Yes | Yes | Yes | N/A |
@@ -176,6 +179,8 @@ This index lists English task labels from the preview source trees. Optional dep
 | Task ID | Label on latest listed build | 1.12.2 | 1.16.5 | 1.20.1 | 1.21.1 | 26.1.2 |
 |---|---|---|---|---|---|---|
 | `questweft_ae2:accepted_output` | AE2 · Items accepted by crafting requesters | — | Yes | — | — | N/A |
+| `questweft_ae2:adhoc_free` | AE2 · Free channels on ad hoc grid | — | — | Yes | — | N/A |
+| `questweft_ae2:assembled_items` | AE2 · Items made by assemblers | — | — | Yes | — | N/A |
 | `questweft_ae2:assembly` | AE2 · Molecular assembler crafts | Yes | Yes | Yes | Yes | N/A |
 | `questweft_ae2:cell_capacity` | AE2 · Basic cell capacity (bytes) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_ae2:cell_percent` | AE2 · Basic cell utilization (%) | Yes | Yes | Yes | Yes | N/A |
@@ -183,6 +188,7 @@ This index lists English task labels from the preview source trees. Optional dep
 | `questweft_ae2:cells` | AE2 · Installed ME cells | Yes | Yes | Yes | Yes | N/A |
 | `questweft_ae2:channel_peak` | AE2 · Peak node channel use (%) | — | Yes | — | — | N/A |
 | `questweft_ae2:channels` | AE2 · Channels used | Yes | Yes | Yes | Yes | N/A |
+| `questweft_ae2:completed_fluid` | AE2 · Finished CPU fluid orders (mB) | — | — | Yes | — | N/A |
 | `questweft_ae2:completed_fluid_job` | AE2 · Finished fluid CPU jobs | — | — | — | Yes | N/A |
 | `questweft_ae2:completed_job` | AE2 - Finished item CPU jobs | Yes | Yes | Yes | Yes | N/A |
 | `questweft_ae2:consumption` | AE2 · Smoothed drain (milli-AE/t) | Yes | Yes | Yes | Yes | N/A |
@@ -190,15 +196,18 @@ This index lists English task labels from the preview source trees. Optional dep
 | `questweft_ae2:coprocessors` | AE2 · Total crafting co-processors | Yes | Yes | Yes | Yes | N/A |
 | `questweft_ae2:cpu_bytes` | AE2 · Largest crafting CPU (bytes) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_ae2:cpu_count` | AE2 · Active crafting CPUs | Yes | Yes | Yes | Yes | N/A |
-| `questweft_ae2:delivered_fluid` | AE2 · Fluid accepted by crafting requesters | — | — | — | Yes | N/A |
+| `questweft_ae2:delivered_fluid` | AE2 · Fluid accepted by crafting requesters | — | — | Yes | Yes | N/A |
 | `questweft_ae2:delivered_item` | AE2 · Items accepted by crafting requesters | — | — | — | Yes | N/A |
+| `questweft_ae2:delivered_items` | AE2 · Items accepted by requester | — | — | Yes | — | N/A |
 | `questweft_ae2:devices` | AE2 · Active ME nodes | Yes | Yes | Yes | Yes | N/A |
-| `questweft_ae2:exported_fluid` | AE2 · Fluid exported over last 20 ticks | — | — | — | Yes | N/A |
+| `questweft_ae2:exported_fluid` | AE2 · Fluid exported over last 20 ticks | — | — | Yes | Yes | N/A |
 | `questweft_ae2:exported_fluids` | AE2 · Fluid exported (last 20 ticks) | — | Yes | — | — | N/A |
 | `questweft_ae2:exported_items` | AE2 · Items exported over last 20 ticks | Yes | Yes | Yes | Yes | N/A |
 | `questweft_ae2:exporters` | AE2 · Active export buses | Yes | Yes | Yes | Yes | N/A |
+| `questweft_ae2:external_targets` | AE2 · Distinct storage bus targets | — | — | Yes | — | N/A |
+| `questweft_ae2:fluid_jobs` | AE2 · Completed CPU fluid jobs | — | — | Yes | — | N/A |
 | `questweft_ae2:fluid_stock` | AE2 · Stored fluid (mB) | Yes | Yes | Yes | Yes | N/A |
-| `questweft_ae2:imported_fluid` | AE2 · Fluid imported over last 20 ticks | — | — | — | Yes | N/A |
+| `questweft_ae2:imported_fluid` | AE2 · Fluid imported over last 20 ticks | — | — | Yes | Yes | N/A |
 | `questweft_ae2:imported_fluids` | AE2 · Fluid imported (last 20 ticks) | — | Yes | — | — | N/A |
 | `questweft_ae2:imported_items` | AE2 · Items imported over last 20 ticks | Yes | Yes | Yes | Yes | N/A |
 | `questweft_ae2:importers` | AE2 · Active import buses | Yes | Yes | Yes | Yes | N/A |
@@ -208,7 +217,7 @@ This index lists English task labels from the preview source trees. Optional dep
 | `questweft_ae2:local_channels` | AE2 · Free channels on bound node | Yes | Yes | Yes | Yes | N/A |
 | `questweft_ae2:online` | AE2 · ME network online | Yes | Yes | Yes | Yes | N/A |
 | `questweft_ae2:p2p` | AE2 · Linked P2P outputs | Yes | Yes | Yes | Yes | N/A |
-| `questweft_ae2:p2p_channels` | AE2 · Channels carried by linked ME tunnel outputs | — | Yes | — | Yes | N/A |
+| `questweft_ae2:p2p_channels` | AE2 · Channels carried by linked ME tunnel outputs | — | Yes | Yes | Yes | N/A |
 | `questweft_ae2:patterns` | AE2 · Patterns for item | Yes | Yes | Yes | Yes | N/A |
 | `questweft_ae2:peak_channel_percent` | AE2 · Highest active cable utilization | — | — | — | Yes | N/A |
 | `questweft_ae2:peak_channel_use` | AE2 · Peak cable utilization (%) | Yes | — | — | — | N/A |
@@ -216,13 +225,17 @@ This index lists English task labels from the preview source trees. Optional dep
 | `questweft_ae2:power_capacity` | AE2 · Power capacity (AE) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_ae2:requested_assembly` | AE2 · Pushed molecular assembler crafts | Yes | Yes | Yes | Yes | N/A |
 | `questweft_ae2:wireless` | AE2 · Active wireless access points | Yes | Yes | Yes | Yes | N/A |
+| `questweft_ae2:wireless_clients` | AE2 · Open wireless terminals | — | — | Yes | — | N/A |
 | `questweft_ae2:wireless_users` | AE2 · Connected wireless terminal users | — | Yes | — | Yes | N/A |
 
 ## [Questweft-Refined-Storage](https://github.com/UpperMoon0/Questweft-Refined-Storage/blob/feat/initial-implementation/docs/tasks.md)
 
 | Task ID | Label on latest listed build | 1.12.2 | 1.16.5 | 1.20.1 | 1.21.1 | 26.1.2 |
 |---|---|---|---|---|---|---|
+| `questweft_refined_storage:completed_external_job` | Refined Storage · External item orders fulfilled | — | — | — | Yes | Yes |
+| `questweft_refined_storage:completed_fluid_job` | Refined Storage · External fluid orders fulfilled | — | — | — | Yes | Yes |
 | `questweft_refined_storage:completed_job` | Refined Storage · Completed internal orders | Yes | Yes | Yes | Yes | Yes |
+| `questweft_refined_storage:consumed_energy` | Refined Storage · Controller FE spent (20 ticks) | — | — | Yes | — | — |
 | `questweft_refined_storage:consumption` | Refined Storage · Network energy drawn (last 20 ticks) | — | Yes | — | Yes | Yes |
 | `questweft_refined_storage:controller` | Refined Storage · Active controllers | Yes | Yes | Yes | Yes | Yes |
 | `questweft_refined_storage:crafters` | Refined Storage · Active pattern providers | Yes | Yes | Yes | Yes | Yes |
@@ -232,36 +245,42 @@ This index lists English task labels from the preview source trees. Optional dep
 | `questweft_refined_storage:disk_percent` | Refined Storage · Disk utilization by type (%) | Yes | Yes | Yes | Yes | Yes |
 | `questweft_refined_storage:disk_used` | Refined Storage · Used disk space by type | Yes | Yes | Yes | Yes | Yes |
 | `questweft_refined_storage:disks` | Refined Storage · Installed disks by type | Yes | Yes | Yes | Yes | Yes |
-| `questweft_refined_storage:exported_fluid` | Refined Storage · Fluid exported (last 20 ticks) | — | — | — | Yes | Yes |
+| `questweft_refined_storage:exported_fluid` | Refined Storage · Fluid exported (last 20 ticks) | — | — | Yes | Yes | Yes |
 | `questweft_refined_storage:exported_fluids` | Refined Storage · Fluid exported (last 20 ticks) | — | Yes | — | — | — |
 | `questweft_refined_storage:exported_items` | Refined Storage · Items exported (last 20 ticks) | Yes | Yes | Yes | Yes | Yes |
 | `questweft_refined_storage:exporters` | Refined Storage · Active exporters | Yes | Yes | Yes | Yes | Yes |
 | `questweft_refined_storage:external` | Refined Storage · Active external storage nodes | Yes | Yes | Yes | Yes | Yes |
+| `questweft_refined_storage:external_targets` | Refined Storage · Distinct external target positions | — | — | Yes | — | — |
 | `questweft_refined_storage:fluid_job` | Refined Storage · Completed fluid orders | — | Yes | — | — | — |
+| `questweft_refined_storage:fluid_jobs` | Refined Storage · Completed fluid jobs | — | — | Yes | — | — |
+| `questweft_refined_storage:fluid_order` | Refined Storage · Completed fluid orders (mB) | — | — | Yes | — | — |
 | `questweft_refined_storage:fluid_stock` | Refined Storage · Stored fluid (mB) | Yes | Yes | Yes | Yes | Yes |
-| `questweft_refined_storage:imported_fluid` | Refined Storage · Fluid imported (last 20 ticks) | — | — | — | Yes | Yes |
+| `questweft_refined_storage:imported_fluid` | Refined Storage · Fluid imported (last 20 ticks) | — | — | Yes | Yes | Yes |
 | `questweft_refined_storage:imported_fluids` | Refined Storage · Fluid imported (last 20 ticks) | — | Yes | — | — | — |
 | `questweft_refined_storage:imported_items` | Refined Storage · Items imported (last 20 ticks) | Yes | Yes | Yes | Yes | Yes |
 | `questweft_refined_storage:importers` | Refined Storage · Active importers | Yes | Yes | Yes | Yes | Yes |
 | `questweft_refined_storage:internal_craft` | Refined Storage · Internal autocrafts | Yes | Yes | Yes | Yes | Yes |
+| `questweft_refined_storage:internal_units` | Refined Storage · Items made internally | — | — | Yes | — | — |
 | `questweft_refined_storage:item_stock` | Refined Storage · Stored items | Yes | Yes | Yes | Yes | Yes |
 | `questweft_refined_storage:jobs` | Refined Storage · Listed crafting tasks | Yes | Yes | Yes | Yes | Yes |
-| `questweft_refined_storage:network_disk_capacity` | Refined Storage · Disk capacity across network | Yes | Yes | — | — | — |
-| `questweft_refined_storage:network_disk_percent` | Refined Storage · Disk usage (%) across network | Yes | Yes | — | — | — |
-| `questweft_refined_storage:network_disk_used` | Refined Storage · Disk contents across network | Yes | Yes | — | — | — |
-| `questweft_refined_storage:network_disks` | Refined Storage · Installed disks across network | Yes | Yes | — | — | — |
+| `questweft_refined_storage:network_disk_capacity` | Refined Storage · Network disk capacity by type | Yes | Yes | Yes | Yes | Yes |
+| `questweft_refined_storage:network_disk_percent` | Refined Storage · Network disk utilization by type (%) | Yes | Yes | Yes | Yes | Yes |
+| `questweft_refined_storage:network_disk_used` | Refined Storage · Network disk usage by type | Yes | Yes | Yes | Yes | Yes |
+| `questweft_refined_storage:network_disks` | Refined Storage · Network disks by type | Yes | Yes | Yes | Yes | Yes |
 | `questweft_refined_storage:online` | Refined Storage · Storage network online | Yes | Yes | Yes | Yes | Yes |
 | `questweft_refined_storage:patterns` | Refined Storage · Patterns for item | Yes | Yes | Yes | Yes | Yes |
 | `questweft_refined_storage:power` | Refined Storage · Stored energy (FE) | Yes | Yes | Yes | Yes | Yes |
 | `questweft_refined_storage:power_capacity` | Refined Storage · Energy capacity (FE) | Yes | Yes | Yes | Yes | Yes |
 | `questweft_refined_storage:processing_job` | Refined Storage · Completed external item orders | — | Yes | — | — | — |
+| `questweft_refined_storage:processing_order` | Refined Storage · Completed processing orders | — | — | Yes | — | — |
 | `questweft_refined_storage:wireless` | Refined Storage · Active wireless transmitters | Yes | Yes | Yes | Yes | Yes |
+| `questweft_refined_storage:wireless_clients` | Refined Storage · Open wireless sessions | — | — | Yes | — | — |
 | `questweft_refined_storage:wireless_users` | Refined Storage · Wireless users | — | Yes | — | — | — |
 
 ## Catalog totals
 
 - forge-1.12.2 — 154 task labels
-- forge-1.16.5 — 189 task labels
-- forge-1.20.1 — 185 task labels
-- neoforge-1.21.1 — 201 task labels
-- neoforge-26.1.2 — 42 task labels
+- forge-1.16.5 — 190 task labels
+- forge-1.20.1 — 209 task labels
+- neoforge-1.21.1 — 209 task labels
+- neoforge-26.1.2 — 48 task labels

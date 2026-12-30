@@ -1,5 +1,11 @@
 # Validation scope
 
+## Factory trials and timing limits
+
+The [Forge 1.16.5 workshop](evidence/1.16.5/workshop/README.md) exercised links, a blocked furnace, two completed batches and a personal payment with a replayed UUID. Five owner tasks survived restart. The fixture used simulated players. See the [connected chapter trial](evidence/1.16.5/one-minute/README.md) for editor and network behavior and the [separate receipt test](evidence/1.16.5/receipts/README.md) for startup preparation.
+
+In [two Forge 1.16.5 factory runs](evidence/1.16.5/capacity/README.md), 113 and 30 of 3,594 steady ticks exceeded 50 ms. Saves and reloads produced longer stalls. The [NeoForge 1.21.1 two-client trial](../tools/profile-1.21.1/README.md) recorded 137–222 ms p99 on a shared host. Even the disabled control reached 145 ms. These runs establish no safe production capacity. Test representative player counts, overlapping networks and saves on the intended server before increasing the workload.
+
 ## Forge 1.16.5 provider removal
 
 The [seven-boot audit](evidence/1.16.5/provider-matrix/README.md) checked the full pack, Core alone, each integration in isolation and the restored pack. Nine definitions and two team ledgers matched their original bytes. Missing objectives stayed inactive. This dedicated-server test used a probe build and no connected players. Removing mods can still destroy world content. Back up the entire instance first.

@@ -2,6 +2,8 @@
 
 ## 0.0.1 · Unreleased
 
+- Added a cooking progress check and two [Forge 1.16.5 chapters](forge-1.16.5/examples/README.md). A lit but blocked furnace breaks the cooking timer.
+
 - Added [NeoForge workshop chapters](examples/README.md#play-five-quests-on-neoforge) with a separate Java condition provider and optional KubeJS examples.
 
 - Added NeoForge lit furnace conditions, localized metric displays and committed output batches. Added typed item and fluid quantities on Forge 1.20.1. See the [provider guide](docs/api.md).
