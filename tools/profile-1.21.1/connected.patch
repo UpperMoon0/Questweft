@@ -1,0 +1,60 @@
+--- Loopback.java
++++ Loopback.java
+@@ -35 +35 @@
+-    static final int WARM = 40, LENGTH = 440, CLEAR = 40;
++    static final int WARM = 40, LENGTH = 1600, CLEAR = 40;
+@@ -41 +41,7 @@
+-    Task gravel, iron;
++    Task gravel, iron, ae, rs;
++    final long[] timings = new long[LENGTH];
++    long before;
++    static void put(ServerLevel level, BlockPos pos, String block) {
++        level.setBlockAndUpdate(pos, net.minecraft.core.registries.BuiltInRegistries.BLOCK
++                .getOptional(ResourceLocation.parse(block)).orElseThrow().defaultBlockState());
++    }
+@@ -48 +54 @@
+-    @GameTest(template = "empty", timeoutTicks = 20000)
++    @GameTest(template = "empty", timeoutTicks = 30000)
+@@ -66,0 +73,2 @@
++        run.scans.add(run.ae = run.task(0x752080, "questweft_ae2:online", ""));
++        run.scans.add(run.rs = run.task(0x752081, "questweft_refined_storage:online", ""));
+@@ -72,0 +81,2 @@
++            if (run.time > WARM && run.time <= WARM + LENGTH)
++                run.timings[run.time - WARM - 1] = System.nanoTime() - run.before;
+@@ -73,0 +84 @@
++            run.before = System.nanoTime();
+@@ -88,2 +99,2 @@
+-        tag.putLong("threshold", 100000);
+-        tag.putInt("duration", 600);
++        tag.putLong("threshold", key.endsWith(":online") ? 1 : 100000);
++        tag.putInt("duration", 100000);
+@@ -111,0 +123,2 @@
++        var drive = mill.south(4);
++        var disk = factory.south(4);
+@@ -112,0 +126,4 @@
++            put(level, drive.east(), "ae2:creative_energy_cell");
++            put(level, drive, "ae2:drive");
++            put(level, disk.east(), "refinedstorage:creative_controller");
++            put(level, disk, "refinedstorage:disk_drive");
+@@ -120,0 +138,2 @@
++                test.assertTrue(state.add(data[0].getTeamId(), level.getBlockEntity(drive)), "AE");
++                test.assertTrue(state.add(data[0].getTeamId(), level.getBlockEntity(disk)), "RS");
+@@ -133 +152 @@
+-                m.inputInv.setStackInSlot(0, new ItemStack(Items.COBBLESTONE, 4));
++                m.inputInv.setStackInSlot(0, new ItemStack(Items.COBBLESTONE, 12));
+@@ -136 +155 @@
+-                        .limit(2).forEach(slot -> slot.setStack(new ItemStack(Items.RAW_IRON, 4)));
++                        .limit(2).forEach(slot -> slot.setStack(new ItemStack(Items.RAW_IRON, 7)));
+@@ -161,0 +181,9 @@
++                long me = data[0].getProgress(ae), storage = data[0].getProgress(rs);
++                Arrays.sort(timings);
++                Runtime vm = Runtime.getRuntime();
++                System.out.printf("METER_COST %d %s ae=%d rs=%d p50=%d p95=%d p99=%d max=%d used=%d%n",
++                        trial, mode, me, storage, timings[799], timings[1519], timings[1583], timings[1599],
++                        vm.totalMemory() - vm.freeMemory());
++                test.assertTrue(teams > 0 ? me >= LENGTH - 40 && storage >= LENGTH - 40 : me == 0 && storage == 0,
++                        "Grid readings missing");
++                test.assertTrue(data[1].getProgress(ae) == 0 && data[1].getProgress(rs) == 0, "Foreign grids");
+@@ -169 +197 @@
+-                for (var pos : List.of(mill, mill.below(), factory, barrel)) level.setBlock(pos, Blocks.AIR.defaultBlockState(), 35);
++                for (var pos : List.of(mill, mill.below(), factory, barrel, drive, drive.east(), disk, disk.east())) level.setBlock(pos, Blocks.AIR.defaultBlockState(), 35);

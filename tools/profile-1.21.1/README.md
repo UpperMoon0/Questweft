@@ -21,3 +21,31 @@ The shared Xeon Platinum 8573C host had a four CPU quota and a 16 GiB cgroup. Th
 Times exclude snapshot work from ordinary ticks. The snapshot column includes encoding and rebuilding the in-memory store, excluding filesystem I/O. The top 15 ticks have per-thread allocation and CPU counts. CPU surrounds the wall timer and can exceed elapsed time by the small cost of taking samples. The worst 1.21.1 sample is CPU dominated. On 26.1.2 the slowest sample has about 8.57 ms outside thread CPU. That difference cannot distinguish scheduling, quota throttling and waits. The largest recorded young pauses were 17.02 and 17.72 ms. Neither worst sample coincides with a comparable GC pause in the uptime log. The timing markers have millisecond accuracy and include startup uncertainty.
 
 This stress test intentionally retains thousands of buckets for many simultaneous orders. Even without world I/O, encoding and reloading can exceed a full 50 ms server tick. Prefer a shorter rolling window when a shorter observation period answers the same gameplay question. Use cumulative goals for lifetime totals. Profile save, traffic and loaded machine work independently before increasing the number of simultaneous contracts. These measurements establish no safe player or machine cap.
+
+## Two connected clients with four integrations
+
+Use the same offline client prerequisites and display as tools/packet-load-1.21.1 and run
+`python3 tools/profile-1.21.1/connected.py /path/to/pack`. Supply the dependency jars
+[identified by SHA-256](../../docs/evidence/1.21.1/connected/pack.sha256).
+This is an earlier baseline before the latest adapter fixes. The runner patches a private copy.
+Recheck the [raw measurements](../../docs/evidence/1.21.1/connected/results.txt) with
+
+```sh
+sed 's/{(1, 4)}/{(6, 14)}/' tools/packet_audit.py | python3 - 1.21.1 docs/evidence/1.21.1/connected/results.txt
+```
+
+The substitution sets the expected physical throughput for the longer trial.
+Each window has 40 warmup ticks, 1,600 measured ticks and 40 for cleanup.
+A powered mill and factory yielded 6 gravel and 14 ingots in all eight trials. Only the owner
+received credit with tracking on. Both teams got zero with tracking off. The 16 area tasks ran
+alongside ME and RS online checks. Owner progress reached 1,620 and 1,640 ticks including
+warmup in every active window. Rival progress stayed zero.
+
+[Encoded totals](../../docs/evidence/1.21.1/connected/totals.csv) sum both connections.
+Each tracked window emitted 182 FTB packets (11,421 bytes), off emitted zero.
+Hover added 172 and 169 request/response pairs. METER_COST records nanoseconds
+between the end of a 45 ms park and the next park plus used heap bytes without forced GC.
+The p99 range of 137–222 ms includes scheduling delays on a shared host. Even off reached
+145 ms p99. These samples fail a 50 ms tail budget. They cannot establish production capacity
+or isolate the source of slow ticks. The trial covers network status, excludes factory transport
+and does not replicate a large player population.
