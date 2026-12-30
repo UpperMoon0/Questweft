@@ -1,0 +1,8 @@
+> Could not read script 'gradle/release.gradle' as it does not exist.
+[04:10:06] [Client thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorClicks:choose:58]: AUTHOR_WHEEL steps=0 height=2202
+java.lang.AssertionError: Menu row 26 unavailable for questweft:items at 588,-1378
+[04:18:05] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorServer:tick:70]: AUTHOR_READY quests=5
+[04:22:46] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.AuthorServer:tick:91]: AUTHOR_ROLE WeftB edit=false uuid=825aeb94-1e3d-361c-9365-6e51a5ac3ebb
+[04:23:00] [Server thread/INFO] [minecraft/NetHandlerPlayServer]: WeftB lost connection: Disconnected
+io.netty.channel.unix.Errors$NativeIoException: syscall:write(..) failed: Broken pipe
+java.lang.AssertionError: Author timeout 0/0

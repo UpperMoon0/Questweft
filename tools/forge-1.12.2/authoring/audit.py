@@ -57,6 +57,18 @@ check(re.findall(r"AUTHOR_PACKET MessageCreateTaskAt (\d+)", ws) == list("12345"
 for goal in ("questweft_create:rpm", "questweft_mekanism:machine_active"):
     for rejected in ("minecraft:stone", "minecraft:chest"):
         check(wc.count(f"AUTHOR_INCOMPATIBLE {goal} {rejected} ") == 1, (goal, rejected))
+for field, duration in (("duration-time", "5 seconds"), ("interval", "0.2 seconds")):
+    check(re.search(rf"AUTHOR_HINT {field} (?:§b)?{re.escape(duration)} at 20 TPS", wc), field)
+search = {
+    "questweft:fluid": "water",
+    "questweft_mekanism:chemical_consumption": "oxygen",
+    "questweft_ae2:assembly": "minecraft:stick",
+    "questweft_ae2:fluid_stock": "water",
+    "questweft_refined_storage:fluid_stock": "water",
+    "questweft_mekanism:chemical_stock": "oxygen",
+}
+for key, selected in search.items():
+    check(wc.count(f"AUTHOR_SELECTED {key} {selected} ") == 1, key)
 chapter = files(writer)
 check(len(chapter) == 6 and "chapter.snbt" in chapter, list(chapter))
 ids = {}
@@ -76,6 +88,7 @@ for name, raw in chapter.items():
         check(field in text, text)
     check(f"AUTHOR_ECHO {uid} {key}" in wc and f"AUTHOR_STORED {uid} {key}" in ws, key)
 
+check(f"AUTHOR_SELECTED questweft:compound {ids['questweft:items']} " in wc, ids)
 rs, rc = logs(reader, "reader")
 check("AUTHOR_ROLE WeftB edit=false" in rs and "DIAG_IDLE_OK" in rs, reader)
 check(chapter == files(reader), "Reader rewrote the definition")

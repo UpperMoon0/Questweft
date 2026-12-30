@@ -41,7 +41,10 @@ public final class AuthorClient {
         {"questweft:fluid", "choose_fluid", "water", "Water", "filter", "water"},
         {"questweft_mekanism:chemical_consumption", "choose_filter", "oxygen", "[oxygen]", "output", "oxygen"},
         {"questweft_ae2:assembly", "choose_recipe", "stick", "[minecraft:stick]", "recipe", "minecraft:stick"},
-        {"questweft:compound", "choose_member", "", "items", "members", ""}
+        {"questweft:compound", "choose_member", "", "items", "members", ""},
+        {"questweft_ae2:fluid_stock", "choose_fluid", "water", "Water", "filter", "water"},
+        {"questweft_refined_storage:fluid_stock", "choose_fluid", "water", "Water", "filter", "water"},
+        {"questweft_mekanism:chemical_stock", "choose_filter", "oxygen", "[oxygen]", "filter", "oxygen"}
     };
     static final int[] steps = {0,6,8,10,12};
     static final String[] lows = {"63 items","0 RPM","0 active","0 items","0 disks"};
@@ -58,7 +61,13 @@ public final class AuthorClient {
     }
     static boolean flag(String name) { return new File(root, name).isFile(); }
     static void mark(String name) throws Exception { new File(root, name).createNewFile(); }
-    static void next(int n) { phase = n; since = ticks; }
+    // A slow renderer can run several client ticks before FTBLib gets a draw event.
+    // Wait for the real menu viewport and field overlays before clicking or capturing.
+    static boolean drawn;
+    @SubscribeEvent public static void drew(net.minecraftforge.client.event.GuiScreenEvent.DrawScreenEvent.Post event) {
+        drawn = true;
+    }
+    static void next(int n) { phase = n; since = ticks; drawn = false; }
     static void shot(String label) {
         Minecraft mc = Minecraft.getMinecraft();
         ScreenShotHelper.saveScreenshot(mc.gameDir, "author-" + label + ".png", mc.displayWidth,
@@ -153,7 +162,7 @@ public final class AuthorClient {
         }
         int elapsed = ticks - since;
         if (reader) { observe(mc, file); return; }
-        if (elapsed < 5) return;
+        if (elapsed < 5 || !drawn) return;
         if (!missing && cancelled && extra < searches.length && (extra != 3 || goal > 0)) {
             search(elapsed);
             return;
@@ -177,12 +186,12 @@ public final class AuthorClient {
                     check(editor.getTitle().contains("64 items (once)"), editor.getTitle());
                     System.out.println("AUTHOR_ONCE " + editor.getTitle());
                 }
-                number("duration", "100");
                 if (!cancelled) {
-                    enterNumber("duration", "-1");
-                    next(9);
+                    enterNumber("duration", "100");
+                    next(14);
                     break;
                 }
+                number("duration", "100");
                 if (goal == 1 || goal == 2) {
                     row("filter");
                     type("minecraft:stone");
@@ -210,6 +219,18 @@ public final class AuthorClient {
                     type("minecraft:chest");
                     next(13);
                 } else chooseTarget();
+                break;
+            case 14:
+                hint("duration-time", "5 seconds");
+                finishNumber("duration", "100", true);
+                enterNumber("interval", "4");
+                next(15);
+                break;
+            case 15:
+                hint("interval", "0.2 seconds");
+                finishNumber("interval", "4", true);
+                enterNumber("duration", "-1");
+                next(9);
                 break;
             case 9:
                 hint("duration", "whole ticks");
