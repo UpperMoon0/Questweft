@@ -2,6 +2,14 @@
 
 Use [the regular import instructions](../../../../forge-1.16.5/examples/README.md) for a pack. The [test runner](../../../../tools/forge-1.16.5/installed/run.py) creates a fresh, offline, loopback-only server with a flat world. It copies the five reobfuscated MIT 0.0.1 JARs into an empty mods folder together with ten upstream mods. It checks the manifest versions, licenses and exclusion of the test classes. There are no instrumentation mods, acceptance classes on the classpath, scripts in the server, or injected server hooks for this test.
 
+## Combined installation and client connection
+
+The [combined installation](combined/mods.sha256) used the same 15 JARs as the [installed client connection test](client/README.md), including core with the MultiProbe API. FTB Quests loaded six chapters and 26 quests on the [initial boot](combined/initial.txt) and [restart](combined/restart.txt). All 28 task IDs, types and explicit settings survived. Neither server boot produced an ERROR or FATAL line. The [original files and both saves](combined/saved.sha256) matched the earlier archived SNBT byte for byte. Recheck the combined installation from the repository root with the following command.
+
+```sh
+python3 -B tools/forge-1.16.5/installed/audit.py docs/evidence/1.16.5/installed/combined
+```
+
 ## Fresh flat-world rerun
 
 The [next five builds](flat/mods.sha256) passed a [first boot](flat/initial.txt) and [restart](flat/restart.txt) without an ERROR or FATAL line. The server loaded six chapters and 26 quests. All 28 tasks retained their IDs, types and explicit settings. After both clean shutdowns the [saved generator](flat/restart-world.txt) matched the four requested layers and seed 1048576. The AE2 spatial storage dimension was present alongside all three vanilla dimensions. See [why these runners seed level.dat](flat-preset.md).

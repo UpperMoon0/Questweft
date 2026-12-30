@@ -1,0 +1,1 @@
+flat seed=1048576 layers=bedrock/1,dirt/2,grass_block/1 dimensions=appliedenergistics2:spatial_storage,minecraft:overworld,minecraft:the_end,minecraft:the_nether
