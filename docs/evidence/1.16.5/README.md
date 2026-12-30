@@ -23,3 +23,26 @@ Each result identifies its own tested revisions. Earlier screenshots and logs re
 * [Six chapters on the uninstrumented five-module dedicated server](installed/README.md)
 * [Bounded hover history and access changes at 800×480](history/README.md)
 * [Personal and shared payment editor validation](payments/README.md)
+
+## Review scope for the 1.16.5 candidate
+
+[Installed binaries, dependency hashes and test totals](installed/README.md#candidate-rerun) identify the combined server check. Each gameplay fixture lists its own binaries. Earlier instrumented runs and mapped clients use different hashes. The following boundaries remain relevant for independent review.
+
+| Core issue | Verified here | Remaining acceptance work |
+| --- | --- | --- |
+| #2 | [Receipt fences and recovery](receipts/README.md), [proxy denial](history/README.md), [two connected teams](loopback/README.md) and the operation tests below | Arbitrary opaque cross-mod proxy identities, claims changes, disband and rejoin with outstanding orders, simultaneous offline party changes and cross-server transitions |
+| #3 | [Furnace cooking, gross movement and personal debit](workshop/README.md), [shared repeat payout](receipts/README.md#forced-termination-after-the-index-change) and [accounting replay](capacity/README.md) | End-to-end production chains across unrelated machines, full energy and fluid coverage and reset migration across every filter change |
+| #4 | [Compound selection and real placement](one-minute/README.md), [payment item](payments/README.md), [history and permission feedback](history/README.md) | Exhaustive searchable recipe, chemical and structure controls, highlighting and desktop captures of every task family |
+| #5 | [Separate Java provider](policy/README.md) and [scripted commits](workshop/README.md#a-real-script-callback) | Historical third-party binary matrix and interactive editing of every custom policy field |
+| #6 | [Installed dedicated migration](installed/README.md), [two-client reload](one-minute/README.md) and [missing adapters](provider-matrix/README.md) | Final packaged client and integrated gameplay with each dependency permutation, larger parties, cross-server changes and full rollback matrix |
+| #7 | [Accounting simulation and two measured TCP runs](capacity/README.md) | Multi-hour simultaneous transport and grid churn, attribution of every long tick and a full retained-object census |
+| #8 | [Importable chapters and migration](../../../forge-1.16.5/examples/README.md) plus six chapters in one installation | Screenshot and field coverage for all remaining families and release copy review |
+
+The integration reports separate machine measurements from unresolved provenance and lifecycle cases.
+
+* [Create #2 and #3](https://github.com/UpperMoon0/Questweft-Create/blob/f67982b/docs/evidence/1.16.5/README.md) covers saw, crusher, millstone and two receiving tanks. Kinetic replacement, contraptions and the full probabilistic recipe matrix need further coverage.
+* [Mekanism #2 and #3](https://github.com/UpperMoon0/Questweft-Mekanism/blob/d51b318/docs/evidence/1.16.5/README.md) covers a split miner drop, cross-chunk freight, QIO and formed reactor and turbine tests. Full chemical chains, sustained reactor supply, SPS provenance and transport rerouting remain open.
+* [AE2 #2 and #3](https://github.com/UpperMoon0/Questweft-AE2/blob/f2aac02/docs/evidence/1.16.5/README.md) covers carrier-only tunnel counting, two separate CPU jobs and external supply. Live wireless sessions, tagged filters, external storage aliases and active CPU replacement remain open.
+* [Refined Storage #2 and #3](https://github.com/UpperMoon0/Questweft-Refined-Storage/blob/050bacd/docs/evidence/1.16.5/README.md) covers separate internal and delivery commits, manual fulfillment, fluid transfer and rebuilt disk topology. Live wireless, NBT matching, active crafter replacement and arbitrary external aliases remain open.
+
+Core #9 and #10 require coordination across ports and independent release review. These checks do not imply release approval.

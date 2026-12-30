@@ -28,3 +28,15 @@ python3 -B "$tools/audit.py" docs/evidence/1.16.5/installed
 ```
 
 The last command works on the archived files with just this repository. Server deserialization and persistence do not establish gameplay completion, packaged-client rendering, integrated-world behavior, or a rollback guarantee. See the separate [workshop](../workshop/README.md), [two-client installation of One Minute Factory](../one-minute/README.md) and [provider removal matrix](../provider-matrix/README.md) for instrumented checks.
+
+## Candidate rerun
+
+The second installation used the hand-in editor changes and fresh adapter builds against a file-staged core. Each module ran `cleanTest build` offline with the JDK 8 toolchain. The adapters used `-Pcore_version=0.0.1` and `-PquestweftMaven=file:///path/to/stage`. All 152 JUnit tests passed with no skips. The packaged mods matched [these hashes](mods.sha256), included MIT licenses and reported 0.0.1. The same flat-world preset error occurred. The six rewritten chapters on both boots were byte-identical to those in the previous installation at 3fc0d82.
+
+| Module | Tested Forge 1.16.5 sources | Tests |
+| --- | --- | ---: |
+| Core | [ec553ed](https://github.com/UpperMoon0/Questweft/commit/ec553ed) | 86 |
+| Create | [f67982b](https://github.com/UpperMoon0/Questweft-Create/commit/f67982b) | 20 |
+| Mekanism | [d51b318](https://github.com/UpperMoon0/Questweft-Mekanism/commit/d51b318) | 18 |
+| AE2 | [f2aac02](https://github.com/UpperMoon0/Questweft-AE2/commit/f2aac02) | 16 |
+| Refined Storage | [050bacd](https://github.com/UpperMoon0/Questweft-Refined-Storage/commit/050bacd) | 12 |
