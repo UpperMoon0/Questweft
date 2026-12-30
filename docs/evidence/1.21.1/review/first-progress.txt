@@ -1,0 +1,6 @@
+Questweft delivery + job requirement=completed first=1 open=1 gated=0 second gated=1
+Questweft delivery + job requirement=one_started first=200 open=1 gated=0 second gated=1
+Questweft delivery + job requirement=all_started first=200 open=1 gated=0 second gated=1
+Questweft component subset, missing field, shorthand and wrong value checks passed
+[04:16:33] [Server thread/INFO] [minecraft/GameTestServer]: All 5 required tests passed :)
+BUILD SUCCESSFUL in 54s

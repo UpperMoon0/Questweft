@@ -99,8 +99,9 @@ public final class ProcessingTask extends Task {
             next = Bindings.of(server).windows.measure(orderKey(data.getTeamId()), server.overworld().getGameTime(),
                     window, target, progress, amount, count, consecutive, sustain, best);
         }
-        if (operation != null && next == getMaxProgress())
-            Bindings.of(server).beforeCompletion(data.getTeamId(), operation,
+        // The first partial increment can unlock ALL_STARTED or ONE_STARTED dependants.
+        if (operation != null && next > progress && (progress == 0 || next == getMaxProgress()))
+            Bindings.of(server).beforeUnlock(data.getTeamId(), operation,
                     candidate -> !data.canStartTasks(candidate.getQuest()) || !candidate.checkTaskSequence(data));
         if (next != progress) data.setProgress(this, next);
     }
@@ -285,6 +286,16 @@ public final class ProcessingTask extends Task {
         if (outputRule() != null) return false;
         return !exclusive && !power() && !kind().equals("questweft:item_throughput") && !kind().equals("questweft:item_delivery");
     }
+    // Legacy editors allowed fields that these callbacks can never supply.
+    private void normalizeFilters() {
+        if (outputRule() != null) {
+            recipe = "";
+            input = "";
+        }
+        if (dev.nstut.questweft.api.Processing.withoutRecipe(key) || kind().equals("questweft:chain_production"))
+            recipe = "";
+    }
+
     private String countLabel() {
         if (peak()) return "questweft.editor.bp";
         var rule = outputRule();
@@ -309,6 +320,11 @@ public final class ProcessingTask extends Task {
 
     public static void record(BlockEntity source, Identifier key, Object operation, @org.jetbrains.annotations.Nullable Identifier recipe,
                               ItemStack input, ItemStack output) {
+        if (key == null || key.getNamespace().equals("questweft") && switch (key.getPath()) {
+            case "item_production", "fluid_production", "chain_production", "energy_generation",
+                    "energy_consumption", "item_throughput", "item_delivery", "efficiency" -> true;
+            default -> false;
+        } || dev.nstut.questweft.api.Processing.output(key) != null) return;
         quantity(source, key, operation, recipe, input, output, null, 1);
     }
 
@@ -417,7 +433,8 @@ public final class ProcessingTask extends Task {
     @Override public void fillConfigGroup(EditableConfigGroup group) {
         super.fillConfigGroup(group);
         var draft = selection.edit(group, false, false, exclusive);
-        if (allowsRecipe() && !kind().equals("questweft:chain_production")) {
+        if (allowsRecipe() && !kind().equals("questweft:chain_production")
+                && !dev.nstut.questweft.api.Processing.withoutRecipe(key)) {
             group.addString("recipe", recipe, v -> recipe = v, "", null).setNameKey("questweft.editor.recipe");
             if (!RecipeChoices.labels.isEmpty()) group.addEnum("choose_recipe", "", v -> {
                 if (!v.isEmpty()) recipe = v;
@@ -496,6 +513,7 @@ public final class ProcessingTask extends Task {
         input = Json5Util.getString(tag, "input").orElse("");
         output = Json5Util.getString(tag, "output").orElse("");
         count = Math.max(1, Json5Util.getLong(tag, "count").orElse(0L));
+        normalizeFilters();
     }
 
     @Override public void writeNetData(RegistryFriendlyByteBuf buf) {
@@ -527,5 +545,6 @@ public final class ProcessingTask extends Task {
         if (personal()) personalXp = buf.readInt();
         consecutive = buf.readBoolean();
         best = buf.readBoolean();
+        normalizeFilters();
     }
 }

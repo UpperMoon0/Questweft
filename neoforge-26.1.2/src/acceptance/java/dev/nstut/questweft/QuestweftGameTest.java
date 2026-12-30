@@ -220,43 +220,64 @@ public class QuestweftGameTest {
             tasks.add(task);
         }
         // Two metrics emitted from one commit may fund open tasks only.
-        var prep = new Quest(51800, quest.getChapter());
-        var next = new Quest(51801, quest.getChapter());
-        var independent = new Quest(51802, quest.getChapter());
-        prep.onCreated();
-        next.addDependency(prep);
-        next.onCreated();
-        independent.onCreated();
-        String deliveryId = "questweft:test_delivery";
-        String jobId = "questweft:test_job";
-        var deliveryKey = Identifier.parse(deliveryId);
-        var jobKey = Identifier.parse(jobId);
-        if (!TaskTypes.TYPES.containsKey(deliveryKey)) Processing.registerOutput(deliveryId, "minecraft:item/bread", false);
-        if (!TaskTypes.TYPES.containsKey(jobKey)) Processing.registerOutput(jobId, "minecraft:item/bread", false, true);
-        var delivery = TaskTypes.TYPES.get(deliveryKey).create(51803, prep);
-        var gatedJob = TaskTypes.TYPES.get(jobKey).create(51804, next);
-        var openJob = TaskTypes.TYPES.get(jobKey).create(51805, independent);
-        delivery.onCreated();
-        gatedJob.onCreated();
-        openJob.onCreated();
-        try {
-            var result = new ItemStack(Items.BREAD);
-            var same = new Object();
-            test.assertTrue(!data.canStartTasks(next), "Dependency must start locked");
-            Processing.recordQuantity(furnace, deliveryId, same, result, 1);
-            Processing.recordQuantity(furnace, jobId, same, result, 1);
-            test.assertTrue(data.isCompleted(delivery) && data.isCompleted(openJob)
-                    && data.canStartTasks(next) && data.getProgress(gatedJob) == 0, "Commit leaked through a dependency");
-            Processing.recordQuantity(furnace, jobId, new Object(), result, 1);
-            test.assertTrue(data.isCompleted(gatedJob), "Second operation did not complete the dependent job");
-            System.out.println("Questweft delivery + job first=1 open=1 gated=0 second gated=1");
-        } finally {
-            delivery.deleteSelf();
-            openJob.deleteSelf();
-            gatedJob.deleteSelf();
-            next.deleteSelf();
-            independent.deleteSelf();
-            prep.deleteSelf();
+        int base = 51790;
+        for (String requirement : java.util.List.of("completed", "one_started", "all_started")) {
+            base += 10;
+            boolean started = !requirement.equals("completed");
+            var prep = new Quest(base + 0, quest.getChapter());
+            var next = new Quest(base + 1, quest.getChapter());
+            var independent = new Quest(base + 2, quest.getChapter());
+            prep.onCreated();
+            if (started) {
+                var config = new Json5Object();
+                config.addProperty("x", 1.0);
+                config.addProperty("y", 1.0);
+                config.addProperty("dependency_requirement", requirement);
+                next.readData(config, level.registryAccess());
+            }
+            next.addDependency(prep);
+            next.onCreated();
+            independent.onCreated();
+            String deliveryId = "questweft:test_delivery";
+            String jobId = "questweft:test_job";
+            var deliveryKey = Identifier.parse(deliveryId);
+            var jobKey = Identifier.parse(jobId);
+            if (!TaskTypes.TYPES.containsKey(deliveryKey)) Processing.registerOutput(deliveryId, "minecraft:item/bread", false);
+            if (!TaskTypes.TYPES.containsKey(jobKey)) Processing.registerOutput(jobId, "minecraft:item/bread", false, true);
+            var delivery = TaskTypes.TYPES.get(deliveryKey).create(base + 3, prep);
+            var gatedJob = TaskTypes.TYPES.get(jobKey).create(base + 4, next);
+            var openJob = TaskTypes.TYPES.get(jobKey).create(base + 5, independent);
+            if (started) {
+                var partial = new Json5Object();
+                partial.addProperty("count", 500L);
+                delivery.readData(partial, level.registryAccess());
+            }
+            delivery.onCreated();
+            gatedJob.onCreated();
+            openJob.onCreated();
+            try {
+                var result = new ItemStack(Items.BREAD);
+                var same = new Object();
+                test.assertTrue(!data.canStartTasks(next), "Dependency must start locked");
+                Processing.record(furnace, deliveryId, same, null, ItemStack.EMPTY, result);
+                Processing.record(furnace, jobId, same, null, ItemStack.EMPTY, result);
+                test.assertTrue(data.getProgress(delivery) == 0 && data.getProgress(openJob) == 0,
+                        "Generic operation credited typed quantities");
+                Processing.recordQuantity(furnace, deliveryId, same, result, started ? 200 : 1);
+                Processing.recordQuantity(furnace, jobId, same, result, 1);
+                test.assertTrue(data.isCompleted(delivery) != started && data.getProgress(delivery) == (started ? 200 : 1) && data.isCompleted(openJob)
+                        && data.canStartTasks(next) && data.getProgress(gatedJob) == 0, "Commit leaked through a dependency");
+                Processing.recordQuantity(furnace, jobId, new Object(), result, 1);
+                test.assertTrue(data.isCompleted(gatedJob), "Second operation did not complete the dependent job");
+                System.out.println("Questweft delivery + job requirement=" + requirement + " first=" + data.getProgress(delivery) + " open=1 gated=0 second gated=1");
+            } finally {
+                delivery.deleteSelf();
+                openJob.deleteSelf();
+                gatedJob.deleteSelf();
+                next.deleteSelf();
+                independent.deleteSelf();
+                prep.deleteSelf();
+            }
         }
         // Same filter, different units. Never credit 250 jobs from a 250 mB transfer.
         for (int mode = 0; mode < 3; mode++) {

@@ -55,8 +55,8 @@ final class Bindings extends SavedData {
     private ServerQuestFile indexedFile;
     private long generation;
     private int indexedSize;
-    // One machine operation may report several kinds of evidence. Snapshot only at
-    // completion, before FTB unlocks dependent quests, and discard at the next tick.
+    // One machine operation may report several kinds of evidence. Snapshot before the first
+    // increment or completion, before FTB unlocks dependent quests, and discard at the next tick.
     private final Map<UUID, IdentityHashMap<Object, Set<ProcessingTask>>> lockedAtCommit = new HashMap<>();
 
     boolean wasLocked(UUID team, Object operation, ProcessingTask task) {
@@ -64,7 +64,7 @@ final class Bindings extends SavedData {
         return history != null && history.getOrDefault(operation, Collections.emptySet()).contains(task);
     }
 
-    void beforeCompletion(UUID team, Object operation, java.util.function.Predicate<ProcessingTask> locked) {
+    void beforeUnlock(UUID team, Object operation, java.util.function.Predicate<ProcessingTask> locked) {
         IdentityHashMap<Object, Set<ProcessingTask>> history =
                 lockedAtCommit.computeIfAbsent(team, ignored -> new IdentityHashMap<>());
         if (history.containsKey(operation)) return;
@@ -458,6 +458,7 @@ final class Bindings extends SavedData {
         } else if (!sel.inventory()) {
             var candidates = searches.computeIfAbsent(new Search(sub.team, sel.region()), k -> candidates(sub.team, sel));
             StockViews views = new StockViews();
+            Set<Object> parts = probe instanceof Metrics.MultiProbe && sel.aggregation == Selection.Aggregate.SUM ? new HashSet<>() : null;
             for (var entity : candidates) {
                 if (entity.isRemoved()) {
                     // A cached search may outlive a link within this tick. Never use a partial linked total.
@@ -474,6 +475,17 @@ final class Bindings extends SavedData {
                     identity = source.value();
                     if (identity == null && source.reason() != Metrics.Failure.UNKNOWN) failureReason = source.reason();
                     if (identity == null || (!(probe instanceof StockProbe) && seen.contains(identity))) continue;
+                    if (parts != null && probe instanceof Metrics.MultiProbe multi) {
+                        var result = Metrics.inspect(() -> multi.readUnique(entity, filter, parts));
+                        if (result.value() == -2) continue;
+                        if (result.value() < 0) {
+                            if (result.reason() != Metrics.Failure.UNKNOWN) failureReason = result.reason();
+                            continue;
+                        }
+                        seen.add(identity);
+                        reading = sel.combine(reading, result.value());
+                        continue;
+                    }
                     Reading request = new Reading(entity, key, filter);
                     snapshot = readings.get(request);
                     Object backing;

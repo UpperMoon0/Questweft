@@ -11,6 +11,16 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 public final class Processing {
     private Processing() {}
 
+    private static final java.util.Set<ResourceLocation> NO_RECIPE = new java.util.HashSet<>();
+
+    /** Register a committed operation with item input and output but no observable recipe ID. */
+    public static void registerWithoutRecipe(String id, String icon) {
+        register(id, icon);
+        NO_RECIPE.add(ResourceLocation.parse(id));
+    }
+
+    public static boolean withoutRecipe(ResourceLocation id) { return NO_RECIPE.contains(id); }
+
     public static void register(String id, String icon) {
         ResourceLocation key = ResourceLocation.parse(id);
         if (TaskTypes.TYPES.containsKey(key)) throw new IllegalStateException("Duplicate task " + id);

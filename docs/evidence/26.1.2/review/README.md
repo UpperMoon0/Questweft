@@ -74,3 +74,30 @@ The local draft retained that recipe on save. This test does not send the draft
 to the server. The separate author and observer profile tests server persistence.
 The same session passed all six [traffic and ownership checks](connected.txt).
 [Packet counts](packets.csv) cover the steady windows after login and recipe sync.
+
+## First progress and typed reports
+
+[GameTest results](first-progress.txt) cover completed, one_started and all_started
+prerequisites. One token covers both delivery and completion. A first increment
+of 200 out of 500 unlocked both started modes. A sibling job advanced, while
+the newly eligible job waited for a second token. A generic Processing.record
+call with the original token could neither contribute to the quantity and job
+metrics nor prevent the subsequent typed callback.
+
+Use Processing.registerWithoutRecipe when the caller knows input and output but
+cannot identify a recipe. Use registerOutput and recordQuantity or recordFluid for
+quantities. Jobs use amount 1. Built-in production and transfer require ResourceEvents.
+For a MultiProbe, readUnique receives one shared set for a sum, and separate sets per
+view for extrema. Return -2 for an entirely duplicate view and -1 if unable to measure.
+Disk IDs must be stable even when two blocks contain copies of a storage device.
+
+### Migration
+
+Back up the chapter before upgrading. Item and fluid output-only tasks discard
+old recipe and input IDs from the earlier editor on load and network read. This
+can make a formerly impossible objective earn progress. Select a narrower supported
+output filter or disable the objective before upgrading if the old ingredient or
+recipe restriction matters. A recipe-less operation keeps its input. SPS and
+chemical tasks drop unsupported recipe IDs and retain input only when their provider
+declares an observed item input. Existing counts and output filters are retained.
+A plain storage job completion cannot prove the manufacturing recipe.
