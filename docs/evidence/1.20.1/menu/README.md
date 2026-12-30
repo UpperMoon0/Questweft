@@ -35,3 +35,11 @@ python3 -B tools/forge-1.20.1/menu/audit.py docs/evidence/1.20.1/menu/{960,1280}
 | --- | --- | --- | --- | --- | --- |
 | 960 × 540 | 10 | [Page 2](placement-960.png) | [Confirmation](confirm-960.png) | [66B7D16FC292C735](objective-960.png) | [960.txt](960.txt) |
 | 1280 × 800 | 7 | [Page 1](placement-1280.png) | [Confirmation](confirm-1280.png) | [404716915A16966E](objective-1280.png) | [1280.txt](1280.txt) |
+
+## Search and effective hand-in fields
+
+[Updated 960 × 540 trace](search/960.txt) with 181 registered tasks plus Image. This used a separate disposable checkout on loopback port 25672 and the previously staged adapter versions. The same-frame movement and click used to miss the result. FTB Library 2001.2.13 forwards the event coordinates through updateMouseOver before refreshing its render-time mouse fields. The overlay now uses those event coordinates directly.
+
+The harness opened a blank chapter, traversed all pages, cancelled, checked the chapter was still empty, typed [brea](search/search.png) and clicked the result in the same frame as the pointer move. The server saved a 33-bread, 1200-tick objective and the client [received the same ID](search/objective.png). A test-only list supplied apple, bread and carrot. A second native overlay with a [fixture task title](search/members.png) selected a single ID for the query “Bake bread”. Reopening and accepting a 64-ID list preserved all 1087 characters.
+
+Before mouse traversal the client instantiated both payment config groups. It set the FTB config values for blank, missing, short, malformed and air outputs and verified each preview error. A nonempty picker cleared the error and the applied tag contained bread instead of the typed apple. The payment assertions operate on actual config objects without clicking the item grid. Run the procedure above and pass search/960.txt to the same audit script to verify this capture.

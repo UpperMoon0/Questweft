@@ -12,7 +12,18 @@ def check(path):
         raise ValueError("Unexpected scaled viewport")
     pages = re.findall(r"MENU_BOUNDS x=(-?\d+) y=(-?\d+) w=(\d+) h=(\d+)", client)
     clicks = re.findall(r"MENU_CLICK step=\d+ x=(-?\d+) y=(-?\d+) button=\d+", client)
-    if len(pages) < 2 or not clicks or "MENU_ALL tasks=179 plus Image" not in client:
+    tasks = re.findall(r"MENU_ALL tasks=(\d+) plus Image", client)
+    if path.parent.name == "search":
+        if "MENU_MEMBERS multiword selection and 64 IDs passed" not in client:
+            raise ValueError("Missing compound test")
+        for key in ("hand_in", "personal_hand_in"):
+            if f"MENU_PAYMENT {key} rejected five invalid IDs, saved picker bread" not in client:
+                raise ValueError("Payment validation missing")
+        if "MENU_SEARCH brea -> minecraft:bread" not in client or len(tasks) != 1 or int(tasks[0]) < 181:
+            raise ValueError("Missing selected result or incomplete task count")
+    elif tasks != ["179"]:
+        raise ValueError("Historical traversal changed")
+    if len(pages) < 2 or not clicks:
         raise ValueError("Missing traversal")
     for box in pages + [(x, y, 1, 1) for x, y in clicks]:
         x, y, dx, dy = map(int, box)

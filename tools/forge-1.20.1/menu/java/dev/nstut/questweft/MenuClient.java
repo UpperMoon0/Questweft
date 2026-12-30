@@ -25,6 +25,7 @@ public final class MenuClient {
     private static final java.util.List<String> seen = new java.util.ArrayList<>();
     private static double qx, qy;
     private static QuestScreen book;
+    private static SearchField members;
     private static final Path ROOT = Path.of(System.getProperty("questweft.loopbackDir"));
     private static final Minecraft MC = Minecraft.getInstance();
 
@@ -106,6 +107,37 @@ public final class MenuClient {
                 .findFirst().orElse(null);
     }
 
+    @SuppressWarnings("unchecked")
+    private static void payments(dev.ftb.mods.ftbquests.quest.Chapter chapter) {
+        var quest = new dev.ftb.mods.ftbquests.quest.Quest(0x201381, chapter);
+        for (String key : java.util.List.of("hand_in", "personal_hand_in")) {
+            var task = new ProcessingTask(0x201382, quest, ResourceLocation.parse("questweft:" + key), true);
+            var group = new dev.ftb.mods.ftblibrary.config.ConfigGroup(key);
+            task.fillConfigGroup(group);
+            var fields = new java.util.HashMap<String, ConfigValue<?>>();
+            group.getValues().forEach(v -> fields.put(v.id, v));
+            var typed = (ConfigValue<String>) fields.get("output");
+            var picked = (ConfigValue<net.minecraft.world.item.ItemStack>) fields.get("choose_output");
+            var preview = (Picker.Preview) fields.get("validation");
+            for (String bad : java.util.List.of("", "missing:bread", "bread", "Bad ID", "minecraft:air")) {
+                typed.setCurrentValue(bad);
+                picked.setCurrentValue(net.minecraft.world.item.ItemStack.EMPTY);
+                check(preview.problem().equals("questweft.editor.payment_required"), key + " accepted " + bad + " " + preview.problem());
+                picked.setCurrentValue(net.minecraft.world.item.Items.BREAD.getDefaultInstance());
+                check(preview.problem().isEmpty(), key + " ignored picker");
+            }
+            picked.setCurrentValue(net.minecraft.world.item.ItemStack.EMPTY);
+            typed.setCurrentValue("minecraft:apple");
+            check(preview.problem().isEmpty(), key + " rejected apple");
+            picked.setCurrentValue(net.minecraft.world.item.Items.BREAD.getDefaultInstance());
+            group.getValues().forEach(ConfigValue::applyValue);
+            var tag = new net.minecraft.nbt.CompoundTag();
+            task.writeData(tag);
+            check(tag.getString("output").equals("minecraft:bread"), key + " saved wrong payment " + tag);
+            System.out.println("MENU_PAYMENT " + key + " rejected five invalid IDs, saved picker bread");
+        }
+    }
+
     @SubscribeEvent public static void tick(TickEvent.ClientTickEvent event) throws Exception {
         if (event.phase != TickEvent.Phase.END || MC.player == null || ++ticks % 12 != 0) return;
         var file = ClientQuestFile.INSTANCE;
@@ -117,6 +149,7 @@ public final class MenuClient {
         switch (step) {
             case 0 -> {
                 check(chapter.getQuests().isEmpty(), "Expected blank chapter");
+                payments(chapter);
                 book = ClientQuestFile.openGui();
                 book.selectChapter(chapter);
                 move(w / 2, h / 2);
@@ -172,7 +205,46 @@ public final class MenuClient {
             }
             case 4 -> input("threshold", saved ? "33" : "55");
             case 5 -> input("duration", "1200");
-            case 6 -> input("filter", "minecraft:bread");
+            case 6 -> {
+                if (!saved) input("filter", "minecraft:bread");
+                else {
+                    click(entry("filter"));
+                    check(editor().anyModalPanelOpen(), "Missing search overlay");
+                    for (char c : "brea".toCharArray()) MC.screen.charTyped(c, 0);
+                    step = 16;
+                    return;
+                }
+            }
+            case 16 -> {
+                capture("search");
+                click(w / 2, (h - 118) / 2 + 24, 0);
+                check(!editor().anyModalPanelOpen(), "Search did not close");
+                var result = ((ConfigValue<?>) field(entry("filter"), "configValue")).getValue();
+                check("minecraft:bread".equals(result), "Expected selected bread, got " + result);
+                System.out.println("MENU_SEARCH brea -> " + result);
+                var group = new dev.ftb.mods.ftblibrary.config.ConfigGroup("member_test");
+                members = new SearchField(() -> java.util.List.of(
+                        new SearchField.Choice("000000000000FE01", "000000000000FE01 Bake bread")), true);
+                group.add("members", members, "", value -> {}, "");
+                members.onClicked(entry("filter"), dev.ftb.mods.ftblibrary.ui.input.MouseButton.LEFT, ok -> {});
+                for (char c : "Bake bread".toCharArray()) MC.screen.charTyped(c, 0);
+            }
+            case 17 -> {
+                capture("members");
+                click(w / 2, (h - 118) / 2 + 24, 0);
+                MC.screen.keyPressed(GLFW.GLFW_KEY_ENTER, 0, 0);
+                check(!editor().anyModalPanelOpen() && members.getValue().trim().equals("000000000000FE01"),
+                        "Member selection " + members.getValue());
+                String ids = java.util.stream.IntStream.rangeClosed(1, 64).mapToObj(i -> String.format("%016X", i))
+                        .collect(java.util.stream.Collectors.joining(" "));
+                members.setCurrentValue(ids);
+                members.onClicked(entry("filter"), dev.ftb.mods.ftblibrary.ui.input.MouseButton.LEFT, ok -> {});
+                MC.screen.keyPressed(GLFW.GLFW_KEY_ENTER, 0, 0);
+                check(!editor().anyModalPanelOpen() && ids.equals(members.getValue()), "64 IDs truncated");
+                System.out.println("MENU_MEMBERS multiword selection and 64 IDs passed");
+                step = 7;
+                return;
+            }
             case 7 -> {
                 capture(saved ? "save" : "cancel");
                 var bottom = editor().getWidgets().stream().filter(x -> x.getClass().getSimpleName().equals("BottomPanel")).findFirst().orElseThrow();
@@ -197,6 +269,8 @@ public final class MenuClient {
                 }
                 if (!Files.exists(ROOT.resolve("blank"))) return;
                 System.out.println("MENU_RETAINED chapter=" + chapter.getCodeString() + " quests=0");
+                dev.nstut.questweft.api.EditorRules.choices("questweft:items",
+                        () -> java.util.List.of("minecraft:apple", "minecraft:bread", "minecraft:carrot"));
                 saved = true;
                 move(w / 2, h / 2);
                 step = 1;
