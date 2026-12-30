@@ -3,9 +3,11 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from flat import seed_world
 import shutil
 import subprocess
-import sys
 import time
 import uuid
 
@@ -34,12 +36,14 @@ for prefix in ('architectury', 'ftb-library', 'ftb-quests', 'ftb-teams', 'item-f
     [jar] = (template / 'mods').glob(prefix + '*.jar')
     shutil.copy(jar, mods)
 shutil.copy(build / 'disposable-only.jar', mods)
+if not previous:
+    seed_world(server / 'world')
 (server / 'server.properties').write_text('''server-ip=127.0.0.1
 server-port=25689
 online-mode=false
 max-players=2
 view-distance=3
-level-type=flat
+level-type=default
 level-seed=1048576
 generate-structures=false
 spawn-protection=0

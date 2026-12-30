@@ -4,8 +4,7 @@ fixture=$(realpath "$(dirname "$0")")
 base=$(realpath "$fixture/../../..")
 dest=$(realpath -m "${1:?new isolated copy}")
 shift
-mkdir "$dest"
-cp -r "$base"/forge-1.16.5/{build.gradle,settings.gradle,src} "$dest/"
+bash "$base/tools/forge-1.16.5/stage.sh" "$dest"
 cp "$fixture"/Author*.java "$dest/src/main/java/dev/nstut/questweft/"
 mkdir "$dest/mapped"
 cp "${MAPPED_MODS:-$base/forge-1.16.5/build/run-client/mods}"/*.jar "$dest/mapped/"

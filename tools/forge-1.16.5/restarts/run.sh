@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Use a fresh directory for each workload, never an existing server save.
 set -euo pipefail
+flat=$(realpath "$(dirname "$0")/../flat.py")
 server=$(realpath "${1:?offline Forge server template with add-ons}")
 core=$(realpath "${2:?disposable-only.jar built with ../factory/build.sh}")
 dest=$(realpath -m "${3:?new directory for results}")
@@ -13,6 +14,7 @@ for mode in "$@"; do
     case "$mode" in control|clean|crash) ;; *) exit 2 ;; esac
     mkdir "$dest/$mode"
     cd "$dest/$mode"
+    python3 -B "$flat" world
     ln -s "$server/libraries" libraries
     cp "$server"/{eula.txt,forge-1.16.5-36.2.42.jar,minecraft_server.1.16.5.jar} .
     cp -r "$server/mods" .
@@ -20,7 +22,7 @@ for mode in "$@"; do
     sha256sum mods/*.jar > hashes.txt
     touch disposable-restart
     printf '%s\n' 'server-ip=127.0.0.1' 'server-port=25687' 'online-mode=false' 'view-distance=3' \
-        'level-type=flat' 'generate-structures=false' 'level-seed=1048576' 'spawn-protection=0' \
+        'level-type=default' 'generate-structures=false' 'level-seed=1048576' 'spawn-protection=0' \
         'allow-nether=false' 'enable-rcon=false' 'enable-query=false' > server.properties
     for phase in "$mode" resume; do
         status=0

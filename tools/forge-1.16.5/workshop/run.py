@@ -1,9 +1,11 @@
 """Isolated 1.16.5 build and two offline server boots. Run at repository root."""
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from flat import seed_world
 import os
 import shutil
 import subprocess
-import sys
 
 template, out, *optional = [Path(x).resolve() for x in sys.argv[1:]]
 assert len(optional) in (0,3), "optional arguments are example.jar kubejs.jar rhino.jar"
@@ -39,11 +41,12 @@ for p in (template/'mods').glob('*.jar'):
     if p.name.startswith(('ftb-','architectury-','item-filters-')):
         shutil.copy(p,mods)
 shutil.copy(build/'build/libs/questweft-forge-1.16.5-0.0.1.jar',mods/'disposable.jar')
+seed_world(server / 'world')
 (server/'server.properties').write_text("""server-ip=127.0.0.1
 server-port=25739
 online-mode=false
 view-distance=3
-level-type=flat
+level-type=default
 generate-structures=false
 spawn-protection=0
 level-seed=1048576

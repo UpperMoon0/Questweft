@@ -2,9 +2,11 @@
 import hashlib
 import json
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from flat import seed_world
 import shutil
 import subprocess
-import sys
 import time
 
 template, client, jar, kube, rhino, java, out = [Path(x).resolve() for x in sys.argv[1:]]
@@ -46,8 +48,9 @@ subprocess.run([java / 'bin/jar', 'cf', example, '-C', classes, '.'], check=True
 for label in ('without', 'with'):
     server = out / label
     shutil.copytree(template, server)
+    seed_world(server / 'world')
     (server / 'server.properties').write_text('server-ip=127.0.0.1\nserver-port=25720\nonline-mode=false\n'
-        'view-distance=3\nlevel-type=flat\ngenerate-structures=false\nlevel-seed=1048576\n')
+        'view-distance=3\nlevel-type=default\ngenerate-structures=false\nlevel-seed=1048576\n')
     mods = server / 'mods'
     for f in [jar, example]:
         shutil.copy(f, mods)

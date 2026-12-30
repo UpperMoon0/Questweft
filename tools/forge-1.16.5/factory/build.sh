@@ -5,8 +5,7 @@ fixture=$(realpath "$(dirname "$0")")
 base=$(realpath "$fixture/../../..")
 dest=${1:?new build directory}
 shift
-mkdir "$dest"
-cp -r "$base"/forge-1.16.5/{build.gradle,settings.gradle,src} "$dest/"
+bash "$base/tools/forge-1.16.5/stage.sh" "$dest"
 cp "$fixture/FactoryLoad.java" "$dest/src/main/java/dev/nstut/questweft/"
 if [[ -f "$fixture/../restarts/LiveFactory.java" ]]; then
     cp "$fixture/../restarts/LiveFactory.java" "$dest/src/main/java/dev/nstut/questweft/"
