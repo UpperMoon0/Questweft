@@ -1,0 +1,27 @@
+{
+	id: "6120000000000000"
+	group: ""
+	order_index: 1
+	filename: "6120000000000000"
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [{
+		x: 0.0d
+		y: 0.0d
+		id: "6120000000000001"
+		tasks: [{
+			id: "6120000000000011"
+			type: "questweft_create:rpm"
+			scope: "LINKED"
+			aggregation: "HIGHEST"
+			dimension: ""
+			radius: 16
+			corners: ""
+			filter: "create:millstone"
+			threshold: 16L
+			duration: 100
+			grace: 0
+			comparison: "MINIMUM"
+		}]
+	}]
+}

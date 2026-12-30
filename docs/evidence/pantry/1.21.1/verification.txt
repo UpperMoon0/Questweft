@@ -1,0 +1,88 @@
+Dedicated server boot 1
+Applied Energistics 2 19.2.20 (ae2)
+Architectury 13.0.11 (architectury)
+Create 6.0.10 (create)
+Flywheel 1.0.6 (flywheel)
+FTB Library 2101.1.41 (ftblibrary)
+FTB Quests 2101.1.42 (ftbquests)
+FTB Teams 2101.1.12 (ftbteams)
+GuideME 21.1.1 (guideme)
+Mekanism 10.7.20 (mekanism)
+Minecraft 1.21.1 (minecraft)
+NeoForge 21.1.240 (neoforge)
+Ponder 1.0.82+mc1.21.1 (ponder)
+Questweft 0.0.1 (questweft)
+Questweft AE2 0.0.1 (questweft_ae2)
+Questweft Create 0.0.1 (questweft_create)
+Questweft Mekanism 0.0.1 (questweft_mekanism)
+Questweft Refined Storage 0.0.1 (questweft_refined_storage)
+Refined Storage 2.0.13 (refinedstorage)
+[04:47:10] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25821
+[04:47:23] [Server thread/INFO] [minecraft/DedicatedServer]: Done (11.063s)! For help, type "help"
+[04:47:26] [Server thread/INFO] [FTB Quests/]: Loaded 1 chapter groups, 5 chapters, 7 quests, 0 reward tables
+[04:47:36] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[04:47:36] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[04:47:36] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[04:47:36] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[04:47:43] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+6110000000000000 6110000000000001 6110000000000011 "questweft:items" 9 fields matched
+6110000000000000 6110000000000002 6110000000000012 "questweft:item_production" 7 fields matched
+6110000000000000 6110000000000003 6110000000000013 "questweft:compound" 4 fields matched
+6140000000000000 6140000000000001 6140000000000011 "questweft_ae2:item_stock" 9 fields matched
+6120000000000000 6120000000000001 6120000000000011 "questweft_create:rpm" 9 fields matched
+6130000000000000 6130000000000001 6130000000000011 "questweft_mekanism:machine_active" 9 fields matched
+6150000000000000 6150000000000001 6150000000000011 "questweft_refined_storage:item_stock" 9 fields matched
+19a2ec0ff9c7ac5ce55c1bd1401ca9f72300fe7130d7ba61b7c554e764a1c417  saved1/6110000000000000.snbt
+89cdc5e650a2739ea7817962b273006989d2ac2e8c7e263a374d3bd6b404582e  saved1/6120000000000000.snbt
+860b639980f5cbe7c00a4482ea81bcdd7cc20f14aca8b40b6920b3fab92e2c9d  saved1/6130000000000000.snbt
+82b4cba087c3b5fe452dc08f8abb0c3424d66ff59b242f60572b533a51c1c92d  saved1/6140000000000000.snbt
+cd3502881c7fd249067b0392fddb1749846d3ed657c997892ba2cfe3092b2c69  saved1/6150000000000000.snbt
+Dedicated server boot 2
+[04:51:09] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25821
+[04:51:17] [Server thread/INFO] [minecraft/DedicatedServer]: Done (6.584s)! For help, type "help"
+[04:51:18] [Server thread/INFO] [FTB Quests/]: Loaded 1 chapter groups, 5 chapters, 7 quests, 0 reward tables
+[04:51:20] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[04:52:10] [Server thread/INFO] [minecraft/MinecraftServer]: PantryTest joined the game
+[04:53:16] [Server thread/INFO] [minecraft/MinecraftServer]: PantryTest left the game
+[04:53:22] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[04:53:22] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[04:53:22] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[04:53:26] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+6110000000000000 6110000000000001 6110000000000011 "questweft:items" 9 fields matched
+6110000000000000 6110000000000002 6110000000000012 "questweft:item_production" 7 fields matched
+6110000000000000 6110000000000003 6110000000000013 "questweft:compound" 4 fields matched
+6140000000000000 6140000000000001 6140000000000011 "questweft_ae2:item_stock" 9 fields matched
+6120000000000000 6120000000000001 6120000000000011 "questweft_create:rpm" 9 fields matched
+6130000000000000 6130000000000001 6130000000000011 "questweft_mekanism:machine_active" 9 fields matched
+6150000000000000 6150000000000001 6150000000000011 "questweft_refined_storage:item_stock" 9 fields matched
+19a2ec0ff9c7ac5ce55c1bd1401ca9f72300fe7130d7ba61b7c554e764a1c417  saved2/6110000000000000.snbt
+89cdc5e650a2739ea7817962b273006989d2ac2e8c7e263a374d3bd6b404582e  saved2/6120000000000000.snbt
+860b639980f5cbe7c00a4482ea81bcdd7cc20f14aca8b40b6920b3fab92e2c9d  saved2/6130000000000000.snbt
+82b4cba087c3b5fe452dc08f8abb0c3424d66ff59b242f60572b533a51c1c92d  saved2/6140000000000000.snbt
+cd3502881c7fd249067b0392fddb1749846d3ed657c997892ba2cfe3092b2c69  saved2/6150000000000000.snbt
+Client on boot 2
+[04:48:33] [Render thread/INFO] [minecraft/Minecraft]: Setting user: PantryTest
+[04:51:49] [Render thread/INFO] [minecraft/ConnectScreen]: Connecting to 127.0.0.1, 25821
+[04:52:21] [Render thread/INFO] [FTB Quests/]: Read 7647 bytes, 20 objects
+PANTRY_TASK 6110000000000011 dev.nstut.questweft.MeasurementTask Items in stock ≥ 64 items bread for 100 ticks
+PANTRY_SCREEN 6110000000000011 dev.ftb.mods.ftblibrary.ui.ScreenWrapper
+PANTRY_CAPTURE Saved screenshot as 6110000000000011.png
+PANTRY_TASK 6110000000000012 dev.nstut.questweft.ProcessingTask Items manufactured  → minecraft:iron_ingot 2 × 2 / 1200t
+PANTRY_SCREEN 6110000000000012 dev.ftb.mods.ftblibrary.ui.ScreenWrapper
+PANTRY_CAPTURE Saved screenshot as 6110000000000012.png
+PANTRY_TASK 6110000000000013 dev.nstut.questweft.CompoundTask Compound objective
+PANTRY_SCREEN 6110000000000013 dev.ftb.mods.ftblibrary.ui.ScreenWrapper
+PANTRY_CAPTURE Saved screenshot as 6110000000000013.png
+PANTRY_TASK 6120000000000011 dev.nstut.questweft.MeasurementTask Create • Rotation speed (RPM) ≥ 16 RPM create:millstone for 100 ticks
+PANTRY_SCREEN 6120000000000011 dev.ftb.mods.ftblibrary.ui.ScreenWrapper
+PANTRY_CAPTURE Saved screenshot as 6120000000000011.png
+PANTRY_TASK 6130000000000011 dev.nstut.questweft.MeasurementTask Mekanism machine active ≥ 1 for 100 ticks
+PANTRY_SCREEN 6130000000000011 dev.ftb.mods.ftblibrary.ui.ScreenWrapper
+PANTRY_CAPTURE Saved screenshot as 6130000000000011.png
+PANTRY_TASK 6140000000000011 dev.nstut.questweft.MeasurementTask AE2 · Stored items ≥ 64 items iron_ingot for 100 ticks
+PANTRY_SCREEN 6140000000000011 dev.ftb.mods.ftblibrary.ui.ScreenWrapper
+PANTRY_CAPTURE Saved screenshot as 6140000000000011.png
+PANTRY_TASK 6150000000000011 dev.nstut.questweft.MeasurementTask Refined Storage · Stored items ≥ 64 items iron_ingot for 100 ticks
+PANTRY_SCREEN 6150000000000011 dev.ftb.mods.ftblibrary.ui.ScreenWrapper
+PANTRY_CAPTURE Saved screenshot as 6150000000000011.png
+PANTRY_PASS 7

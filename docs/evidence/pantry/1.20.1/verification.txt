@@ -1,0 +1,154 @@
+SHA-256 for the dedicated server and matching client mods/
+3b0d191fa4a45e662f9725991d76a30192f30186abb2ba694b873b5f7b9358d2  Mekanism-1.20.1-10.4.16.80.jar
+86e6b64372aba6d9c56f2c35725ea26d8febf2c75eed9950566e7f2849443b34  Ponder-Forge-1.20.1-1.0.91.jar
+226862d4638b77273f4627fbac871aa0b3af584dde377f4ce2cb0c7cc228cf00  Registrate-MC1.20-1.3.3.jar
+b9c5928893a20d3feb0b4393e2c23d756a16d9abee24d9c14c98e6096d53844d  ae2-QRpVsqDI.jar
+47d5eca3d83aae1ac1d4a70116727715bd7ef4c077d228fee873065cbca94687  architectury-forge-9.2.14.jar
+fe4d77b0764e5de8815d8fc74c03f9c4c1cc1eed1869eb79bcb8d26149e850d6  create-1.20.1-6.0.8-289-slim.jar
+316ca250f19244956b5f0cd75329309ea65a77b4b8da854389b6a9222e7f427c  flywheel-forge-1.20.1-1.0.5.jar
+41810281b65336265cae2c88412022d02f2f0a3f28c66a06173d86f98acf14a7  ftb-library-forge-2001.2.13.jar
+9ea9d159a78a2724cfe0457b024680fdb52a2126eff9cfa5280a30578f647a68  ftb-quests-forge-2001.4.22.jar
+b1cb4d82ea9f137a87e12a7aaf3329619294b56f7d70337dfd557a76e10b6e07  ftb-teams-forge-2001.3.2.jar
+f01612808bbd8ea469de26c1970fe6dfb71f4a1fb78311155342fd048a137e95  guideme-UD2nQxJx.jar
+af02aa59b94d943bd4b0fd3e62d0718332b8a6aa328057079f9dff06e3a05bdc  questweft-ae2-forge-1.20.1-0.0.1.jar
+b270a95c300020886dcd80854e47455084bb705f17f6ef4e6752c6909cee88bb  questweft-create-forge-1.20.1-0.0.1.jar
+2f25151414715ed51aed7e0981a139eed8da97e53ed9780f754a9f8aed5941ef  questweft-forge-1.20.1-0.0.1.jar
+9ad0b32b931aa770a0080d745792f1979ae9494ac71eea0cd8cca579b6178974  questweft-mekanism-forge-1.20.1-0.0.1.jar
+1b1d40f5adf55bee6c00b4b521ddbc87664b21bbf481f2466978f2065e2b07c0  questweft-refined-storage-forge-1.20.1-0.0.1.jar
+afda49a01e5ac8e20706032eb80699cc3b50d3b346478324ead62503cb774acd  refined-storage-ZITLFjjf.jar
+
+Editor retest used these same mods except for a new Core on both sides
+Updated server and client Core questweft-forge-1.20.1-0.0.1.jar SHA-256 2c1660dc5483ba1b0f04322ceffd22b21fac247b228bfec9ed0722b255ba1e65
+Changed entries: assets/questweft/lang/en_us.json, dev/nstut/questweft/Bindings.class, dev/nstut/questweft/MeasurementTask$1.class, dev/nstut/questweft/MeasurementTask.class, dev/nstut/questweft/ProcessingTask.class, dev/nstut/questweft/api/EditorRules$1.class, dev/nstut/questweft/api/EditorRules$Kind.class, dev/nstut/questweft/api/EditorRules$Rule.class, dev/nstut/questweft/api/EditorRules.class, dev/nstut/questweft/api/Metrics$MultiProbe.class, dev/nstut/questweft/api/Metrics$Presentation.class, dev/nstut/questweft/api/Metrics.class
+
+SHA-256 of the five shipped chapters, before FTB normalization
+729baa2f59c46abc45353c821c80240e4f9e9c75196c8d74998a408a346b4ecf Questweft/examples/snbt/6110000000000000.snbt
+b4c7ce3acbb3d1f9cfa3ad78d44a199aac50ccc95343e2953b2829c9021fcee4 Questweft-AE2/examples/snbt/6140000000000000.snbt
+9e1b65e892e4d34b40919cd479056eb39642ce9aa69e27152044e48b5213b45b Questweft-Create/examples/snbt/6120000000000000.snbt
+5191894cdff06d0571295b779eda4cce65580dea427b4d34c47056dcb68e3709 Questweft-Mekanism/examples/snbt/6130000000000000.snbt
+dede0336b62d14f325d54bc68d1f17d631dd998c0a0a3bd3a1b0d9ab828a1540 Questweft-Refined-Storage/examples/snbt/6150000000000000.snbt
+
+SHA-256 after FTB normalization
+454f1e8fef3868d42ce37611f475425346bd1cb65a487c65e4934abd4da809ab 6110000000000000.snbt
+   "6110000000000011" "questweft:items" all supplied fields preserved aggregation, comparison, duration, filter, grace, id, scope, threshold, type
+   "6110000000000012" "questweft:item_production" all supplied fields preserved batches, count, id, output, scope, type, window
+   "6110000000000013" "questweft:compound" all supplied fields preserved id, members, required, type
+56c27922633b6cc546a2d870b013b0d970cf43e633521762fb34dabe9eda071a 6140000000000000.snbt
+   "6140000000000011" "questweft_ae2:item_stock" all supplied fields preserved aggregation, comparison, duration, filter, grace, id, scope, threshold, type
+572d9243ee04ef8f9d5409f2eacefd44fe7a7eb69a6aa2693dc698d9e165e7f8 6120000000000000.snbt
+   "6120000000000011" "questweft_create:rpm" all supplied fields preserved aggregation, comparison, duration, filter, grace, id, scope, threshold, type
+43a4d8002eae54846b07284153b04415b279da1f6d300f6109dbfd203dded9fd 6130000000000000.snbt
+   "6130000000000011" "questweft_mekanism:machine_active" all supplied fields preserved aggregation, comparison, duration, filter, grace, id, scope, threshold, type
+c7b1e9ec76e9b1b4ad61afa5494a185f73e86a2951da0d0e10a82ee603d7a401 6150000000000000.snbt
+   "6150000000000011" "questweft_refined_storage:item_stock" all supplied fields preserved aggregation, comparison, duration, filter, grace, id, scope, threshold, type
+
+Matching SHA-256 before and after the dedicated restart
+454f1e8fef3868d42ce37611f475425346bd1cb65a487c65e4934abd4da809ab  6110000000000000.snbt
+572d9243ee04ef8f9d5409f2eacefd44fe7a7eb69a6aa2693dc698d9e165e7f8  6120000000000000.snbt
+43a4d8002eae54846b07284153b04415b279da1f6d300f6109dbfd203dded9fd  6130000000000000.snbt
+56c27922633b6cc546a2d870b013b0d970cf43e633521762fb34dabe9eda071a  6140000000000000.snbt
+c7b1e9ec76e9b1b4ad61afa5494a185f73e86a2951da0d0e10a82ee603d7a401  6150000000000000.snbt
+
+Native F2 screenshots, SHA-256
+3cc8b06849680b2b6c7002b52b0fabce7f4074bd6c2c784041d2b7b0717dd28c ae2.png
+2a18ff5308bbeaf4e58dbd09173a233594e11faca7de0861208b8549cb464d3b compound.png
+921aa5bcd17317d75fe31c51ef6105acd2322afe0789e0d388d2e9777d53c445 create.png (localization retest, 2026-12-30_05.03.50.png)
+d77871a265b9e967b5b5a70f95419083e131836332616844ddc054407cd768a8 mekanism.png (localization retest, 2026-12-30_05.04.10.png)
+c422a2546664045a656728426d6918cf6e1ad9e22000ca62a34d6836c1cc2dbc pantry.png
+5aba44272617c1e216367a06e24b76dc49d7aa89aa1cd826dbf8bf134fda32b9 rs.png
+3ed614e2f3249b9fb1bef5859c1436ced6e12ac68b70ee68ebf844242d34eb6f smelting.png
+
+first.log full console SHA-256 c82b4d921979bf8294ea8b3994268428614aa380bbe221fafe671525e42ba514
+[04:39:41] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.4.1).
+[04:40:01] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.21, for MC 1.20.1 with MCP 20230612.114412
+[04:40:58] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25820
+[04:41:30] [Server thread/INFO] [minecraft/DedicatedServer]: Done (30.006s)! For help, type "help"
+[04:41:32] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[04:41:51] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+
+server.log full console SHA-256 2a9ec7d121fbf15c680b8c7a2f2cb0edf63712e705e4e646ba1a5c84248a22e0
+[04:42:40] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.4.1).
+[04:43:21] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.21, for MC 1.20.1 with MCP 20230612.114412
+[04:46:17] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25820
+[04:47:02] [Server thread/INFO] [minecraft/DedicatedServer]: Done (43.983s)! For help, type "help"
+[04:47:03] [Server thread/INFO] [FTB Quests/]: Loading quests from /workspace/scratch/p120/config/ftbquests/quests
+[04:47:05] [Server thread/INFO] [FTB Quests/]: Loaded 1 chapter groups, 1 chapters, 3 quests, 0 reward tables
+[04:47:08] [Server thread/INFO] [minecraft/MinecraftServer]: 0 open hand-in receipts
+[04:48:32] [Server thread/INFO] [FTB Quests/]: Loading quests from /workspace/scratch/p120/config/ftbquests/quests
+[04:48:33] [Server thread/INFO] [FTB Quests/]: Loaded 1 chapter groups, 2 chapters, 10 quests, 0 reward tables
+[04:48:48] [Server thread/INFO] [FTB Quests/]: Loading quests from /workspace/scratch/p120/config/ftbquests/quests
+[04:48:48] [Server thread/INFO] [FTB Quests/]: Loaded 1 chapter groups, 5 chapters, 7 quests, 0 reward tables
+[04:50:49] [Server thread/INFO] [minecraft/PlayerList]: WeftA[/127.0.0.1:43422] logged in with entity id 1 at (-5.5, -60.0, -6.5)
+[04:50:50] [Server thread/INFO] [minecraft/MinecraftServer]: WeftA joined the game
+[04:51:03] [Server thread/INFO] [minecraft/MinecraftServer]: Editing Mode for 'WeftA' Enabled
+[04:51:32] [Server thread/INFO] [minecraft/MinecraftServer]: Unlocked quests for WeftA
+[04:55:18] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: WeftA lost connection: Disconnected
+[04:55:18] [Server thread/INFO] [minecraft/MinecraftServer]: WeftA left the game
+[04:55:22] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[04:55:22] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[04:55:22] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[04:55:28] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+
+client.log full console SHA-256 d9883416178cfbb4b19973635ce80b02810e9581fae21e3526ee7801b358fc3b
+[04:42:41] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.4.1).
+[04:43:18] [Render thread/INFO] [minecraft/Minecraft]: Setting user: WeftA
+[04:43:30] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.21, for MC 1.20.1 with MCP 20230612.114412
+[04:46:54] [Render thread/INFO] [minecraft/ConnectScreen]: Connecting to 127.0.0.1, 25820
+[04:48:33] [Render thread/INFO] [minecraft/ConnectScreen]: Connecting to 127.0.0.1, 25820
+[04:50:28] [Render thread/INFO] [minecraft/ConnectScreen]: Connecting to 127.0.0.1, 25820
+[04:50:54] [Netty Client IO #2/INFO] [FTB Quests/]: Read 8193 bytes, 20 objects
+[04:51:17] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Server: Editing Mode for 'WeftA' Enabled]
+[04:51:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Server: Unlocked quests for WeftA]
+[04:52:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved screenshot as 2026-12-30_04.52.04.png
+[04:52:56] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved screenshot as 2026-12-30_04.52.56.png
+[04:53:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved screenshot as 2026-12-30_04.53.20.png
+[04:53:43] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved screenshot as 2026-12-30_04.53.43.png
+[04:54:05] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved screenshot as 2026-12-30_04.54.05.png
+[04:54:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved screenshot as 2026-12-30_04.54.27.png
+[04:54:46] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved screenshot as 2026-12-30_04.54.46.png
+[04:55:18] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+
+restart.log full console SHA-256 d1c9b03bd9d71205f893c4203dc4dbcd00d5d9961a0e7b22b01fd66fdb30ce35
+[04:55:45] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.4.1).
+[04:56:00] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.21, for MC 1.20.1 with MCP 20230612.114412
+[04:56:35] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25820
+[04:56:44] [Server thread/INFO] [minecraft/DedicatedServer]: Done (8.276s)! For help, type "help"
+[04:56:44] [Server thread/INFO] [FTB Quests/]: Loading quests from /workspace/scratch/p120/config/ftbquests/quests
+[04:56:44] [Server thread/INFO] [FTB Quests/]: Loaded 1 chapter groups, 5 chapters, 7 quests, 0 reward tables
+[04:56:44] [Server thread/INFO] [minecraft/MinecraftServer]: 0 open hand-in receipts
+[04:56:46] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[04:56:46] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[04:56:46] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[04:56:50] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+
+Localization retest with the updated Core identified above
+All five saved chapter hashes still match.
+
+server.log full console SHA-256 bdc1b1879e2ef2e1f3e35ccbe37e8d6f97764b70175d40d58be443686998619d
+[05:01:01] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.4.1).
+[05:01:25] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.21, for MC 1.20.1 with MCP 20230612.114412
+[05:02:38] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25820
+[05:02:57] [Server thread/INFO] [minecraft/DedicatedServer]: Done (17.779s)! For help, type "help"
+[05:02:57] [Server thread/INFO] [FTB Quests/]: Loading quests from /workspace/scratch/p120/rerender/config/ftbquests/quests
+[05:02:57] [Server thread/INFO] [FTB Quests/]: Loaded 1 chapter groups, 5 chapters, 7 quests, 0 reward tables
+[05:02:57] [Server thread/INFO] [minecraft/MinecraftServer]: 0 open hand-in receipts
+[05:03:21] [Server thread/INFO] [minecraft/PlayerList]: WeftA[/127.0.0.1:56220] logged in with entity id 13 at (-5.5, -60.0, -6.5)
+[05:03:21] [Server thread/INFO] [minecraft/MinecraftServer]: WeftA joined the game
+[05:03:36] [Server thread/INFO] [minecraft/MinecraftServer]: Editing Mode for 'WeftA' Enabled
+[05:04:25] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: WeftA lost connection: Disconnected
+[05:04:25] [Server thread/INFO] [minecraft/MinecraftServer]: WeftA left the game
+[05:04:28] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[05:04:28] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[05:04:28] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[05:04:34] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+
+client.log full console SHA-256 ce5125273918a2fe21a265544577a039d2576235d3c2bb44329015a87d9d5b22
+[05:01:27] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.4.1).
+[05:01:59] [Render thread/INFO] [minecraft/Minecraft]: Setting user: WeftA
+[05:02:06] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.21, for MC 1.20.1 with MCP 20230612.114412
+[05:03:09] [Render thread/INFO] [minecraft/ConnectScreen]: Connecting to 127.0.0.1, 25820
+[05:03:22] [Netty Client IO #0/INFO] [FTB Quests/]: Read 8193 bytes, 20 objects
+[05:03:36] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Server: Editing Mode for 'WeftA' Enabled]
+[05:03:51] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved screenshot as 2026-12-30_05.03.50.png
+[05:04:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved screenshot as 2026-12-30_05.04.10.png
+[05:04:25] [Render thread/INFO] [minecraft/Minecraft]: Stopping!

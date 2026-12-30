@@ -1,0 +1,17 @@
+op WeftA
+gamemode creative WeftA
+tp WeftA 0 5 0 180 0
+gamerule doDaylightCycle false
+time set day
+gamerule doMobSpawning false
+setblock 0 4 2 minecraft:barrel{Items:[{Slot:0b,id:"minecraft:bread",Count:32b}]}
+setblock 2 4 2 minecraft:barrel{Items:[{Slot:0b,id:"minecraft:bread",Count:32b}]}
+setblock 4 4 2 minecraft:furnace
+setblock 6 4 2 minecraft:furnace
+questweft bind WeftA 0 4 2
+questweft add WeftA 2 4 2
+questweft add WeftA 4 4 2
+questweft add WeftA 6 4 2
+ftbquests editing_mode true WeftA
+give WeftA ftbquests:book
+save-all flush

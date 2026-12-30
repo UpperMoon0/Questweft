@@ -1,0 +1,32 @@
+[04:48:48] [Server thread/INFO] [FTB Quests]: Loaded 5 chapters, 7 quests, 7 tasks and 0 rewards. In total, 19 objects
+[04:52:26] [Server thread/INFO] [net.minecraft.server.management.PlayerList]: WeftA[/127.0.0.1:60062] logged in with entity id 10 at (-2319.5, 4.0, 445.5)
+[04:52:26] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer]: WeftA joined the game
+[04:52:31] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer]: Editing Mode for WeftA Enabled
+[04:52:59] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer]: WeftA left the game
+[04:53:01] [Server thread/INFO] [net.minecraft.server.MinecraftServer]: Stopping server
+[04:53:01] [Server thread/INFO] [net.minecraft.server.MinecraftServer]: Saving chunks for level 'world'/overworld
+[04:53:01] [Server thread/INFO] [net.minecraft.server.MinecraftServer]: Saving chunks for level 'world'/Storage Cell
+[04:53:01] [Server Shutdown Thread/INFO] [net.minecraft.server.MinecraftServer]: Stopping server
+[04:52:17] [Client thread/INFO] [net.minecraft.client.multiplayer.GuiConnecting]: Connecting to 127.0.0.1, 25812
+[04:52:26] [Netty Epoll Client IO #0/INFO] [FML]: [Netty Epoll Client IO #0] Client side modded connection established
+[04:52:44] [Client thread/INFO] [STDOUT]: [test.pantry.Pantry:run:29]: PANTRY_READY WeftA 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 chapters=5 edit=true
+[04:52:44] [Client thread/INFO] [STDOUT]: [test.pantry.Pantry:run:32]: PANTRY_SYNC Questweft workshop 61100012 questweft:item_production {recipe:"",count:2L,aggregation:"SUM",best:0b,consecutive:0b,output:"minecraft:iron_ingot",input:"",batches:2,corners:"",scope:"LINKED",window:1200,radius:16,dimension:"",sustain:0}
+[04:52:44] [Client thread/INFO] [STDOUT]: [test.pantry.Pantry:run:32]: PANTRY_SYNC Questweft workshop 61100011 questweft:items {filter:"minecraft:bread",duration:100,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:64L,radius:16,dimension:""}
+[04:52:44] [Client thread/INFO] [STDOUT]: [test.pantry.Pantry:run:32]: PANTRY_SYNC Questweft workshop 61100013 questweft:compound {members:"61100011,61100012",required:2}
+[04:52:44] [Client thread/INFO] [STDOUT]: [test.pantry.Pantry:run:32]: PANTRY_SYNC Questweft Create workshop 61200011 questweft_create:rpm {filter:"create:millstone",duration:100,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"HIGHEST",threshold:16L,radius:16,dimension:""}
+[04:52:44] [Client thread/INFO] [STDOUT]: [test.pantry.Pantry:run:32]: PANTRY_SYNC Questweft Mekanism workshop 61300011 questweft_mekanism:machine_active {filter:"",duration:100,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"HIGHEST",threshold:1L,radius:16,dimension:""}
+[04:52:44] [Client thread/INFO] [STDOUT]: [test.pantry.Pantry:run:32]: PANTRY_SYNC Questweft AE2 workshop 61400011 questweft_ae2:item_stock {filter:"minecraft:iron_ingot",duration:100,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:64L,radius:16,dimension:""}
+[04:52:44] [Client thread/INFO] [STDOUT]: [test.pantry.Pantry:run:32]: PANTRY_SYNC Questweft Refined Storage workshop 61500011 questweft_refined_storage:item_stock {filter:"minecraft:iron_ingot",duration:100,corners:"",comparison:"MINIMUM",scope:"LINKED",grace:0,aggregation:"SUM",threshold:64L,radius:16,dimension:""}
+[04:52:45] [Client thread/INFO] [STDOUT]: [test.pantry.Pantry:run:50]: PANTRY_NATIVE 61100012 Items manufactured → minecraft:iron_ingot × 4 / 1200t
+[04:52:48] [Client thread/INFO] [STDOUT]: [test.pantry.Pantry:run:50]: PANTRY_NATIVE 61100011 MINIMUM 64 items for 100 ticks
+[04:52:49] [Client thread/INFO] [STDOUT]: [test.pantry.Pantry:run:50]: PANTRY_NATIVE 61100013 Complete 2 selected tasks
+[04:52:51] [Client thread/INFO] [STDOUT]: [test.pantry.Pantry:run:50]: PANTRY_NATIVE 61200011 MINIMUM 16 RPM for 100 ticks
+[04:52:52] [Client thread/INFO] [STDOUT]: [test.pantry.Pantry:run:50]: PANTRY_NATIVE 61300011 MINIMUM 1 active for 100 ticks
+[04:52:54] [Client thread/INFO] [STDOUT]: [test.pantry.Pantry:run:50]: PANTRY_NATIVE 61400011 MINIMUM 64 items for 100 ticks
+[04:52:55] [Client thread/INFO] [STDOUT]: [test.pantry.Pantry:run:50]: PANTRY_NATIVE 61500011 MINIMUM 64 items for 100 ticks
+[04:52:57] [Client thread/INFO] [STDOUT]: [test.pantry.Pantry:run:41]: PANTRY_CAPTURED 7
+[04:52:57] [Client thread/INFO] [STDOUT]: [test.pantry.Pantry:run:41]: PANTRY_CAPTURED 7
+[04:52:57] [Client thread/INFO] [STDOUT]: [test.pantry.Pantry:run:41]: PANTRY_CAPTURED 7
+[04:52:57] [Client thread/INFO] [STDOUT]: [test.pantry.Pantry:run:41]: PANTRY_CAPTURED 7
+[04:52:57] [Client thread/INFO] [STDOUT]: [test.pantry.Pantry:run:41]: PANTRY_CAPTURED 7
+[04:52:57] [Client thread/INFO] [STDOUT]: [test.pantry.Pantry:run:41]: PANTRY_CAPTURED 7

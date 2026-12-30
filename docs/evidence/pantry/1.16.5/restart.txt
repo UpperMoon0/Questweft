@@ -1,0 +1,23 @@
+server2.log
+[05:00:01] [main/INFO] [minecraft/SimpleReloadableResourceManager]: Reloading ResourceManager: Default, architectury-forge-1.32.68.jar, ftb-library-forge-1605.3.5-build.724.jar, item-filters-309674-3376819.jar, Mekanism.jar, ftb-teams-forge-1605.3.0-build.157.jar, ftb-quests-forge-1605.3.7-build.199.jar, questweft-forge-1.16.5-0.0.1.jar, questweft-mekanism-forge-1.16.5-0.0.1.jar, forge-1.16.5-36.2.42-universal.jar, flywheel-486392-3459739.jar, Create.jar, questweft-create-forge-1.16.5-0.0.1.jar, Refined-Storage.jar, questweft-refined-storage-forge-1.16.5-0.0.1.jar, AE2.jar, questweft-ae2-forge-1.16.5-0.0.1.jar
+[05:00:07] [Worker-Main-2/INFO] [minecraft/AdvancementList]: Loaded 2057 advancements
+[05:00:21] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25816
+[05:00:30] [Server thread/INFO] [minecraft/DedicatedServer]: Done (7.694s)! For help, type "help"
+[05:00:30] [Server thread/INFO] [FTB Quests/]: Loading quests from /workspace/scratch/p116/server/config/ftbquests/quests
+[05:00:30] [Server thread/INFO] [FTB Quests/]: Loaded 1 chapter groups, 5 chapters, 7 quests, 0 reward tables
+[05:01:08] [Server thread/INFO] [minecraft/DedicatedServer]: WeftA joined the game
+[05:01:49] [Server thread/INFO] [minecraft/DedicatedServer]: Saved the game
+[05:02:23] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+client3.log
+[04:59:09] [Render thread/INFO] [minecraft/Minecraft]: Setting user: WeftA
+[04:59:56] [Render thread/INFO] [minecraft/SimpleReloadableResourceManager]: Reloading ResourceManager: Default, Mod Resources
+[05:01:00] [Render thread/INFO] [minecraft/ConnectingScreen]: Connecting to 127.0.0.1, 25816
+[05:01:07] [Netty Epoll Client IO #0/INFO] [ne.mi.fm.ne.NetworkHooks/]: Connected to a modded server.
+[05:01:18] [Render thread/INFO] [FTB Quests/]: Read 6802 bytes, 20 objects
+[05:01:19] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 9 advancements
+[05:01:50] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] [Server: Saved the game]
+c9feae41fa93e9efad5ae2316848cfa0d28731346708cf57c3347adb4248fbe8  saved/6110000000000000.snbt
+9589d7919d2709a6c169f969c70c4c135eccb7f494be351efd7eadef78c64063  saved/6120000000000000.snbt
+90b334b623d713555d656824412e1f4d7e25c948ece3d2fdc50bda3fdcc109aa  saved/6130000000000000.snbt
+6315ba5d62d425396197d195cf388fd06d98b8cae56697358eaf27a93974ff6e  saved/6140000000000000.snbt
+b56ec3c265f1d09e39059d229bb93d3f8439e82c4e59136ad71f150c78f00858  saved/6150000000000000.snbt

@@ -1,0 +1,11 @@
+[04:42:47] [Render thread/ERROR] [minecraft/ResourceIndex]: Can't find the resource index file: /workspace/scratch/p116/assets/indexes/1.16.json
+[04:42:48] [Render thread/INFO] [minecraft/Minecraft]: Setting user: WeftA
+[04:42:48] [Render thread/INFO] [minecraft/Minecraft]: Backend library: LWJGL version 3.2.2 build 10
+[04:46:42] [Render thread/INFO] [minecraft/ConnectingScreen]: Connecting to 127.0.0.1, 25816
+[04:47:48] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] [Server: Made WeftA a server operator]
+[04:47:48] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] [Server: Set WeftA's game mode to Creative Mode]
+[04:47:48] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] [Server: Teleported WeftA to 0.5, 5.0, 0.5]
+[04:47:48] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] [Server: Bound the selected location to the team of WeftA.]
+[04:47:48] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] [Server: Editing Mode for WeftA Enabled]
+[04:47:48] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] [Server: Gave 1 [Quest Book] to WeftA]
+[04:47:46] [Render thread/INFO] [FTB Quests/]: Read 6802 bytes, 20 objects

@@ -1,0 +1,24 @@
+[05:02:58] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25821
+[05:03:01] [Server thread/INFO] [minecraft/DedicatedServer]: Done (2.203s)! For help, type "help"
+[05:03:01] [Server thread/INFO] [FTB Quests/]: Loaded 1 chapter groups, 5 chapters, 7 quests, 0 reward tables
+[05:03:02] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[05:03:34] [Server thread/INFO] [minecraft/MinecraftServer]: PantryTest joined the game
+[05:03:49] [Server thread/INFO] [minecraft/MinecraftServer]: PantryTest left the game
+[05:03:50] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[05:03:50] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[05:03:50] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[05:02:18] [Render thread/INFO] [minecraft/Minecraft]: Setting user: PantryTest
+[05:03:26] [Render thread/INFO] [minecraft/ConnectScreen]: Connecting to 127.0.0.1, 25821
+[05:03:35] [Render thread/INFO] [FTB Quests/]: Read 7647 bytes, 20 objects
+PANTRY_TASK 6120000000000011 dev.nstut.questweft.MeasurementTask Create • Rotation speed (RPM) ≥ 16 RPM create:millstone for 100 ticks
+PANTRY_SCREEN 6120000000000011 dev.ftb.mods.ftblibrary.ui.ScreenWrapper
+PANTRY_CAPTURE Saved screenshot as 6120000000000011.png
+PANTRY_TASK 6130000000000011 dev.nstut.questweft.MeasurementTask Mekanism machine active ≥ 1 for 100 ticks
+PANTRY_SCREEN 6130000000000011 dev.ftb.mods.ftblibrary.ui.ScreenWrapper
+PANTRY_CAPTURE Saved screenshot as 6130000000000011.png
+PANTRY_PASS 2
+19a2ec0ff9c7ac5ce55c1bd1401ca9f72300fe7130d7ba61b7c554e764a1c417  saved3/6110000000000000.snbt
+89cdc5e650a2739ea7817962b273006989d2ac2e8c7e263a374d3bd6b404582e  saved3/6120000000000000.snbt
+860b639980f5cbe7c00a4482ea81bcdd7cc20f14aca8b40b6920b3fab92e2c9d  saved3/6130000000000000.snbt
+82b4cba087c3b5fe452dc08f8abb0c3424d66ff59b242f60572b533a51c1c92d  saved3/6140000000000000.snbt
+cd3502881c7fd249067b0392fddb1749846d3ed657c997892ba2cfe3092b2c69  saved3/6150000000000000.snbt
