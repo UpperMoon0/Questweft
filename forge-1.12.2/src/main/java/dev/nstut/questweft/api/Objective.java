@@ -93,6 +93,24 @@ public final class Objective {
         get(id).accepts = Objects.requireNonNull(accepts);
     }
 
+    private String textError;
+
+    /** Supply a pure validator for the editable filter on both sides, after register.
+     * It must work without a player, server, world or loaded tile. Runtime providers
+     * still need to reject invalid data read from externally edited quest files. */
+    public static void textFilter(String id, Predicate<String> accepts, String problem) {
+        Objective rule = Objects.requireNonNull(RULES.get(id), id);
+        if (rule.picker != Picker.TEXT || rule.textError != null)
+            throw new IllegalStateException("Unexpected text filter for " + id);
+        if (problem == null || problem.trim().isEmpty()) throw new IllegalArgumentException("Missing filter hint");
+        rule.accepts = Objects.requireNonNull(accepts);
+        rule.textError = problem;
+    }
+
+    public String textProblem(String filter) {
+        return textError == null || accepts.test(filter) ? "" : textError;
+    }
+
     public boolean accepts(String filter) { return accepts.test(filter); }
 
     public static Objective get(String id) { return RULES.getOrDefault(id, DEFAULT); }

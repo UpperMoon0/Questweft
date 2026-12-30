@@ -350,7 +350,13 @@ public class Bakery {
         MinecraftServer server = FMLCommonHandler.instance().getMinecraftServerInstance();
         try {
             server.getWorld(0).resetUpdateEntityTick();
-            if (++tick == 1) setup(server);
+            if (++tick == 1) {
+                setup(server);
+                check(EditorDraft.problem("bakerytest:smelting","minecraft:iron_ore").isEmpty()
+                        && EditorDraft.problem("bakerytest:smelting","minecraft:stone").contains("iron ore"),
+                        "custom editor predicate");
+                System.out.println("BAKERY FILTER stone=refused iron_ore=accepted");
+            }
             if (reload) {
                 data(team,16).submitTask(a, ItemStack.EMPTY);
                 if (tick == 20) {

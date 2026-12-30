@@ -84,10 +84,10 @@ public final class EditorDraft {
             if (filter.isEmpty()) return key.endsWith(":gas_stored") ? "" : "Choose a registered gas";
             return !rule.hasChoices() || rule.options().containsKey(filter) ? "" : "Choose a registered gas";
         }
-        if (rule.picker == Objective.Picker.TEXT) return "";
+        if (rule.picker == Objective.Picker.TEXT) return rule.textProblem(filter);
         if (rule.picker == Objective.Picker.DISK)
             return rule.accepts(filter) ? "" : "Choose a storage disk and tier";
-        if (filter.isEmpty()) return key.endsWith(":item_stock") ? "Choose an item" : "";
+        if (filter.isEmpty()) return key.endsWith(":item_stock") || key.equals("questweft_ae2:patterns") ? "Choose an item" : "";
         if (!filter.matches("[a-z0-9_.-]+:[a-z0-9_./-]+") || filter.equals("minecraft:air"))
             return "Check the resource filter";
         ResourceLocation id = new ResourceLocation(filter);

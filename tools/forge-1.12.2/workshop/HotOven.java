@@ -24,6 +24,7 @@ public final class HotOven {
                     return oven.isBurning() && !oven.getStackInSlot(0).isEmpty()
                             && filter.equals(String.valueOf(oven.getStackInSlot(0).getItem().getRegistryName()));
                 }, tile -> tile, Objective.Picker.TEXT);
+        Objective.textFilter(ID, "minecraft:iron_ore"::equals, "Choose iron ore for the bakery oven");
         Objective.choices(ID, () -> Collections.singletonMap("minecraft:iron_ore",
                 new TextComponentTranslation("tile.oreIron.name").getFormattedText()));
         Objective.presentation(ID, n -> new TextComponentTranslation("bakerytest.ovens", n).getFormattedText());

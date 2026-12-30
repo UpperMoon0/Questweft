@@ -1,0 +1,14 @@
+623fc574f0227fec6cc9e26c3879a605f9b4499c0078ff085291901a5495a6ac  mods/ftb-library-237167.jar
+3f6a674ac0d8678fd0b127e6930199f32848fe47d1689e44c72976bfb24c7385  mods/ftb-quests-289412.jar
+cdffbb810f75db50afce9681374f0604e4c1ed2dcfe768cff5b4e17d5384166b  mods/item-filters-309674.jar
+22531c40adb1ac263c80a53137fdff6a9d7a32f5ee79a0a2b793c594f4cbc512  mods/kubejs-238086-3052392.jar
+ecfcdc536386d42c4da548ce9a3c46946cbb08a38f3969a6055cb26d1b481aa8  mods/questweft-forge-1.12.2-0.0.1.jar
+90e6b3eb537a710b878e10fc5da0c0a90d43b466d6fa33a18a1098beb7c0ffcc  mods/workshop.jar
+BAKERY SCRIPT PASS
+[04:52:23] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:358]: BAKERY FILTER stone=refused iron_ore=accepted
+BAKERY CALLBACK COMMIT
+[04:52:23] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:scriptCommit:253]: BAKERY recipe script=true physical=3 credit=3 rival=0
+[04:52:32] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:426]: BAKERY PASS play players=2 bread=2,2 xp=7,7
+BAKERY SCRIPT PASS
+[04:53:24] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:358]: BAKERY FILTER stone=refused iron_ore=accepted
+[04:53:44] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:426]: BAKERY PASS reload players=2 bread=2,2 xp=7,7
