@@ -9,6 +9,7 @@ import sys
 import time
 import uuid
 
+soak = sys.argv[4:] == ['--soak']
 template, build, root = (Path(p).resolve() for p in sys.argv[1:4])
 if 'eula=true' not in (template / 'eula.txt').read_text().splitlines():
     raise ValueError('An EULA-accepted disposable server template is required')
@@ -83,12 +84,12 @@ def client(name):
 
 
 def finish(process):
-    if process.wait(90) != 0:
+    if process.wait(420 if soak else 90) != 0:
         raise RuntimeError('Unexpected exit ' + str(process.returncode))
 
 
 def launch(path, count, sequence):
-    return start(path, path.name, ['-Xmx2304m', '-Dweft.teams=' + str(count), '-Dweft.run=' + str(sequence),
+    return start(path, path.name, ['-Xmx2304m', '-Dweft.soak=' + str(soak).lower(), '-Dweft.teams=' + str(count), '-Dweft.run=' + str(sequence),
                                    '-jar', 'forge-1.16.5-36.2.42.jar', 'nogui'])
 
 
@@ -99,7 +100,7 @@ try:
     if seed.wait(240) != 0 or 'WEFT_SEED_READY' not in (root / 'seed.log').read_text():
         raise RuntimeError('Seed failed')
     print('Seed ready', round(time.monotonic() - started, 1))
-    for i, name in enumerate(['off-1', 'one-1', 'overlap-1', 'overlap-2', 'one-2', 'off-2'], 1):
+    for i, name in enumerate(['overlap-1'] if soak else ['off-1', 'one-1', 'overlap-1', 'overlap-2', 'one-2', 'off-2'], 1):
         path = root / name
         shutil.copytree(server, path, symlinks=True)
         count = ['off', 'one', 'overlap'].index(name.split('-')[0])

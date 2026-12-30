@@ -38,7 +38,8 @@ import java.util.*;
 @Mod.EventBusSubscriber(modid = "questweft")
 public final class PacketLoad {
     private static final BlockPos MILL = new BlockPos(1605, 100, 1605), FACTORY = MILL.east(3), BARREL = MILL.south(2);
-    private static final int BASE = 10, BEGIN = BASE + 40, END = BEGIN + 440, COOL = END + 160;
+    private static final boolean SOAK = Boolean.getBoolean("weft.soak");
+    private static final int BASE = 10, BEGIN = BASE + 40, END = BEGIN + (SOAK ? 3600 : 440), COOL = END + 160;
     private final int teams = Integer.getInteger("weft.teams", -1);
     private final List<ServerPlayerEntity> players = new ArrayList<>();
     private final List<TeamData> data = new ArrayList<>();
@@ -50,6 +51,18 @@ public final class PacketLoad {
     private final StringBuilder trace = new StringBuilder("sample,server_tick,epoch_ms,vanilla_ns,io_ns,gravel,iron,owner_mill,owner_factory,rival\n");
     private int t, last, sample, subscriptions, polls, retained;
     private long start, epoch, io;
+    private final com.sun.management.ThreadMXBean clock =
+            (com.sun.management.ThreadMXBean) java.lang.management.ManagementFactory.getThreadMXBean();
+    private final List<java.lang.management.GarbageCollectorMXBean> collectors =
+            java.lang.management.ManagementFactory.getGarbageCollectorMXBeans();
+    private final StringBuilder profile = new StringBuilder("sample,cpu_ns,allocated_bytes,gc_ms\n");
+    private long cpu, allocated, gc;
+
+    private long collectorMillis() {
+        long total = 0;
+        for (int i = 0; i < collectors.size(); i++) total += collectors.get(i).getCollectionTime();
+        return total;
+    }
     private String phase;
     private boolean done, waiting;
     private int loading, settling;
@@ -141,13 +154,14 @@ public final class PacketLoad {
         Task task = TaskType.createTask(quest, type);
         task.id = id;
         CompoundNBT tag = new CompoundNBT();
-        tag.putString("scope", "AREA");
+        boolean grid = type.endsWith(":online");
+        tag.putString("scope", grid ? "LINKED" : "AREA");
         tag.putString("dimension", "minecraft:overworld");
         tag.putString("corners", "1600 99 1600 1615 102 1615");
         tag.putString("filter", filter);
         tag.putLong("count", 100000);
-        tag.putLong("threshold", 100000);
-        tag.putInt("duration", 600);
+        tag.putLong("threshold", grid ? 1 : 100000);
+        tag.putInt("duration", grid ? 7200 : 600);
         task.readData(tag);
         task.onCreated();
         return task;
@@ -164,8 +178,10 @@ public final class PacketLoad {
         gravel = task(server, quest, 0x752003, "questweft_create:milling", "");
         iron = task(server, quest, 0x752004, "questweft_mekanism:factory_processing", "");
         for (int i = 0; i < 16; i++)
-            scans.add(task(server, quest, 0x752100 + i, "questweft:infrastructure",
-                    i % 2 == 0 ? "create:millstone" : "mekanism:basic_smelting_factory"));
+            scans.add(task(server, quest, 0x752100 + i,
+                    SOAK && i >= 12 ? (i % 2 == 0 ? "questweft_ae2:online" : "questweft_refined_storage:online")
+                            : "questweft:infrastructure",
+                    SOAK && i >= 12 ? "" : i % 2 == 0 ? "create:millstone" : "mekanism:basic_smelting_factory"));
         file.refreshIDMap();
         file.save();
     }
@@ -188,7 +204,22 @@ public final class PacketLoad {
             link("add", 0, level.getBlockEntity(MILL));
             link("add", 0, level.getBlockEntity(FACTORY));
         }
+        if (SOAK) {
+            BlockPos me = MILL.south(5), rs = FACTORY.south(5);
+            place(level, me, "appliedenergistics2:drive");
+            place(level, me.west(), "appliedenergistics2:creative_energy_cell");
+            place(level, me.east(), "appliedenergistics2:controller");
+            place(level, rs, "refinedstorage:disk_drive");
+            place(level, rs.east(), "refinedstorage:creative_controller");
+            link("add", 0, level.getBlockEntity(me));
+            link("add", 0, level.getBlockEntity(rs));
+        }
         if (teams == 2) link("add", 1, level.getBlockEntity(BARREL));
+    }
+
+    private static void place(ServerWorld level, BlockPos pos, String id) {
+        level.setBlockAndUpdate(pos, Objects.requireNonNull(net.minecraftforge.registries.ForgeRegistries.BLOCKS
+                .getValue(new net.minecraft.util.ResourceLocation(id))).defaultBlockState());
     }
 
     private void pre(MinecraftServer server) {
@@ -211,6 +242,11 @@ public final class PacketLoad {
             }
             if (t >= END && t < COOL) return;
             if (t == 0 || t == BASE || t == COOL) drain(0);
+            if (SOAK) {
+                cpu = clock.getCurrentThreadCpuTime();
+                allocated = clock.getThreadAllocatedBytes(Thread.currentThread().getId());
+                gc = collectorMillis();
+            }
             epoch = System.currentTimeMillis();
             start = System.nanoTime();
             io = 0;
@@ -221,16 +257,17 @@ public final class PacketLoad {
                 TileEntityFactory<?> factory = (TileEntityFactory<?>) level.getBlockEntity(FACTORY);
                 if (t == BEGIN) {
                     check(mill.getSpeed() != 0, "Mill stopped");
-                    mill.inputInv.setStackInSlot(0, new ItemStack(Items.COBBLESTONE, 4));
+                    mill.inputInv.setStackInSlot(0, new ItemStack(Items.COBBLESTONE, SOAK ? 32 : 4));
                     if (factory.isSorting()) factory.toggleSorting();
                     factory.getInventorySlots(null).stream().filter(FactoryInputInventorySlot.class::isInstance)
-                            .limit(2).forEach(slot -> slot.setStack(new ItemStack(Items.IRON_ORE, 4)));
+                            .limit(2).forEach(slot -> slot.setStack(new ItemStack(Items.IRON_ORE, SOAK ? 32 : 4)));
                 }
                 mekanism.api.energy.IEnergyContainer energy = factory.getEnergyContainer();
                 energy.setEnergy(energy.getMaxEnergy());
-                if (t == BEGIN + 220 || t == BEGIN + 330) {
+                int offset = (t - BEGIN) % 1200;
+                if (offset == 220 || offset == 330) {
                     long begin = System.nanoTime();
-                    if (t == BEGIN + 220) {
+                    if (offset == 220) {
                         phase = "save";
                         ServerQuestFile.INSTANCE.saveNow();
                         server.saveAllChunks(true, true, true);
@@ -268,6 +305,12 @@ public final class PacketLoad {
         if (t >= END && t < COOL) { t++; return; }
         ServerWorld level = server.overworld();
         long elapsed = System.nanoTime() - start;
+        if (SOAK) {
+            long used = clock.getCurrentThreadCpuTime() - cpu;
+            long bytes = clock.getThreadAllocatedBytes(Thread.currentThread().getId()) - allocated;
+            profile.append(sample + 1).append(',').append(used).append(',').append(bytes).append(',')
+                    .append(collectorMillis() - gc).append('\n');
+        }
         try {
             subscriptions = entries("current");
             polls = entries("readings");
@@ -299,6 +342,11 @@ public final class PacketLoad {
             check(rival == 0 && x == (teams > 0 ? stone : 0) && y == (teams > 0 ? ingots : 0),
                     "Incorrect credit tick=" + t + " physical=" + stone + "/" + ingots + " credit=" + x + "/" + y + " rival=" + rival);
             if (t == END - 1) {
+                if (SOAK) for (int i = 12; i < 16; i++) {
+                    long uptime = data.get(0).getProgress(scans.get(i));
+                    check(uptime >= 3400 && data.get(1).getProgress(scans.get(i)) == 0, "Grid isolation " + i + " " + uptime);
+                    System.out.println("WEFT_GRID " + scans.get(i).getType().id + " ticks=" + uptime + " rival=0");
+                }
                 check(stone > 0 && ingots > 0, "Insufficient real output");
                 System.out.printf("WEFT_TOTAL %d %d %d %d %d%n", stone, ingots, x, y, rival);
             }
@@ -319,6 +367,7 @@ public final class PacketLoad {
         if (++t == COOL + 10) {
             done = true;
             try {
+                if (SOAK) Files.write(Paths.get("profile.csv"), profile.toString().getBytes(StandardCharsets.UTF_8));
                 Files.write(Paths.get("samples.csv"), csv.toString().getBytes(StandardCharsets.UTF_8));
                 Files.write(Paths.get("packets.csv"), packets.toString().getBytes(StandardCharsets.UTF_8));
                 Files.write(Paths.get("payloads.csv"), payloads.toString().getBytes(StandardCharsets.UTF_8));

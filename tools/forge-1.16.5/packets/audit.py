@@ -28,6 +28,9 @@ def capture(root, target):
         out.mkdir()
         for file in ('samples.csv', 'trace.csv', 'packets.csv', 'payloads.csv'):
             shutil.copy(root / name / file, out / file)
+        for file in ('profile.csv', 'scheduler.csv'):
+            if (root / name / file).is_file():
+                shutil.copy(root / name / file, out)
         lines = (root / (name + '.log')).read_text().splitlines()
         (out / 'events.txt').write_text(''.join(line + '\n' for line in lines if
             'WEFT_' in line or ' joined the game' in line or 'UUID of player Weft' in line))
@@ -38,25 +41,27 @@ def rows(path):
         return list(csv.DictReader(f))
 
 
-def audit(path):
+def audit(path, soak=False):
+    length = 3660 if soak else 500
     teams = ['off', 'one', 'overlap'].index(path.name.split('-')[0])
     events = (path / 'events.txt').read_text()
     assert 'WEFT_LOAD_COMPLETE ' + str(teams) in events
     assert 'WEFT_CHUNK_READY ' in events
-    assert 'WEFT_TOTAL 1 4 ' + ('1 4 0' if teams else '0 0 0') in events
+    if not soak:
+        assert 'WEFT_TOTAL 1 4 ' + ('1 4 0' if teams else '0 0 0') in events
     for player in PLAYERS:
         assert events.count(player + ' joined the game') == 1
     samples = rows(path / 'samples.csv')
     trace = rows(path / 'trace.csv')
     packets = rows(path / 'packets.csv')
     payloads = rows(path / 'payloads.csv')
-    assert len(samples) == len(trace) == 500 and len(packets) == 1000
+    assert len(samples) == len(trace) == length and len(packets) == length * 2
     counts, custom, channels = {}, Counter(), Counter()
     totals = {p: Counter() for p in PLAYERS}
     phases = {}
     for p in packets:
         player, tick = p['player'], int(p['tick'])
-        assert 1 <= tick <= 500 and player in PLAYERS
+        assert 1 <= tick <= length and player in PLAYERS
         for direction in DIRECTIONS:
             key = tick, player, direction
             assert key not in counts and int(p[direction]) >= 0
@@ -75,13 +80,18 @@ def audit(path):
     polls = Counter()
     for i, (sample, reading) in enumerate(zip(samples, trace), 1):
         assert int(sample['tick']) == int(reading['sample']) == i
-        phase = ('baseline' if i <= 10 else 'warmup' if i <= 50 else 'cooldown' if i > 490
-                 else 'save' if i == 271 else 'reload' if i == 381 else 'steady')
+        assert int(sample['elapsed_ns']) > 0 and int(reading['io_ns']) >= 0
+        if i > 1:
+            assert int(reading['server_tick']) > int(trace[i - 2]['server_tick'])
+        phase = ('baseline' if i <= 10 else 'warmup' if i <= 50 else 'cooldown' if i > length - 10
+                 else 'save' if i % 1200 == 271 else 'reload' if i % 1200 == 381 else 'steady')
         assert sample['phase'] == phase and int(sample['players']) == 2
+        assert (int(reading['io_ns']) > 0) == (phase in ('save', 'reload'))
+        assert int(reading['io_ns']) <= int(sample['elapsed_ns'])
         by_direction = {d: sum(counts[i, p, d] for p in PLAYERS) for d in DIRECTIONS}
         assert int(sample['packets']) == sum(by_direction.values())
         phases.setdefault(phase, Counter()).update(by_direction)
-        active = 10 < i <= 490
+        active = 10 < i <= length - 10
         assert int(sample['teams']) == teams * active
         assert int(sample['subscriptions']) == 16 * teams * active
         polls[int(sample['polls'])] += 1
@@ -96,14 +106,35 @@ def audit(path):
             assert int(reading['owner_factory']) == physical[1] * bool(teams)
             assert int(sample['output']) == sum(physical) - (sum(outputs[-1]) if outputs else 0)
             outputs.append(physical)
-    assert outputs[-1] == (1, 4)
-    assert polls == (Counter({0: 20, 2 * teams + 2: 480}) if teams else Counter({0: 500}))
+    if soak:
+        import re
+        grids = re.findall(r'WEFT_GRID (\S+) ticks=(\d+) rival=0', events)
+        assert Counter(k for k,n in grids if 3400 <= int(n) <= 3640) == Counter({
+            'questweft_ae2:online': 2, 'questweft_refined_storage:online': 2})
+        if (path/'profile.csv').exists():
+            profile = rows(path/'profile.csv')
+            assert len(profile) == length and set(profile[0]) == {'sample', 'cpu_ns', 'allocated_bytes', 'gc_ms'}
+            assert any(int(row['cpu_ns']) > 0 and int(row['allocated_bytes']) > 0 for row in profile)
+            for i,row in enumerate(profile, 1):
+                assert int(row['sample']) == i and all(int(n) >= 0 for n in row.values())
+        a, b = outputs[-1]
+        assert a > 0 and b > 0 and f'WEFT_TOTAL {a} {b} {a} {b} 0' in events
+        assert polls[0] == 20 and max(polls) <= 12
+        assert all(int(s['polls']) == 12 for s in samples if s['phase'] == 'steady')
+        assert [int(s['tick']) for s in samples if s['heap_after_gc_bytes']] == [length - 10, length]
+    else:
+        assert outputs[-1] == (1, 4)
+        assert polls == (Counter({0: 20, 2 * teams + 2: 480}) if teams else Counter({0: 500}))
     return outputs, dict(players=totals, phases=phases, custom=channels, ticks_by_polls=polls, output=outputs[-1])
 
 
 if __name__ == '__main__':
     if not __debug__:
         raise SystemExit('Assertions required')
+    soak = '--soak' in sys.argv
+    if soak:
+        sys.argv.remove('--soak')
+        RUNS = ('overlap-1',)
     target = Path(sys.argv[-1])
     if len(sys.argv) == 3:
         capture(Path(sys.argv[1]), target)
@@ -114,7 +145,7 @@ if __name__ == '__main__':
     results = {}
     expected = None
     for name in RUNS:
-        output, results[name] = audit(target / name)
+        output, results[name] = audit(target / name, soak)
         if expected is None:
             expected = output
         assert output == expected, name
