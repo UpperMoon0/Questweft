@@ -6,9 +6,13 @@ From the Questweft checkout, use the normal Gradle JVM and a Java 8 toolchain fo
 
 ```bash
 fixture=tools/forge-1.16.5/receipts
-bash "$fixture/build.sh" /tmp/receipt-build -Porg.gradle.java.installations.paths="$JDK8"
+work=$(mktemp -d)
+mkdir "$work/gradle"
+cp gradle/release.gradle "$work/gradle/"
+cp LICENSE "$work/"
+bash "$fixture/build.sh" "$work/forge-1.16.5" -Porg.gradle.java.installations.paths="$JDK8"
 PATH="$JDK8/bin:$PATH" bash "$fixture/run.sh" /path/to/server \
-    /tmp/receipt-build/disposable-only.jar /tmp/receipt-results
+    "$work/forge-1.16.5/disposable-only.jar" /tmp/receipt-results
 python3 -B "$fixture/verify.py" /tmp/receipt-results/world-*
 ```
 
@@ -40,7 +44,7 @@ The [original nine cases](results.txt) ran against the payment implementation in
 
 ```bash
 PATH="$JDK8/bin:$PATH" bash "$fixture/run.sh" /path/to/server \
-    /tmp/receipt-build/disposable-only.jar /tmp/receipt-auto auto claim mismatch
+    "$work/forge-1.16.5/disposable-only.jar" /tmp/receipt-auto auto claim mismatch
 python3 -B "$fixture/verify.py" /tmp/receipt-auto/world-*
 ```
 

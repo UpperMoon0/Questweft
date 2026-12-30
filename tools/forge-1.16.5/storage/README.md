@@ -7,6 +7,9 @@ Run from the core repository with a Gradle-compatible build JDK and a Java 8 too
 ```sh
 fixture=tools/forge-1.16.5/storage
 work=$(mktemp -d)
+mkdir "$work/gradle"
+cp gradle/release.gradle "$work/gradle/"
+cp LICENSE "$work/"
 bash "$fixture/build.sh" "$work/build" -Porg.gradle.java.installations.paths="$JAVA8"
 for provider in ae2 rs both; do
     JAVA_TOOL_OPTIONS=-Dweft.keepTicket=true PATH="$JAVA8/bin:$PATH" bash "$fixture/run.sh" "$server" "$work/build/disposable-only.jar" "$work/$provider" "$provider"

@@ -10,7 +10,7 @@ Accounting took 0.483 ms at p99 and 24.180 ms at maximum. No accounting tick exc
 
 ## Connected measurements
 
-Both runs used the Forge 36.2.42 test setup with [pinned dependencies](../editor.md), Corretto 8u514 and MIT 0.0.1 modules. The instrumented core was built from the working tree based on ec06bb7. These runs preceded the final receipt and adapter review fixes. [First hashes](soak/sha256.json) and [profiled hashes](profiled/sha256.json) identify the actual server and client mods. The Cloud host reported an AMD EPYC 9V45 with a four-CPU quota and 16 GiB memory limit. The dedicated server and two software-rendered, mapped clients each used a 2,304 MiB maximum heap, two active processors and tiered compilation capped at level 1. Other builds and JVMs shared the quota.
+Both runs used the Forge 36.2.42 test setup with [pinned dependencies](../editor.md), Corretto 8u514 and MIT 0.0.1 modules. The instrumented core was built from the working tree based on the Forge 1.16.5 sources in 2c4cfa2. These runs preceded the final receipt and adapter review fixes. [First hashes](soak/sha256.json) and [profiled hashes](profiled/sha256.json) identify the actual server and client mods. The Cloud host reported an AMD EPYC 9V45 with a four-CPU quota and 16 GiB memory limit. The dedicated server and two software-rendered, mapped clients each used a 2,304 MiB maximum heap, two active processors and tiered compilation capped at level 1. Other builds and JVMs shared the quota.
 
 The deterministic offline players WeftA and WeftB joined over loopback. The script held both teams locked before and after the workload. Each active team submitted 12 overlapping area tasks and four linked network tasks each tick. A motor drove a Create millstone, and the fixture supplied energy directly to two Mekanism smelting lanes. Powered AE2 and Refined Storage grids each had a drive and controller. The players stayed near spawn. For each run the test measured 10 baseline ticks, 40 warmup ticks, 3,600 workload ticks and 10 cooldown ticks. The chunk startup wait and 160-tick release interval are outside the sample. The six explicit save and reload ticks are excluded from the steady percentiles.
 
@@ -39,6 +39,9 @@ From the repository root set JAVA8 to a Java 8 JDK and follow the [packet fixtur
 ```sh
 tools=tools/forge-1.16.5
 work=$(mktemp -d)
+mkdir "$work/gradle"
+cp gradle/release.gradle "$work/gradle/"
+cp LICENSE "$work/"
 python3 -B "$tools/capacity/profile.py"
 bash "$tools/packets/build.sh" "$work/build" -Porg.gradle.java.installations.paths="$JAVA8" --offline
 xvfb-run -a -s '-screen 0 1600x1000x24 -nolisten tcp' python3 -Bu "$tools/packets/run.py" "$SERVER" "$work/build" "$work/run" --soak

@@ -5,6 +5,9 @@ Use Java 8 for Minecraft, a Gradle-compatible build JVM, cached 1.16.5 assets, a
 ```sh
 fixture=tools/forge-1.16.5/loopback
 work=$(mktemp -d)
+mkdir "$work/gradle"
+cp gradle/release.gradle "$work/gradle/"
+cp LICENSE "$work/"
 bash "$fixture/build.sh" "$work/build" -Porg.gradle.java.installations.paths="$JAVA8"
 JAVA8="$JAVA8" python3 -u "$fixture/run.py" "$server" "$work/build" "$work/results"
 python3 "$fixture/audit.py" "$work/results"

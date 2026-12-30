@@ -7,6 +7,9 @@ Run on a private Linux display with an available loopback port 25693. The server
 ```sh
 f=tools/forge-1.16.5/packets
 d=$(mktemp -d)
+mkdir "$d/gradle"
+cp gradle/release.gradle "$d/gradle/"
+cp LICENSE "$d/"
 bash "$f/build.sh" "$d/export" -Porg.gradle.java.installations.paths="$JAVA8"
 python3 -u "$f/run.py" "$SERVER" "$d/export" "$d/results"
 python3 -B "$f/audit.py" "$d/results" "$d/evidence" > "$d/summary.json"

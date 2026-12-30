@@ -1,0 +1,30 @@
+# Installed Forge 1.16.5 server checks for #6 and #8
+
+Use [the regular import instructions](../../../../forge-1.16.5/examples/README.md) for a pack. The [test runner](../../../../tools/forge-1.16.5/installed/run.py) creates a fresh, offline, loopback-only server with a flat world. It copies the five reobfuscated MIT 0.0.1 JARs into an empty mods folder together with ten upstream mods. It checks the manifest versions, licenses and exclusion of the test classes. There are no instrumentation mods, acceptance classes on the classpath, scripts in the server, or injected server hooks for this test.
+
+The [mod hashes](mods.sha256) identify the installed binaries. The server used Corretto 8u514 with a 2 GiB heap, Minecraft 1.16.5 and Forge 36.2.42. See the [pinned dependency versions](../editor.md). The upstream integrations used Create 0.3.2g, Mekanism 10.1.2.457, AE2 8.4.7 and Refined Storage 1.9.18. Optional Mekanism Generators and KubeJS were absent.
+
+## What the check covers
+
+The runner copies both core chapters and the four adapter chapters into the same configuration directory. The [source hashes](sources.sha256) correspond to the files in [sources](sources). To exercise FTB Quests' own serializer the runner starts this disposable configuration with an empty version 12 data file. In FTB Quests 1605.3.7-build.199, QuestFile.readDataFull marks a differing file version for save. ServerQuestFile.saveNow calls writeDataFull for a pending save. The runner checks that data.snbt advances to version 13. This deliberate trigger is specific to the test. Do not change a production world's format number.
+
+On each boot the runner waits for readiness, lists open receipts through the server console, issues `save-all flush`, sends `stop` and waits for a clean process exit. The second process uses the same files and world. No player joined either boot. The [standalone audit](../../../../tools/forge-1.16.5/installed/audit.py) compares the original and saved chapters by task ID, quest ID, chapter ID, task type and every explicitly supplied task setting. FTB may add defaults and reformat SNBT on the first write. The audit also compares the saved chapter bytes across boots.
+
+## Results
+
+The [first boot](initial.txt) and [fresh JVM](restart.txt) both listed all 15 mod JARs and loaded one chapter group, six chapters and 26 quests. All six chapters changed on the initial migration. [First save](initial) and [second save](restart) matched byte for byte. All 60 object IDs, 28 task type assignments and explicit task settings survived. Both boots reported zero open receipts and acknowledged the save. The one error on each boot came from Minecraft's DimensionGeneratorSettings parsing an empty flat-world preset. Both servers still initialized the world. This test does not validate the terrain preset.
+
+## Reproduce
+
+Build all five Forge 1.16.5 projects from adjacent checkouts against the matching core. Set JAVA8 to the JDK home and SERVER to a Forge server template containing the pinned upstream mods, libraries, the server JARs, an accepted EULA and no world. Choose a fresh output path. Run from the core repository root with Bash.
+
+```sh
+tools=tools/forge-1.16.5/installed
+work=$(mktemp -d)
+python3 -Bu "$tools/run.py" "$SERVER" "$work/check" \
+  forge-1.16.5/build/libs/*0.0.1.jar \
+  ../Questweft-{Create,Mekanism,AE2,Refined-Storage}/forge-1.16.5/build/libs/*0.0.1.jar
+python3 -B "$tools/audit.py" docs/evidence/1.16.5/installed
+```
+
+The last command works on the archived files with just this repository. Server deserialization and persistence do not establish gameplay completion, packaged-client rendering, integrated-world behavior, or a rollback guarantee. See the separate [workshop](../workshop/README.md), [two-client installation of One Minute Factory](../one-minute/README.md) and [provider removal matrix](../provider-matrix/README.md) for instrumented checks.

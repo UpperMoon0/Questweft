@@ -1,0 +1,131 @@
+{
+	id: "0000000000763100"
+	group: ""
+	order_index: 0
+	filename: "0000000000763100"
+	title: "Create workshop"
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			title: "Moving water"
+			x: 0.0d
+			y: 0.0d
+			description: ["Link the mechanical pump between two tanks. Supply water and turn the pump toward the empty tank."]
+			id: "0000000000763101"
+			tasks: [{
+				id: "0000000000763110"
+				type: "questweft_create:fluid_throughput"
+				scope: "LINKED"
+				aggregation: "SUM"
+				dimension: ""
+				radius: 16
+				corners: ""
+				renew: false
+				window: 0
+				sustain: 0
+				batches: 1
+				consecutive: false
+				best: false
+				recipe: ""
+				input: ""
+				output: "minecraft:water"
+				count: 1200L
+			}]
+		}
+		{
+			title: "From stone to gravel"
+			x: 2.0d
+			y: 0.0d
+			description: ["Link a powered millstone. Mill two cobblestone and keep both gravel outputs."]
+			id: "0000000000763102"
+			tasks: [
+				{
+					id: "0000000000763111"
+					type: "questweft_create:milling"
+					scope: "LINKED"
+					aggregation: "SUM"
+					dimension: ""
+					radius: 16
+					corners: ""
+					renew: false
+					window: 0
+					sustain: 0
+					batches: 1
+					consecutive: false
+					best: false
+					recipe: ""
+					input: ""
+					output: ""
+					count: 2L
+				}
+				{
+					id: "0000000000763112"
+					type: "questweft:item_production"
+					scope: "LINKED"
+					aggregation: "SUM"
+					dimension: ""
+					radius: 16
+					corners: ""
+					renew: false
+					window: 0
+					sustain: 0
+					batches: 1
+					consecutive: false
+					best: false
+					recipe: ""
+					input: ""
+					output: "minecraft:gravel"
+					count: 2L
+				}
+			]
+		}
+		{
+			title: "Six shafts"
+			x: 4.0d
+			y: 0.0d
+			description: ["Link an upward-facing mechanical saw, set its filter to shafts and insert one andesite alloy."]
+			id: "0000000000763103"
+			tasks: [
+				{
+					id: "0000000000763113"
+					type: "questweft_create:cutting"
+					scope: "LINKED"
+					aggregation: "SUM"
+					dimension: ""
+					radius: 16
+					corners: ""
+					renew: false
+					window: 0
+					sustain: 0
+					batches: 1
+					consecutive: false
+					best: false
+					recipe: ""
+					input: ""
+					output: "create:shaft"
+					count: 1L
+				}
+				{
+					id: "0000000000763114"
+					type: "questweft:item_production"
+					scope: "LINKED"
+					aggregation: "SUM"
+					dimension: ""
+					radius: 16
+					corners: ""
+					renew: false
+					window: 0
+					sustain: 0
+					batches: 1
+					consecutive: false
+					best: false
+					recipe: ""
+					input: ""
+					output: "create:shaft"
+					count: 6L
+				}
+			]
+		}
+	]
+}
