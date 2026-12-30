@@ -168,6 +168,41 @@ public class Bakery {
                 + " linked=" + resolved + " longHold=" + data(team,16).progress);
     }
 
+    static long[] baseline = new long[4];
+    static void resources() {
+        net.minecraftforge.energy.EnergyStorage source = new net.minecraftforge.energy.EnergyStorage(200,200,200,200);
+        net.minecraftforge.energy.EnergyStorage output = new net.minecraftforge.energy.EnergyStorage(125);
+        for (int i=0;i<4;i++) baseline[i]=data(team,23+i).progress;
+        check(source.extractEnergy(100,true)==100 && source.getEnergyStored()==200,"simulation");
+        for (int i=0;i<2;i++) {
+            int supplied=source.extractEnergy(100,false);
+            int useful=output.receiveEnergy(75,false);
+            ItemStack cookie=left.decrStackSize(5,1);
+            check(cookie.getItem()==Items.COOKIE && cookie.getCount()==1,"delivery");
+            Object token=new Object();
+            for (int copy=0;copy<2;copy++) {
+                ResourceEvents.consumed(left,token,supplied);
+                ResourceEvents.generated(left,token,useful);
+                ResourceEvents.converted(left,token,useful,supplied);
+                ResourceEvents.delivered(left,token,cookie);
+            }
+        }
+        check(output.getEnergyStored()==125 && source.getEnergyStored()==0 && left.getStackInSlot(5).getCount()==1,"balances");
+        int[] delta={125,200,7500,2};
+        for (int i=0;i<4;i++) {
+            TaskData<?> entry=data(team,23+i);
+            check(entry.progress==baseline[i]+delta[i] && data(rival,23+i).progress==0,"delta "+i+" actual="+entry.progress+" prior="+baseline[i]);
+            NBTTagCompound tag=new NBTTagCompound();
+            entry.task.writeData(tag);
+            entry.task.readData(tag);
+            check(entry.progress==baseline[i]+delta[i],"unchanged "+i);
+            tag.setString("dimension","0");
+            entry.task.readData(tag);
+            check(entry.progress==0,"reset "+i);
+        }
+        System.out.println("BAKERY RESOURCES generated=125 consumed=200 peak=7500 surrendered=2 duplicate=0 rival=0 reset=0");
+    }
+
     static void fluid() {
         Object token = new Object();
         check(!Processing.surrender(left, "questweft:fluid_production", token, new ItemStack(Items.BREAD),
@@ -179,10 +214,14 @@ public class Bakery {
                     token, null, ItemStack.EMPTY, ItemStack.EMPTY, id, 1000);
             check(data(team,15).progress == 0, "invalid fluid " + id);
         }
-        ResourceEvents.fluidProduced(left, token, null, "water", 600);
+        net.minecraftforge.fluids.FluidTank tank=new net.minecraftforge.fluids.FluidTank(1000);
+        net.minecraftforge.fluids.FluidStack water=new net.minecraftforge.fluids.FluidStack(net.minecraftforge.fluids.FluidRegistry.WATER,600);
+        check(tank.fill(water,false)==600 && tank.getFluidAmount()==0,"simulated fill");
+        ResourceEvents.fluidProduced(left, token, null, "water", tank.fill(water,true));
         ResourceEvents.fluidProduced(left, token, null, "water", 600);
         check(data(team,15).progress == 600, "corrected fluid and duplicate");
-        ResourceEvents.fluidProduced(left, new Object(), null, "water", 400);
+        ResourceEvents.fluidProduced(left, new Object(), null, "water", tank.fill(water,true));
+        check(tank.getFluidAmount()==1000,"accepted volume");
         check(data(team,15).progress == 1000, "second fluid commit");
         System.out.println("BAKERY FLUID invalid=0 corrected=600 replay=600 next=1000");
     }
@@ -191,6 +230,27 @@ public class Bakery {
         for (FakePlayer player : new FakePlayer[]{a,c})
             check(player.experienceTotal == 7 && player.getHeldItemMainhand().getCount() == 2
                     && order.personalProgress(player) == 3, "player receipt " + player.getName());
+    }
+
+    public interface BakeListener {
+        void committed(TileEntityChest source, ItemStack input, ItemStack output, Object operation);
+    }
+    static BakeListener listener;
+    public static void onBake(BakeListener callback) { listener = callback; }
+
+    static void scriptCommit() {
+        boolean script = net.minecraftforge.fml.common.Loader.isModLoaded("kubejs");
+        check(script == (listener != null), "script registration");
+        check(data(team,22).progress==0, "no simulation credit");
+        left.setInventorySlotContents(4, new ItemStack(Items.WHEAT));
+        ItemStack input = left.decrStackSize(4,1);
+        check(input.getItem()==Items.WHEAT && left.getStackInSlot(4).isEmpty(), "recipe debit");
+        left.setInventorySlotContents(5,new ItemStack(Items.COOKIE,3));
+        ItemStack result = left.getStackInSlot(5).copy();
+        check(result.getCount()==3,"recipe output");
+        if (script) listener.committed(left,input,result,new Object());
+        check(data(team,22).progress==(script?3:0) && data(rival,22).progress==0,"script progress");
+        System.out.println("BAKERY recipe script="+script+" physical=3 credit="+data(team,22).progress+" rival=0");
     }
 
     static void partial() {
@@ -305,6 +365,8 @@ public class Bakery {
                 if (tick < 405) return;
                 furnace(server, false);
                 check(data(team,16).progress == 0, "cold reading");
+                check(data(team,22).progress==(net.minecraftforge.fml.common.Loader.isModLoaded("kubejs")?3:0)
+                        && data(rival,22).progress==0, "script restart");
                 server.getPlayerList().readPlayerDataFromFile(a);
                 server.getPlayerList().readPlayerDataFromFile(c);
                 verifyPayments((ProcessingTask)data(team,4).task);
@@ -312,6 +374,8 @@ public class Bakery {
                 for (int i : new int[]{1,2,5,7,16}) data(team,i).submitTask(a, ItemStack.EMPTY);
                 if (tick == 33) batches();
                 if (tick == 35) partial();
+                if (tick == 36) scriptCommit();
+                if (tick == 37) resources();
                 if (tick == 34) fluid();
                 if (tick == 31 || tick == 32) chains();
                 if (tick == 45) {

@@ -1,0 +1,17 @@
+623fc574f0227fec6cc9e26c3879a605f9b4499c0078ff085291901a5495a6ac  mods/ftb-library-237167.jar
+3f6a674ac0d8678fd0b127e6930199f32848fe47d1689e44c72976bfb24c7385  mods/ftb-quests-289412.jar
+cdffbb810f75db50afce9681374f0604e4c1ed2dcfe768cff5b4e17d5384166b  mods/item-filters-309674.jar
+254003758bca026a85630cf63e1df9b13ce7ee3db76abaf3abf5f48509551ad6  mods/questweft-forge-1.12.2-0.0.1.jar
+0863d9d36c638bef7b5d146f6736609ce096c34405c0b8038e144dbfc11a76cb  mods/workshop.jar
+[04:41:45] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:furnace:166]: BAKERY FURNACE reload=false tick=1 hot=false ingots=0 goal=0 rival=0 linked=true longHold=0
+[04:41:46] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:fluid:226]: BAKERY FLUID invalid=0 corrected=600 replay=600 next=1000
+[04:41:46] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:scriptCommit:253]: BAKERY recipe script=false physical=3 credit=0 rival=0
+[04:41:46] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:resources:203]: BAKERY RESOURCES generated=125 consumed=200 peak=7500 surrendered=2 duplicate=0 rival=0 reset=0
+[04:41:46] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:394]: BAKERY EDIT furnace hold and hopper reset on new dimension
+[04:41:55] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:furnace:166]: BAKERY FURNACE reload=false tick=220 hot=true ingots=1 goal=1 rival=0 linked=true longHold=200
+[04:41:55] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:420]: BAKERY PASS play players=2 bread=2,2 xp=7,7
+[04:42:54] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:furnace:166]: BAKERY FURNACE reload=true tick=1 hot=true ingots=1 goal=1 rival=0 linked=true longHold=200
+[04:42:55] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:furnace:166]: BAKERY FURNACE reload=true tick=20 hot=true ingots=1 goal=1 rival=0 linked=true longHold=20
+[04:43:04] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:furnace:166]: BAKERY FURNACE reload=true tick=205 hot=true ingots=2 goal=2 rival=0 linked=true longHold=200
+[04:43:14] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:furnace:166]: BAKERY FURNACE reload=true tick=405 hot=false ingots=2 goal=2 rival=0 linked=true longHold=0
+[04:43:14] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.Bakery:run:420]: BAKERY PASS reload players=2 bread=2,2 xp=7,7

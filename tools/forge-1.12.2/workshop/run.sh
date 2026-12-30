@@ -27,7 +27,7 @@ cd "$work"
 touch disposable-bakery
 printf '%s\n' server-ip=127.0.0.1 server-port=25590 online-mode=false level-name=world level-type=FLAT level-seed=1122 view-distance=3 generate-structures=false snooper-enabled=false > server.properties
 for phase in play reload; do
-  timeout 120 java -XX:TieredStopAtLevel=1 -Xmx1g -jar forge-*.jar nogui > "$phase.log" 2>&1 || { tail -45 "$phase.log"; exit 1; }
+  timeout 280 java -XX:TieredStopAtLevel=1 -Xmx1g -jar forge-*.jar nogui > "$phase.log" 2>&1 || { tail -45 "$phase.log"; exit 1; }
   grep "BAKERY PASS $phase" "$phase.log"
   if [[ -n ${KUBE:-} ]]; then grep "BAKERY SCRIPT PASS" "$phase.log"; fi
 done

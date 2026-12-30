@@ -6,3 +6,11 @@ var refused = false
 try { QuestweftEvents.units(0.5) } catch (e) { refused = true }
 if (!refused) throw "Fraction accepted"
 print("BAKERY SCRIPT PASS")
+// This fixture alone supplies a server-side callback after the chest recipe commits.
+var OvenTrial = Java.type("dev.nstut.questweft.Bakery")
+OvenTrial.onBake(function(source, input, output, token) {
+    var id = QuestweftEvents.recipe("bakery:biscuits")
+    QuestweftEvents.produced(source, token, id, input, output)
+    QuestweftEvents.produced(source, token, id, input, output)
+    print("BAKERY CALLBACK COMMIT")
+})
