@@ -15,8 +15,22 @@ final class EvidenceTypes {
         }
     }
 
+    static String fixedChemical(String key) {
+        switch (key) {
+            case "questweft_mekanism:sps_polonium_consumed": return "mekanism:polonium";
+            case "questweft_mekanism:sps_antimatter_produced": return "mekanism:antimatter";
+            default: return "";
+        }
+    }
+
+    static boolean incompatibleChemical(String key, String output) {
+        String fixed = fixedChemical(key);
+        return !fixed.isEmpty() && !output.isEmpty() && !fixed.equals(output);
+    }
+
     static boolean quantity(String key) {
         switch (key) {
+            case "questweft:chain_production":
             case "questweft:item_production":
             case "questweft:item_throughput":
             case "questweft:item_delivery":
@@ -37,8 +51,6 @@ final class EvidenceTypes {
         switch (key) {
             case "questweft:item_throughput":
             case "questweft:item_delivery":
-            case "questweft_ae2:accepted_output":
-            case "questweft_ae2:completed_job":
             case "questweft_create:mechanical_crafting":
             case "questweft_create:fluid_throughput":
             case "questweft_create:washing":

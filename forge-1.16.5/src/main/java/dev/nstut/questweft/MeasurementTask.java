@@ -73,7 +73,17 @@ public final class MeasurementTask extends Task {
     }
 
     @Override public TaskType getType() { return TaskTypes.TYPES.get(key); }
-    @Override public int autoSubmitOnPlayerTick() { return duration > 0 ? 1 : interval; }
+    @Override public int autoSubmitOnPlayerTick() {
+        if (duration > 0) return 1;
+        int selected = 0;
+        for (String tag : getTags()) {
+            if (!tag.startsWith("questweft_sample_")) continue;
+            String raw = tag.substring("questweft_sample_".length());
+            if (selected != 0 || !raw.matches("[1-9]|1[0-9]|20")) return interval;
+            selected = Integer.parseInt(raw);
+        }
+        return selected == 0 ? interval : selected;
+    }
     private Condition condition() { return new Condition(threshold, comparison, duration); }
     @Override public long getMaxProgress() { return condition().maximum(); }
 

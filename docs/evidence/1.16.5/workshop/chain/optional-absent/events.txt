@@ -1,0 +1,10 @@
+[05:06:55] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Workshop:migration:129]: LINKED_BATCH roundtrips=7 cadence=7 sustained=1
+[05:06:55] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Workshop:rollingEdit:94]: LINKED_BATCH bread=3 edit=0 apple=2 reset=0 restoredBread=0 rival=0
+[05:06:55] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Workshop:chain:65]: LINKED_BATCH log=1 intermediate=4 sticks=8 rival=0 duplicate=0 relink=0
+[05:06:55] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Workshop:tick:251]: LINKED_BATCH expired=0
+[05:06:55] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Workshop:tick:247]: WORKSHOP rival and distant owner refused, primary changed to barrel
+[05:06:58] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Workshop:tick:273]: WORKSHOP blocked cooking reset, first pass=3
+[05:07:02] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Workshop:tick:288]: WORKSHOP gross=6 physical=3 personal debit=3 xp=7 replay refused
+[05:07:20] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Workshop:tick:301]: WORKSHOP ingots=2 production=2 idle furnace inactive, compound=3 rival=0
+[05:08:05] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Workshop:tick:219]: LINKED_BATCH restart=8 rival=0
+[05:08:05] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Workshop:tick:220]: WORKSHOP restored all five tasks, primary barrel, rival zero

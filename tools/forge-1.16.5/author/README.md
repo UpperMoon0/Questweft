@@ -43,3 +43,9 @@ If the display stops after the author saved and before WeftB joined, wait for bo
 JAVA8="$JAVA8" python3 -u "$fixture/run.py" "$server" "$work/build" "$work/restarted" "$work/results"
 python3 "$fixture/audit.py" "$work/restarted" "$work/restarted-export"
 ~~~
+
+### Focused runs
+
+Use a fresh results directory per run. Append `--payment` for a blank chapter, one native three-bread hand-in, full restart and a second non-editor client's payment and duplicate operation. Run `python3 -B "$fixture/payment_audit.py" "$results" "$out"` with a new output directory to verify the two saved chapters, player inventory, FTB progress, operation ID and receipt checksum.
+
+Append `--selectors` instead for recipe, chemical, matrix block and extension policy fields. Put the separately built [policy example](../policy/Example.java) on both sides before building the fixture. The client needs a valid pack.mcmeta in that jar. For a historical provider without one, append a root resource containing `{"pack":{"pack_format":6,"description":"Legacy policy example"}}` to a disposable copy without recompiling its classes. Run `python3 -B "$fixture/selector_audit.py" "$results" "$out" "$original_example_jar"`. The audit compares provider class bytes, the four task IDs on both clients and server, the saved chapter at each shutdown and the screenshot dimensions.

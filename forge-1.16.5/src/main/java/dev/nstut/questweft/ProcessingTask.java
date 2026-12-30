@@ -256,6 +256,7 @@ public final class ProcessingTask extends Task {
             case "questweft:fluid_production": unit = "questweft.metric.questweft.fluid.unit"; break;
             case "questweft:energy_generation":
             case "questweft:energy_consumption": unit = "questweft.metric.questweft.energy.unit"; break;
+            case "questweft:chain_production":
             case "questweft:item_production":
             case "questweft:item_delivery":
             case "questweft_ae2:accepted_output":
@@ -264,6 +265,8 @@ public final class ProcessingTask extends Task {
         }
         list.add(new TranslationTextComponent("questweft.observe.rolling",
                 window, latest.value, Window.target(count, batches), new TranslationTextComponent(unit)));
+        if (best) list.add(new TranslationTextComponent("questweft.observe.best",
+                latest.progress, Window.target(count, batches), new TranslationTextComponent(unit)));
         if (sustain > 0) list.add(new net.minecraft.util.text.TranslationTextComponent("questweft.observe.rate_remaining",
                 Math.max(0L, sustain - Math.max(0L, latest.progress - 1L))));
         if (latest.value == 0) list.add(new net.minecraft.util.text.TranslationTextComponent("questweft.status.hint"));
@@ -319,7 +322,7 @@ public final class ProcessingTask extends Task {
 
     private boolean unsupported(String recipe, String input, String output) {
         return !recipe.isEmpty() && !allowsRecipe() || !input.isEmpty() && !allowsInput()
-                || !output.isEmpty() && !allowsOutput();
+                || !output.isEmpty() && !allowsOutput() || EvidenceTypes.incompatibleChemical(kind(), output);
     }
 
     private String countLabel() {
@@ -358,8 +361,13 @@ public final class ProcessingTask extends Task {
         return Quantity.efficiency(useful, supplied);
     }
 
+    static void chain(TileEntity destination, Object operation, ItemStack input, ItemStack result) {
+        dispatch(destination, ChainLinks.OUTPUT, operation, null, input, result, null, result.getCount(), null, null);
+    }
+
     public static void quantity(TileEntity source, ResourceLocation key, Object operation, ResourceLocation recipe,
                               ItemStack input, ItemStack output, String fluid, long amount) {
+        if (ChainLinks.OUTPUT.equals(key)) return;
         dispatch(source, key, operation, recipe, input, output, fluid, amount, null, null);
     }
 
@@ -449,12 +457,15 @@ public final class ProcessingTask extends Task {
         if (!personal()) group.addBool("renew", renew, v -> renew = v, false).setNameKey("questweft.editor.renew");
         boolean chemical = EvidenceTypes.chemical(kind());
         ConfigValue<String> recipeField = allowsRecipe() || !recipe.isEmpty()
-                ? group.addString("recipe", recipe, v -> recipe = v, "", null) : null;
+                ? group.add("recipe", allowsRecipe() && !kind().startsWith("questweft_refined_storage:")
+                        && !kind().startsWith("questweft_ae2:") ? IdSuggestions.field("recipes")
+                        : new dev.ftb.mods.ftblibrary.config.StringConfig(), recipe, v -> recipe = v, "") : null;
         if (recipeField != null) recipeField.setNameKey("questweft.editor.recipe");
         ConfigValue<String> inputField = allowsInput() || !input.isEmpty()
                 ? group.addString("input", input, v -> input = v, "", null) : null;
         if (inputField != null) inputField.setNameKey("questweft.editor.input");
-        ConfigValue<String> typed = !allowsOutput() && output.isEmpty() ? null : group.addString("output", output, v -> output = v, "", null);
+        ConfigValue<String> typed = !allowsOutput() && output.isEmpty() ? null : group.add("output", chemical ? IdSuggestions.field(kind())
+                        : new dev.ftb.mods.ftblibrary.config.StringConfig(), output, v -> output = v, "");
         if (typed != null) typed.setNameKey(exclusive ? "questweft.editor.payment"
                 : chemical ? "questweft.editor.chemical" : fluidFilter() ? "questweft.editor.fluid" : "questweft.editor.output");
         if (allowsInput())

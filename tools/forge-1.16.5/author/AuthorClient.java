@@ -75,6 +75,14 @@ public final class AuthorClient {
         if (++ticks % 100 == 0) System.out.println("AUTHOR_WAIT " + STAGE + " canEdit=" + file.self.getCanEdit()
                 + " quests=" + chapter.quests.size() + " sent=" + sent + " offline=" + offline + " powered=" + seen("powered")
                 + " hovered=" + hovered + " activated=" + seen("activated") + " live=" + live + " captures=" + captures);
+        if (seen("selectors")) {
+            selectors(mc, file, chapter);
+            return;
+        }
+        if (seen("payment")) {
+            payment(mc, file, chapter);
+            return;
+        }
         if (STAGE.equals("first")) {
             check(mc.getUser().getName().equals("WeftA"), "Expected author");
             if (!file.self.getCanEdit()) return;
@@ -157,6 +165,166 @@ public final class AuthorClient {
         if (captures.get() != METRIC.length * 2 + 2) return;
         System.out.println("AUTHOR_COMPLETE all nine restored tasks reached 1200/1200");
         mark("above");
+        done = true;
+    }
+
+    private static EditConfigScreen selectorEditor;
+    private static ConfigValue<?> selectorField;
+    private static int selectorStep;
+    private static boolean cancelChecked;
+
+    private static void selectors(Minecraft mc, ClientQuestFile file, Chapter chapter) throws Exception {
+        boolean first = STAGE.equals("first");
+        if (ticks < 120 || !seen(first ? "editor" : "reader") || first && !file.self.getCanEdit()) return;
+        if (!first || sent == TYPES.length) {
+            if (chapter.quests.size() < TYPES.length || first && treeImages.get() < 4) return;
+            for (Quest quest : chapter.quests) selected(quest.tasks.iterator().next(), first ? "echo" : "reader");
+            if (first) mark("authored");
+            else {
+                check(!file.self.getCanEdit(), "Editor permission");
+                mc.player.chat("/questweft highlight");
+                mc.player.chat("/weft_ack");
+            }
+            done = true;
+            return;
+        }
+        if (chapter.quests.size() != sent) return;
+        if (selectorStep == 0) {
+            TaskType type = TaskTypes.TYPES.get(new ResourceLocation(TYPES[sent]));
+            type.getGuiProvider().openCreationGui(() -> {}, new Quest(chapter), task -> {
+                selected(task, "send");
+                new CreateTaskAtMessage(chapter, sent * 2, 1, task).sendToServer();
+                sent++;
+            });
+            selectorEditor = (EditConfigScreen)screen();
+            ConfigGroup group = field(selectorEditor, "group", ConfigGroup.class);
+            String fieldName = sent == 0 ? "recipe" : "filter";
+            while (group.getValues().stream().noneMatch(v -> fieldName.equals(v.id)))
+                group = group.getGroups().iterator().next();
+            selectorField = value(group, fieldName);
+            if (sent == 3) {
+                edit(selectorEditor, selectorField, null, "odd");
+                check(EditorDraft.invalid(group), "Invalid provider setting accepted");
+                System.out.println("WEFT_SELECTOR invalid=blocked");
+            }
+            selectorStep++;
+        }
+        if (selectorStep == 1) {
+            selectorField.onClicked(MouseButton.LEFT, changed -> selectorEditor.openGui());
+            EditConfigFromStringScreen<?> overlay = (EditConfigFromStringScreen<?>)screen();
+            TextBox box = textBox(overlay);
+            box.setText("");
+            String query = new String[]{"minecraft:brea","mekanism:hydroge","induction_cas","pairs"}[sent];
+            for (char ch : query.toCharArray()) box.charTyped(ch, KeyModifiers.NONE);
+            check(box.getText().equals(query), "Keyboard input");
+            if (sent < 3) ((IdSuggestions)overlay).update();
+            selectorStep++;
+            return;
+        }
+        if (selectorStep == 2) {
+            EditConfigFromStringScreen<?> overlay = (EditConfigFromStringScreen<?>)screen();
+            if (sent < 3) {
+                IdSuggestions.Row row = overlay.widgets.stream().filter(IdSuggestions.Row.class::isInstance)
+                        .map(IdSuggestions.Row.class::cast).filter(r -> r.id.equals(IDS[sent]))
+                        .findFirst().orElseThrow(() -> new AssertionError("Missing suggestion "+IDS[sent]));
+                if (!point(mc,row.getX()+32,row.getY()+8) || !row.isMouseOver()) return;
+                if (!cancelChecked) {
+                    textBox(overlay).keyPressed(new Key(GLFW.GLFW_KEY_ESCAPE,0,0));
+                    if (screen() == overlay) overlay.onClosedByKey(new Key(GLFW.GLFW_KEY_ESCAPE,0,0));
+                    check(selectorField.value.equals(""),"Cancelled recipe changed");
+                    System.out.println("WEFT_SELECTOR cancelled=unchanged");
+                    cancelChecked = true;
+                    selectorStep = 1;
+                    return;
+                }
+                photo(mc, "selector-"+sent+".png");
+                click(mc,0);
+                check(textBox(overlay).getText().equals(IDS[sent]), "Row click failed");
+                System.out.println("WEFT_SELECTOR row="+sent+" value="+IDS[sent]);
+            } else {
+                if (!point(mc,overlay.getX()+12,overlay.getY()+12)) return;
+                photo(mc,"selector-3.png");
+            }
+            textBox(overlay).keyPressed(ENTER);
+            check(selectorField.value.equals(IDS[sent]),"Lost selected value");
+            selectorStep++;
+            return;
+        }
+        Button action = field(selectorEditor, "buttonAccept", Button.class);
+        if (!point(mc,action.getX()+action.width/2,action.getY()+8) || !action.isMouseOver()) return;
+        int before = sent;
+        click(mc,0);
+        check(sent==before+1,"Save failed");
+        selectorStep=0;
+    }
+
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    private static void payment(Minecraft mc, ClientQuestFile file, Chapter chapter) throws Exception {
+        boolean first = STAGE.equals("first");
+        if (!seen(first ? "editor" : "reader") || first && !file.self.getCanEdit()) return;
+        if (first && sent == 0) {
+            check(chapter.quests.isEmpty(), "Nonempty chapter");
+            verifyPayments(chapter);
+            for (String id : new String[]{"questweft_ae2:cells", "questweft_refined_storage:disks"}) {
+                dev.nstut.questweft.api.EditorRules.Rule rule =
+                        dev.nstut.questweft.api.EditorRules.forMetric(new ResourceLocation(id));
+                String item = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKeys().stream()
+                        .filter(k -> k.getNamespace().equals(id.contains("ae2") ? "appliedenergistics2" : "refinedstorage"))
+                        .filter(rule.accepts()).map(Object::toString).sorted().findFirst().orElseThrow(AssertionError::new);
+                String tagged = item + "{owner:\"player@home\"}";
+                check(rule.medium() && rule.problem(tagged).isEmpty() && !rule.problem(item+"{").isEmpty()
+                        && !rule.problem("minecraft:bread").isEmpty(), "Invalid media rules " + id);
+                Task media = TaskType.createTask(new Quest(chapter), id);
+                ConfigGroup fields = compoundFields(media);
+                net.minecraft.item.ItemStack stack = new net.minecraft.item.ItemStack(
+                        net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new ResourceLocation(item)));
+                stack.getOrCreateTag().putString("owner", "player@home");
+                ConfigValue choice = value(fields, "choose_item");
+                choice.value = stack;
+                check(((EditorDraft)value(fields,"preview")).resource().equals(tagged), "Lost tag " + id);
+                System.out.println("AUTHOR_MEDIA " + id + " " + tagged);
+            }
+            TaskType type = TaskTypes.TYPES.get(new ResourceLocation("questweft:hand_in"));
+            type.getGuiProvider().openCreationGui(() -> {}, new Quest(chapter), task -> {
+                paymentTerms(task, "submit");
+                new CreateTaskAtMessage(chapter, 2, 1, task).sendToServer();
+                sent++;
+            });
+            EditConfigScreen editor = (EditConfigScreen) screen();
+            ConfigGroup group = field(editor, "group", ConfigGroup.class);
+            while (group.getValues().stream().noneMatch(v -> "choose_output".equals(v.id)))
+                group = group.getGroups().iterator().next();
+            ConfigValue pick = value(group, "choose_output");
+            pick.value = new net.minecraft.item.ItemStack(net.minecraft.item.Items.BREAD);
+            ConfigValue count = value(group, "count");
+            count.value = 3L;
+            check(!EditorDraft.invalid(group), "Payment rejected");
+            field(editor, "buttonAccept", Button.class).onClicked(MouseButton.LEFT);
+            check(sent == 1, "Payment callback");
+            return;
+        }
+        if (chapter.quests.isEmpty()) return;
+        Task task = chapter.quests.iterator().next().tasks.iterator().next();
+        if (first) {
+            paymentTerms(task, "echo");
+            mark("authored");
+        } else {
+            check(!file.self.getCanEdit(), "Unexpected editor");
+            String command = "/questweft deliver 3 21795aac-9790-4b7c-94d3-2e3dae000019";
+            if (sent == 0) {
+                if (mc.player.getMainHandItem().getCount() != 5) return;
+                paymentTerms(task, "reader");
+                check(value(compoundFields(task), "output").value.equals("minecraft:bread"), "Missing output");
+                check(file.self.getProgress(task) == 0, "Unpaid progress");
+                mc.player.chat(command);
+                sent++;
+                return;
+            }
+            if (file.self.getProgress(task) != 3 || mc.player.getMainHandItem().getCount() != 2) return;
+            System.out.println("WEFT_HAND_IN client progress=3 remaining=2");
+            mc.player.chat(command);
+            mc.player.chat("/weft_ack");
+        }
         done = true;
     }
 

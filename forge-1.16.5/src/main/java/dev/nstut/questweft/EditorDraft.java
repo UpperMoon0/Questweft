@@ -34,6 +34,13 @@ public final class EditorDraft extends Picker.Preview {
         this.key = key;
         rule = EditorRules.forMetric(key);
         filter = group.add("filter", new StringConfig() {
+            @Override public void onClicked(dev.ftb.mods.ftblibrary.ui.input.MouseButton button, ConfigCallback callback) {
+                if (rule.kind() == EditorRules.Kind.BLOCK) new IdSuggestions(this, callback, "blocks", rule).openGui();
+                else if (key.toString().equals("questweft_mekanism:chemical_stock"))
+                    new IdSuggestions(this, callback, "chemicals", rule).openGui();
+                else super.onClicked(button, callback);
+            }
+
             @Override public void addInfo(TooltipList list) {
                 super.addInfo(list);
                 String error = problem();
@@ -75,7 +82,9 @@ public final class EditorDraft extends Picker.Preview {
                 if (!(picked.value.getItem() instanceof BlockItem)) return "minecraft:air";
                 return Picker.withSide(current, Registry.BLOCK.getKey(((BlockItem) picked.value.getItem()).getBlock()).toString());
             }
-            return Picker.withSide(current, Registry.ITEM.getKey(picked.value.getItem()).toString());
+            String item = Registry.ITEM.getKey(picked.value.getItem()).toString();
+            if (rule.medium()) return picked.value.hasTag() ? item + picked.value.getTag() : item;
+            return Picker.withSide(current, item);
         }
         if (fluid != null && fluid.value != Fluids.EMPTY)
             return Picker.withSide(current, Registry.FLUID.getKey(fluid.value).toString());
@@ -89,7 +98,7 @@ public final class EditorDraft extends Picker.Preview {
         if (!issue.isEmpty()) return issue;
         if (mode.value == Comparison.INVALID) return "questweft.editor.bad_comparison";
         if (amount.value > 1 && !scope.sumsMany() && EditorRules.isFlag(key)) return "questweft.editor.flag";
-        if (scope.inventory() && resource().contains("@")) return "questweft.editor.inventory_side";
+        if (!rule.medium() && scope.inventory() && resource().contains("@")) return "questweft.editor.inventory_side";
         String target = resource();
         String error = rule.problem(target);
         return error.isEmpty() ? task.presentation.problem(target) : error;

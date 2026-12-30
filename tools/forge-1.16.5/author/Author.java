@@ -49,7 +49,37 @@ public final class Author {
             Files.createFile(ROOT.resolve(name));
         }
     }
+    static void paymentTerms(Task task, String phase) {
+        CompoundNBT data = new CompoundNBT();
+        task.writeData(data);
+        check(task.getType().id.toString().equals("questweft:hand_in") && task.getMaxProgress() == 3
+                && data.getString("output").equals("minecraft:bread"), "Unexpected hand-in " + data);
+        System.out.println("WEFT_HAND_IN " + phase + " task=" + task.getCodeString() + " " + data);
+    }
+
+    static final String[] TYPES = {"questweft:item_production", "questweft_mekanism:chemical_stock",
+            "questweft_mekanism:matrix_formed", "policy_example:furnaces"};
+    static final String[] IDS = {"minecraft:bread", "mekanism:hydrogen", "mekanism:induction_casing", "pairs"};
+
+    static void selected(Task task, String phase) {
+        CompoundNBT terms = new CompoundNBT();
+        task.writeData(terms);
+        int i = java.util.Arrays.asList(TYPES).indexOf(task.getType().id.toString());
+        check(i >= 0 && terms.getString(i == 0 ? "recipe" : "filter").equals(IDS[i]), "Selector terms " + terms);
+        System.out.println("WEFT_SELECTOR " + phase + " " + task.getCodeString() + " " + TYPES[i] + " " + IDS[i]);
+    }
+
     private static void checkTasks(ServerQuestFile file, String phase) {
+        if (seen("selectors")) {
+            check(file.getAllTasks().size() == TYPES.length, "Wrong selector count");
+            for (Task task : file.getAllTasks()) selected(task, phase);
+            return;
+        }
+        if (seen("payment")) {
+            check(file.getAllTasks().size() == 1 && file.getChapter(CHAPTER).quests.size() == 1, "Wrong count");
+            paymentTerms(file.getAllTasks().iterator().next(), phase);
+            return;
+        }
         check(file.getChapter(CHAPTER).quests.size() == 9 && file.getAllTasks().size() == 9, "Unexpected tasks " + phase);
         Map<String, String> actual = new TreeMap<>();
         for (Task task : file.getAllTasks()) {
@@ -111,7 +141,14 @@ public final class Author {
             check(id(name).equals(player.getUUID()) && !player.hasPermissions(2), "Wrong identity or operator");
             if (RESTART) {
                 check(!team.getCanEdit(), "Editor rights leaked");
-                AuthorTargets.setup(server.overworld(), team.uuid);
+                if (seen("payment") || seen("selectors")) {
+                    net.minecraft.util.math.BlockPos terminal = player.blockPosition().above(3);
+                    server.overworld().setBlockAndUpdate(terminal, net.minecraft.block.Blocks.BARREL.defaultBlockState());
+                    net.minecraft.tileentity.TileEntity barrel = server.overworld().getBlockEntity(terminal);
+                    check(barrel != null && Bindings.of(server).bind(team.uuid, barrel), "Payment terminal");
+                    player.setItemInHand(net.minecraft.util.Hand.MAIN_HAND,
+                            new net.minecraft.item.ItemStack(net.minecraft.item.Items.BREAD, 5));
+                } else AuthorTargets.setup(server.overworld(), team.uuid);
             } else team.setCanEdit(true);
             System.out.println("WEFT_ID " + player.getUUID() + " team=" + team.uuid + " edit=" + team.getCanEdit());
             connected = true;
@@ -119,9 +156,22 @@ public final class Author {
         }
         if (!RESTART) {
             if (!seen("authored")) return;
-            check(seen("cancelled"), "Missing cancellation");
+            check(seen("selectors") || seen("payment") || seen("cancelled"), "Missing cancellation");
             checkTasks(file, "authored");
         } else {
+            if (seen("selectors")) {
+                if (!ack) return;
+                check(Bindings.of(server).highlight(team.uuid, player) == 1, "Highlight");
+                System.out.println("WEFT_SELECTOR highlight=1");
+            } else if (seen("payment")) {
+                if (!ack) return;
+                Task task = file.getAllTasks().iterator().next();
+                check(team.getProgress(task) == 3 && team.isCompleted(task)
+                        && file.getData(id("WeftA")).getProgress(task) == 0, "Ledger mismatch");
+                check(player.getMainHandItem().getItem() == net.minecraft.item.Items.BREAD
+                        && player.getMainHandItem().getCount() == 2, "Incorrect debit");
+                System.out.println("WEFT_HAND_IN debit=3 remaining=2 replay=0 author=0");
+            } else {
             AuthorTargets.tick(server.overworld());
             for (Task task : file.getAllTasks()) {
                 long progress = team.getProgress(task);
@@ -170,6 +220,7 @@ public final class Author {
             if (!seen("above")) return;
             check(credited.size() == 9 && active, "Incomplete server ledger");
             checkTasks(file, "completed");
+            }
         }
         file.saveNow();
         server.saveAllChunks(true, true, true);

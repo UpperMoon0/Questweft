@@ -1,0 +1,36 @@
+Forge 1.16.5 · cleanTest build · Java 8 test JVM
+dev.nstut.questweft.BestWindowTest 3
+dev.nstut.questweft.CompoundSelectionTest 3
+dev.nstut.questweft.ConditionTest 5
+dev.nstut.questweft.ContractReferenceTest 2
+dev.nstut.questweft.HandInJournalTest 13
+dev.nstut.questweft.HopperDeltaTest 4
+dev.nstut.questweft.KubeEventsTest 1
+dev.nstut.questweft.MetricFailureTest 2
+dev.nstut.questweft.ObservationTest 7
+dev.nstut.questweft.OperationLedgerTest 4
+dev.nstut.questweft.PersonalOrderTest 2
+dev.nstut.questweft.PhysicalBackingTest 3
+dev.nstut.questweft.PickerTest 3
+dev.nstut.questweft.PolicyTest 5
+dev.nstut.questweft.RenewalTest 3
+dev.nstut.questweft.SelectionTest 4
+dev.nstut.questweft.StockViewsTest 2
+dev.nstut.questweft.StoredObjectiveTest 4
+dev.nstut.questweft.TaskMenuBoundsTest 5
+dev.nstut.questweft.WindowTest 20
+tests=95 failures=0 errors=0 skipped=0
+1d358449d4341f622ae01d3f51f6c5f6de0f26a6cc2826486bb062fc9ebf239c  forge-1.16.5/build/libs/questweft-forge-1.16.5-0.0.1.jar
+
+Selector width and empty-row fix
+tests=95 failures=0 errors=0 skipped=0
+6563c6ea3840559f11e44ee1766e3e81367d00cab5fa2cde21fd3b3ff5c3660f  questweft-forge-1.16.5-0.0.1.jar
+
+Same patch applied to dbc2a47 including c068f63 localization
+tests=95 failures=0 errors=0 skipped=0
+572e58500689d0a45b22145b0ee21e549058ab6359ffb8f63f6a96c15fce214c  questweft-forge-1.16.5-0.0.1.jar
+
+Final including SPS guard and c068f63 localization
+dev.nstut.questweft.ContractReferenceTest 3
+tests=96 failures=0 errors=0 skipped=0
+ffd62feb794e1d85dd82384bdedb6ad6ebbbc6d42f578b4d2766aad57f2e4e9c  questweft-forge-1.16.5-0.0.1.jar

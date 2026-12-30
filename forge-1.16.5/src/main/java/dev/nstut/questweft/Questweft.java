@@ -73,6 +73,7 @@ public final class Questweft {
                 }
             });
             CompoundTask.register();
+            dev.nstut.questweft.api.Processing.registerWithoutRecipe("questweft:chain_production", "minecraft:item/chain");
             dev.nstut.questweft.api.Processing.register("questweft:item_production", "minecraft:item/iron_ingot");
             dev.nstut.questweft.api.Processing.register("questweft:fluid_production", "minecraft:item/water_bucket");
             dev.nstut.questweft.api.Processing.register("questweft:energy_generation", "minecraft:item/redstone");
@@ -244,6 +245,15 @@ public final class Questweft {
                     source.sendSuccess(new TranslationTextComponent("questweft.primary", Linker.coordinates(pos)), false);
                     return 1;
                 })))
+                .then(literal("highlight").executes(context -> {
+                    CommandSource source = context.getSource();
+                    net.minecraft.entity.player.ServerPlayerEntity player = source.getPlayerOrException();
+                    dev.ftb.mods.ftbquests.quest.TeamData team = ServerQuestFile.INSTANCE.getData(player);
+                    if (team == null || team.isLocked()) return 0;
+                    int count = Bindings.of(source.getServer()).highlight(team.uuid, player);
+                    source.sendSuccess(new TranslationTextComponent("questweft.highlight", count), false);
+                    return count;
+                }))
                 .then(literal("links").executes(context -> {
                     CommandSource source = context.getSource();
                     java.util.Optional<dev.ftb.mods.ftbquests.quest.TeamData> team = java.util.Optional.ofNullable(ServerQuestFile.INSTANCE.getData(source.getPlayerOrException()));

@@ -54,6 +54,7 @@ level-seed=1048576
 chapters = server/'config/ftbquests/quests/chapters'
 chapters.mkdir(parents=True)
 shutil.copy(module/'examples/chapters/000000000072B000.snbt',chapters)
+shutil.copy(Path(__file__).with_name('000000000072B030.snbt'),chapters)
 if optional:
     for jar in optional:
         shutil.copy(jar,mods)
@@ -67,10 +68,13 @@ for stage in ('initial','restart'):
     log = out/(stage+'.log')
     with log.open('wb') as stream:
         subprocess.run([java,'-Dworkshop=true','-Dscripted='+str(bool(optional)).lower(),'-Drestart='+str(stage=='restart').lower(),
-                        '-XX:ActiveProcessorCount=2','-XX:TieredStopAtLevel=1','-Xmx1600m',
+                        '-XX:ActiveProcessorCount=2','-XX:TieredStopAtLevel=1','-Xmx1150m',
                         '-Dhttps.proxyHost=127.0.0.1','-Dhttps.proxyPort=1',
-                        '-jar','forge-1.16.5-36.2.42.jar','nogui'],cwd=server,timeout=240,
+                        '-jar','forge-1.16.5-36.2.42.jar','nogui'],cwd=server,timeout=420,
                        stdout=stream,stderr=subprocess.STDOUT,stdin=subprocess.DEVNULL,check=True)
+    linked=[line for line in log.read_text().splitlines() if 'LINKED_BATCH ' in line]
+    assert len(linked)==(4 if stage=='initial' else 1), linked
+    print(*linked,sep='\n')
     lines = [line for line in log.read_text().splitlines() if 'WORKSHOP ' in line]
     assert len(lines) == (4 if stage=='initial' else 1), lines
     if optional:

@@ -17,6 +17,8 @@ public final class EditorRules {
     public enum Kind { NONE, ITEM, BLOCK, FLUID, TEXT }
 
     public static final class Rule {
+        private boolean medium;
+        public boolean medium() { return medium; }
         private final Kind kind;
         private final boolean optional;
         private final boolean sided;
@@ -41,6 +43,17 @@ public final class EditorRules {
         public String problem(String filter) {
             // Unregistered third-party probes own their filter syntax, including literal @.
             if (kind == Kind.TEXT) return filter.isEmpty() && !optional ? error : "";
+            if (medium && !filter.isEmpty()) {
+                if (filter.length() > 512) return error;
+                int tag = filter.indexOf('{');
+                if (tag >= 0) {
+                    if (tag == 0) return error;
+                    try { net.minecraft.nbt.JsonToNBT.parseTag(filter.substring(tag)); }
+                    catch (com.mojang.brigadier.exceptions.CommandSyntaxException invalid) { return error; }
+                    filter = filter.substring(0, tag);
+                }
+                if (filter.indexOf(':') <= 0) return error;
+            }
             int split = filter.indexOf('@');
             if (split >= 0) {
                 if (!sided) return "questweft.editor.unsided";
@@ -92,6 +105,8 @@ public final class EditorRules {
 
     public static void register(String key, Kind kind, boolean optional, boolean sided, String error, Predicate<ResourceLocation> accepts) {
         Rule rule = new Rule(Objects.requireNonNull(kind), optional, sided, Objects.requireNonNull(error), Objects.requireNonNull(accepts));
+        rule.medium = kind == Kind.ITEM && !sided && (key.matches("questweft_ae2:cell(s|_capacity|_used|_percent)")
+                || key.matches("questweft_refined_storage:(network_)?disk(s|_capacity|_used|_percent)"));
         if (RULES.putIfAbsent(new ResourceLocation(key), rule) != null)
             throw new IllegalStateException("Duplicate editor rule " + key);
     }
