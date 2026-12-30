@@ -363,9 +363,10 @@ public final class MeasurementTask extends Task {
                     value = -1;
                     break;
                 }
-                long reading;
+                long reading = -1;
                 Object source;
                 try {
+                    Object view = null;
                     if (stock == null) {
                         reading = task.probe.read(tile, task.filter);
                         if (reading < 0) {
@@ -374,22 +375,19 @@ public final class MeasurementTask extends Task {
                         }
                         source = task.identity.apply(tile);
                     } else {
-                        Object view = stock.identity(tile, task.filter);
+                        view = stock.identity(tile, task.filter);
+                        if (view == null) continue;
+                        source = dev.nstut.questweft.api.StockIdentity.resolve(tile, view);
+                    }
+                    if (source == null || source instanceof TileEntity && source != tile
+                            && !state.ownsBacking(data.getTeamUID(), (TileEntity) source)) {
+                        problem = Problem.CLAIM;
+                        value = -1;
+                        break;
+                    }
+                    if (stock != null) {
                         reading = stock.read(tile, task.filter, view);
                         if (reading < 0) continue;
-                        source = dev.nstut.questweft.api.StockIdentity.resolve(tile, view);
-                        if (source instanceof TileEntity && source != tile) {
-                            Bindings.Target backing = Bindings.Target.of((TileEntity) source);
-                            Short linked = state.owner(backing);
-                            Short owner = Claims.owner(backing);
-                            if (backing.resolve() != source || (linked == null && owner == null)
-                                    || (linked != null && linked != data.getTeamUID())
-                                    || (owner != null && owner != data.getTeamUID())) {
-                                problem = Problem.CLAIM;
-                                value = -1;
-                                break;
-                            }
-                        }
                     }
                 } catch (RuntimeException unavailable) {
                     // Partial totals could incorrectly satisfy an upper bound.

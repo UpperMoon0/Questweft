@@ -1,0 +1,11 @@
+{x:0.0d,y:0.0d,tasks:[
+{uid:"007c1201",type:"questweft:items",scope:"LINKED",filter:"minecraft:bread@north",threshold:100L},
+{uid:"007c1202",type:"questweft:items",scope:"SINGLE",filter:"minecraft:bread@south",threshold:100L},
+{uid:"007c1203",type:"relayprobe:count",scope:"LINKED",threshold:100L},
+{uid:"007c1204",type:"questweft:energy_generation",scope:"LINKED",count:1000L},
+{uid:"007c1205",type:"questweft:energy_consumption",scope:"LINKED",count:1000L},
+{uid:"007c1206",type:"questweft:efficiency",scope:"LINKED",count:10000L},
+{uid:"007c1207",type:"questweft:item_delivery",scope:"LINKED",output:"minecraft:bread",count:100L},
+{uid:"007c1208",type:"questweft:item_production",scope:"LINKED",count:100L},
+{uid:"007c1209",type:"questweft:item_throughput",scope:"LINKED",count:100L}
+]}

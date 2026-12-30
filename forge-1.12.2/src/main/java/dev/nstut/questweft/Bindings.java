@@ -178,6 +178,28 @@ public final class Bindings extends WorldSavedData {
 
     List<Target> all(short team) { return links.getOrDefault(team, Collections.emptyList()); }
 
+    // A proxy may expose a different loaded tile. A position alone is not proof
+    // of ownership after replacement, and getBlockType() can load a missing chunk.
+    boolean ownsBacking(short team, TileEntity source) {
+        if (source.isInvalid() || !(source.getWorld() instanceof WorldServer)
+                || !source.getWorld().isBlockLoaded(source.getPos(), false)) return false;
+        Target backing = Target.of(source);
+        if (backing.resolve() != source) return false;
+        return ownsBacking(team, backing, Claims.owner(backing));
+    }
+
+    boolean ownsBacking(short team, Target backing, Short claim) {
+        if (claim != null && claim != team) return false;
+        Short linked = owner(backing);
+        if (linked == null) return claim != null;
+        if (linked != team) return false;
+        for (Target link : all(team)) {
+            if (link.dimension == backing.dimension && link.pos.equals(backing.pos))
+                return link.block.equals(backing.block);
+        }
+        return false;
+    }
+
     TileEntity terminal(short team) {
         Target target = get(team);
         if (target == null || !Short.valueOf(team).equals(validLink(Claims.owner(target), owner(target)))) return null;

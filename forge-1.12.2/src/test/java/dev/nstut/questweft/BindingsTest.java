@@ -58,6 +58,25 @@ public class BindingsTest {
         assertEquals("minecraft:chest", retained.block);
     }
 
+    @Test public void remoteBackingsNeedAnUnambiguousCurrentLinkOrClaim() {
+        Bindings state = new Bindings("questweft");
+        short owner = 501, rival = 502;
+        Bindings.Target box = new Bindings.Target(0, BlockPos.ORIGIN, "minecraft:chest");
+        Bindings.Target changed = new Bindings.Target(0, box.pos, "minecraft:dropper");
+        assertFalse(state.ownsBacking(owner, box, null));
+        assertTrue(state.ownsBacking(owner, box, owner));
+        assertFalse(state.ownsBacking(owner, box, rival));
+        assertTrue(state.add(owner, box));
+        assertTrue(state.ownsBacking(owner, box, null));
+        assertFalse(state.ownsBacking(owner, changed, null));
+        assertFalse(state.ownsBacking(owner, changed, owner));
+        assertFalse(state.ownsBacking(rival, box, rival));
+        assertFalse(state.ownsBacking(rival, box, null));
+        assertFalse(state.ownsBacking(owner, box, rival));
+        state.unbind(owner);
+        assertTrue(state.ownsBacking(rival, changed, rival));
+    }
+
     @Test(expected = IllegalArgumentException.class)
     public void unknownFormatsCannotBeParsedAsEmptyWorlds() {
         new Bindings("questweft").readFromNBT(new NBTTagCompound());
