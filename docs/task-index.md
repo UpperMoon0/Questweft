@@ -204,12 +204,14 @@ This index lists English task labels from the preview source trees. Optional dep
 | `questweft_ae2:importers` | AE2 · Active import buses | Yes | Yes | Yes | Yes | N/A |
 | `questweft_ae2:item_stock` | AE2 · Stored items | Yes | Yes | Yes | Yes | N/A |
 | `questweft_ae2:jobs` | AE2 · Busy crafting CPUs | Yes | Yes | Yes | Yes | N/A |
+| `questweft_ae2:least_free_channels` | AE2 · Fewest free channels on a cable | Yes | — | — | — | N/A |
 | `questweft_ae2:local_channels` | AE2 · Free channels on bound node | Yes | Yes | Yes | Yes | N/A |
 | `questweft_ae2:online` | AE2 · ME network online | Yes | Yes | Yes | Yes | N/A |
 | `questweft_ae2:p2p` | AE2 · Linked P2P outputs | Yes | Yes | Yes | Yes | N/A |
 | `questweft_ae2:p2p_channels` | AE2 · Channels carried by linked ME tunnel outputs | — | Yes | — | Yes | N/A |
 | `questweft_ae2:patterns` | AE2 · Patterns for item | Yes | Yes | Yes | Yes | N/A |
 | `questweft_ae2:peak_channel_percent` | AE2 · Highest active cable utilization | — | — | — | Yes | N/A |
+| `questweft_ae2:peak_channel_use` | AE2 · Peak cable utilization (%) | Yes | — | — | — | N/A |
 | `questweft_ae2:power` | AE2 · Stored power (AE) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_ae2:power_capacity` | AE2 · Power capacity (AE) | Yes | Yes | Yes | Yes | N/A |
 | `questweft_ae2:requested_assembly` | AE2 · Pushed molecular assembler crafts | Yes | Yes | Yes | Yes | N/A |
@@ -258,7 +260,7 @@ This index lists English task labels from the preview source trees. Optional dep
 
 ## Catalog totals
 
-- forge-1.12.2 — 152 task labels
+- forge-1.12.2 — 154 task labels
 - forge-1.16.5 — 189 task labels
 - forge-1.20.1 — 185 task labels
 - neoforge-1.21.1 — 201 task labels

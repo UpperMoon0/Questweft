@@ -151,6 +151,8 @@ def check_jar(jar, repo, target):
     require(len(set(names)) == len(names) and jar.testzip() is None, "duplicate or corrupt entry")
     require(not any(re.search(r"loopback|gametest|editorfixture|/fixture/|test\.class", n, re.I)
                     for n in names), "test classes packaged")
+    require(all(entry.date_time == (1980, 2, 1, 0, 0, 0) for entry in jar.infolist()),
+            "non-reproducible archive timestamps")
     check_nested(jar, target == "forge-1.20.1" and repo.name == "Questweft-Mekanism")
     license_text = jar.read("LICENSE")
     require(license_text.startswith(b"MIT License") and license_text == (repo / "LICENSE").read_bytes(), "LICENSE")

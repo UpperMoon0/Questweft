@@ -19,8 +19,17 @@ gradle.afterProject { p ->
                 def compileHash
                 ['compileClasspath', 'runtimeClasspath'].each { name ->
                     def artifacts = p.configurations.getByName(name).resolvedConfiguration.resolvedArtifacts
-                    def matches = artifacts.findAll { it.moduleVersion.id.group == 'dev.nstut.questweft' && it.name == module }
-                    if (matches.size() != 1) throw new GradleException("Expected one Core on $name, found $matches")
+                    if (name == 'runtimeClasspath' && p.name in ['questweft-create-forge-1.20.1',
+                            'questweft-mekanism-forge-1.20.1']) {
+                        def extras = artifacts.findAll { it.moduleVersion.id.group == 'io.github.llamalad7' &&
+                                it.name == 'mixinextras-forge' }
+                        if (extras.size() != 1 || extras.first().moduleVersion.id.version != '0.4.1_mapped_official_1.20.1') {
+                            throw new GradleException("Missing pinned MixinExtras runtime: $extras")
+                        }
+                        println "Verified MixinExtras runtime ${extras.first().moduleVersion.id}"
+                    }
+                    def matches = artifacts.findAll { it.moduleVersion.id.group == 'dev.nstut.questweft' }
+                    if (matches.size() != 1 || matches.first().name != module) throw new GradleException("Expected one Core on $name, found $matches")
                     def artifact = matches.first()
                     def version = artifact.moduleVersion.id.version
                     def hash = digest(artifact.file)

@@ -19,7 +19,8 @@ def digest(path):
 
 
 def build(port, *options):
-    jdk = {'forge-1.12.2': '8', 'neoforge-26.1.2': '25'}.get(port.name, '21')
+    jdk = {'forge-1.12.2': '8', 'forge-1.16.5': '17', 'forge-1.20.1': '17',
+           'neoforge-1.21.1': '21', 'neoforge-26.1.2': '25'}[port.name]
     env = dict(os.environ)
     if 'JAVA_HOME_' + jdk in env:
         env['JAVA_HOME'] = env['JAVA_HOME_' + jdk]
@@ -55,10 +56,13 @@ def main():
     args = parser.parse_args()
     stage = args.stage.resolve()
     stage.mkdir(parents=True)
-    evidence = {'commits': {}, 'sha256': {}}
+    evidence = {'checkouts': {}, 'sha256': {}, 'reused_core': args.existing_core}
     for repo in MODULES:
-        evidence['commits'][repo] = subprocess.check_output(
-            ['git', 'rev-parse', 'HEAD'], cwd=ROOT / repo, text=True).strip()
+        evidence['checkouts'][repo] = {
+            'head': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT / repo, text=True).strip(),
+            'tracked_changes': bool(subprocess.check_output(
+                ['git', 'status', '--porcelain', '--untracked-files=no'], cwd=ROOT / repo))
+        }
     for target in TARGETS:
         port = ROOT / 'Questweft' / target
         if not args.existing_core:
