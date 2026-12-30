@@ -15,7 +15,11 @@ for arg in ('template', 'build', 'root'):
 parser.add_argument('resume', nargs='?', type=Path)
 parser.add_argument('--desktop', action='store_true', help='Use 1440x900 for the author instead of 800x480')
 parser.add_argument('--menu-only', action='store_true', help='Stop after the author and server have saved and exited')
+parser.add_argument('--example', type=Path, help='Replace the disposable author chapter before reader startup')
+parser.add_argument("--port", type=int, default=25689)
 args = parser.parse_args()
+if args.example and (args.menu_only or args.example.name != '000000000071A001.snbt'):
+    parser.error('Expected a reader phase and the One Minute Factory chapter')
 if args.resume and args.menu_only:
     parser.error('A reader restart cannot be combined with --menu-only')
 template, build, root = (p.resolve() for p in (args.template, args.build, args.root))
@@ -33,8 +37,8 @@ for file in ('eula.txt', 'forge-1.16.5-36.2.42.jar', 'minecraft_server.1.16.5.ja
 mods = server / 'mods'
 shutil.copytree(template / 'mods', mods)
 shutil.copy(build / 'disposable-only.jar', mods)
-(server / 'server.properties').write_text('''server-ip=127.0.0.1
-server-port=25689
+(server / 'server.properties').write_text(f'''server-ip=127.0.0.1
+server-port={args.port}
 online-mode=false
 max-players=2
 view-distance=3
@@ -102,7 +106,7 @@ def client(name, stage):
                  ['-Xmx2304m', '-Dweft.client=' + stage] + cfg['vm']
                  + ['-cp', cfg['cp'], cfg['main']] + cfg['args']
                  + ['--username', name, '--uuid', str(player), '--accessToken', '0', '--server', '127.0.0.1',
-                    '--port', '25689', '--width', width, '--height', height], cfg['env'])
+                    '--port', str(args.port), '--width', width, '--height', height], cfg['env'])
 
 
 def finish(process):
@@ -113,6 +117,11 @@ def finish(process):
 try:
     for cycle in cycles:
         stage = 'first' if cycle == 1 else 'restart'
+        if cycle == 2 and args.example:
+            target = server / 'config/ftbquests/quests/chapters' / args.example.name
+            assert target.is_file()
+            shutil.copyfile(args.example, target)
+            print('WEFT_IMPORT', hashlib.sha256(target.read_bytes()).hexdigest())
         srv = start(server, 'server-' + stage, ['-Xmx2304m', '-Dweft.restart=' + str(cycle == 2).lower(),
                                               '-jar', 'forge-1.16.5-36.2.42.jar', 'nogui'])
         wait('boot' + str(cycle), srv)

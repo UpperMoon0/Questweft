@@ -82,6 +82,9 @@ public final class EditorRules {
         register("questweft:energy", Kind.NONE, true, true, "questweft.editor.empty", id -> false);
         register("questweft:infrastructure", Kind.BLOCK, true, false, "questweft.editor.infrastructure",
                 id -> Registry.BLOCK.get(id).defaultBlockState().hasTileEntity());
+        register("questweft:cooking", Kind.BLOCK, true, false, "questweft.editor.cooking",
+                id -> Registry.BLOCK.get(id) instanceof net.minecraft.block.AbstractFurnaceBlock);
+        flag("questweft:cooking");
         flag("questweft:infrastructure");
     }
 

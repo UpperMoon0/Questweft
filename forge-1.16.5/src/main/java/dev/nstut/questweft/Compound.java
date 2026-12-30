@@ -27,6 +27,16 @@ final class Compound {
         target = needed > 0 && needed <= ids.size() ? needed : 0;
     }
 
+    Set<Long> members() {
+        return java.util.Collections.unmodifiableSet(ids);
+    }
+
+    boolean valid(java.util.function.LongPredicate allowed) {
+        if (target == 0) return false;
+        for (long id : ids) if (!allowed.test(id)) return false;
+        return true;
+    }
+
     int progress(LongToIntFunction status) {
         if (target == 0) return 0;
         int count = 0;

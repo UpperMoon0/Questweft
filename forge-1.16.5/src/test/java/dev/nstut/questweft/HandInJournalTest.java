@@ -168,4 +168,34 @@ class HandInJournalTest {
         assertTrue(journal.resolve(reward.operation(), true, true));
         assertNull(journal.conflict(reward.task(), TEAM, PAYER));
     }
+
+    @Test void midFieldEofIsExplicitBeforeAnyClaimAndCannotBeClearedByRetry() throws IOException {
+        Request original = offer("torn", PAYER, TEAM);
+        Path file = world.resolve(original.operation() + ".receipt");
+        Files.write(file, new byte[]{0,0,0,1,0,36,65,66,67,68});
+        HandInJournal journal = new HandInJournal(world);
+        IOException failure = assertThrows(IOException.class, journal::prepare);
+        assertTrue(failure.getMessage().contains("FTB reward claims suspended"));
+        assertTrue(failure.getCause().getMessage().contains(original.operation().toString()));
+        assertTrue(failure.getCause().getCause() instanceof java.io.EOFException);
+        assertSame(failure, assertThrows(IOException.class, () -> journal.conflict(1L, RIVAL, OTHER)));
+        assertSame(failure, assertThrows(IOException.class, () -> journal.begin(offer("next", OTHER, RIVAL))));
+    }
+
+    @Test void preparedIndexHandlesTeamAndPlayerFencesAcrossResolutionAndRestart() throws IOException {
+        Request a = offer("a", PAYER, TEAM), b = offer("b", OTHER, RIVAL);
+        HandInJournal journal = new HandInJournal(world);
+        journal.prepare();
+        assertTrue(journal.begin(a));
+        assertTrue(journal.begin(b));
+        HandInJournal loaded = new HandInJournal(world);
+        loaded.prepare();
+        assertEquals(a.operation(), loaded.conflict(a.task(), TEAM, null));
+        assertEquals(b.operation(), loaded.conflict(a.task(), id("new team"), OTHER));
+        assertTrue(loaded.resolve(a.operation(), true, false));
+        assertEquals(b.operation(), loaded.conflict(a.task(), TEAM, OTHER));
+        assertNull(loaded.conflict(a.task(), TEAM, PAYER));
+        assertTrue(loaded.resolve(b.operation(), true, true));
+        assertNull(loaded.conflict(a.task(), RIVAL, OTHER));
+    }
 }

@@ -11,3 +11,11 @@ These checks concern the Forge 36.2.42 modules only. The [build sheet](editor.md
 | [#15](https://github.com/UpperMoon0/Questweft/issues/15) | [Timing, profiles and cleanup](factory.md), [six two-client packet trials](packets/README.md) | Timing uses offline FakePlayers. Connected trials count Minecraft packets by direction and custom channel. AE2 and RS loaded without storage orders. |
 
 Each result identifies its own tested revisions. Earlier screenshots and logs remain tied to those builds. Later validation changes are documented separately. The observation channel now uses protocol 4. Update core on both clients and server together, and build adapters against the matching core.
+
+## Additional Forge 1.16.5 checks
+
+* [Receipt startup and first claims, corruption recovery and corrected fluid events](receipts/README.md)
+* [Core workshop with two teams and a restart](workshop/README.md)
+* [Independent Java provider and optional KubeJS](policy/README.md)
+* [One Minute Factory and compound editor checks](one-minute/README.md)
+* [Playable chapters and migration notes](../../../forge-1.16.5/examples/README.md)

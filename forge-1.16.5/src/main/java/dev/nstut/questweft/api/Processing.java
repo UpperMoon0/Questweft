@@ -39,6 +39,15 @@ public final class Processing {
         return ProcessingTask.surrender(source, new ResourceLocation(id), operation, offered, consume);
     }
 
+    /**
+     * Give a distinct committed output its own notification identity while sharing the
+     * operation's team and prerequisite snapshot. Create once per part and reuse on
+     * retries. Never use for duplicate views of one output or for surrender.
+     */
+    public static Object part(Object operation) {
+        return ProcessingTask.part(operation);
+    }
+
     /** Use the same operation object for all notifications of one completion in this server tick. */
     public static void record(TileEntity source, String id, Object operation, ResourceLocation recipe,
                               ItemStack input, ItemStack output) {

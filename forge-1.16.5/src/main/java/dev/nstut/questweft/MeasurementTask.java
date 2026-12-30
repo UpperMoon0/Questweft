@@ -22,6 +22,9 @@ public final class MeasurementTask extends Task {
     final Selection selection = new Selection();
     private final ResourceLocation key;
     private final Metrics.Probe probe;
+    final Metrics.Policy policy;
+    final Presentation presentation;
+    private final int interval;
     private long threshold = 1;
     private int duration;
     int grace;
@@ -29,13 +32,48 @@ public final class MeasurementTask extends Task {
     private String filter = "";
 
     public MeasurementTask(long id, Quest quest, ResourceLocation key, Metrics.Probe probe) {
+        this(id, quest, key, probe, Metrics.DEFAULT, 20);
+    }
+
+    public MeasurementTask(long id, Quest quest, ResourceLocation key, Metrics.Probe probe,
+                           Metrics.Policy policy, int interval) {
         super(quest);
+        this.presentation = new Presentation(policy, interval);
+        this.policy = policy;
+        this.interval = interval;
         this.key = key;
-        this.probe = probe;
+        this.probe = java.util.Objects.requireNonNull(probe);
+    }
+
+    // A provider's display hooks can run while typing an incomplete filter or rendering
+    // a saved objective. Fall back to native formatting, but never accept failed validation.
+    static final class Presentation {
+        private final Metrics.Policy policy;
+
+        Presentation(Metrics.Policy policy, int interval) {
+            if (interval < 1 || interval > 20) throw new IllegalArgumentException("Expected interval in 1..20 ticks");
+            this.policy = java.util.Objects.requireNonNull(policy);
+        }
+
+        private static <T> T optional(java.util.function.Supplier<T> hook, T fallback) {
+            try {
+                T value = hook.get();
+                return value == null ? fallback : value;
+            } catch (RuntimeException unavailable) {
+                return fallback;
+            }
+        }
+
+        String filterLabel() { return optional(policy::filterLabel, ""); }
+        String problem(String filter) { return optional(() -> policy.problem(filter), "questweft.editor.missing_resource"); }
+        ITextComponent quantity(long amount) { return optional(() -> policy.quantity(amount), null); }
+        String formatProgress(long progress, long maximum) {
+            return optional(() -> policy.formatProgress(progress, maximum), null);
+        }
     }
 
     @Override public TaskType getType() { return TaskTypes.TYPES.get(key); }
-    @Override public int autoSubmitOnPlayerTick() { return duration > 0 ? 1 : 20; }
+    @Override public int autoSubmitOnPlayerTick() { return duration > 0 ? 1 : interval; }
     private Condition condition() { return new Condition(threshold, comparison, duration); }
     @Override public long getMaxProgress() { return condition().maximum(); }
 
@@ -106,11 +144,15 @@ public final class MeasurementTask extends Task {
     }
 
     @Override public String formatMaxProgress() {
-        return duration > 0 ? Picker.clock(duration, duration) : super.formatMaxProgress();
+        if (duration > 0) return Picker.clock(duration, duration);
+        String formatted = presentation.formatProgress(getMaxProgress(), getMaxProgress());
+        return formatted == null ? super.formatMaxProgress() : formatted;
     }
 
     @Override public String formatProgress(TeamData team, long progress) {
-        return duration > 0 ? Picker.clock(progress, duration) : super.formatProgress(team, progress);
+        if (duration > 0) return Picker.clock(progress, duration);
+        String formatted = presentation.formatProgress(progress, getMaxProgress());
+        return formatted == null ? super.formatProgress(team, progress) : formatted;
     }
 
     @Override public ITextComponent getAltTitle() {
@@ -152,6 +194,8 @@ public final class MeasurementTask extends Task {
     }
 
     private ITextComponent quantity(long amount) {
+        ITextComponent formatted = presentation.quantity(amount);
+        if (formatted != null) return formatted;
         StringTextComponent result = new StringTextComponent(Long.toString(amount));
         String unit = label("unit");
         if (amount == 1 && LanguageMap.getInstance().has(unit + ".one")) unit += ".one";

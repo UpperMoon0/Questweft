@@ -1,0 +1,16 @@
+history 10000 boot through shutdown seconds 17.82
+[19:41:10] [Server thread/INFO] [de.ns.qu.HandIns/]: Questweft prepared hand-in history before gameplay in 300636 us
+[19:41:16] [Server thread/INFO] [minecraft/DedicatedServer]: Done (7.011s)! For help, type "help"
+[19:41:19] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Probe:tick:77]: RECEIPT_PROBE corrected=100 replay=0 next=100 firstRewardUs=1032 firstHandInUs=21196 xp=5 paid=true warning=false
+history 100000 boot through shutdown seconds 20.017
+[19:41:36] [Server thread/INFO] [de.ns.qu.HandIns/]: Questweft prepared hand-in history before gameplay in 2438181 us
+[19:41:43] [Server thread/INFO] [minecraft/DedicatedServer]: Done (9.969s)! For help, type "help"
+[19:41:45] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Probe:tick:77]: RECEIPT_PROBE corrected=100 replay=0 next=100 firstRewardUs=2233 firstHandInUs=40293 xp=5 paid=true warning=false
+history 0 boot through shutdown seconds 17.037
+[19:41:53] [Server thread/ERROR] [de.ns.qu.HandIns/]: Untrusted hand-in history in ./world/./questweft/hand-ins. Hand-ins and FTB reward claims suspended. Restore a consistent backup and restart.
+java.io.IOException: Untrusted hand-in history in ./world/./questweft/hand-ins. Hand-ins and FTB reward claims suspended. Restore a consistent backup and restart.
+Caused by: java.io.IOException: Truncated receipt ./world/./questweft/hand-ins/00000000-0000-0000-0000-000000000001.receipt
+[19:42:00] [Server thread/INFO] [minecraft/DedicatedServer]: Done (6.981s)! For help, type "help"
+java.io.IOException: Untrusted hand-in history in ./world/./questweft/hand-ins. Hand-ins and FTB reward claims suspended. Restore a consistent backup and restart.
+Caused by: java.io.IOException: Truncated receipt ./world/./questweft/hand-ins/00000000-0000-0000-0000-000000000001.receipt
+[19:42:02] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Probe:tick:77]: RECEIPT_PROBE corrected=100 replay=0 next=100 firstRewardUs=577 firstHandInUs=2012 xp=0 paid=false warning=true

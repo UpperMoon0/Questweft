@@ -15,6 +15,13 @@ public final class KubeEvents {
         return (long) value;
     }
 
+    /** One completed operation of an integration's registered processing task. */
+    public void record(TileEntity source, String id, Object token, ResourceLocation recipe, ItemStack input, ItemStack output) {
+        if (source == null || token == null || id == null || ResourceLocation.tryParse(id) == null
+                || input == null || output == null) return;
+        dev.nstut.questweft.api.Processing.record(source, id, token, recipe, input, output);
+    }
+
     public void produced(TileEntity source, Object token, ResourceLocation recipe, ItemStack input, ItemStack result) {
         ResourceEvents.produced(source, token, recipe, input, result);
     }

@@ -35,6 +35,17 @@ final class Condition {
         return comparison == Comparison.MINIMUM ? Math.max(1, threshold) : 1;
     }
 
+    long progress(long reading, long previous, boolean consecutive,
+                  dev.nstut.questweft.api.Metrics.Policy policy, String filter) {
+        if (reading < 0) return 0;
+        try {
+            if (!policy.problem(filter).isEmpty() || !policy.accepts(reading, filter)) return 0;
+        } catch (RuntimeException invalid) {
+            return 0;
+        }
+        return progress(reading, previous, consecutive);
+    }
+
     long progress(long reading, long previous, boolean consecutive) {
         if (reading < 0) return 0;
         boolean matches;

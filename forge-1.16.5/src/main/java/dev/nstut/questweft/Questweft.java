@@ -53,6 +53,7 @@ public final class Questweft {
         bus.addListener(this::setup);
         MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST, Placements::placed);
         MinecraftForge.EVENT_BUS.addListener(Placements::loaded);
+        MinecraftForge.EVENT_BUS.addListener(HandIns::prepare);
         MinecraftForge.EVENT_BUS.addListener(this::commands);
         MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST, this::endTick);
     }
@@ -119,6 +120,11 @@ public final class Questweft {
                 filter = Face.resource(filter);
                 net.minecraftforge.energy.IEnergyStorage energy = (net.minecraftforge.energy.IEnergyStorage) view;
                 return energy == null || !filter.isEmpty() ? -1 : energy.getEnergyStored();
+            });
+            Metrics.register("questweft:cooking", "minecraft:block/furnace_front_on", (entity, filter) -> {
+                if (!(entity instanceof Cooking) || !filter.isEmpty() &&
+                        !Registry.BLOCK.getKey(entity.getBlockState().getBlock()).toString().equals(filter)) return -1;
+                return ((Cooking) entity).questweft$cooking(entity.getLevel().getServer().getTickCount()) ? 1 : 0;
             });
             Metrics.register("questweft:infrastructure", "minecraft:block/furnace_front", (entity, filter) ->
                     filter.isEmpty() || Registry.BLOCK.getKey(entity.getBlockState().getBlock()).toString().equals(filter) ? 1 : -1);
@@ -222,6 +228,20 @@ public final class Questweft {
                     ((ProcessingTask) task).status(team.get(), source.getServer(), line);
                     return 1;
                 })))
+                .then(literal("primary").then(argument("pos", BlockPosArgument.blockPos()).executes(context -> {
+                    CommandSource source = context.getSource();
+                    net.minecraft.entity.player.ServerPlayerEntity player = source.getPlayerOrException();
+                    dev.ftb.mods.ftbquests.quest.TeamData team = ServerQuestFile.INSTANCE.getData(player);
+                    net.minecraft.util.math.BlockPos pos = BlockPosArgument.getLoadedBlockPos(context, "pos");
+                    if (team == null || team.isLocked() || player.isSpectator() || !player.mayBuild()
+                            || player.distanceToSqr(pos.getX()+0.5, pos.getY()+0.5, pos.getZ()+0.5) > 36
+                            || !Bindings.of(source.getServer()).primary(team.uuid, source.getLevel().dimension(), pos, player)) {
+                        source.sendFailure(new TranslationTextComponent("questweft.primary.denied"));
+                        return 0;
+                    }
+                    source.sendSuccess(new TranslationTextComponent("questweft.primary", Linker.coordinates(pos)), false);
+                    return 1;
+                })))
                 .then(literal("links").executes(context -> {
                     CommandSource source = context.getSource();
                     java.util.Optional<dev.ftb.mods.ftbquests.quest.TeamData> team = java.util.Optional.ofNullable(ServerQuestFile.INSTANCE.getData(source.getPlayerOrException()));
@@ -244,7 +264,7 @@ public final class Questweft {
                                 source.sendFailure(new net.minecraft.util.text.TranslationTextComponent("questweft.add_failed"));
                                 return 0;
                             }
-                            source.sendSuccess(new net.minecraft.util.text.TranslationTextComponent("questweft.linked", entity.getBlockPos().toShortString()), true);
+                            source.sendSuccess(new net.minecraft.util.text.TranslationTextComponent("questweft.linked", Linker.coordinates(entity.getBlockPos())), true);
                             return 1;
                         }))))
                 .then(literal("bind").requires(source -> source.hasPermission(2)).then(argument("player", EntityArgument.player())
@@ -263,7 +283,7 @@ public final class Questweft {
                     net.minecraft.util.math.BlockPos pos = BlockPosArgument.getLoadedBlockPos(context, "pos");
                     boolean released = Bindings.of(source.getServer()).release(source.getLevel().dimension(), pos);
                     source.sendSuccess(new net.minecraft.util.text.TranslationTextComponent(released ? "questweft.released" : "questweft.free",
-                            pos.toShortString()), true);
+                            Linker.coordinates(pos)), true);
                     return released ? 1 : 0;
                 })))
                 .then(literal("unbind").requires(source -> source.hasPermission(2)).then(argument("player", EntityArgument.player())

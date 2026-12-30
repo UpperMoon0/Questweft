@@ -36,4 +36,24 @@ public class OperationLedgerTest {
         assertTrue(ledger.advance(Integer.MIN_VALUE));
         assertTrue(ledger.accept("b", "hand_in", token, true));
     }
+
+    @Test public void distinctOutputsShareOwnerAndEligibilityButNotQuantityClaims() {
+        Object operation = new Object();
+        Object first = OperationLedger.part(operation), second = OperationLedger.part(first);
+        assertSame(operation, OperationLedger.root(first));
+        assertSame(operation, OperationLedger.root(second));
+        assertNull(OperationLedger.part(null));
+        assertTrue(ledger.accept("a", "items", first, false));
+        assertFalse(ledger.accept("a", "items", first, false));
+        assertFalse(ledger.accept("b", "items", second, false));
+        assertTrue(ledger.accept("a", "items", second, false));
+        assertFalse(ledger.accept("b", "operation", operation, false));
+        assertTrue(ledger.accept("a", "operation", operation, false));
+        assertFalse(ledger.accept("a", "operation", operation, false));
+        assertFalse(ledger.accept("a", "payment", operation, true));
+        assertFalse(ledger.accept("a", "payment", OperationLedger.part(new Object()), true));
+        Object payment = new Object();
+        assertTrue(ledger.accept("a", "payment", payment, true));
+        assertFalse(ledger.accept("a", "items", OperationLedger.part(payment), false));
+    }
 }

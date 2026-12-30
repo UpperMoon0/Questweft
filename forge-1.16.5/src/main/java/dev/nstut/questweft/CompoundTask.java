@@ -1,6 +1,15 @@
 package dev.nstut.questweft;
 
 import dev.ftb.mods.ftblibrary.config.ConfigGroup;
+import dev.ftb.mods.ftblibrary.config.IntConfig;
+import dev.ftb.mods.ftblibrary.config.ListConfig;
+import dev.ftb.mods.ftblibrary.config.StringConfig;
+import dev.ftb.mods.ftbquests.util.ConfigQuestObject;
+import net.minecraft.util.text.TranslationTextComponent;
+import net.minecraft.util.text.TextFormatting;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
 import dev.ftb.mods.ftbquests.quest.Quest;
 import dev.ftb.mods.ftbquests.quest.TeamData;
 import dev.ftb.mods.ftbquests.quest.task.*;
@@ -42,15 +51,65 @@ public final class CompoundTask extends Task {
     void evaluate(TeamData data) {
         data.setProgress(this, condition.progress(memberId -> {
             Task member = dev.ftb.mods.ftbquests.quest.ServerQuestFile.INSTANCE.getTask(memberId);
-            if (member == null || member instanceof CompoundTask || member.quest == quest) return -1;
+            if (!allowed(member)) return -1;
             return data.isCompleted(member) ? 1 : 0;
         }));
     }
 
+    // Both excluded classes are final. A placeholder may still have saved completion,
+    // but it cannot supply a live member, even in an OR expression.
+    static boolean available(Class<? extends Task> type) {
+        return type != CompoundTask.class && type != StoredObjective.class;
+    }
+
+    private boolean allowed(dev.ftb.mods.ftbquests.quest.QuestObjectBase candidate) {
+        return candidate instanceof Task && available(((Task) candidate).getClass())
+                && ((Task) candidate).quest != quest;
+    }
+
     @Override public void getConfig(ConfigGroup group) {
         super.getConfig(group);
-        group.addString("members", members, v -> configure(v, required), "", null);
-        group.add("required", Picker.integer(0, 64), required, v -> configure(members, v), 0);
+        String original = members;
+        List<Task> existing = new ArrayList<>();
+        for (long member : condition.members()) {
+            Task candidate = getQuestFile().getTask(member);
+            if (!allowed(candidate)) {
+                existing.clear(); // Never silently discard an unresolved reference on Save.
+                break;
+            }
+            existing.add(candidate);
+        }
+        ListConfig<Task, ConfigQuestObject<Task>> picker = group.addList("choose_members", new ArrayList<>(existing),
+                new ConfigQuestObject<Task>(this::allowed), null);
+        picker.setNameKey("questweft.pick.members");
+        StringConfig typed = group.addString("members", original, ignored -> {}, "", null);
+        IntConfig minimum = group.add("required", Picker.integer(0, 64), required, ignored -> {}, 0);
+        class Preview extends Picker.Preview {
+            String selected() {
+                if (existing.equals(picker.value)) return typed.value;
+                return picker.value.stream().map(task -> task == null ? "0" : task.getCodeString())
+                        .collect(Collectors.joining(" "));
+            }
+            @Override String problem() {
+                if (!original.equals(typed.value) && !existing.equals(picker.value))
+                    return "questweft.editor.compound_conflict";
+                Compound draft = new Compound(selected(), minimum.value, 16);
+                return draft.valid(member -> allowed(getQuestFile().getTask(member)))
+                        ? "" : "questweft.editor.compound_invalid";
+            }
+            @Override public ITextComponent getStringForGUI(String ignored) {
+                String error = problem();
+                if (!error.isEmpty()) return new TranslationTextComponent(error).withStyle(TextFormatting.RED);
+                Compound draft = new Compound(selected(), minimum.value, 16);
+                return new TranslationTextComponent("questweft.editor.compound_count", draft.target, draft.members().size());
+            }
+            @Override public void addInfo(dev.ftb.mods.ftblibrary.util.TooltipList list) {
+                list.add(getStringForGUI(""));
+            }
+        }
+        Preview preview = new Preview();
+        group.add("preview", preview, "", ignored -> configure(preview.selected(), minimum.value), "")
+                .setNameKey("questweft.editor.preview").setCanEdit(false);
     }
 
     @Override public void writeData(CompoundNBT tag) {

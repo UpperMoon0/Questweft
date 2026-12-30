@@ -40,6 +40,8 @@ public final class EditorDraft extends Picker.Preview {
                 if (!error.isEmpty()) list.add(new TranslationTextComponent(error).withStyle(TextFormatting.RED));
             }
         }, target, ignored -> {}, "");
+        String label = task.presentation.filterLabel();
+        if (!label.isEmpty()) filter.setNameKey(label);
         boolean block = rule.kind() == EditorRules.Kind.BLOCK;
         String picker = block ? "choose_block" : "choose_item";
         picked = block || rule.kind() == EditorRules.Kind.ITEM
@@ -79,7 +81,9 @@ public final class EditorDraft extends Picker.Preview {
         if (mode.value == Comparison.INVALID) return "questweft.editor.bad_comparison";
         if (amount.value > 1 && !scope.sumsMany() && EditorRules.isFlag(key)) return "questweft.editor.flag";
         if (scope.inventory() && resource().contains("@")) return "questweft.editor.inventory_side";
-        return rule.problem(resource());
+        String target = resource();
+        String error = rule.problem(target);
+        return error.isEmpty() ? task.presentation.problem(target) : error;
     }
 
     ITextComponent fullPreview() {

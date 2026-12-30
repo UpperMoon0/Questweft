@@ -1,0 +1,13 @@
+{
+	version: 1
+	uuid: "7bbdb0b11967335bbe5d3c1a10fe3328"
+	name: "WeftA"
+	can_edit: true
+	lock: false
+	auto_pin: false
+	task_progress: { }
+	started: { }
+	completed: { }
+	claimed_rewards: { }
+	pinned_quests: [ ]
+}

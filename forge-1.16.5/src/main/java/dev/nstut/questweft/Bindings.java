@@ -340,12 +340,28 @@ final class Bindings extends WorldSavedData {
         return add(team, entity) ? "questweft.linked" : "questweft.limit";
     }
 
+    boolean primary(UUID team, RegistryKey<World> dimension, BlockPos pos,
+                    net.minecraft.entity.player.ServerPlayerEntity player) {
+        LinkedHashMap<Position, Binding> links = bindings.get(team);
+        Position key = new Position(dimension, pos);
+        if (links == null || !team.equals(owners.get(key)) || player.getLevel().dimension() != dimension) return false;
+        TileEntity target = resolve(links.get(key));
+        if (target == null || !team.equals(attributed(target)) || !player.getLevel().mayInteract(player, pos)) return false;
+        if (key.equals(links.keySet().iterator().next())) return true;
+        LinkedHashMap<Position, Binding> reordered = new LinkedHashMap<>();
+        reordered.put(key, links.get(key));
+        reordered.putAll(links);
+        bindings.put(team, reordered);
+        changed(team);
+        return true;
+    }
+
     void list(UUID team, java.util.function.Consumer<String> output) {
         LinkedHashMap<Position, Binding> links = bindings.get(team);
         if (links == null) return;
         int n = 0;
         for (Binding target : links.values()) output.accept(++n + ". " + target.block + " · " + target.dimension.location()
-                + " " + target.pos.toShortString() + (resolve(target) == null ? " ✗" : " ✓"));
+                + " " + Linker.coordinates(target.pos) + (resolve(target) == null ? " ✗" : " ✓"));
     }
 
     private void changed(UUID team) {
@@ -614,7 +630,7 @@ final class Bindings extends WorldSavedData {
                         ? () -> rejection != null ? rejection : unavailable(sub.team, sel, failure)
                         : null;
         if (condition.duration() == 0 && !sel.inventory()) {
-            long next = condition.progress(reading, 0, false);
+            long next = condition.progress(reading, 0, false, task.policy, filter);
             if (diagnostic != null) observations.report(server, data, task, reading, next, 0, diagnostic);
             current.put(sub, new Streak(Collections.emptyList(), next, next, 0));
             if (data.getProgress(task) != next) data.setProgress(task, next);
@@ -623,7 +639,7 @@ final class Bindings extends WorldSavedData {
         Streak before = previous.get(sub);
         long old = data.getProgress(task);
         boolean consecutive = before != null && before.sources.size() == seen.size() && before.sources.stream().allMatch(ref -> seen.contains(ref.get())) && before.published == old;
-        long next = condition.progress(reading, consecutive ? before.progress : old, consecutive);
+        long next = condition.progress(reading, consecutive ? before.progress : old, consecutive, task.policy, filter);
         int misses = Grace.pause(condition.duration(), task.grace, consecutive, reading,
                 consecutive ? before.progress : 0, next, consecutive ? before.misses : 0);
         if (misses > 0) next = before.progress;

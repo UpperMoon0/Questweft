@@ -85,7 +85,41 @@ final class HandInJournal {
 
     private final Path directory;
     // Built once per server from disk. Operator listings always re-read the receipts.
-    private Map<UUID, Entry> blocked;
+    private boolean prepared;
+    private final Index teams = new Index(), players = new Index();
+
+    // Several legacy receipts can fence the same task. Settling one must not clear the rest.
+    private static final class Index {
+        private final Map<UUID, Map<Long, Set<UUID>>> entries = new HashMap<>();
+
+        void update(UUID owner, Request request, boolean add) {
+            if (owner == null) return;
+            if (add) {
+                entries.computeIfAbsent(owner, ignored -> new HashMap<>())
+                        .computeIfAbsent(request.task(), ignored -> new LinkedHashSet<>()).add(request.operation());
+                return;
+            }
+            Map<Long, Set<UUID>> tasks = entries.get(owner);
+            if (tasks == null) return;
+            Set<UUID> ids = tasks.get(request.task());
+            if (ids == null) return;
+            ids.remove(request.operation());
+            if (ids.isEmpty()) tasks.remove(request.task());
+            if (tasks.isEmpty()) entries.remove(owner);
+        }
+
+        UUID find(UUID owner, long task) {
+            Map<Long, Set<UUID>> tasks = entries.get(owner);
+            Set<UUID> ids = tasks == null ? null : tasks.get(task);
+            return ids == null ? null : ids.iterator().next();
+        }
+    }
+
+    private void index(Entry entry) {
+        Request request = entry.request();
+        teams.update(request.team(), request, blocks(entry));
+        players.update(request.player(), request, blocks(entry));
+    }
     private IOException indexFailure;
 
     private static boolean blocks(Entry entry) {
@@ -97,26 +131,22 @@ final class HandInJournal {
     }
 
     UUID conflict(long id, UUID team, UUID payer) throws IOException {
+        prepare();
+        UUID conflict = teams.find(team, id);
+        return conflict != null ? conflict : players.find(payer, id);
+    }
+
+    void prepare() throws IOException {
         if (indexFailure != null) throw indexFailure;
-        if (blocked == null) {
-            try {
-                Map<UUID, Entry> index = new HashMap<>();
-                for (Entry entry : scan(true)) {
-                    if (blocks(entry)) index.put(entry.request().operation(), entry);
-                }
-                blocked = index;
-            } catch (IOException failure) {
-                indexFailure = failure;
-                throw failure;
-            }
+        if (prepared) return;
+        try {
+            scan(true);
+            prepared = true;
+        } catch (IOException | DirectoryIteratorException failure) {
+            indexFailure = new IOException("Untrusted hand-in history in " + directory
+                    + ". Hand-ins and FTB reward claims suspended. Restore a consistent backup and restart.", failure);
+            throw indexFailure;
         }
-        for (Entry entry : blocked.values()) {
-            Request other = entry.request();
-            if (other.task() == id && (other.team().equals(team)
-                    || payer != null && payer.equals(other.player())))
-                return other.operation();
-        }
-        return null;
     }
 
     HandInJournal(Path directory) {
@@ -173,7 +203,8 @@ final class HandInJournal {
                 }
                 if (indexing && Files.notExists(guard(id)))
                     write(new Entry(entry.request(), Stage.PENDING), guard(id));
-                if (entry.pending()) open.add(entry);
+                if (indexing) index(entry);
+                else if (entry.pending()) open.add(entry);
             }
         } catch (IllegalArgumentException e) {
             throw new IOException("Invalid receipt filename", e);
@@ -211,6 +242,8 @@ final class HandInJournal {
             if (stage == Stage.DAMAGED) throw new IOException("Invalid persisted damage marker");
             if (in.readLong() != crc.getValue() || in.read() != -1) throw new IOException("Damaged receipt " + operation);
             return new Entry(request, stage);
+        } catch (EOFException e) {
+            throw new IOException("Truncated receipt " + source, e);
         } catch (IllegalArgumentException e) {
             throw new IOException("Invalid receipt " + operation, e);
         }
@@ -220,10 +253,7 @@ final class HandInJournal {
         UUID id = entry.request().operation();
         if (entry.stage() == Stage.PENDING) write(entry, guard(id));
         write(entry, file(id));
-        if (blocked != null) {
-            if (blocks(entry)) blocked.put(id, entry);
-            else blocked.remove(id);
-        }
+        if (prepared) index(entry);
     }
 
     private void write(Entry entry, Path target) throws IOException {

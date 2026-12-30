@@ -40,7 +40,10 @@ public final class SharedClaims {
             if (conflict == null) return true;
             HandIns.review(player, conflict);
         } catch (IOException failure) {
-            LogManager.getLogger().error("Could not check open XP claims", failure);
+            // IDs can be reused after editing a quest. Without a trusted guard we cannot
+            // distinguish an unrelated native reward from an unsettled former XP claim.
+            player.displayClientMessage(new net.minecraft.util.text.StringTextComponent(
+                    "Reward claims suspended. Ask an operator to restore Questweft receipts and restart."), false);
         }
         return false;
     }

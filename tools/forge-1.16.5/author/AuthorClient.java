@@ -9,6 +9,7 @@ import dev.ftb.mods.ftblibrary.ui.input.Key;
 import dev.ftb.mods.ftblibrary.ui.input.KeyModifiers;
 import dev.ftb.mods.ftblibrary.ui.input.MouseButton;
 import dev.ftb.mods.ftblibrary.util.TooltipList;
+import dev.ftb.mods.ftbquests.util.ConfigQuestObject;
 import dev.ftb.mods.ftbquests.quest.Chapter;
 import dev.ftb.mods.ftbquests.quest.Quest;
 import dev.ftb.mods.ftbquests.quest.task.Task;
@@ -97,6 +98,7 @@ public final class AuthorClient {
                 create(chapter, sent, false);
                 sent++;
             } else {
+                verifyCompound(chapter);
                 mark("authored");
                 done = true;
             }
@@ -164,6 +166,45 @@ public final class AuthorClient {
             for (Task task : quest.tasks) if (task.getType() == type) return task;
         }
         return null;
+    }
+
+    private static ConfigGroup compoundFields(Task task) {
+        ConfigGroup fields = task.createSubGroup(new ConfigGroup("ftbquests"));
+        task.getConfig(fields);
+        return fields;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static ListConfig<Task, ConfigQuestObject<Task>> members(ConfigGroup fields) {
+        return (ListConfig<Task, ConfigQuestObject<Task>>) value(fields, "choose_members");
+    }
+
+    // Keep this draft local. Use real synchronized IDs without adding a tenth objective.
+    private static void verifyCompound(Chapter chapter) {
+        Quest local = new Quest(chapter);
+        Task task = TaskType.createTask(local, "questweft:compound");
+        Task same = TaskType.createTask(local, "questweft:items");
+        Task a = find(chapter, 0);
+        Task b = find(chapter, 1);
+        ConfigGroup fields = compoundFields(task);
+        ListConfig<Task, ConfigQuestObject<Task>> picker = members(fields);
+        check(!picker.type.predicate.test(task) && !picker.type.predicate.test(same)
+                && picker.type.predicate.test(a) && picker.type.predicate.test(b), "Compound scope");
+        picker.value.add(a);
+        fields.save(false);
+        fields = compoundFields(task);
+        check(members(fields).value.isEmpty(), "Compound Cancel changed members");
+        members(fields).value.addAll(java.util.Arrays.asList(a, b));
+        check(!EditorDraft.invalid(fields), "Valid members rejected");
+        fields.save(true);
+        fields = compoundFields(task);
+        check(members(fields).value.equals(java.util.Arrays.asList(a, b)) && task.getMaxProgress() == 2,
+                "Compound did not reopen both tasks");
+        members(fields).value.add(a);
+        check(EditorDraft.invalid(fields), "Duplicate member accepted");
+        fields.save(true);
+        check(members(compoundFields(task)).value.size() == 2, "Invalid compound changed saved draft");
+        System.out.println("AUTHOR_COMPOUND scope cancel save reopen duplicate-rejected " + a.getCodeString() + " " + b.getCodeString());
     }
 
     private static void verify(Task task, int i) {

@@ -1,0 +1,5 @@
+[19:36:02] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Workshop:tick:91]: WORKSHOP rival and distant owner refused, primary changed to barrel
+[19:36:05] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Workshop:tick:113]: WORKSHOP blocked cooking reset, first pass=3
+[19:36:09] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Workshop:tick:128]: WORKSHOP gross=6 physical=3 personal debit=3 xp=7 replay refused
+[19:36:27] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Workshop:tick:141]: WORKSHOP ingots=2 production=2 idle furnace inactive, compound=3 rival=0
+[19:36:40] [Server thread/INFO] [STDOUT/]: [dev.nstut.questweft.Workshop:tick:69]: WORKSHOP restored all five tasks, primary barrel, rival zero

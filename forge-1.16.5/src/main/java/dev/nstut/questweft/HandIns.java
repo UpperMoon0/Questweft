@@ -37,6 +37,16 @@ final class HandIns {
                 new HandInJournal(s.getWorldPath(FolderName.ROOT).resolve("questweft/hand-ins")));
     }
 
+    static void prepare(net.minecraftforge.fml.event.server.FMLServerAboutToStartEvent event) {
+        long start = System.nanoTime();
+        try {
+            journal(event.getServer()).prepare();
+            LOG.info("Questweft prepared hand-in history before gameplay in {} us", (System.nanoTime() - start) / 1000);
+        } catch (IOException failure) {
+            LOG.error(failure.getMessage(), failure);
+        }
+    }
+
     static void savePlayer(MinecraftServer server, ServerPlayerEntity player) throws IOException {
         try {
             net.minecraftforge.fml.common.ObfuscationReflectionHelper.findMethod(

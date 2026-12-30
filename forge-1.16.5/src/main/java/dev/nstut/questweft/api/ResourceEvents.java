@@ -19,7 +19,11 @@ public final class ResourceEvents {
     }
 
     public static void fluidProduced(TileEntity source, Object token, ResourceLocation recipe, String fluid, long millibuckets) {
-        if (fluid == null || fluid.isEmpty()) return;
+        if (fluid == null || fluid.isEmpty() || millibuckets <= 0) return;
+        ResourceLocation key = ResourceLocation.tryParse(fluid);
+        if (key == null || !key.toString().equals(fluid)) return;
+        net.minecraft.fluid.Fluid type = net.minecraftforge.registries.ForgeRegistries.FLUIDS.getValue(key);
+        if (type == null || type == net.minecraft.fluid.Fluids.EMPTY) return;
         emit(source, token, "fluid_production", recipe, ItemStack.EMPTY, ItemStack.EMPTY, fluid, millibuckets);
     }
 

@@ -19,6 +19,11 @@ import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.registries.DeferredRegister;
 
 final class Linker extends Item {
+    // Vector3i.toShortString is stripped from the 1.16.5 dedicated server.
+    static String coordinates(net.minecraft.util.math.BlockPos pos) {
+        return pos.getX() + ", " + pos.getY() + ", " + pos.getZ();
+    }
+
     private Linker(Properties properties) {
         super(properties);
     }
@@ -46,7 +51,7 @@ final class Linker extends Item {
         ServerPlayerEntity player = (ServerPlayerEntity)context.getPlayer();
         if (player.getCooldowns().isOnCooldown(this)) return ActionResultType.CONSUME;
         String result = toggle(player, context);
-        player.displayClientMessage(new net.minecraft.util.text.TranslationTextComponent(result, context.getClickedPos().toShortString()), true);
+        player.displayClientMessage(new net.minecraft.util.text.TranslationTextComponent(result, coordinates(context.getClickedPos())), true);
         player.getCooldowns().addCooldown(this, 8);
         return ActionResultType.CONSUME;
     }
