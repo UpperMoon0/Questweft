@@ -81,6 +81,10 @@ public final class SharedClaims {
     public static void run(TeamData team, ServerPlayer player, Reward reward, long when, Runnable claim) {
         var server = player.serverLevel().getServer();
         var journal = HandIns.journal(server);
+        if (!journal.ready()) {
+            player.sendSystemMessage(net.minecraft.network.chat.Component.translatable("questweft.receipts.unavailable"));
+            return;
+        }
         var quest = reward.getQuest();
         // An event listener can synchronously try the same claim before the journal begins.
         for (var nested = ACTIVE.get(); nested != null; nested = nested.parent) {
@@ -124,7 +128,7 @@ public final class SharedClaims {
                     && (reset ? snbt.getCompound("completion_count").getInt(quest.getCodeString()) == before + 1
                     : when > 0 && snbt.getCompound("claimed_rewards").getLong(
                             QuestKey.forReward(player.getUUID(), reward).toString()) == when)) {
-                if (journal.resolve(operation, true, true)) HandIns.verifiedReward(team, reward.id);
+                if (journal.resolve(operation, true, true)) HandIns.verifiedReward(team, reward.id, before, reset);
             } else HandIns.review(player, operation);
         } catch (IOException failure) {
             HandIns.review(player, operation);

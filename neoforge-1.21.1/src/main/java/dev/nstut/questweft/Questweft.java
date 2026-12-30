@@ -40,6 +40,8 @@ public final class Questweft {
     }
     public Questweft(IEventBus bus) {
         Linker.register(bus);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerAboutToStartEvent event) ->
+                HandIns.journal(event.getServer()).ready());
         bus.addListener(Observation::register);
         bus.addListener(this::setup);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, Placements::placed);

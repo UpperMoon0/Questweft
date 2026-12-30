@@ -121,20 +121,27 @@ final class HandIns {
         final Automatic parent = ACTIVE.get();
         final TeamData team;
         final java.util.Set<Long> outstanding = new java.util.HashSet<>();
-        Automatic(TeamData team) { this.team = team; }
+        final int completions;
+        boolean verifiedReset;
+
+        Automatic(TeamData team, ProcessingTask task) {
+            this.team = team;
+            completions = team.getCompletionCount(task.getQuest());
+        }
         public void close() {
             if (parent == null) ACTIVE.remove();
             else ACTIVE.set(parent);
         }
     }
 
-    static void verifiedReward(TeamData team, long reward) {
+    static void verifiedReward(TeamData team, long reward, int before, boolean reset) {
         var automatic = ACTIVE.get();
-        if (automatic != null && automatic.team == team) automatic.outstanding.remove(reward);
+        if (automatic != null && automatic.team == team && automatic.outstanding.remove(reward)
+                && reset && before == automatic.completions) automatic.verifiedReset = true;
     }
 
     private static Automatic automaticRewards(TeamData team, ProcessingTask task) {
-        var result = new Automatic(team);
+        var result = new Automatic(team, task);
         if (!team.isCompleted(task.getQuest()) && team.getProgress(task) < task.getMaxProgress()) {
             for (var reward : task.getQuest().getRewards()) {
                 if (reward.getAutoClaimType() == dev.ftb.mods.ftbquests.quest.reward.RewardAutoClaim.DISABLED) continue;
@@ -160,10 +167,19 @@ final class HandIns {
         var saved = SNBT.read(file);
         long expected = task.personal() ? Math.max(request.before(), task.personalProgress(player))
                 : request.before() + request.amount();
-        boolean autoClaim = !automatic.outstanding.isEmpty() && request.before() < expected && expected == task.getMaxProgress()
-                && team.isCompleted(task.getQuest());
-        if (!autoClaim && saved != null && team.getProgress(task) == expected
-                && saved.getCompound("task_progress").getLong(task.getCodeString()) == expected)
+        boolean finalPayment = request.before() < expected && expected == task.getMaxProgress();
+        // FTB clears progress inside the last automatic claim. Only the exact, durable
+        // payout for this callback can substitute its single reset for the milestone.
+        long next = (long) automatic.completions + 1;
+        boolean reset = automatic.verifiedReset && automatic.outstanding.isEmpty()
+                && finalPayment && task.getQuest().canBeRepeated() && !team.isCompleted(task.getQuest())
+                && team.getCompletionCount(task.getQuest()) == next && team.getProgress(task) == 0
+                && saved != null && saved.getCompound("completion_count").getInt(task.getQuest().getCodeString()) == next
+                && saved.getCompound("task_progress").getLong(task.getCodeString()) == 0;
+        boolean milestone = !automatic.verifiedReset && (!finalPayment || automatic.outstanding.isEmpty()
+                || !team.isCompleted(task.getQuest())) && saved != null && team.getProgress(task) == expected
+                && saved.getCompound("task_progress").getLong(task.getCodeString()) == expected;
+        if (reset || milestone)
             journal(server).resolve(operation, true, true);
         else review(player, operation);
     }
