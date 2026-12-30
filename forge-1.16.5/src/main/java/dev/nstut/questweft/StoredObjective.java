@@ -42,8 +42,15 @@ public final class StoredObjective extends Task {
         original.merge(tag);
         original.remove("id"); // The chapter writer supplies the live ID.
         super.readData(tag);
-        title = "Restore " + provider(type) + " and its Questweft add-on";
+        title = restoreTitle(type);
         maximum = maximum(tag);
+    }
+
+    static String restoreTitle(String type) {
+        if (type.startsWith("questweft_mekanism:fission_") || type.startsWith("questweft_mekanism:fusion_")
+                || type.startsWith("questweft_mekanism:turbine_"))
+            return "Restore Mekanism Generators, Mekanism and its Questweft add-on";
+        return "Restore " + provider(type) + " and its Questweft add-on";
     }
 
     static long maximum(CompoundNBT tag) {

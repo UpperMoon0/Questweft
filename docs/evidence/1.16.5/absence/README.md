@@ -38,3 +38,9 @@ python3 "$fixture/run.py" "$server" "$work/build/build/libs/questweft-forge-1.16
 cp -r docs/evidence/1.16.5/absence/before "$work/"
 python3 "$fixture/audit.py" "$work"
 ~~~
+
+## Mekanism Generators as an optional dependency
+
+The existing missing-type fallback covers the entire `questweft_mekanism` namespace. When Mekanism remains installed but Generators is absent, the generator registrar is skipped. Core intercepts unresolved adapter tasks during chapter load and stores the original record. The recovery title now identifies Generators for fission, fusion and turbine objectives. The saved type and authored title are independent of the temporary client title.
+
+The [installed adapter test](https://github.com/UpperMoon0/Questweft-Mekanism/tree/feat/initial-implementation/docs/evidence/1.16.5/generators-removal) exercised 28 optional objectives and two controls. The chapter and owner save matched byte for byte across three independent boots after a native save on each. Only the 28 generator objectives became inert on the middle boot. They resumed as measurement tasks when Generators returned. Use a backup when removing mods. Preserving quest data cannot restore blocks removed by Forge registry remapping.

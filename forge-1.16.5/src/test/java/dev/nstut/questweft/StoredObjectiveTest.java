@@ -34,4 +34,10 @@ class StoredObjectiveTest {
         saved.putInt("sustain", 1200);
         assertEquals(1201, StoredObjective.maximum(saved));
     }
+
+    @Test void missingGeneratorHintsAreScopedToTheOptionalModule() {
+        for (String id : new String[]{"fission_burn_rate", "fusion_case", "turbine_coils"})
+            assertTrue(StoredObjective.restoreTitle("questweft_mekanism:" + id).contains("Mekanism Generators"));
+        assertEquals("Restore Mekanism and its Questweft add-on", StoredObjective.restoreTitle("questweft_mekanism:matrix_formed"));
+    }
 }
