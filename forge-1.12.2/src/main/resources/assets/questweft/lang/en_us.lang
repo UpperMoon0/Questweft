@@ -90,3 +90,7 @@ questweft.search=Search
 questweft.recent=Recent changes: %s
 questweft.editor.gas=Gas registry name (mB)
 ftbquests.task.questweft.chain_production=Linked two-stage production
+questweft.highlight.failed=Choose a loaded team link within 32 blocks in this dimension.
+questweft.highlight.wait=Wait one second before highlighting again.
+questweft.highlight.shown=Highlighted team link %s.
+questweft.editor.infusion=Infusion type

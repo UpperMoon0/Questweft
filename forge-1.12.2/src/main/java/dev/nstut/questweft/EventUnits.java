@@ -6,6 +6,7 @@ final class EventUnits {
 
     static boolean operation(String key) {
         switch (key) {
+            case "questweft_mekanism:miner_output":
             case "questweft:chain_production":
             case "questweft:fluid_production":
             case "questweft:item_production":
@@ -15,6 +16,7 @@ final class EventUnits {
             case "questweft:energy_consumption":
             case "questweft:efficiency":
             case "questweft_mekanism:chemical_production":
+            case "questweft_mekanism:infusion_consumption":
             case "questweft_mekanism:chemical_consumption":
                 return false;
             default: return true;
@@ -24,8 +26,10 @@ final class EventUnits {
     static boolean valid(String key, long amount, String resource, boolean emptyInput, int items, boolean recipe) {
         if (amount <= 0) return false;
         switch (key) {
+            case "questweft_mekanism:miner_output":
             case "questweft:chain_production": return false;
             case "questweft:fluid_production": return resource != null && emptyInput && items == 0;
+            case "questweft_mekanism:infusion_consumption":
             case "questweft_mekanism:chemical_consumption":
                 if (!emptyInput) return false;
                 // fall through

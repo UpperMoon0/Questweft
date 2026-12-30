@@ -10,6 +10,15 @@ public class EventUnitsTest {
             assertFalse(EventUnits.operation("questweft:"+name));
         assertFalse(EventUnits.operation("questweft_mekanism:chemical_production"));
         assertFalse(EventUnits.operation("questweft_mekanism:chemical_consumption"));
+        assertFalse(EventUnits.operation("questweft_mekanism:miner_output"));
+        assertFalse(EventUnits.valid("questweft_mekanism:miner_output",1,null,true,1,false));
+        String infusion = "questweft_mekanism:infusion_consumption";
+        assertFalse(EventUnits.operation(infusion));
+        assertTrue(EventUnits.valid(infusion, 5, "carbon", true, 0, false));
+        assertFalse(EventUnits.valid(infusion, 5, "carbon", false, 0, false));
+        assertFalse(new ProcessingFilters(infusion,false).input);
+        ProcessingFilters miner = new ProcessingFilters("questweft_mekanism:miner_output", false);
+        assertTrue(miner.output && !miner.input && !miner.recipe);
         assertTrue(EventUnits.operation("questweft_create:milling"));
         assertTrue(EventUnits.operation("other:custom"));
     }

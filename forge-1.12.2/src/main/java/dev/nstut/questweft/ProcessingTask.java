@@ -86,8 +86,8 @@ public final class ProcessingTask extends Task {
             return "Choose a registered input item";
         if (output.isEmpty()) return "";
         if (chemical()) {
-            Objective gas = Objective.get("questweft_mekanism:gas_stored");
-            return !gas.hasChoices() || gas.options().containsKey(output) ? "" : "Choose a registered gas";
+            Objective gas = Objective.get(infusion() ? kind() : "questweft_mekanism:gas_stored");
+            return !gas.hasChoices() || gas.options().containsKey(output) ? "" : infusion() ? "Choose a registered infusion type" : "Choose a registered gas";
         }
         if (kind().equals("questweft:fluid_production"))
             return net.minecraftforge.fluids.FluidRegistry.isFluidRegistered(output) ? "" : "Choose a registered fluid";
@@ -342,8 +342,9 @@ public final class ProcessingTask extends Task {
 
     private String kind() { return String.valueOf(type.getRegistryName()); }
     private boolean peak() { return kind().equals("questweft:efficiency"); }
+    private boolean infusion() { return kind().equals("questweft_mekanism:infusion_consumption"); }
     private boolean chemical() {
-        return kind().equals("questweft_mekanism:chemical_production")
+        return infusion() || kind().equals("questweft_mekanism:chemical_production")
                 || kind().equals("questweft_mekanism:chemical_consumption");
     }
     private boolean unsupportedFilters() {
@@ -405,6 +406,16 @@ public final class ProcessingTask extends Task {
 
     public static void producedBatch(TileEntity tile, Object operation, ResourceLocation recipe,
                                      ItemStack input, ItemStack[] results) {
+        batch(tile, new ResourceLocation("questweft:item_production"), operation, recipe, input, results);
+    }
+
+    /** Committed drops of one Digital Miner operation, including secondary stacks. */
+    public static void minedBatch(TileEntity tile, Object operation, ItemStack[] results) {
+        batch(tile, new ResourceLocation("questweft_mekanism:miner_output"), operation, null, ItemStack.EMPTY, results);
+    }
+
+    private static void batch(TileEntity tile, ResourceLocation key, Object operation, ResourceLocation recipe,
+                              ItemStack input, ItemStack[] results) {
         if (tile == null || operation == null || input == null || results == null) return;
         Map<String, Long> outputs = new HashMap<>();
         long total = 0;
@@ -415,7 +426,7 @@ public final class ProcessingTask extends Task {
             outputs.merge(id.toString(), (long) result.getCount(), Long::sum);
             total += result.getCount();
         }
-        dispatch(tile, new ResourceLocation("questweft:item_production"), operation, recipe,
+        dispatch(tile, key, operation, recipe,
                 input, ItemStack.EMPTY, null, total, null, null, outputs);
     }
 
@@ -561,7 +572,7 @@ public final class ProcessingTask extends Task {
         selection.edit(config, false, false, exclusive);
         if (kind().equals("questweft:fluid_production"))
             SearchPicker.fluid(config, () -> output, value -> output = value, false);
-        Objective gas = Objective.get("questweft_mekanism:gas_stored");
+        Objective gas = Objective.get(infusion() ? kind() : "questweft_mekanism:gas_stored");
         if (chemical() && gas.hasChoices()) SearchPicker.add(config, "choose_filter", gas::options, value -> output = value);
         if (filters.crafting)
             SearchPicker.add(config, "choose_recipe", SearchPicker::recipes, value -> recipe = value);
@@ -570,7 +581,7 @@ public final class ProcessingTask extends Task {
         if (filters.input || !input.isEmpty()) config.addString("input", () -> input, v -> input = v, "")
                 .setDisplayName(new TextComponentTranslation("questweft.input"));
         if (filters.output || !output.isEmpty()) config.addString("output", () -> output, v -> output = v, "")
-                .setDisplayName(new TextComponentTranslation(chemical() ? "questweft.editor.gas" : exclusive ? "questweft.editor.payment" : kind().equals("questweft:fluid_production") ? "questweft.editor.fluid" : "questweft.output"));
+                .setDisplayName(new TextComponentTranslation(infusion() ? "questweft.editor.infusion" : chemical() ? "questweft.editor.gas" : exclusive ? "questweft.editor.payment" : kind().equals("questweft:fluid_production") ? "questweft.editor.fluid" : "questweft.output"));
         if (filters.input)
             Picker.item(config, "choose_input", false, id -> input = id);
         if (filters.output && !chemical() && !kind().equals("questweft:fluid_production"))
