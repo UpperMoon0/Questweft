@@ -41,6 +41,8 @@ This guard lasts one server tick. It cannot recognize an event replayed with a d
 
 Inventory saves, quest progress and reward claims are separate writes. A crash between writes can leave a payment or reward out of sync. Stop further payments for that order, back up the affected world, compare the player's inventory with team progress and reward state, and reconcile any discrepancy once. Restore player data, team data and world state together if rolling back. Avoid automatically retrying an uncertain debit.
 
+On Forge 1.20.1 a [repeatable team order](evidence/1.20.1/auto-repeat/README.md) with three bread, seven automatic XP and zero cooldown reset after each payment. Reusing a settled operation ID after restart earned no additional XP. A new ID placed another order. The fixture used two server-side test players on one team. Check your own reward and cooldown settings before enabling repeats.
+
 ### NeoForge operation receipts
 
 The command and recovery flow applies to NeoForge 1.21.1 and 26.1.2. File paths and integrated host details below describe 1.21.1. For 26.1.2, follow the [player and JSON5 storage notes](../neoforge-26.1.2/README.md#receipt-recovery).
