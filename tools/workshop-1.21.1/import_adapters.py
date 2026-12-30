@@ -7,11 +7,19 @@ def generate(workspace, version):
     groups = ['Refined-Storage'] if version == '26.1.2' else ['Create','Mekanism','AE2','Refined-Storage']
     suffix = 'json5' if version == '26.1.2' else 'snbt'
     comma = ',' if version == '26.1.2' else ''
+    # IDs and positions are save data. Append new examples without renumbering existing ones.
+    names = {'Create':['basin','committed-output'],
+             'Mekanism':['miner-and-smelter','qio-route','chemical-debits'],
+             'AE2':['components','requests'],
+             'Refined-Storage':['components','orders','traffic']}
+    order = [(a,b) for a in groups for b in names[a] if b!='chemical-debits']
+    if version=='1.21.1':
+        order.append(('Mekanism','chemical-debits'))
     quests = []
     seen = set()
     for row, adapter in enumerate(groups):
         folder = workspace/('Questweft-' + adapter)/('neoforge-' + version)/'examples'
-        files = sorted(folder.glob('*.' + suffix))
+        files = [folder/(name+'.'+suffix) for name in names[adapter]]
         if not files:
             raise ValueError('Missing fragments in ' + str(folder))
         for col, fragment in enumerate(files):
@@ -24,7 +32,7 @@ def generate(workspace, version):
                     raise ValueError('Duplicate task ' + key)
                 seen.add(int(key,16))
             title = adapter.replace('-', ' ') + ' / ' + fragment.stem.replace('-', ' ').title()
-            fields = [f'"id": "{0x51BE001+len(quests):016X}"', f'"x": {col*2}.0', f'"y": {row*2}.0',
+            fields = [f'"id": "{0x51BE001+order.index((adapter, fragment.stem)):016X}"', f'"x": {col*2}.0', f'"y": {row*2}.0',
                       f'"title": "{title}"', text[1:-1].strip()]
             quests.append('    {\n      ' + (comma+'\n      ').join(fields) + '\n    }')
     header = ['"id": "00000000051BF001"', '"filename": "adapter_workshop"', '"group": ""', '"order_index": 8',

@@ -15,6 +15,8 @@
             type: "questweft_create:compacting"
             scope: "LINKED"
             recipe: "create:compacting/andesite_from_flint"
+            input: "minecraft:gravel"
+            output: "minecraft:andesite"
             count: 1L
         }
         {
@@ -22,6 +24,8 @@
             type: "questweft_create:mixing"
             scope: "LINKED"
             recipe: "create:mixing/andesite_alloy"
+            input: "minecraft:iron_nugget"
+            output: "create:andesite_alloy"
             count: 1L
         }
     ]
@@ -124,6 +128,52 @@
     ]
     }
     {
+      "id": "00000000051BE00A"
+      "x": 4.0
+      "y": 2.0
+      "title": "Mekanism / Chemical Debits"
+      tasks: [
+        {
+            id: "456BB10200000241"
+            type: "questweft_mekanism:infusion_consumed"
+            scope: "LINKED"
+            input: "minecraft:copper_ingot"
+            output: "mekanism:redstone"
+            count: 30L
+        }
+        {
+            id: "456BB10200000242"
+            type: "questweft_mekanism:pigment_extracted"
+            scope: "LINKED"
+            input: "minecraft:red_dye"
+            output: "mekanism:red"
+            count: 256L
+        }
+        {
+            id: "456BB10200000243"
+            type: "questweft_mekanism:pigment_used"
+            scope: "LINKED"
+            input: "minecraft:white_wool"
+            output: "mekanism:red"
+            count: 256L
+        }
+        {
+            id: "456BB10200000244"
+            type: "questweft_mekanism:slurry_consumed"
+            scope: "LINKED"
+            output: "mekanism:dirty_iron"
+            count: 40L
+        }
+        {
+            id: "456BB10200000245"
+            type: "questweft_mekanism:slurry_washed"
+            scope: "LINKED"
+            output: "mekanism:clean_iron"
+            count: 40L
+        }
+    ]
+    }
+    {
       "id": "00000000051BE005"
       "x": 0.0
       "y": 4.0
@@ -211,6 +261,14 @@
       "threshold": 34,
       "comparison": "MINIMUM",
       "duration": 0
+    },
+    {
+      "id": "7D1B88B100000031",
+      "type": "questweft_refined_storage:processing_patterns",
+      "filter": "",
+      "threshold": 1,
+      "comparison": "MINIMUM",
+      "duration": 20
     }
   ]
     }
