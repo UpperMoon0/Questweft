@@ -1,0 +1,28 @@
+[04:18:39] [Server thread/INFO] [de.ns.qu.HandIns/]: Questweft receipt index ready before gameplay in 3 ms
+Questweft hand-in output rejected blank, air, short, unknown, malformed, accepted canonical picker override
+[04:18:58] [Server thread/INFO] [minecraft/MinecraftServer]: 21 open hand-in receipts. Next page: /questweft receipts page 2
+[04:18:58] [Server thread/INFO] [minecraft/MinecraftServer]: 21 open hand-in receipts
+Questweft operator dispatcher listed 21 temporary receipts across two pages
+Questweft interrupted debit refused credit and replay
+Questweft exclusive debit checks passed
+Questweft generic report rejected on eight resource types before valid same-token FE
+Questweft malformed, unregistered and empty fluids refused, corrected token credited 500 mB once
+Questweft host 7 XP, guest 14 XP, missing host proof rejected
+Questweft absent chunk stayed unloaded and conflicting ownership denied
+Questweft independent workshop jar occupied barrel owner 1 rival 0 interval 10
+Questweft linked removal and explicit unlink passed
+Questweft alias deduplication, authorized proxy and denied backing passed
+Questweft imported bakery, 2 linked barrels, 3+5 bread, compound, 4 apples paid once
+Questweft accepted one matching pattern job and 81 units independently
+Questweft linked route counted once, rival, partial, reversed and unrelated stages refused
+Questweft quantity API 7 items, 125 mB, duplicate, wrong type and mismatched filters ignored
+Questweft one_started dependent 0 then 7, already open 7 then 14, repeated batch ignored
+Questweft all_completed dependent 0 then 7, already open 7 then 14, repeated batch ignored
+Questweft unlinked and restored target preserved rolling output of two
+Questweft 39 good samples, one measured miss, resumed at 40
+Questweft recirculation passed
+Questweft blocked and successful hopper pushes passed
+Questweft sided wrappers resolved, ambiguous union refused, lit furnace consumed exactly one raw iron
+[04:19:02] [Server thread/INFO] [minecraft/GameTestServer]: ========= 4 GAME TESTS COMPLETE ======================
+[04:19:02] [Server thread/INFO] [minecraft/GameTestServer]: All 4 required tests passed :)
+BUILD SUCCESSFUL in 2m 10s

@@ -26,4 +26,44 @@ Use the current harness with random operation IDs for retries. The initial [fres
 | Saved | 10k | 11.73 | 0.022 | 20 | 0.004 | 52 |
 | Saved | 100k | 116.71 | 0.031 | 38 | 0.005 | 30 |
 
-ServerAboutToStartEvent prepares the index before gameplay. Only unresolved fences remain in the lookup maps. The operator listing still reads the directory, so schedule it during maintenance. Allow startup time proportional to receipt history. Synchronous durability can still exceed a tick under storage pressure. Preserve all receipts. A verified guard isolates damage to that transaction. If identity is unknowable, hand-ins and native reward claims pause globally with a server error and player notice. Stop the server, restore a consistent backup and restart. Never remove a receipt to bypass a fence.
+ServerAboutToStartEvent prepares the index before gameplay. Only unresolved fences remain in the lookup maps. The subsequent operator listing change uses the in-memory unresolved entries, including provider credits that no longer fence an order. Use `/questweft receipts page 2` for the next 20. Start again at page one after resolving entries. Settlement always checks the receipt on disk. Never edit receipt files on a running server. Allow startup time proportional to receipt history. Synchronous durability can still exceed a tick under storage pressure. Preserve all receipts. A verified guard isolates damage to that transaction. If identity is unknowable, hand-ins and native reward claims pause globally with a server error and player notice. Stop the server, restore a consistent backup and restart. Never remove a receipt to bypass a fence.
+
+The [paged journal rerun](pages.txt) used the saved directories with four additional terminal receipts each. The updated build passed 62 JVM tests. The first 20-row page took 13.17 ms with 500 open operations and 4.00 ms with 5,000. The test also verifies the second page has no overlap. The second run had a 139-second startup with 100k pairs under load. Durable writes remain significant. The 10k-directory run took 189 ms for the first XP transaction. These synthetic timings do not include FTB saves.
+
+## Independent extension
+
+The [standalone Forge provider](../../../../tools/forge-1.20.1/workshop/Workshop.java) uses only public API calls. It was compiled against the packaged core by a separate javac invocation, loaded through its own mods.toml and tested in the development runtime. The [first server run](workshop.txt) passed four tests including one occupied barrel for the owner, zero for the rival and the registered interval of ten ticks. Its missing resource pack metadata warning led to including pack.mcmeta in the subsequent jar.
+
+Use Java 17 on Linux. Run from a clean build directory after accepting the EULA. The demo uses development mappings.
+
+```bash
+set -eu
+./gradlew -p forge-1.20.1 build
+./gradlew -p forge-1.20.1 -Pacceptance -x downloadAssets prepareRunGameTestServer
+provider=$(bash tools/forge-1.20.1/workshop/compile.sh)
+dir=forge-1.20.1/build/run-gameTestServer-core
+test ! -e "$dir/world"
+mkdir -p "$dir/mods" "$dir/config/ftbquests/quests/chapters"
+echo eula=true >"$dir/eula.txt"
+cp "$provider" "$dir/mods/weftworkshop.jar"
+cp docs/evidence/1.20.1/examples/weft_bakery.snbt "$dir/config/ftbquests/quests/chapters/"
+set -o pipefail
+./gradlew -p forge-1.20.1 -Pacceptance -x downloadAssets runGameTestServer | tee "$dir/workshop-test.log"
+grep 'independent workshop jar occupied barrel' "$dir/workshop-test.log"
+```
+
+## Combined verification
+
+All [eight combined tests](combined.txt) passed with the same independently compiled demo. Use the [adapter staging procedure](../clients.md), the all-integrations profile and run-gameTestServer-all instead of the core-only directory. [Candidate jar hashes](candidates.sha256) identify the four staged binary inputs and the core used to compile the demo. ForgeGradle's remapper input hashes matched the four staged adapters. The server ran core development classes with the pagination change. The later manual reward fence and click-coordinate fixes postdate this capture.
+
+[Dedicated restart measurements](dedicated.md) cover the real FTB claim and command dispatcher. The first hand-in took 128 ms with 10k receipts and 165 ms with 100k. Both exceeded one 50 ms tick even with the index ready. Native reward claims took 41 and 35 ms respectively. These operations preserve synchronous debit, payout and player-save verification.
+
+## Second review
+
+The [updated core server run](round2.txt) passed four required tests. The normal build passed 64 JVM tests and the packaged journal and 10,000-pair UUID replays passed. Run the same commands above with the current source.
+
+* Before the first positive increment, the operation captures which tasks are locked. The STARTED regression uses an incomplete prerequisite and an already open task. The first batch leaves the dependent at zero. A second operation adds seven. The open task receives both batches.
+* Generic Processing.record calls cannot substitute a single operation count for item, fluid, FE, efficiency, typed output or route evidence. The test submits a wrong-type report on each of eight built-in resource types and then uses the same object for a valid 123 FE report. It also checks the typed quantity providers.
+* A reduced manual team XP grant can clear FTB progress even though the receipt remains pending. Hand-ins and restored milestones now check the original quest and reward IDs before mutation. The original team, including a provider without a payer, stays fenced. The original payer also stays fenced after changing teams. Replacing a reward ID cannot discard the quest fence. The journal test verifies that unrelated teams and quests remain available and that settlement releases the fence.
+* The server dispatcher listed 21 temporary entries across two pages. The current index stores an array of unresolved entries and an operation-to-slot map. Closing an entry moves the tail into its slot. A request copies at most 20 entries regardless of page number. Recheck page one after resolving an entry. Looking up a late page does not iterate over earlier entries.
+* The [final journal rerun](indexed.txt) measured page one and the last page on the same directories with six additional settled operations. With 5,000 unresolved entries, the first page took 0.455 ms and page 250 took 0.078 ms. With 500 unresolved entries those times were 0.752 ms and 0.034 ms. The 100k startup took 86.93 seconds and the first durable XP operation 52.97 ms. These are single measurements on shared storage.

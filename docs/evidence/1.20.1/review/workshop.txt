@@ -1,0 +1,24 @@
+[03:58:45] [Server thread/INFO] [de.ns.qu.HandIns/]: Questweft receipt index ready before gameplay in 37 ms
+Questweft hand-in output rejected blank, air, short, unknown, malformed, accepted canonical picker override
+Questweft interrupted debit refused credit and replay
+Questweft exclusive debit checks passed
+Questweft malformed, unregistered and empty fluids refused, corrected token credited 500 mB once
+Questweft host 7 XP, guest 14 XP, missing host proof rejected
+Questweft absent chunk stayed unloaded and conflicting ownership denied
+Questweft independent workshop jar occupied barrel owner 1 rival 0 interval 10
+Questweft linked removal and explicit unlink passed
+Questweft alias deduplication, authorized proxy and denied backing passed
+Questweft imported bakery, 2 linked barrels, 3+5 bread, compound, 4 apples paid once
+Questweft accepted one matching pattern job and 81 units independently
+Questweft linked route counted once, rival, partial, reversed and unrelated stages refused
+Questweft quantity API 7 items, 125 mB, duplicate, wrong type and mismatched filters ignored
+Questweft one_started dependent 0 then 7, already open 7 then 14, repeated batch ignored
+Questweft all_completed dependent 0 then 7, already open 7 then 14, repeated batch ignored
+Questweft unlinked and restored target preserved rolling output of two
+Questweft 39 good samples, one measured miss, resumed at 40
+Questweft recirculation passed
+Questweft blocked and successful hopper pushes passed
+Questweft sided wrappers resolved, ambiguous union refused, lit furnace consumed exactly one raw iron
+[03:59:22] [Server thread/INFO] [minecraft/GameTestServer]: ========= 4 GAME TESTS COMPLETE ======================
+[03:59:22] [Server thread/INFO] [minecraft/GameTestServer]: All 4 required tests passed :)
+BUILD SUCCESSFUL in 3m 45s

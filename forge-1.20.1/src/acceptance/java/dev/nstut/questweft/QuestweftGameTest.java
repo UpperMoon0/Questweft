@@ -132,6 +132,19 @@ public class QuestweftGameTest {
         task.measure(other, level.getServer());
         test.assertTrue(data.getProgress(task) == 32, "Incorrect filtered inventory or repeated credit");
         test.assertTrue(other.getProgress(task) == 0, "Progress escaped team");
+        if (net.minecraftforge.fml.ModList.get().isLoaded("weftworkshop")) {
+            var key = ResourceLocation.parse("weftworkshop:occupied");
+            var extension = (MeasurementTask) TaskTypes.TYPES.get(key).createTask(10099, quest);
+            var terms = new CompoundTag();
+            terms.putLong("threshold", 2);
+            extension.readData(terms);
+            extension.measure(data, level.getServer());
+            extension.measure(other, level.getServer());
+            test.assertTrue(data.getProgress(extension) == 1 && other.getProgress(extension) == 0
+                    && dev.nstut.questweft.api.Metrics.presentation(key).interval() == 10,
+                    "Independent provider failed");
+            System.out.println("Questweft independent workshop jar occupied barrel owner 1 rival 0 interval 10");
+        }
         var sync = new net.minecraft.network.FriendlyByteBuf(io.netty.buffer.Unpooled.buffer());
         try {
             data.write(sync, true);
@@ -388,7 +401,10 @@ public class QuestweftGameTest {
         test.assertTrue(data.getProgress(finished) == 1 && data.getProgress(deliveredItems) == 81, "Job and units mixed");
         System.out.println("Questweft accepted one matching pattern job and 81 units independently");
         var event = new Object();
-        Processing.record(source, item, new Object(), null, ItemStack.EMPTY, bread);
+        for (String id : java.util.List.of(item, fluid, jobs, delivered))
+            Processing.record(source, id, event, pattern, ItemStack.EMPTY, bread);
+        test.assertTrue(data.getProgress(deliveredItems) == 81 && data.getProgress(finished) == 1,
+                "Generic call bypassed typed output or fluid job");
         Processing.recordUnits(source, fluid, new Object(), null, ItemStack.EMPTY, bread);
         Processing.recordFluid(source, fluid, new Object(), null, "minecraft:lava", 250);
         Processing.recordFluid(source, fluid, new Object(), null, "missing:water", 250);
@@ -695,6 +711,29 @@ public class QuestweftGameTest {
         test.assertTrue(!Processing.surrender(hopper, orderId, new Object(), bread, reject), "Non-primary source");
         // An external provider can fail after taking items. Never retry the same receipt
         // or issue credit for a callback that failed to confirm the debit.
+        // Exercise the real operator dispatcher without relying on any other fixture's receipts.
+        try {
+            var server = level.getServer();
+            var history = HandIns.journal(server);
+            var initial = history.page(1).total();
+            var ids = new java.util.ArrayList<UUID>();
+            for (int i = 0; i < 21; i++) {
+                var id = UUID.randomUUID();
+                ids.add(id);
+                test.assertTrue(history.begin(new HandInJournal.Request(id, null, id, 11, 12,
+                        "minecraft:bread", 1, 0)), "Receipt fixture conflict");
+            }
+            var dispatcher = server.getCommands().getDispatcher();
+            var console = server.createCommandSourceStack().withPermission(4);
+            test.assertTrue(dispatcher.execute("questweft receipts", console) == initial + 21
+                    && dispatcher.execute("questweft receipts page 2", console) == initial + 21,
+                    "Unreachable receipt page");
+            for (var id : ids) test.assertTrue(history.resolve(id, true, false), "Fixture resolution");
+            test.assertTrue(history.page(1).total() == initial, "Fixture receipts leaked");
+            System.out.println("Questweft operator dispatcher listed 21 temporary receipts across two pages");
+        } catch (java.io.IOException | com.mojang.brigadier.exceptions.CommandSyntaxException failure) {
+            throw new AssertionError(failure);
+        }
         var interrupted = UUID.randomUUID();
         var escrow = new ItemStack(Items.BREAD, 1);
         var fault = new IllegalStateException("Injected interruption after removal");
@@ -751,6 +790,14 @@ public class QuestweftGameTest {
         System.out.println("Questweft exclusive debit checks passed");
         for (var indexed : tasks) test.assertTrue(file.getTask(indexed.id) == indexed, "Resource task missing from FTB index");
         Object token = new Object();
+        for (String kind : java.util.List.of("item_production", "energy_generation", "energy_consumption",
+                "item_throughput", "item_delivery", "fluid_production", "efficiency", "ingredient_consumed")) {
+            Processing.record(furnace, "questweft:" + kind, token, null,
+                    new ItemStack(Items.RAW_IRON), new ItemStack(Items.IRON_INGOT));
+        }
+        test.assertTrue(tasks.subList(0, 7).stream().allMatch(task -> data.getProgress(task) == (task == tasks.get(4) ? 3 : 0))
+                && data.getProgress(consumed) == 0, "Generic operation report bypassed resource units");
+        System.out.println("Questweft generic report rejected on eight resource types before valid same-token FE");
         ResourceEvents.generated(furnace, token, 123);
         ResourceEvents.generated(furnace, token, 123);
         ResourceEvents.consumed(furnace, new Object(), 50);

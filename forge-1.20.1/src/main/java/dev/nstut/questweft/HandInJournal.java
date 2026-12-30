@@ -20,10 +20,23 @@ final class HandInJournal {
     }
 
     private final Path directory;
-    // Built once per server from disk. Operator listings always re-read the receipts.
-    private record Fence(long task, UUID owner, boolean payer) {}
+    // Built once per server from disk. Keep unresolved entries only. Settlement re-reads the receipt.
+    private record Fence(long id, UUID owner, boolean payer, boolean quest) {}
     private Map<Fence, Set<UUID>> blocked;
     private IOException indexFailure;
+    private final Map<UUID, Integer> slots = new HashMap<>();
+    private final List<Entry> unresolved = new ArrayList<>();
+    static final int PAGE_SIZE = 20;
+    record Page(int total, List<Entry> entries) {}
+
+    Page page(int number) throws IOException {
+        if (number < 1) throw new IllegalArgumentException("Page numbers start at one");
+        prepare();
+        int size = unresolved.size();
+        long start = (long) (number - 1) * PAGE_SIZE;
+        if (start >= size) return new Page(size, List.of());
+        return new Page(size, List.copyOf(unresolved.subList((int) start, (int) Math.min(size, start + PAGE_SIZE))));
+    }
 
     private static boolean blocks(Entry entry) {
         return entry.pending() && (entry.request().player() != null || entry.stage() != Stage.CREDITED);
@@ -49,8 +62,30 @@ final class HandInJournal {
 
     private void index(Entry entry) {
         var r = entry.request();
-        update(new Fence(r.task(), r.team(), false), r.operation(), blocks(entry));
-        if (r.player() != null) update(new Fence(r.task(), r.player(), true), r.operation(), blocks(entry));
+        // Direct page access, even with a large unresolved backlog. Fill a closed slot
+        // from the tail so a settlement never has to shift all subsequent entries.
+        if (entry.pending()) {
+            var slot = slots.putIfAbsent(r.operation(), unresolved.size());
+            if (slot == null) unresolved.add(entry);
+            else unresolved.set(slot, entry);
+        } else {
+            var slot = slots.remove(r.operation());
+            if (slot != null) {
+                var last = unresolved.remove(unresolved.size() - 1);
+                if (slot < unresolved.size()) {
+                    unresolved.set(slot, last);
+                    slots.put(last.request().operation(), slot);
+                }
+            }
+        }
+        indexScope(r, r.task(), false, blocks(entry));
+        // Replacing a reward ID must not release a pending grant on its original quest.
+        if (r.item().equals("shared_xp")) indexScope(r, r.quest(), true, blocks(entry));
+    }
+
+    private void indexScope(Request r, long id, boolean quest, boolean active) {
+        update(new Fence(id, r.team(), false, quest), r.operation(), active);
+        if (r.player() != null) update(new Fence(id, r.player(), true, quest), r.operation(), active);
     }
 
     private void update(Fence key, UUID id, boolean active) {
@@ -62,9 +97,17 @@ final class HandInJournal {
     }
 
     UUID conflict(long id, UUID team, UUID payer) throws IOException {
+        return lookup(id, team, payer, false);
+    }
+
+    UUID payoutConflict(long quest, UUID team, UUID payer) throws IOException {
+        return lookup(quest, team, payer, true);
+    }
+
+    private UUID lookup(long id, UUID team, UUID payer, boolean quest) throws IOException {
         prepare();
-        var matches = blocked.get(new Fence(id, team, false));
-        if (matches == null && payer != null) matches = blocked.get(new Fence(id, payer, true));
+        var matches = blocked.get(new Fence(id, team, false, quest));
+        if (matches == null && payer != null) matches = blocked.get(new Fence(id, payer, true, quest));
         return matches == null ? null : matches.iterator().next();
     }
 

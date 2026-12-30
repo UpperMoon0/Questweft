@@ -41,6 +41,49 @@ class HandInJournalTest {
         }
     }
 
+    @Test void replacingRewardCannotReleaseQuestFence(@TempDir Path directory) throws IOException {
+        var journal = new HandInJournal(directory);
+        var payer = new UUID(0, 71);
+        var team = new UUID(0, 72);
+        var other = new UUID(0, 73);
+        var grant = new UUID(0, 74);
+        assertTrue(journal.begin(new HandInJournal.Request(grant, payer, team, 1, 2, "shared_xp", 7, 0)));
+        for (var current : java.util.List.of(journal, new HandInJournal(directory))) {
+            assertNull(current.conflict(3, team, payer)); // replacement reward
+            assertEquals(grant, current.payoutConflict(1, team, null));
+            assertEquals(grant, current.payoutConflict(1, other, payer));
+            assertNull(current.payoutConflict(1, other, other));
+            assertNull(current.payoutConflict(2, team, payer));
+        }
+        assertTrue(journal.resolve(grant, true, true));
+        assertNull(journal.payoutConflict(1, team, payer));
+        assertNull(new HandInJournal(directory).payoutConflict(1, team, payer));
+    }
+
+    @Test void pagedListingTracksUnresolvedEvenWithoutAConflict(@TempDir Path directory) throws IOException {
+        var journal = new HandInJournal(directory);
+        var team = new UUID(0, 99);
+        for (int i = 1; i <= 21; i++) {
+            var id = new UUID(0, i);
+            assertTrue(journal.begin(new HandInJournal.Request(id, null, team, 1, i, "bread", 1, 0)));
+            assertTrue(journal.advance(id, HandInJournal.Stage.PENDING, HandInJournal.Stage.DEBITED));
+            assertTrue(journal.advance(id, HandInJournal.Stage.DEBITED, HandInJournal.Stage.CREDITED));
+            assertNull(journal.conflict(i, team, null));
+        }
+        var restarted = new HandInJournal(directory);
+        restarted.prepare();
+        Files.createFile(directory.resolve("never-rescan.receipt"));
+        assertEquals(21, restarted.page(1).total());
+        assertEquals(20, restarted.page(1).entries().size());
+        assertEquals(1, restarted.page(2).entries().size());
+        assertTrue(restarted.page(Integer.MAX_VALUE).entries().isEmpty());
+        assertThrows(IllegalArgumentException.class, () -> restarted.page(0));
+        assertTrue(restarted.resolve(new UUID(0, 3), true, true));
+        assertEquals(20, restarted.page(1).total());
+        assertTrue(restarted.page(2).entries().isEmpty());
+        assertThrows(IOException.class, restarted::open);
+    }
+
     @Test void readyIndexTracksChangesWithoutDirectoryRescan(@TempDir Path directory) throws IOException {
         var id = new UUID(0, 55);
         var team = new UUID(0, 56);

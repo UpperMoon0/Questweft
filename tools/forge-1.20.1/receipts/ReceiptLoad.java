@@ -59,6 +59,18 @@ public final class ReceiptLoad {
             check(!journal.begin(request));
             System.out.printf("first %s conflict_ns=%d total_journal_ns=%d%n", item, lookup - before, elapsed);
         }
+        long pageStart = System.nanoTime();
+        var page = journal.page(1);
+        long pageElapsed = System.nanoTime() - pageStart;
+        check(page.total() == count / 20 && page.entries().size() == 20);
+        check(journal.page(2).entries().stream().noneMatch(page.entries()::contains));
+        long lastStart = System.nanoTime();
+        var lastPage = journal.page(page.total() / 20);
+        long lastElapsed = System.nanoTime() - lastStart;
+        check(lastPage.entries().size() == 20 && journal.page(page.total() / 20 + 1).entries().isEmpty());
+        System.out.printf("last page=%d returned=20 last_page_ns=%d%n", page.total() / 20, lastElapsed);
+        System.out.printf("listing open=%d returned=%d first_page_ns=%d%n",
+                page.total(), page.entries().size(), pageElapsed);
         check(journal.conflict(1, id(-2), id(-1)) == null);
         check(id(count).equals(journal.conflict(count, id(-2), null)));
         check(id(count).equals(journal.conflict(count, id(-3), id(-1))));

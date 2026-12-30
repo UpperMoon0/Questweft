@@ -66,16 +66,16 @@ public final class Questweft {
                 }
             });
             CompoundTask.register();
-            dev.nstut.questweft.api.Processing.register("questweft:item_production", "minecraft:item/iron_ingot");
-            dev.nstut.questweft.api.Processing.register("questweft:fluid_production", "minecraft:item/water_bucket");
-            dev.nstut.questweft.api.Processing.register("questweft:energy_generation", "minecraft:item/redstone");
-            dev.nstut.questweft.api.Processing.register("questweft:energy_consumption", "minecraft:item/coal");
-            dev.nstut.questweft.api.Processing.register("questweft:item_throughput", "minecraft:item/hopper");
-            dev.nstut.questweft.api.Processing.register("questweft:item_delivery", "minecraft:item/chest");
+            dev.nstut.questweft.api.Processing.registerResource("questweft:item_production", "minecraft:item/iron_ingot");
+            dev.nstut.questweft.api.Processing.registerResource("questweft:fluid_production", "minecraft:item/water_bucket");
+            dev.nstut.questweft.api.Processing.registerResource("questweft:energy_generation", "minecraft:item/redstone");
+            dev.nstut.questweft.api.Processing.registerResource("questweft:energy_consumption", "minecraft:item/coal");
+            dev.nstut.questweft.api.Processing.registerResource("questweft:item_throughput", "minecraft:item/hopper");
+            dev.nstut.questweft.api.Processing.registerResource("questweft:item_delivery", "minecraft:item/chest");
             dev.nstut.questweft.api.Processing.registerSurrender("questweft:hand_in", "minecraft:item/paper");
             dev.nstut.questweft.api.Processing.registerSurrender("questweft:personal_hand_in", "minecraft:item/paper");
-            dev.nstut.questweft.api.Processing.register("questweft:efficiency", "minecraft:item/comparator");
-            dev.nstut.questweft.api.Processing.register("questweft:ingredient_consumed", "minecraft:item/raw_iron");
+            dev.nstut.questweft.api.Processing.registerResource("questweft:efficiency", "minecraft:item/comparator");
+            dev.nstut.questweft.api.Processing.registerResource("questweft:ingredient_consumed", "minecraft:item/raw_iron");
             Metrics.registerCondition("questweft:furnace_lit", "minecraft:block/furnace_front_on",
                     entity -> entity instanceof net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity
                             && entity.getBlockState().hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT)
@@ -188,7 +188,9 @@ public final class Questweft {
     private void commands(RegisterCommandsEvent event) {
         event.getDispatcher().register(literal("questweft")
                 .then(literal("receipts").requires(source -> source.hasPermission(2))
-                        .executes(HandIns::receipts)
+                        .executes(context -> HandIns.receipts(context, 1))
+                        .then(literal("page").then(argument("number", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1))
+                                .executes(context -> HandIns.receipts(context, context.getArgument("number", Integer.class)))))
                         .then(argument("operation", UuidArgument.uuid())
                                 .then(literal("settled").executes(context -> HandIns.resolve(context, true)))
                                 .then(literal("void").executes(context -> HandIns.resolve(context, false)))))

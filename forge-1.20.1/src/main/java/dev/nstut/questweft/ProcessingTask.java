@@ -283,7 +283,18 @@ public final class ProcessingTask extends Task {
         return kind().equals("questweft:fluid_production") || dev.nstut.questweft.api.Processing.isFluid(key);
     }
     private boolean power() { return peak() || kind().startsWith("questweft:energy_"); }
+    private boolean allowsItemInput() {
+        return !fluidTask() && (allowsRecipe() || !dev.nstut.questweft.api.EditorRules.recipeSupported(key)
+                && dev.nstut.questweft.api.EditorRules.inputSupported(key));
+    }
+
+    private void clearUnsupportedFilters() {
+        if (!dev.nstut.questweft.api.EditorRules.recipeSupported(key)) recipe = "";
+        if (!dev.nstut.questweft.api.EditorRules.inputSupported(key)) input = "";
+    }
+
     private boolean allowsRecipe() {
+        if (!dev.nstut.questweft.api.EditorRules.recipeSupported(key)) return false;
         if (outputRule() != null) return false;
         return !exclusive && !power() && !kind().equals("questweft:item_throughput") && !kind().equals("questweft:item_delivery");
     }
@@ -422,11 +433,11 @@ public final class ProcessingTask extends Task {
         super.fillConfigGroup(group);
         var draft = selection.edit(group, false, false, exclusive);
         if (allowsRecipe()) group.add("recipe", SearchField.recipes(), recipe, v -> recipe = v, "").setNameKey("questweft.editor.recipe");
-        if (allowsRecipe() && !fluidTask()) group.addString("input", input, v -> input = v, "", null).setNameKey("questweft.editor.input");
+        if (allowsItemInput()) group.addString("input", input, v -> input = v, "", null).setNameKey("questweft.editor.input");
         var typedOutput = power() ? null : group.add("output", new SearchField(() ->
                 dev.nstut.questweft.api.EditorRules.choicesFor(key).stream()
                         .map(id -> new SearchField.Choice(id, id)).toList(), false), output, v -> output = v, "").setNameKey(exclusive ? "questweft.editor.payment" : fluidTask() ? "questweft.editor.fluid" : "questweft.editor.output");
-        if (allowsRecipe() && !fluidTask())
+        if (allowsItemInput())
             Picker.item(group, "choose_input", false, id -> input = id);
         var pickedOutput = !power() && !fluidTask()
                 ? Picker.item(group, "choose_output", false, id -> output = id) : null;
@@ -489,6 +500,7 @@ public final class ProcessingTask extends Task {
         recipe = tag.getString("recipe");
         input = tag.getString("input");
         output = tag.getString("output");
+        clearUnsupportedFilters();
         count = Math.max(1, tag.getLong("count"));
     }
 
@@ -514,6 +526,7 @@ public final class ProcessingTask extends Task {
         recipe = buf.readUtf();
         input = buf.readUtf();
         output = buf.readUtf();
+        clearUnsupportedFilters();
         count = Math.max(1, buf.readLong());
         window = buf.readInt();
         sustain = buf.readInt();

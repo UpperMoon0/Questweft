@@ -13,6 +13,18 @@ import java.util.function.Predicate;
 
 /** Register alongside a metric during common setup. Validators must not read a world or create a block entity. */
 public final class EditorRules {
+    private static final Map<ResourceLocation, Boolean> WITHOUT_RECIPE = new HashMap<>();
+
+    /** For providers with no stable recipe identity. Call from common setup on both sides. */
+    public static void noRecipe(String id, boolean allowItemInput) {
+        var key = ResourceLocation.parse(id);
+        if (WITHOUT_RECIPE.putIfAbsent(key, allowItemInput) != null)
+            throw new IllegalStateException("Duplicate processing rule " + id);
+    }
+
+    public static boolean recipeSupported(ResourceLocation id) { return !WITHOUT_RECIPE.containsKey(id); }
+    public static boolean inputSupported(ResourceLocation id) { return WITHOUT_RECIPE.getOrDefault(id, true); }
+
     public enum Kind { NONE, ITEM, BLOCK, FLUID, TEXT }
 
     public record Rule(Kind kind, boolean optional, boolean sided, String error, Predicate<ResourceLocation> accepts) {

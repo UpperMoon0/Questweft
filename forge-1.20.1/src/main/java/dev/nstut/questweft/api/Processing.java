@@ -17,6 +17,14 @@ public final class Processing {
         TaskTypes.register(key, (taskId, quest) -> new ProcessingTask(taskId, quest, key), () -> Icon.getIcon(icon));
     }
 
+    private static final java.util.Set<ResourceLocation> RESOURCES = new java.util.HashSet<>();
+
+    /** Reserve a resource type for ResourceEvents rather than generic operation reports. */
+    public static void registerResource(String id, String icon) {
+        register(id, icon);
+        RESOURCES.add(ResourceLocation.parse(id));
+    }
+
     private static final java.util.Set<ResourceLocation> UNITS = new java.util.HashSet<>();
     private static final java.util.Set<ResourceLocation> FLUIDS = new java.util.HashSet<>();
 
@@ -186,6 +194,8 @@ public final class Processing {
     public static void record(BlockEntity source, String id, Object operation, @org.jetbrains.annotations.Nullable ResourceLocation recipe,
                               ItemStack input, ItemStack output) {
         ResourceLocation key = ResourceLocation.parse(id);
-        if (!ROUTES.containsKey(key) && Processing.output(key) == null && !isUnits(key) && !isFluid(key)) ProcessingTask.record(source, key, operation, recipe, input, output);
+        if (RESOURCES.contains(key) || ROUTES.containsKey(key) || Processing.output(key) != null
+                || isUnits(key) || isFluid(key)) return;
+        ProcessingTask.record(source, key, operation, recipe, input, output);
     }
 }

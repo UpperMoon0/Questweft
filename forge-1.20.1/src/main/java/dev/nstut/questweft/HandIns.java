@@ -83,6 +83,26 @@ final class HandIns {
         return NbtIo.readCompressed(root.resolve("playerdata").resolve(id + ".dat").toFile());
     }
 
+    // FTB can reset a repeatable quest before the manual shared XP grant is verified.
+    // Fence every payment entry point, including providers with no individual payer.
+    private static boolean payoutClear(HandInJournal journal, TeamData team, ProcessingTask task,
+                                       ServerPlayer player) throws IOException {
+        var payer = player == null ? null : player.getUUID();
+        var prior = journal.payoutConflict(task.getQuest().id, team.getTeamId(), payer);
+        if (prior != null) {
+            review(player, prior);
+            return false;
+        }
+        for (var reward : task.getQuest().getRewards()) {
+            var conflict = journal.conflict(reward.id, team.getTeamId(), payer);
+            if (conflict != null) {
+                review(player, conflict);
+                return false;
+            }
+        }
+        return true;
+    }
+
     // Called only on the server thread inside the existing reentrancy guard.
     static boolean submit(MinecraftServer server, ServerPlayer player, TeamData team, ProcessingTask task,
                           UUID operation, String item, int amount, BooleanSupplier debit, Runnable credit) {
@@ -97,7 +117,7 @@ final class HandIns {
                 review(player, conflict);
                 return false;
             }
-            if (!journal.begin(request)) return false;
+            if (!payoutClear(journal, team, task, player) || !journal.begin(request)) return false;
             int approved = player == null ? 0 : task.payout(player, amount);
             long expectedXp = approved > 0 ? (long) player.totalExperience + approved : -1;
             if (!debit.getAsBoolean()) {
@@ -212,6 +232,7 @@ final class HandIns {
                     && ServerQuestFile.INSTANCE.getTask(r.task()) instanceof ProcessingTask task
                     && task.getQuest().getId() == r.quest() && team.getProgress(task) == r.before()
                     && confirmed(server, player, task, operation)) {
+                if (!payoutClear(journal, team, task, player)) return true;
                 var automatic = automaticRewards(team, task);
                 try (automatic) {
                     if (!task.restoreMilestone(player, team, journal, r)) {
@@ -236,20 +257,22 @@ final class HandIns {
                 "Do not retry payment. Ask an operator to review hand-in " + operation));
     }
 
-    static int receipts(CommandContext<CommandSourceStack> context) {
+    static int receipts(CommandContext<CommandSourceStack> context, int number) {
         var source = context.getSource();
         if (!source.hasPermission(2)) return 0;
         try {
-            var open = journal(source.getServer()).open();
-            for (var entry : open) {
+            var page = journal(source.getServer()).page(number);
+            for (var entry : page.entries()) {
                 var r = entry.request();
                 source.sendSuccess(() -> Component.literal(entry.stage() + " " + r.operation()
                         + " player=" + (r.player() == null ? "provider" : r.player()) + " team=" + r.team()
                         + " quest=" + Long.toHexString(r.quest()) + " task=" + Long.toHexString(r.task())
                         + " offer=" + r.amount() + " " + r.item() + " teamBefore=" + r.before()), false);
             }
-            source.sendSuccess(() -> Component.literal(open.size() + " open hand-in receipts"), false);
-            return open.size();
+            String next = (long) number * HandInJournal.PAGE_SIZE < page.total()
+                    ? ". Next page: /questweft receipts page " + (number + 1) : "";
+            source.sendSuccess(() -> Component.literal(page.total() + " open hand-in receipts" + next), false);
+            return page.total();
         } catch (IOException failure) {
             LOG.error("Could not list hand-ins", failure);
             source.sendFailure(Component.literal("Could not read receipts. Check the server log."));
