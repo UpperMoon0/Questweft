@@ -136,16 +136,31 @@ final class HandInJournal {
         private final Map<UUID, Map<Long, Set<UUID>>> teams = new HashMap<>();
         private final Map<UUID, Map<Long, Set<UUID>>> players = new HashMap<>();
 
-        private static void update(Map<UUID, Map<Long, Set<UUID>>> subjects, UUID subject, Request r, boolean add) {
+        // FTB can reset a repeatable quest before we can verify the manual XP grant.
+        // Keep the payment fence independent of the current task and reward definitions.
+        private final Map<UUID, Map<Long, Set<UUID>>> teamClaims = new HashMap<>();
+        private final Map<UUID, Map<Long, Set<UUID>>> playerClaims = new HashMap<>();
+
+        private void update(Request r, boolean add) {
+            update(teams, r.team(), r.task(), r, add);
+            update(players, r.player(), r.task(), r, add);
+            if ("shared_xp".equals(r.item())) {
+                update(teamClaims, r.team(), r.quest(), r, add);
+                update(playerClaims, r.player(), r.quest(), r, add);
+            }
+        }
+
+        private static void update(Map<UUID, Map<Long, Set<UUID>>> subjects, UUID subject, long key,
+                                   Request r, boolean add) {
             if (subject == null) return;
             if (add) {
                 subjects.computeIfAbsent(subject, ignored -> new HashMap<>())
-                        .computeIfAbsent(r.task(), ignored -> new LinkedHashSet<>()).add(r.operation());
+                        .computeIfAbsent(key, ignored -> new LinkedHashSet<>()).add(r.operation());
             } else {
                 Map<Long, Set<UUID>> tasks = subjects.get(subject);
-                Set<UUID> ids = tasks.get(r.task());
+                Set<UUID> ids = tasks.get(key);
                 ids.remove(r.operation());
-                if (ids.isEmpty()) tasks.remove(r.task());
+                if (ids.isEmpty()) tasks.remove(key);
                 if (tasks.isEmpty()) subjects.remove(subject);
             }
         }
@@ -155,14 +170,10 @@ final class HandInJournal {
             if (entry.pending()) open.put(r.operation(), entry);
             else open.remove(r.operation());
             Request old = blocked.remove(r.operation());
-            if (old != null) {
-                update(teams, old.team(), old, false);
-                update(players, old.player(), old, false);
-            }
+            if (old != null) update(old, false);
             if (entry.pending() && (r.player() != null || entry.stage() != Stage.CREDITED)) {
                 blocked.put(r.operation(), r);
-                update(teams, r.team(), r, true);
-                update(players, r.player(), r, true);
+                update(r, true);
             }
         }
 
@@ -196,7 +207,11 @@ final class HandInJournal {
     int indexedPending() { return index == null ? 0 : index.blocked.size(); }
 
     UUID conflict(Request request) throws IOException {
-        return conflict(request.task(), request.team(), request.player());
+        UUID existing = conflict(request.task(), request.team(), request.player());
+        if (existing != null || "shared_xp".equals(request.item())) return existing;
+        UUID claim = Index.find(index.teamClaims, request.team(), request.quest());
+        return claim == null && request.player() != null
+                ? Index.find(index.playerClaims, request.player(), request.quest()) : claim;
     }
 
     UUID conflict(long id, UUID team, UUID payer) throws IOException {

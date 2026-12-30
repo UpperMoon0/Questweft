@@ -1,0 +1,94 @@
+3f6a674ac0d8678fd0b127e6930199f32848fe47d1689e44c72976bfb24c7385  disposable/mods/ftb-quests-289412.jar
+=== quest.Quest
+  public boolean canRepeat;
+  public void checkRepeatableQuests(com.feed_the_beast.ftbquests.quest.QuestData, java.util.UUID);
+=== quest.QuestData
+=== util.ServerQuestData
+=== quest.QuestFile
+  public com.feed_the_beast.ftblib.lib.math.Ticks emergencyItemsCooldown;
+=== quest.reward.Reward
+=== quest.QuestData bytecode
+  public boolean setRewardClaimed(java.util.UUID, com.feed_the_beast.ftbquests.quest.reward.Reward);
+    Code:
+       0: aload_2
+       1: invokevirtual #95                 // Method com/feed_the_beast/ftbquests/quest/reward/Reward.isTeamReward:()Z
+       4: ifeq          32
+       7: aload_0
+       8: getfield      #35                 // Field claimedTeamRewards:Lit/unimi/dsi/fastutil/ints/IntOpenHashSet;
+      11: aload_2
+      12: getfield      #96                 // Field com/feed_the_beast/ftbquests/quest/reward/Reward.id:I
+      15: invokevirtual #150                // Method it/unimi/dsi/fastutil/ints/IntOpenHashSet.add:(I)Z
+      18: ifeq          100
+      21: aload_2
+      22: getfield      #154                // Field com/feed_the_beast/ftbquests/quest/reward/Reward.quest:Lcom/feed_the_beast/ftbquests/quest/Quest;
+      25: aload_0
+      26: aload_1
+      27: invokevirtual #160                // Method com/feed_the_beast/ftbquests/quest/Quest.checkRepeatableQuests:(Lcom/feed_the_beast/ftbquests/quest/QuestData;Ljava/util/UUID;)V
+      30: iconst_1
+      31: ireturn
+      32: aload_0
+      33: getfield      #30                 // Field claimedPlayerRewards:Ljava/util/Map;
+      36: aload_1
+      37: invokeinterface #105,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      42: checkcast     #32                 // class it/unimi/dsi/fastutil/ints/IntOpenHashSet
+      45: astore_3
+      46: aload_3
+      47: ifnonnull     58
+      50: new           #32                 // class it/unimi/dsi/fastutil/ints/IntOpenHashSet
+      53: dup
+      54: invokespecial #33                 // Method it/unimi/dsi/fastutil/ints/IntOpenHashSet."<init>":()V
+      57: astore_3
+      58: aload_3
+      59: aload_2
+      60: getfield      #96                 // Field com/feed_the_beast/ftbquests/quest/reward/Reward.id:I
+      63: invokevirtual #150                // Method it/unimi/dsi/fastutil/ints/IntOpenHashSet.add:(I)Z
+      66: ifeq          100
+      69: aload_3
+      70: invokevirtual #164                // Method it/unimi/dsi/fastutil/ints/IntOpenHashSet.size:()I
+      73: iconst_1
+      74: if_icmpne     89
+      77: aload_0
+      78: getfield      #30                 // Field claimedPlayerRewards:Ljava/util/Map;
+      81: aload_1
+      82: aload_3
+      83: invokeinterface #167,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      88: pop
+      89: aload_2
+      90: getfield      #154                // Field com/feed_the_beast/ftbquests/quest/reward/Reward.quest:Lcom/feed_the_beast/ftbquests/quest/Quest;
+      93: aload_0
+      94: aload_1
+      95: invokevirtual #160                // Method com/feed_the_beast/ftbquests/quest/Quest.checkRepeatableQuests:(Lcom/feed_the_beast/ftbquests/quest/QuestData;Ljava/util/UUID;)V
+      98: iconst_1
+      99: ireturn
+     100: iconst_0
+     101: ireturn
+=== quest.Quest bytecode
+  public void checkRepeatableQuests(com.feed_the_beast.ftbquests.quest.QuestData, java.util.UUID);
+    Code:
+       0: aload_0
+       1: getfield      #98                 // Field canRepeat:Z
+       4: ifne          8
+       7: return
+       8: aload_0
+       9: getfield      #110                // Field rewards:Ljava/util/List;
+      12: invokeinterface #204,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      17: astore_3
+      18: aload_3
+      19: invokeinterface #209,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      24: ifeq          52
+      27: aload_3
+      28: invokeinterface #213,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      33: checkcast     #616                // class com/feed_the_beast/ftbquests/quest/reward/Reward
+      36: astore        4
+      38: aload_1
+      39: aload_2
+      40: aload         4
+      42: invokevirtual #1136               // Method com/feed_the_beast/ftbquests/quest/QuestData.isRewardClaimed:(Ljava/util/UUID;Lcom/feed_the_beast/ftbquests/quest/reward/Reward;)Z
+      45: ifne          49
+      48: return
+      49: goto          18
+      52: aload_0
+      53: aload_1
+      54: getstatic     #1139               // Field com/feed_the_beast/ftbquests/quest/ChangeProgress.RESET:Lcom/feed_the_beast/ftbquests/quest/ChangeProgress;
+      57: invokevirtual #1140               // Method changeProgress:(Lcom/feed_the_beast/ftbquests/quest/QuestData;Lcom/feed_the_beast/ftbquests/quest/ChangeProgress;)V
+      60: return

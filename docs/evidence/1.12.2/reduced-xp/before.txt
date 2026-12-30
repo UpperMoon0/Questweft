@@ -1,0 +1,12 @@
+623fc574f0227fec6cc9e26c3879a605f9b4499c0078ff085291901a5495a6ac  mods/ftb-library-237167.jar
+3f6a674ac0d8678fd0b127e6930199f32848fe47d1689e44c72976bfb24c7385  mods/ftb-quests-289412.jar
+cdffbb810f75db50afce9681374f0604e4c1ed2dcfe768cff5b4e17d5384166b  mods/item-filters-309674.jar
+dbf8d6523a75d67d6261bdcdaa10a384102bddd36273aaa4fac6702046ec5a99  mods/questweft-forge-1.12.2-0.0.1.jar
+f53a990b14dbc9ae4cbb06a298c2cb5e7dc1bb274433b9100e019635a69a743b  mods/reduced-xp.jar
+[04:09:22] [Server thread/WARN] [Questweft]: Hand-in 3ce2ad9e-445d-49f9-9917-bd5d6fb3ec65 needs operator review
+[04:09:22] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.ReducedXpTrial:state:113]: XPREPEAT_STATE claim round=1 progress=0 xp=5,0 bread=3,6
+[04:09:22] [Server thread/WARN] [Questweft]: Hand-in 3ce2ad9e-445d-49f9-9917-bd5d6fb3ec65 needs operator review
+[04:09:22] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.ReducedXpTrial:test:152]: XPREPEAT_RETRY WeftC accepted=true receipt=true feedback=
+[04:09:22] [Server thread/INFO] [STDOUT]: [dev.nstut.questweft.ReducedXpTrial:state:113]: XPREPEAT_STATE retry round=1 progress=3 xp=5,0 bread=3,3
+java.lang.AssertionError: reset with reduced XP
+java.lang.AssertionError: reset with reduced XP

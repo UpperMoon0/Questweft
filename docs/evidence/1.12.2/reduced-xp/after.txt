@@ -1,0 +1,21 @@
+623fc574f0227fec6cc9e26c3879a605f9b4499c0078ff085291901a5495a6ac ftb-library-237167.jar
+3f6a674ac0d8678fd0b127e6930199f32848fe47d1689e44c72976bfb24c7385 ftb-quests-289412.jar
+cdffbb810f75db50afce9681374f0604e4c1ed2dcfe768cff5b4e17d5384166b item-filters-309674.jar
+ddb40dc5cdf70c7f0c40da2086f6d0c048ab1a65ee03724867150f410a788ab6 questweft-forge-1.12.2-0.0.1.jar
+356174460f6564ed008230fff7c7331db9d707537242ed4613e47410a5917fba reduced-xp.jar
+XPREPEAT_STATE claim round=1 progress=0 xp=5,0 bread=3,6
+XPREPEAT_RETRY WeftC accepted=false receipt=false feedback=Do not retry payment. Ask an operator to review hand-in cb6b7c6a-d399-4191-a208-888a18eac8c7
+XPREPEAT_STATE retry round=1 progress=0 xp=5,0 bread=3,6
+XPREPEAT_RETRY WeftA accepted=false receipt=false feedback=Do not retry payment. Ask an operator to review hand-in cb6b7c6a-d399-4191-a208-888a18eac8c7
+XPREPEAT_STATE retry round=1 progress=0 xp=5,0 bread=3,6
+XPREPEAT_PASS round=1 outstanding=cb6b7c6a-d399-4191-a208-888a18eac8c7
+XPREPEAT_STATE restart round=2 progress=0 xp=5,0 bread=3,6
+XPREPEAT_RETRY WeftC accepted=false receipt=false feedback=Do not retry payment. Ask an operator to review hand-in cb6b7c6a-d399-4191-a208-888a18eac8c7
+XPREPEAT_STATE retry round=2 progress=0 xp=5,0 bread=3,6
+XPREPEAT_RETRY WeftA accepted=false receipt=false feedback=Do not retry payment. Ask an operator to review hand-in cb6b7c6a-d399-4191-a208-888a18eac8c7
+XPREPEAT_STATE retry round=2 progress=0 xp=5,0 bread=3,6
+XPREPEAT_PASS round=2 outstanding=cb6b7c6a-d399-4191-a208-888a18eac8c7
+WeftA 7bbdb0b1-1967-335b-be5d-3c1a10fe3328 saved XP and bread (5, 3)
+WeftC 35965539-d250-36c3-8eaf-78c752a5e3f3 saved XP and bread (0, 6)
+Saved team reset with no progress or claims
+PASS one settled payment, one pending manual claim, no second debit
