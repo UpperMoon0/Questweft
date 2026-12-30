@@ -20,3 +20,9 @@ Use Processing.record for single operations such as milling. It rejects resource
 Two ore and two planks went into a cold linked furnace. The first JVM stopped at tick 220 with one physical ingot and one of two credited. The second JVM loaded the lit block with the same one ingot and one credit. At reload tick 205, the second smelt had finished with two physical ingots, two credits, a completed objective and zero rival credit. At tick 405 the furnace was cold and linked. The total remained two and the unfinished long hold had reset to zero. The fixture keeps the dedicated world ticking during this no-client trial.
 
 [Reduced XP recovery](../reduced-xp/README.md), [repeat timing](../cooldown/README.md) and [proxy authorization](../ownership/README.md) have separate control and restart checks.
+
+## Operator listing and verification shutdown
+
+[ReceiptPageTest](../../../../forge-1.12.2/src/test/java/dev/nstut/questweft/ReceiptPageTest.java) starts with 45 entries created in reverse order, reopens the store and inserts an invalid filename after indexing. Pages use the ordered map and the last displayed UUID as an exclusive cursor. The test resolves each cursor before requesting the next page and checks all 45 rows. The command fetches 21 entries, prints at most 20 and obtains the total from the same index.
+
+A client harness deadline interrupted a real 100,000-pair scan. The exception chain from closing the file channel was logged as a repair instruction on that build. The [subsequent build](installed-builds.txt) reports a cancelled verification when the world is stopping and the cause chain contains an interruption. No partial index is published. An EOF while stopping or an interrupted read during gameplay still produces the verification error. This change affects shutdown diagnostics only. The exception classification and pagination tests both passed.

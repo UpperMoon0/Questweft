@@ -83,6 +83,16 @@ final class HandInJournal {
     private final Path directory;
     private Index index;
     private volatile Thread loader;
+    private volatile boolean stopping;
+
+    static boolean cancelledScan(boolean stopping, Throwable failure) {
+        if (!stopping) return false;
+        for (Throwable cause = failure; cause != null; cause = cause.getCause()) {
+            if (cause instanceof java.nio.channels.ClosedByInterruptException
+                    || cause instanceof InterruptedIOException) return true;
+        }
+        return false;
+    }
 
     static final class Preparing extends IOException {
         Preparing() { super("Payment and reward checks are starting. Try again after receipt verification."); }
@@ -102,6 +112,10 @@ final class HandInJournal {
                         System.nanoTime() - started, indexedPending());
             } catch (Exception failure) {
                 if (indexFailure == null) indexFailure = new IOException("Receipt index unavailable", failure);
+                if (cancelledScan(stopping, failure)) {
+                    HandIns.LOG.info("World unloaded during receipt verification. Verification will restart on the next load.");
+                    return;
+                }
                 HandIns.LOG.error("Receipt index unavailable. Payments and reward claims blocked. "
                         + "Restore verified receipts and restart the server.", failure);
             } finally {
@@ -115,7 +129,10 @@ final class HandInJournal {
 
     void stop() {
         Thread thread = loader;
-        if (thread != null) thread.interrupt();
+        if (thread != null) {
+            stopping = true;
+            thread.interrupt();
+        }
     }
 
     private void requireReady() throws Preparing {

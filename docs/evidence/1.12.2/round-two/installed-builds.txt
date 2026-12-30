@@ -1,0 +1,5 @@
+questweft-forge-1.12.2-0.0.1.jar 0c19e84dfc62e8049f03b89bfa9799582d2aeee3db295fb94e32b4c968292314 tests=88 failures=0 errors=0 skipped=0
+questweft_ae2-forge-1.12.2-0.0.1.jar 83f4a6dccf2fc84b28520d941dbc17e62822f047da48d1bafde36bf1ffb3bb62 tests=22 failures=0 errors=0 skipped=0
+questweft-create-forge-1.12.2-0.0.1.jar fc4efdc8a78d424b1b46fb98560152c287f7d2b56e36b9e15990ef0be52dc2c9 tests=13 failures=0 errors=0 skipped=0
+questweft-mekanism-forge-1.12.2-0.0.1.jar 82071d2fe327932ea167c453cdf54947a72c2cd59f1bb0ba56ae0359903df7d5 tests=13 failures=0 errors=0 skipped=0
+questweft_refined_storage-forge-1.12.2-0.0.1.jar 7c2a2587daa676eaff3b6bebc5537aa7a7f7e4e0743818131793470ff1ee876d tests=18 failures=0 errors=0 skipped=0
