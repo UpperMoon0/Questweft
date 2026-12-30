@@ -57,6 +57,15 @@ public final class EditorDraft extends Picker.Preview {
                 NameMap.of(Comparison.MINIMUM, comparison == Comparison.INVALID ? Comparison.values()
                                 : new Comparison[]{Comparison.MINIMUM, Comparison.MAXIMUM, Comparison.EXACT})
                         .name(v -> new TranslationTextComponent("questweft." + v.name())).create());
+        // Preserve task-specific names supplied by integrations and language packs.
+        String prefix = "ftbquests.task." + key.getNamespace() + "." + key.getPath() + ".";
+        net.minecraft.util.text.LanguageMap language = net.minecraft.util.text.LanguageMap.getInstance();
+        if (label.isEmpty() && !language.has(prefix + "filter")) {
+            filter.setNameKey(block
+                    ? "questweft.editor.block_filter" : "questweft.editor.resource_filter");
+        }
+        if (!language.has(prefix + "threshold")) amount.setNameKey("questweft.editor.target");
+        if (!language.has(prefix + "comparison")) mode.setNameKey("questweft.editor.comparison");
     }
 
     String resource() {

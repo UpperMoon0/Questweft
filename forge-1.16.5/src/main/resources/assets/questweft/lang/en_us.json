@@ -1,4 +1,8 @@
 {
+  "questweft.editor.block_filter": "Block ID (optional)",
+  "questweft.editor.resource_filter": "Resource filter",
+  "questweft.editor.target": "Target",
+  "questweft.editor.comparison": "Comparison",
   "questweft.primary": "Primary link set to %s. Other links kept.",
   "questweft.primary.denied": "Stand near a loaded machine linked to your team and check your permissions.",
   "questweft.editor.cooking": "Choose a furnace, smoker or blast furnace.",

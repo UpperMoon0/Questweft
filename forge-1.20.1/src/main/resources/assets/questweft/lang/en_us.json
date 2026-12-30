@@ -1,6 +1,10 @@
 {
   "questweft.editor.chemical": "Chemical ID",
   "questweft.editor.invalid_chemical": "Choose a supported chemical or leave the filter blank.",
+  "questweft.editor.block_filter": "Block ID (optional)",
+  "questweft.editor.resource_filter": "Resource filter",
+  "questweft.editor.target": "Target",
+  "questweft.editor.comparison": "Comparison",
   "questweft.editor.payment_required": "Choose an item to consume or enter its full registered ID, for example minecraft:bread. Air cannot be paid.",
   "questweft.observe.best": "Best window %s%s",
   "questweft.observe.recent": "Recent readings %s",

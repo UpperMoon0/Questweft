@@ -171,6 +171,15 @@ public final class MeasurementTask extends Task {
                 NameMap.of(Comparison.MINIMUM, comparison == Comparison.INVALID ? Comparison.values()
                                 : new Comparison[]{Comparison.MINIMUM, Comparison.MAXIMUM, Comparison.EXACT})
                         .name(v -> Component.translatable("questweft." + v.name())).create());
+        // Preserve task-specific names supplied by integrations and language packs.
+        String prefix = "ftbquests.task." + key.getNamespace() + "." + key.getPath() + ".";
+        net.minecraft.locale.Language language = net.minecraft.locale.Language.getInstance();
+        if (!language.has(prefix + "filter")) {
+            target.setNameKey(rule.kind() == dev.nstut.questweft.api.EditorRules.Kind.BLOCK
+                    ? "questweft.editor.block_filter" : "questweft.editor.resource_filter");
+        }
+        if (!language.has(prefix + "threshold")) amount.setNameKey("questweft.editor.target");
+        if (!language.has(prefix + "comparison")) mode.setNameKey("questweft.editor.comparison");
         // Read the editor's private draft. Saving applies the fields in insertion order.
         group.add("preview", new Picker.Preview() {
             private String resource() {
